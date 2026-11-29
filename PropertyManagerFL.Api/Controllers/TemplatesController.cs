@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.Interfaces.Repositories;
 using PropertyManagerFL.Core.Entities;
 using PropertyManagerFL.Infrastructure.Security;
@@ -179,17 +180,6 @@ public class TemplatesController : ControllerBase
         return result;
     }
 
-    private string GetCultureKeyword(string culture)
-    {
-        if (culture.Contains("es"))
-            return "espanhol";
-        else if (culture.Contains("fr"))
-            return "frances";
-        else if (culture.Contains("en"))
-            return "ingles";
-        else if (culture.Contains("pt"))
-            return "portugues";
-        else
-            return "";
-    }
+    private static string GetCultureKeyword(string culture) =>
+        DocumentCulture.GetTemplateSuffix(culture).ToLowerInvariant();
 }

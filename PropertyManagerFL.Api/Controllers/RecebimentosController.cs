@@ -499,20 +499,31 @@ namespace PropertyManagerFL.Api.Controllers
             var location = GetControllerActionNames();
             try
             {
-                IEnumerable<ArrendamentoVM> arrendamentos = (await _repoArrendamentos.GetAll())
-                    .Where(p => p.Ativo == true);
-                if (arrendamentos.Any())
-                {
-                    var pagamentosGerados = await _repoRecebimentos.GeneratePagamentoRendas(arrendamentos, month, year, automaticRentAdjustment);
-                    if (pagamentosGerados is null)
-                        return BadRequest("Falha na criação de pagamentos de rendas");
+                var arrendamentos = (await _repoArrendamentos.GetAll())
+                    .Where(p => p.Ativo)
+                    .ToList();
 
-                    return Ok(pagamentosGerados);
-                }
-                else
+                if (arrendamentos.Count == 0)
                 {
-                    return BadRequest("Não há arrendamentos ativos! Confirme");
+                    return Ok(new RentGenerationResult { Status = RentGenerationStatus.NoActiveLeases });
                 }
+
+                var pagamentosGerados = await _repoRecebimentos.GeneratePagamentoRendas(arrendamentos, month, year, automaticRentAdjustment);
+                if (pagamentosGerados is null)
+                {
+                    _logger.LogError("Falha na criação de pagamentos de rendas ({month}/{year})", month, year);
+                    return Ok(new RentGenerationResult
+                    {
+                        Status = RentGenerationStatus.Error,
+                        ErrorDetail = "Falha na criação de pagamentos de rendas"
+                    });
+                }
+
+                return Ok(new RentGenerationResult
+                {
+                    Status = pagamentosGerados.Any() ? RentGenerationStatus.Generated : RentGenerationStatus.NoEligibleRents,
+                    Payments = pagamentosGerados.ToList()
+                });
 
             }
             catch (Exception e)
@@ -550,12 +561,10 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound("Id não encontrado");
                 }
 
-                if (!DataFormat.IsNumeric(valueToUpdate))
+                if (!DecimalFormat.TryParseDecimal(valueToUpdate, out var parsedValue))
                 {
                     return BadRequest("Valor a acertar inválido");
                 }
-
-                var parsedValue = DataFormat.DecimalParse(valueToUpdate);
 
                 var updateOk = await _repoRecebimentos.AcertaPagamentoRenda(id, paymentState, parsedValue);
                 return Ok(updateOk);

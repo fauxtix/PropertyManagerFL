@@ -2,6 +2,7 @@
 
 @using PropertyManagerFL.Application.ViewModels.Recebimentos;
 @using PropertyManagerFL.UI.Pages.ComponentsBase
+@using System.Globalization;
 @using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 @inherits MonthlyRentProcessingBase
@@ -45,24 +46,34 @@ else
                   Disabled="@(!CanProcessMonthlyRents)" @onclick="@OpenMonthlyRentProcessingDialog" IsPrimary="true">
                 </SfButton>
             </div>
-            <div class="w-25 mt-2">
-                <div>
-                    <SfMessage Severity="MessageSeverity.Normal"
-                       ShowIcon="false"
-                       ShowCloseIcon="false"
-                       Variant="MessageVariant.Filled">
-                        @L["TituloMesesProcessados"]
-                    </SfMessage>
+            <div class="w-100 mt-2" style="max-width: 800px; overflow-x: auto;">
+                <div style="width: 600px;">
+                    <div>
+                        <SfMessage Severity="MessageSeverity.Normal"
+                                   ShowIcon="false"
+                                   ShowCloseIcon="false"
+                                   Variant="MessageVariant.Filled">
+                            @L["TituloMesesProcessados"]
+                        </SfMessage>
+                    </div>
+                    <hr class="bg-black my-1">
+                    <SfGrid DataSource="ProcessedRents" Width="100%">
+                        <GridColumns>
+                            <GridColumn Field=@nameof(ProcessamentoRendasDTO.Mes) TextAlign=TextAlign.Center HeaderText="@L["TituloMes"]" Width="50" />
+                            <GridColumn Field=@nameof(ProcessamentoRendasDTO.Ano) HeaderText="@L["TituloAno"]" Width="50" />
+                            <GridColumn Field=@nameof(ProcessamentoRendasDTO.DataProcessamento) Format="d" HeaderText="@L["TituloDataEmissao"]" Width="120" />
+                            <GridColumn Field=@nameof(ProcessamentoRendasDTO.TotalRecebido) Format="C2" HeaderText="@L["TituloValorRecebido"]" Width="120" />
+                            <GridColumn Field=@nameof(ProcessamentoRendasDTO.TaxaIRS) HeaderText="@L["TituloTaxaIRS"]" TextAlign=TextAlign.Right Width="130">
+                                <Template Context="Registo">
+                                    @{
+                                        var processed = (ProcessamentoRendasDTO)Registo;
+                                        <span>@processed.TaxaIRS.ToString("0.00", CultureInfo.CurrentCulture) %</span>
+                                    }
+                                </Template>
+                            </GridColumn>
+                        </GridColumns>
+                    </SfGrid>
                 </div>
-                <hr class="bg-black my-1">
-                <SfGrid DataSource="ProcessedRents">
-                    <GridColumns>
-                        <GridColumn Field=@nameof(ProcessamentoRendasDTO.Mes) TextAlign=TextAlign.Center HeaderText="@L["TituloMes"]" Width="50" />
-                        <GridColumn Field=@nameof(ProcessamentoRendasDTO.Ano) HeaderText="@L["TituloAno"]" Width="50" />
-                        <GridColumn Field=@nameof(ProcessamentoRendasDTO.DataProcessamento) Format="d" HeaderText="@L["TituloDataEmissao"]" Width="120" />
-                        <GridColumn Field=@nameof(ProcessamentoRendasDTO.TotalRecebido) Format="C2" HeaderText="@L["TituloValorRecebido"]" Width="120" />
-                    </GridColumns>
-                </SfGrid>
             </div>
 
         </div>

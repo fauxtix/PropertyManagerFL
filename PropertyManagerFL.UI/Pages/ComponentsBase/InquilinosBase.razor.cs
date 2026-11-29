@@ -40,7 +40,6 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         [Inject] public NavigationManager nav { get; set; }
         [Inject] protected IValidationService validatorService { get; set; }
         [Inject] protected IStringLocalizer<App> L { get; set; }
-        [Inject] public IConfiguration? _config { get; set; }
         [Inject] public ILogger<App>? _logger { get; set; }
 
         protected IEnumerable<CC_InquilinoVM>? TenantPaymentsHistory { get; set; }
@@ -79,14 +78,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected bool AlertVisibility { get; set; } = false;
         protected bool ShowFileVisibility { get; set; }
         protected bool ShowWordDocumentVisibility { get; set; }
-        public bool LeaseTermVisibility { get; set; } = false;
 
         protected string? documentFilePath { get; set; }
         protected string? documentServiceUrl { get; set; } // Server pdfs
 
         protected decimal SaldoEsperado;
-
-        protected decimal NewRentUpdated { get; set; }
 
         protected enum TenantFileTypes
         {
@@ -121,11 +117,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected bool ShowToolbarContractRevocationLetter { get; set; }
         protected DocumentoEmitido SendingLetterType { get; set; }
         protected bool SendLetterDialogVisibility { get; set; } = false;
-        protected bool ConfirmUpdateRentDialogVisibility { get; set; } = false;
-        protected bool ConfirmManualUpdateRentDialogVisibility { get; set; } = false;
-        protected bool ConfirmManualUpdateRentVisibility { get; set; } = false;
         protected ArrendamentoVM? Lease { get; set; }
-        protected bool AutomaticRentAdjustment { get; set; }
 
         /// <summary>
         /// Startup Inquilinos
@@ -169,11 +161,6 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             FiadorId = 0;
             TenantDocumentId = 0;
 
-            var rentAdjustmentsetting = _config?.GetSection("AppSettings:AutomaticRentAdjustment").Value;
-            if (!string.IsNullOrEmpty(rentAdjustmentsetting))
-            {
-                AutomaticRentAdjustment = bool.Parse(rentAdjustmentsetting);
-            }
             Tenants = await GetAllTenants();
             TenantUpdatedRents = GetTenantRentUpdates();
             //if (!Tenants.Any())
@@ -461,48 +448,6 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                     SendingLetterType = DocumentoEmitido.AtualizacaoManualRenda;
                     SendLetterDialogVisibility = true;
-                    break;
-                case "RentIncrease": // aumento da renda, manual ou automático (ver flag em AppSettings.json)
-                    if (AutomaticRentAdjustment)
-                    {
-                        ConfirmUpdateRentDialogVisibility = true;
-                    }
-                    else
-                    {
-                        var updateAlreadyMade = await inquilinoService.PriorRentUpdates_ThisYear(TenantId);
-                        if (updateAlreadyMade)
-                        {
-                            alertTitle = L["Atualizar valor de renda"];
-                            WarningMessage = L["Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f."];
-                            await ToggleRow();
-                            AlertVisibility = true;
-                            return;
-                        }
-
-                        ConfirmManualUpdateRentDialogVisibility = true;
-                    }
-                    break;
-                case "ExtendTermLease": // estender prazo do contrato
-                    LeaseTermCaption = L["Confirma operação?"];
-                    alertMessageType = AlertMessageType.Info;
-                    var leases = (await arrendamentoService!.GetAll()).ToList();
-                    DateTime? tenantLeaseEndtDate = leases.FirstOrDefault(l => l.ID_Inquilino == SelectedTenant.Id).Data_Fim;
-                    if (!tenantLeaseEndtDate.HasValue)
-                    {
-                        LeaseTermCaptionNote = L["Contrato do inquilino não foi encontrado!"];
-                        alertMessageType = AlertMessageType.Warning;
-                        StateHasChanged();
-
-                    }
-                    var monthsToEnd = Utilitarios.GetMonthDifference(DateTime.Now, tenantLeaseEndtDate.Value);
-                    if (monthsToEnd > 0 && monthsToEnd != 1)
-                    {
-                        LeaseTermCaptionNote = L["Contrato do inquilino só termina dentro de {0} meses!", monthsToEnd];
-                        alertMessageType = AlertMessageType.Warning;
-                        StateHasChanged();
-                    }
-                    LeaseTermVisibility = true;
-
                     break;
             }
         }
@@ -881,25 +826,6 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             StateHasChanged();
         }
 
-        protected async Task UpdateRentYes()
-        {
-            alertTitle = L["Atualização de renda"];
-
-            var updateResult = await inquilinoService.AtualizaRendaInquilino(TenantId);
-            if (updateResult != null)
-            {
-
-                WarningMessage = updateResult;
-            }
-            else
-            {
-                WarningMessage = L["Erro desconhecido (!) ao processar atualização"];
-            }
-
-            ConfirmUpdateRentDialogVisibility = false;
-            AlertVisibility = true;
-
-        }
         protected void IgnoreTenantChangesAlert()
         {
             SelectedTenant = DirtyState.Snapshot(OriginalTenantData) ?? new InquilinoVM();
@@ -1512,82 +1438,6 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected void RowDeselectHandler(RowDeselectEventArgs<InquilinoVM> args)
         {
             HideToolbar_LetterOptions();
-        }
-
-        protected void HandleRentChange(decimal updatedRent)
-        {
-            NewRentUpdated = updatedRent;
-            ConfirmManualUpdateRentDialogVisibility = false;
-            ConfirmManualUpdateRentVisibility = updatedRent > 0;
-        }
-
-        protected async Task UpdateTenantRent_Manually()
-        {
-            ConfirmManualUpdateRentVisibility = false;
-            AlertVisibility = true;
-            alertMessageType = AlertMessageType.Warning;
-
-            var oldRentValue = await inquilinoService.GetTenantRent(TenantId);
-            if (NewRentUpdated == 0)
-            {
-                alertTitle = L["Atualizar valor de renda"];
-                WarningMessage = L["Novo valor inválido. Verifique, p.f."];
-                return;
-            }
-
-            var updateAlreadyMade = await inquilinoService.PriorRentUpdates_ThisYear(TenantId);
-            if (updateAlreadyMade)
-            {
-                alertTitle = L["Atualizar valor de renda"];
-                WarningMessage = L["Já foi efetuado um aumento de renda para este ano. Verifique, p.f."];
-                return;
-            }
-
-            var oldRentValueAsString = oldRentValue.ToString("#,###.00");
-            var newRentValueAsString = NewRentUpdated.ToString("#,###.00");
-            var resultAsAString = await inquilinoService.AtualizaRendaInquilino_Manual(TenantId, oldRentValueAsString, newRentValueAsString);
-            if (string.IsNullOrEmpty(resultAsAString)) // sucesso; se preenchido, devolve erro
-            {
-                alertTitle = L["Atualizar valor de renda"];
-                WarningMessage = L["Operação terminou com sucesso."];
-                alertMessageType = AlertMessageType.Info;
-            }
-            else
-            {
-                alertTitle = L["Atualizar valor de renda"];
-                WarningMessage = L["Operação terminou com erro ({0})", resultAsAString];
-                alertMessageType = AlertMessageType.Error;
-            }
-
-            StateHasChanged();
-
-        }
-
-        protected async Task ExtendLeaseTerm()
-        {
-            var leases = (await arrendamentoService!.GetAll()).ToList(); ;
-            int? tenantId = leases?.FirstOrDefault(l => l.ID_Inquilino == SelectedTenant.Id).ID_Inquilino;
-            if (!tenantId.HasValue)
-            {
-                alertTitle = L["Estender prazo do contrato"];
-                WarningMessage = L["Não foi encontrado o contrato do Inquilino."];
-                alertMessageType = AlertMessageType.Error;
-            }
-
-            var resultOk = await arrendamentosService!.ExtendLeaseTerm(tenantId!.Value);
-
-            if (resultOk)
-            {
-                LeaseTermVisibility = false;
-                ToastTitle = L["Atualização do termo do contrato"];
-                ToastMessage = L["RegistoGravadoSucesso"];
-                ToastCss = "e-toast-success";
-                await InvokeAsync(StateHasChanged);
-            }
-            else
-            {
-                ErrorVisibility = true;
-            }
         }
 
         private async Task<string> LateRentsLettersAlreadySent(int tenantId)

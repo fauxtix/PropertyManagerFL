@@ -12,17 +12,19 @@ public class AppSettingsController : ControllerBase
 {
     private readonly IAppSettingsRepository _appSettingsRepository;
     private readonly IMapper _mapper;
-    private readonly ILogger<AppSettingsController>? _logger;
+    private readonly ILogger<AppSettingsController> _logger;
     private readonly IWebHostEnvironment _environment;
 
 
     public AppSettingsController(IAppSettingsRepository appSettingsRepository,
                                  IMapper mapper,
-                                 IWebHostEnvironment environment)
+                                 IWebHostEnvironment environment,
+                                 ILogger<AppSettingsController> logger)
     {
         _appSettingsRepository = appSettingsRepository;
         _mapper = mapper;
         _environment = environment;
+        _logger = logger;
     }
 
     /// <summary>
@@ -183,28 +185,36 @@ public class AppSettingsController : ControllerBase
             string docsOposicaoRenovacaoPath = Path.Combine(_environment.ContentRootPath, "Reports", "Docs", "OposicaoRenovacaoContrato");
             string docsAtrasoRendasPath = Path.Combine(_environment.ContentRootPath, "Reports", "Docs", "RendasAtraso");
 
-            DeleteFiles(docsAtualizacaoRendasPath);
-            DeleteFiles(docsContratosPath);
-            DeleteFiles(docsOposicaoRenovacaoPath);
-            DeleteFiles(docsAtrasoRendasPath);
+            DeleteFiles(docsAtualizacaoRendasPath, "ActR_", "AlteracaoIBAN_");
+            DeleteFiles(docsContratosPath, "Ctr_");
+            DeleteFiles(docsOposicaoRenovacaoPath, "OpoRC_");
+            DeleteFiles(docsAtrasoRendasPath, "RenA_");
 
             return Ok($"{location} - Tabelas inicializadas com sucesso");
         }
         catch (Exception e)
         {
-            _logger?.LogError(e, "{Location}: Operation failed", location);
-            return InternalError($"{location}: {e.Message} - {e.InnerException}");
+            _logger.LogError(e, "{Location}: Operation failed", location);
+            return StatusCode(500, $"{location}: {e.Message} - {e.InnerException?.Message}");
         }
     }
 
 
-    private void DeleteFiles(string path)
+    private void DeleteFiles(string path, params string[] generatedPrefixes)
     {
-        var files = Directory.GetFiles(path);
-        if (files.Length == 0) return;
+        if (!Directory.Exists(path)) return;
 
-        Array.ForEach(files, System.IO.File.Delete);
+        foreach (var file in Directory.GetFiles(path))
+        {
+            var fileName = Path.GetFileName(file);
+            foreach (var prefix in generatedPrefixes)
+            {
+                if (!fileName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
 
+                System.IO.File.Delete(file);
+                break;
+            }
+        }
     }
     private string GetControllerActionNames()
     {

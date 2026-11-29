@@ -1,5 +1,7 @@
 using AutoMapper;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
 using PropertyManagerFL.Application.ViewModels.Arrendamentos;
@@ -12,6 +14,7 @@ using PropertyManagerFL.Application.ViewModels.Proprietarios;
 using PropertyManagerFL.Core.Entities;
 using PropertyManagerFL.UI.Services.ClientApi;
 using PropertyManagerFLApplication.Utilities;
+using System.Globalization;
 using System.Text;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
@@ -39,6 +42,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         readonly IRecebimentoService _svcRecebimentos;
 
         private ArrendamentoVM _arrendamento = new();
+        private readonly IAppSettingsService _appSettingsService;
 
 
         /// <summary>
@@ -67,7 +71,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                                     IMailMergeService mailMergeSvc,
                                     IRecebimentoService svcRecebimentos,
                                     IWebHostEnvironment environment,
-                                    HttpClientConfigurationService httpClientConfigService)
+                                    HttpClientConfigurationService httpClientConfigService,
+                                    IAppSettingsService appSettingsService)
         {
             _env = env;
             _uri = $"{_env["BaseUrl"]}/Arrendamentos";
@@ -86,7 +91,14 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
             _httpClientConfigService = httpClientConfigService;
             _httpClientConfigService.ConfigureHttpClient(_httpClient);
+            _appSettingsService = appSettingsService;
 
+        }
+
+        private async Task<CultureInfo> GetLetterCultureAsync()
+        {
+            var settings = await _appSettingsService.GetSettingsAsync();
+            return DocumentCulture.GetCultureInfo(settings.DefaultLanguage);
         }
 
         /// <summary>
@@ -462,6 +474,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         public async Task<CartaAtualizacao> GetDadosCartaAtualizacao(ArrendamentoVM DadosArrendamento)
         {
             _arrendamento = DadosArrendamento;
+            var letterCulture = await GetLetterCultureAsync();
 
             try
             {
@@ -486,7 +499,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 var ValorRenda = DadosFracao.ValorRenda;
                 var NovoValorRenda = ValorRenda * ((decimal)ValorCoeficiente);
                 var DiaAPartirDe = "01";
-                var MesAPartirDe = DadosArrendamento.Data_Inicio.ToString("MMMM").ToTitleCase();
+                var MesAPartirDe = DadosArrendamento.Data_Inicio.ToString("MMMM", letterCulture).ToTitleCase(letterCulture);
                 var AnoAtualizacao = DateTime.Now.Year.ToString();
 
 
@@ -501,7 +514,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     ValorRenda = ValorRenda,
                     NovoValorRenda = NovoValorRenda,
                     AnoAtualizacao = AnoAtualizacao,
-                    Coeficiente = ValorCoeficiente.ToString(),
+                    Coeficiente = ValorCoeficiente.ToString("0.#####", letterCulture),
                     MatrizPredial = DadosFracao.Matriz,
                     NomeInquilino = DadosInquilino.Nome,
                     MoradaInquilino = moradaImovel,
@@ -526,6 +539,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
         public async Task<string> EmiteCartaAtualizacao(CartaAtualizacao DadosAtualizacao)
         {
+            var letterCulture = await GetLetterCultureAsync();
+
             string[] aCampos = new string[] {
                 "LocalEmissao", "DataEmissao", "NomeSenhorio", "MoradaSenhorio",
                 "NomeInquilino", "MoradaInquilino",
@@ -539,7 +554,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             string[] aDados = new string[]
             {
                 DadosAtualizacao.LocalEmissao,
-                DadosAtualizacao.DataEmissao.ToLongDateString().ToTitleCase(),
+                DadosAtualizacao.DataEmissao.ToString("D", letterCulture).ToTitleCase(letterCulture),
                 DadosAtualizacao.Nome,
                 DadosAtualizacao.Morada,
                 DadosAtualizacao.NomeInquilino,
@@ -549,8 +564,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 DadosAtualizacao.Lei,
                 DadosAtualizacao.DataPublicacao,
                 DadosAtualizacao.MatrizPredial,
-                DadosAtualizacao.ValorRenda.ToString("C2"),
-                DadosAtualizacao.NovoValorRenda.ToString("C2"),
+                DadosAtualizacao.ValorRenda.ToString("C2", letterCulture),
+                DadosAtualizacao.NovoValorRenda.ToString("C2", letterCulture),
                 DadosAtualizacao.DiaAPartirDe,
                 DadosAtualizacao.MesAPartirDe,
                 DadosAtualizacao.AnoAPartirDe
@@ -564,6 +579,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 MergeFields = aCampos,
                 ValuesFields = aDados,
                 WordDocument = "CartaAtualizacaoRendas.dotx",
+                Culture = letterCulture.Name,
                 SaveFile = true,
                 Referral = true
             };
@@ -617,6 +633,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
         public async Task<string> EmiteCartaOposicaoRenovacaoContrato(CartaOposicaoRenovacaoContrato DadosCartaOposicao)
         {
+            var letterCulture = await GetLetterCultureAsync();
+
             string[] aCampos = new string[] {
                 "LocalEmissao", "DataEmissao",
                 "NomeSenhorio", "MoradaSenhorio",
@@ -628,14 +646,14 @@ namespace PropertyManagerFL.UI.ApiWrappers
             string[] aDados = new string[]
             {
                 DadosCartaOposicao.LocalEmissao,
-                DadosCartaOposicao.DataEmissao.ToLongDateString().ToTitleCase(),
+                DadosCartaOposicao.DataEmissao.ToString("D", letterCulture).ToTitleCase(letterCulture),
                 DadosCartaOposicao.Nome,
                 DadosCartaOposicao.Morada,
                 DadosCartaOposicao.NomeInquilino,
                 DadosCartaOposicao.MoradaInquilino,
                 DadosCartaOposicao.MoradaFracao,
-                DadosCartaOposicao.InicioContrato.ToShortDateString(),
-                DadosCartaOposicao.FimContrato.ToShortDateString(),
+                DadosCartaOposicao.InicioContrato.ToString("d", letterCulture),
+                DadosCartaOposicao.FimContrato.ToString("d", letterCulture),
             };
 
             var mergeModel = new MailMergeModel()
@@ -646,6 +664,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 MergeFields = aCampos,
                 ValuesFields = aDados,
                 WordDocument = "RevogacaoContrato.dotx",
+                Culture = letterCulture.Name,
                 SaveFile = true,
                 Referral = true
             };
@@ -666,6 +685,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         public async Task<CartaRendasAtraso> GetDadosCartaRendasAtraso(ArrendamentoVM DadosArrendamento)
         {
             _arrendamento = DadosArrendamento;
+            var letterCulture = await GetLetterCultureAsync();
             string dueRentsAsString = "";
             try
             {
@@ -694,14 +714,14 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
                 if (monthsDued == 1)
                 {
-                    months = $"{_arrendamento.Data_Pagamento.AddMonths(1).ToString("MMMM").ToTitleCase()}";
+                    months = $"{_arrendamento.Data_Pagamento.AddMonths(1).ToString("MMMM", letterCulture).ToTitleCase(letterCulture)}";
                 }
                 else
                 {
                     StringBuilder sb = new StringBuilder();
                     for (int i = 0; i < monthsDued; i++)
                     {
-                        months += $"{_arrendamento.Data_Pagamento.AddMonths(i).ToString("MMMM").ToTitleCase()}, ";
+                        months += $"{_arrendamento.Data_Pagamento.AddMonths(i).ToString("MMMM", letterCulture).ToTitleCase(letterCulture)}, ";
                     }
 
                     months = months.Substring(0, months.Length - 2);
@@ -744,6 +764,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <returns></returns>
         public async Task<string> EmiteCartaRendasAtraso(CartaRendasAtraso dadosCartaAtraso)
         {
+            var letterCulture = await GetLetterCultureAsync();
+
             string[] aCampos = new string[] {
                 "LocalEmissao", "DataEmissao",
                 "NomeSenhorio", "MoradaSenhorio",
@@ -755,12 +777,12 @@ namespace PropertyManagerFL.UI.ApiWrappers
             string[] aDados = new string[]
             {
                 dadosCartaAtraso.LocalEmissao,
-                dadosCartaAtraso.DataEmissao.ToLongDateString().ToTitleCase(),
+                dadosCartaAtraso.DataEmissao.ToString("D", letterCulture).ToTitleCase(letterCulture),
                 dadosCartaAtraso.Nome,
                 dadosCartaAtraso.Morada,
                 dadosCartaAtraso.NomeInquilino,
                 dadosCartaAtraso.MoradaInquilino,
-                dadosCartaAtraso.MontanteRendasAtraso.ToString("##,###.00"),
+                dadosCartaAtraso.MontanteRendasAtraso.ToString("N2", letterCulture),
                 dadosCartaAtraso.ValorExtenso = Utilitarios.ValorPorExtenso(dadosCartaAtraso.MontanteRendasAtraso),
                 dadosCartaAtraso.RendasEmAtraso,
                 dadosCartaAtraso.PrazoEmDias
@@ -774,6 +796,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 MergeFields = aCampos,
                 ValuesFields = aDados,
                 WordDocument = "AvisoRendasEmAtraso.dotx",
+                Culture = letterCulture.Name,
                 SaveFile = true,
                 Referral = true
             };
@@ -890,22 +913,73 @@ namespace PropertyManagerFL.UI.ApiWrappers
             }
         }
 
-        public async Task<bool> InsertRentCoefficient(CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas)
+        public async Task<(bool Success, string? Error)> InsertRentCoefficient(
+            CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas, string correlationId)
         {
             try
             {
-                using (HttpResponseMessage result = await _httpClient.PostAsJsonAsync($"{_uri}/InsertRentCoefficient", coeficienteAtualizacaoRendas))
+                var json = JsonConvert.SerializeObject(coeficienteAtualizacaoRendas);
+                using var request = new HttpRequestMessage(HttpMethod.Post, $"{_uri}/InsertRentCoefficient")
                 {
-                    var success = result.IsSuccessStatusCode;
-                    return success;
+                    Content = new StringContent(json, Encoding.UTF8, "application/json")
+                };
+                request.Headers.TryAddWithoutValidation("X-Correlation-Id", correlationId);
+
+                using var result = await _httpClient.SendAsync(request);
+                var responseBody = await result.Content.ReadAsStringAsync();
+
+                if (!result.IsSuccessStatusCode)
+                {
+                    var error = ExtractApiError(responseBody, result.ReasonPhrase);
+                    _logger.LogError(
+                        "Falha ao criar coeficiente. CorrelationId={CorrelationId}; Status={Status}; Motivo={Error}; Ano={Ano}; Coeficiente={Coeficiente}",
+                        correlationId, (int)result.StatusCode, error, coeficienteAtualizacaoRendas.Ano, coeficienteAtualizacaoRendas.Coeficiente);
+
+                    return (false, error);
                 }
+
+                _logger.LogInformation(
+                    "Coeficiente criado. CorrelationId={CorrelationId}; Ano={Ano}; Coeficiente={Coeficiente}",
+                    correlationId, coeficienteAtualizacaoRendas.Ano, coeficienteAtualizacaoRendas.Coeficiente);
+
+                return (true, null);
             }
             catch (Exception exc)
             {
-                _logger.LogError(exc, $"Erro ao criar Coeficiente {exc.Message}");
-                return false;
+                _logger.LogError(exc,
+                    "Erro ao criar coeficiente. CorrelationId={CorrelationId}; Ano={Ano}; Coeficiente={Coeficiente}",
+                    correlationId, coeficienteAtualizacaoRendas.Ano, coeficienteAtualizacaoRendas.Coeficiente);
+
+                return (false, exc.Message);
             }
         }
+
+        private static string ExtractApiError(string responseBody, string? reasonPhrase)
+        {
+            if (string.IsNullOrWhiteSpace(responseBody))
+                return reasonPhrase ?? "Erro desconhecido na API";
+
+            try
+            {
+                var payload = JObject.Parse(responseBody);
+                var message = payload["message"]?.ToString()
+                              ?? payload["Message"]?.ToString()
+                              ?? payload["title"]?.ToString()
+                              ?? payload["Title"]?.ToString();
+
+                if (!string.IsNullOrWhiteSpace(message))
+                    return Truncate(message!);
+            }
+            catch (JsonException)
+            {
+                // A resposta não é JSON (ex.: texto simples do ASP.NET Core); usar o corpo tal como veio.
+            }
+
+            return Truncate(responseBody);
+        }
+
+        private static string Truncate(string text, int maxLength = 300)
+            => text.Length <= maxLength ? text : text[..maxLength] + "…";
 
         public async Task<bool> UpdateRentCoefficient(int id, CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas)
         {

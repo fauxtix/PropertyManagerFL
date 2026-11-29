@@ -810,12 +810,10 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound("Id não encontrado");
                 }
 
-                if (!DataFormat.IsNumeric(newRentValue))
+                if (!DecimalFormat.TryParseDecimal(newRentValue, out var parsedValue))
                 {
                     return BadRequest("Valor a atualizar inválido");
                 }
-
-                var parsedValue = DataFormat.DecimalParse(newRentValue);
 
                 var updateRentOk = await _repoFracoes.AtualizaValorRenda(id, parsedValue);
                 return Ok(updateRentOk);

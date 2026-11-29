@@ -1,3 +1,4 @@
+using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
 using PropertyManagerFL.Application.Interfaces.Services.Contract;
@@ -10,6 +11,7 @@ using PropertyManagerFL.Application.ViewModels.Inquilinos;
 using PropertyManagerFL.Application.ViewModels.MailMerge;
 using PropertyManagerFL.Application.ViewModels.Proprietarios;
 using PropertyManagerFLApplication.Utilities;
+using System.Globalization;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 namespace PropertyManagerFL.UI.ApiWrappers
@@ -24,6 +26,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         readonly IFracaoService _svcFracoes;
         readonly IMailMergeService _MailMergeSvc;
         readonly ILookupTableService _svcLookupTable;
+        private readonly IAppSettingsService _appSettingsService;
 
 
         ArrendamentoVM _arrendamento;
@@ -36,7 +39,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                                 IMailMergeService mailMergeSvc,
                                 ILookupTableService repoLookupTable,
                                 IArrendamentoService svcArrendamentos,
-                                IFiadorService svcFiadores)
+                                IFiadorService svcFiadores,
+                                IAppSettingsService appSettingsService)
         {
             _logger = logger;
             _svcProprietarios = repoProprietarios;
@@ -46,6 +50,13 @@ namespace PropertyManagerFL.UI.ApiWrappers
             _MailMergeSvc = mailMergeSvc;
             _svcLookupTable = repoLookupTable;
             _svcFiadores = svcFiadores;
+            _appSettingsService = appSettingsService;
+        }
+
+        private async Task<CultureInfo> GetLetterCultureAsync()
+        {
+            var settings = await _appSettingsService.GetSettingsAsync();
+            return DocumentCulture.GetCultureInfo(settings.DefaultLanguage);
         }
 
         public async Task AtualizaSituacaoFracao(int IdFracao)
@@ -55,6 +66,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
         public async Task<string> EmiteContrato(Contrato? contrato)
         {
+            var letterCulture = await GetLetterCultureAsync();
+
             string[] aCampos = new string[] {
                 "NomeOutorgante_1", "NomeOutorgante_2", "NomeOutorgante_3",
                 "DtNasc_O_1", "DtNasc_O_2", "DtNasc_O_3",
@@ -77,9 +90,9 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 contrato.Inquilino.Nome,
                 contrato.Fiador.Nome,
 
-                contrato.Proprietario.DataNascimento.ToShortDateString(),
-                contrato.Inquilino.DataNascimento.ToShortDateString(),
-                contrato.Fiador.DataNascimento.ToShortDateString(),
+                contrato.Proprietario.DataNascimento.ToString("d", letterCulture),
+                contrato.Inquilino.DataNascimento.ToString("d", letterCulture),
+                contrato.Fiador.DataNascimento.ToString("d", letterCulture),
 
                 contrato.Proprietario.Morada,
                 contrato.Inquilino.Morada,
@@ -97,9 +110,9 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 contrato.Inquilino.Identificação,
                 contrato.Fiador.Identificação,
 
-                contrato.Proprietario.Validade_CC.ToShortDateString(),
-                contrato.Inquilino.Validade_CC.ToShortDateString(),
-                contrato.Fiador.Validade_CC.ToShortDateString(),
+                contrato.Proprietario.Validade_CC.ToString("d", letterCulture),
+                contrato.Inquilino.Validade_CC.ToString("d", letterCulture),
+                contrato.Fiador.Validade_CC.ToString("d", letterCulture),
 
                 contrato.Proprietario.NIF,
                 contrato.Inquilino.NIF,
@@ -115,16 +128,16 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
                 contrato.Artigo,
                 contrato.LicencaHabitacao,
-                contrato.DataEmissaoLicencaHabitacao.ToShortDateString(),
+                contrato.DataEmissaoLicencaHabitacao.ToString("d", letterCulture),
                 contrato.Quartos,
                 "36",
 
-                contrato.Inicio.ToShortDateString(),
-                contrato.Inicio.ToString("dd"),
-                contrato.Inicio.ToString("MMMM").ToTitleCase(),
-                contrato.Inicio.ToString("yyyy"),
+                contrato.Inicio.ToString("d", letterCulture),
+                contrato.Inicio.ToString("dd", letterCulture),
+                contrato.Inicio.ToString("MMMM", letterCulture).ToTitleCase(letterCulture),
+                contrato.Inicio.ToString("yyyy", letterCulture),
 
-                contrato.Valor_Renda.ToString(),
+                contrato.Valor_Renda.ToString("N2", letterCulture),
                 contrato.Valor_Renda_Extenso!
             };
 
@@ -140,6 +153,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                         MergeFields = aCampos,
                         ValuesFields = aDados,
                         WordDocument = "ContratoArrendamento.dotx",
+                        Culture = letterCulture.Name,
                         SaveFile = true,
                         Referral = true
                     };
@@ -163,6 +177,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         public async Task<Contrato> GetDadosContrato(ArrendamentoVM DadosArrendamento)
         {
             _arrendamento = DadosArrendamento;
+            var letterCulture = await GetLetterCultureAsync();
 
             int IdProprietario = await _svcProprietarios.GetFirstId(); // nesta versão da aplicação, só existe um proprietário...
             ProprietarioVM DadosProprietario = await _svcProprietarios.GetProprietario_ById(IdProprietario);
@@ -227,7 +242,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 CamaraEmissoraLicencaHabitacao = DadosImovel.ConcelhoImovel,
                 EmissorCertificadoEnergetico = DadosImovel.ConcelhoImovel,
                 CertificadoEnergetico = DadosFracao.CertificadoEnergetico, 
-                ValidadeEmissaoCertificadoEnergetico = DateTime.UtcNow.ToShortDateString(),  // TODO - não existe esta informação, adaptar bd e front-end
+                ValidadeEmissaoCertificadoEnergetico = DateTime.UtcNow.ToString("d", letterCulture),  // TODO - não existe esta informação, adaptar bd e front-end
                 Artigo = DadosFracao.Matriz, // TODO alterar bd, criar entrada para recolha desta informação                
                 MatrizPredial = DadosFracao.Matriz,
                 Quartos = quartos,

@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.Extensions.Localization;
 using Newtonsoft.Json;
+using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
 using PropertyManagerFL.Application.ViewModels.Arrendamentos;
@@ -16,6 +17,7 @@ using PropertyManagerFL.Application.ViewModels.Recebimentos;
 using PropertyManagerFL.Core.Entities;
 using PropertyManagerFL.UI.Services.ClientApi;
 using PropertyManagerFLApplication.Utilities;
+using System.Globalization;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 namespace PropertyManagerFL.UI.ApiWrappers
@@ -40,6 +42,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         readonly IMailMergeService _MailMergeSvc;
 
         private ArrendamentoVM _arrendamento = new();
+        private readonly IAppSettingsService _appSettingsService;
 
         /// <summary>
         /// Tenant's service constructor
@@ -62,7 +65,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                                  IFracaoService svcFracoes,
                                  IMailMergeService mailMergeSvc,
                                  HttpClientConfigurationService httpClientConfigService,
-                                 IStringLocalizer<App> localizer)
+                                 IStringLocalizer<App> localizer,
+                                 IAppSettingsService appSettingsService)
         {
             _localizer = localizer;
             _httpClient = httpClient;
@@ -78,7 +82,14 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
             _httpClientConfigService = httpClientConfigService;
             _httpClientConfigService.ConfigureHttpClient(_httpClient);
+            _appSettingsService = appSettingsService;
 
+        }
+
+        private async Task<CultureInfo> GetLetterCultureAsync()
+        {
+            var settings = await _appSettingsService.GetSettingsAsync();
+            return DocumentCulture.GetCultureInfo(settings.DefaultLanguage);
         }
 
         /// <summary>
@@ -616,7 +627,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     var jsonData = await response.Content.ReadAsStringAsync();
 
                     if (response.IsSuccessStatusCode)
-                        return _localizer["Renda atualizada com sucesso"].Value;
+                        return string.Empty; // sucesso; texto preenchido = erro (padrão do wrapper manual)
                     else
                         return jsonData.Trim('"');
                 }
@@ -633,10 +644,15 @@ namespace PropertyManagerFL.UI.ApiWrappers
             try
             {
 
-                oldValue = oldValue.ToString().Replace('.', ',');
-                newValue = newValue.ToString().Replace('.', ',');
+                // A API converte com CultureInfo.InvariantCulture: enviar sempre '.' como separador decimal.
+                if (!DecimalFormat.TryParseDecimal(oldValue, out var oldValueParsed) ||
+                    !DecimalFormat.TryParseDecimal(newValue, out var newValueParsed))
+                    return "Valor da renda inválido.";
 
-                using (HttpResponseMessage response = await _httpClient.GetAsync($"{_uri}/UpdateTenantRent_Manually/{Id}/{oldValue}/{newValue}"))
+                var oldValueInvariant = DecimalFormat.ToInvariantString(oldValueParsed);
+                var newValueInvariant = DecimalFormat.ToInvariantString(newValueParsed);
+
+                using (HttpResponseMessage response = await _httpClient.GetAsync($"{_uri}/UpdateTenantRent_Manually/{Id}/{oldValueInvariant}/{newValueInvariant}"))
                 {
                     var jsonData = await response.Content.ReadAsStringAsync();
 
@@ -809,6 +825,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         public async Task<CartaAtualizacao> GetDadosCartaAtualizacaoInquilino(ArrendamentoVM DadosArrendamento, CoeficienteAtualizacaoRendas coefficientData)
         {
             _arrendamento = DadosArrendamento;
+            var letterCulture = await GetLetterCultureAsync();
 
             try
             {
@@ -822,10 +839,11 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 var moradaFracao = $"{DadosImovel.Morada}, {DadosImovel.Numero}  {DadosFracao.Andar}  {DadosFracao.Lado}";
                 var moradaInquilino = DadosInquilino.Morada;
                 var DiaAPartirDe = "01";
-                var MesAPartirDe = DadosArrendamento.Data_Inicio.AddMonths(1).ToString("MMMM").ToTitleCase();
+                var MesAPartirDe = DadosArrendamento.Data_Inicio.AddMonths(1).ToString("MMMM", letterCulture).ToTitleCase(letterCulture);
                 var AnoAtualizacao = DateTime.Now.Year.ToString();
                 var diplomaLegal = coefficientData?.DiplomaLegal?.Trim();
-                var percAumento = $"{coefficientData?.Coeficiente * 100 - 100:F2}%";
+                var percAumento = string.Format(letterCulture, "{0:F2}%",
+                    coefficientData?.Coeficiente * 100 - 100);
                 CartaAtualizacao dadosAtualizacaoRenda = new CartaAtualizacao()
                 {
                     Id = DadosArrendamento.Id,
@@ -860,6 +878,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
         public async Task<string> EmiteCartaAtualizacaoInquilino(CartaAtualizacao DadosAtualizacao)
         {
+            var letterCulture = await GetLetterCultureAsync();
+
             string[] aCampos = new string[] {
                 "LocalEmissao", "DataEmissao",
                 "NomeSenhorio", "MoradaSenhorio", "CodigoPostalSenhorio",
@@ -875,7 +895,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             string[] aDados = new string[]
             {
                 DadosAtualizacao.LocalEmissao,
-                DadosAtualizacao.DataEmissao.ToLongDateString().ToTitleCase(),
+                DadosAtualizacao.DataEmissao.ToString("D", letterCulture).ToTitleCase(letterCulture),
                 DadosAtualizacao.Nome,
                 DadosAtualizacao.Morada,
                 DadosAtualizacao.CodigoPostal,
@@ -887,8 +907,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 DadosAtualizacao.Lei,
                 DadosAtualizacao.DataPublicacao,
                 DadosAtualizacao.MatrizPredial,
-                DadosAtualizacao.ValorRenda.ToString("C2"),
-                DadosAtualizacao.NovoValorRenda.ToString("C2"),
+                DadosAtualizacao.ValorRenda.ToString("C2", letterCulture),
+                DadosAtualizacao.NovoValorRenda.ToString("C2", letterCulture),
                 DadosAtualizacao.NovoValorExtenso = Utilitarios.ValorPorExtenso(DadosAtualizacao.NovoValorRenda),
                 DadosAtualizacao.DiaAPartirDe,
                 DadosAtualizacao.MesAPartirDe,
@@ -904,6 +924,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 MergeFields = aCampos,
                 ValuesFields = aDados,
                 WordDocument = "CartaAtualizacaoRendasManual.dotx",
+                Culture = letterCulture.Name,
                 SaveFile = true,
                 Referral = true
             };

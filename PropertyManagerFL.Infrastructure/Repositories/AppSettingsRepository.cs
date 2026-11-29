@@ -102,6 +102,8 @@ public class AppSettingsRepository : IAppSettingsRepository
 
         parameters.Add("@PercentagemMultaPorAtrasoPagamento", settings?.PercentagemMultaPorAtrasoPagamento);
 
+        parameters.Add("@TaxaIRS", settings?.TaxaIRS);
+
         parameters.Add("@BackupBaseDados", settings?.BackupBaseDados);
         parameters.Add("@BackupOutrosFicheiros", settings?.BackupOutrosFicheiros);
         parameters.Add("@DefaultLanguage", settings?.DefaultLanguage);
@@ -137,7 +139,8 @@ public class AppSettingsRepository : IAppSettingsRepository
         }
         catch (Exception ex)
         {
-            _logger?.LogError(ex, "Operation failed");
+            _logger.LogError(ex, "Operation failed initializing rent processing tables");
+            throw;
         }
     }
 

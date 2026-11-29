@@ -2144,7 +2144,13 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Ningún mes tramitado</value>
   </data>
   <data name="TituloNaoHaPagamentosAProcessar" xml:space="preserve">
-    <value>No hay pagos de alquiler para procesar. Por favor, compruébelo.</value>
+    <value>No hay pagos de alquiler para procesar en {0}/{1}. Revise las fechas de fin o salida de los contratos activos.</value>
+  </data>
+  <data name="TituloSemArrendamentosAtivos" xml:space="preserve">
+    <value>No hay contratos activos. Por favor, compruébelo.</value>
+  </data>
+  <data name="TituloErroGeracaoPagamentosRendas" xml:space="preserve">
+    <value>No se pudieron generar los pagos de alquiler. Revise los registros, por favor.</value>
   </data>
   <data name="TituloPagamentoRendasJaEfetuado" xml:space="preserve">
     <value>Ya se ha tramitado el alquiler de este mes. Por favor, compruébelo.</value>
@@ -4381,5 +4387,14 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   </data>
   <data name="ArchiveFailed" xml:space="preserve">
     <value>No se pudo archivar el registro. Consulte el log, por favor.</value>
+  </data>
+  <data name="TituloTaxaIRS" xml:space="preserve">
+    <value>Tasa de IRS (%)</value>
+  </data>
+  <data name="TituloValorLiquido" xml:space="preserve">
+    <value>Importe neto</value>
+  </data>
+  <data name="TituloIRSRetido" xml:space="preserve">
+    <value>IRS retenido</value>
   </data>
 </root>

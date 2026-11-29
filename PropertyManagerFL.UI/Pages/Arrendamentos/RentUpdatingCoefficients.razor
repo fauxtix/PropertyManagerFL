@@ -1,6 +1,7 @@
 ﻿@page "/updatecoefficients"
 @using PropertyManagerFL.Core.Entities;
 @using PropertyManagerFL.UI.Pages.ComponentsBase;
+@using System.Globalization
 @inherits ArrendamentosBase
 
 <PageTitle>@L["TituloArrendamentos"]</PageTitle>
@@ -111,8 +112,19 @@ else
 </SfToast>
 
 @code {
-    private IEditorSettings CoefficientEditParams = new NumericEditCellParams
+    // O Syncfusion não expõe "Locale" neste componente: o separador decimal vem da cultura atual.
+    // O placeholder mostra o formato esperado e o limite deteta "1,02" lido como "102" noutra cultura.
+    private IEditorSettings CoefficientEditParams => new NumericEditCellParams
         {
-            Params = new NumericTextBoxModel<object>() { Min = 0, ShowSpinButton = false, Decimals = 5, Format = "n5", ValidateDecimalOnType = true }
+            Params = new NumericTextBoxModel<object>()
+            {
+                Min = 0,
+                Max = 10,
+                ShowSpinButton = false,
+                Decimals = 5,
+                Format = "n5",
+                ValidateDecimalOnType = true,
+                Placeholder = 1.0199.ToString("0.00000", CultureInfo.CurrentCulture)
+            }
         };
 }

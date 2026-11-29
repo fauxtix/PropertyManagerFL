@@ -267,6 +267,21 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 
                             var totalReceived = (decimal)param2.Get<Decimal>("totalPaid");
 
+                            // Snapshot da taxa em vigor no momento do processamento (percentagem: 25 = 25%).
+                            var taxaIRS = await connection.QueryFirstOrDefaultAsync<decimal>(
+                                "SELECT TOP 1 ISNULL(TaxaIRS, 25) FROM dbo.ApplicationSettings",
+                                transaction: tran);
+                            if (taxaIRS <= 0)
+                            {
+                                taxaIRS = 25;
+                            }
+                            // BDs antigas guardavam a taxa como fraccao (0.25).
+                            if (taxaIRS <= 1)
+                            {
+                                taxaIRS *= 100;
+                            }
+                            var valorLiquido = Math.Round(totalReceived * (1 - taxaIRS / 100), 2);
+
                             // Delete temporary payments
                             var deleteOk = await connection.ExecuteAsync("usp_Recebimentos_Delete_Temp",
                                 commandType: CommandType.StoredProcedure, transaction: tran);
@@ -274,7 +289,14 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 
                             // Register processed month 
                             var result = await connection.ExecuteAsync("usp_Recebimentos_ProcessamentoRendas_Insert",
-                                new { month = parMonth, year = parYear, TotalRecebido = totalReceived }, // (-1, porquê?) => os movimentos gerados são para o mês seguinte, o mês processado é o escolhido pelo utilizador
+                                new
+                                {
+                                    month = parMonth,
+                                    year = parYear,
+                                    TotalRecebido = totalReceived,
+                                    TaxaIRS = taxaIRS,
+                                    ValorLiquido = valorLiquido
+                                }, // (-1, porquê?) => os movimentos gerados são para o mês seguinte, o mês processado é o escolhido pelo utilizador
                                     commandType: CommandType.StoredProcedure,
                                     transaction: tran);
 

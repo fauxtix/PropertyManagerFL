@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.ViewModels.MailMerge;
 using PropertyManagerFL.Infrastructure.Security;
 using Syncfusion.DocIO;
@@ -76,11 +77,26 @@ namespace PropertyManagerFL.Api.Controllers
                 string outputWord = result;
 
                 var templateRoot = Path.Combine(_environment.ContentRootPath, "Reports", "Docs");
-                string sSourceDoc = SafePath.CombineContained(templateRoot, SafePath.FileName(model.WordDocument));
+                var requestedTemplate = SafePath.FileName(model.WordDocument);
+                var templateFileName = SafePath.FileName(
+                    DocumentCulture.ResolveTemplateName(model.WordDocument, model.Culture));
+
+                _logger.LogInformation(
+                    "MailMerge: cultura={Culture}; template pedido={RequestedTemplate}; template resolvido={Template}",
+                    model.Culture, requestedTemplate, templateFileName);
+
+                string sSourceDoc = SafePath.CombineContained(templateRoot, templateFileName);
+                if (!System.IO.File.Exists(sSourceDoc) &&
+                    !string.Equals(templateFileName, requestedTemplate, StringComparison.OrdinalIgnoreCase))
+                {
+                    // Compatibilidade com instalações que ainda tenham apenas o template base sem sufixo.
+                    sSourceDoc = SafePath.CombineContained(templateRoot, requestedTemplate);
+                }
+
                 if (!System.IO.File.Exists(sSourceDoc))
                 {
-                    _logger.LogWarning("MailMerge template ({Template}) not found", SafePath.FileName(model.WordDocument));
-                    return BadRequest("Template do documento não encontrado. Verifique, p.f.");
+                    _logger.LogWarning("MailMerge template ({Template}) not found", templateFileName);
+                    return BadRequest($"Template do documento não encontrado ({templateFileName}). Verifique, p.f.");
                 }
 
                 FileStream fileStreamPath = new FileStream(sSourceDoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);

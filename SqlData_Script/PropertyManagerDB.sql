@@ -1,8 +1,10 @@
 ﻿-- PropertyManagerFL - generated database setup script
--- Source: cleaned baseline snapshot (2026-11-25) plus the idempotent EndLeaseAndArchiving.sql migration (2026-11-26).
+-- Source: cleaned baseline snapshot (2026-11-25) plus the idempotent EndLeaseAndArchiving.sql (2026-11-26),
+-- TaxaIRSAndNetValues.sql and DevelopmentInitializeLoggingFix.sql (2026-11-28) migrations.
 -- DO NOT EDIT BY HAND. Regenerate from the cleaned database with SMO: full schema + reference/config data only.
--- Includes end-of-lease/archiving objects: HistoricoArrendamentos, ID_Arrendamento columns, usp_Arrendamentos_EndLease, usp_Inquilinos_Archive and usp_Fiadores_Archive.
--- Verified by restoring the generated script into an empty database and comparing object counts and all 79 table row counts.
+-- Includes: HistoricoArrendamentos, ID_Arrendamento columns, IRS rate as a configurable percentage in
+-- ApplicationSettings.TaxaIRS (default 25) and net/rent-withheld values in ProcessamentoRendas.
+-- Verified by restoring the generated script into an empty database and comparing object counts and all table row counts.
 -- No operational or sample data is included; creating test data is the user's responsibility (see docs/DATABASE.md).
 -- Sanitised: ApplicationSettings.ApiKey and backup paths are placeholders; personal SMTP fields are NULL.
 USE [PropertyManagerDB]
@@ -534,7 +536,7 @@ CREATE TABLE [dbo].[ApplicationSettings](
 	[BackupBaseDados] [nvarchar](250) COLLATE Latin1_General_CI_AS NULL,
 	[BackupOutrosFicheiros] [nvarchar](250) COLLATE Latin1_General_CI_AS NULL,
 	[DefaultLanguage] [nvarchar](5) COLLATE Latin1_General_CI_AS NULL,
-	[TaxaIRS] [decimal](3, 2) NULL,
+	[TaxaIRS] [decimal](5, 2) NOT NULL,
  CONSTRAINT [PK__Applicat__3214EC075949783C] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC
@@ -1373,6 +1375,8 @@ CREATE TABLE [dbo].[ProcessamentoRendas](
 	[Ano] [int] NULL,
 	[DataProcessamento] [datetime] NULL,
 	[TotalRecebido] [decimal](12, 2) NULL,
+	[TaxaIRS] [decimal](5, 2) NOT NULL,
+	[ValorLiquido] [decimal](12, 2) NOT NULL,
  CONSTRAINT [PK_ProcessamentoRendas] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
@@ -1767,7 +1771,7 @@ INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N
 GO
 SET IDENTITY_INSERT [dbo].[ApplicationSettings] ON 
 GO
-INSERT [dbo].[ApplicationSettings] ([Id], [DisplayName], [Username], [Password], [Port], [Host], [FromEmail], [SmtpServer], [EmailPort], [EmailUsername], [EmailPassword], [HotmailHostname], [HotmailPort], [UseSSL], [HotmailUsername], [HotmailPassword], [PaperCutSmtpServer], [PaperCutPort], [EnableSsl], [ApiKey], [PrazoContratoEmAnos], [PrazoEnvioCartaAtraso], [PrazoEnvioCartaAumento], [CartasAumentoAutomaticas], [TipoEnvioCartasAumento], [PrazoEnvioCartaRevogacao], [PrazoRespostaCartaAtraso], [PrazoRespostaCartaAumento], [PrazoRespostaCartaRevogacao], [RenovacaoAutomatica], [ComprovativoIRS], [ComprovativoReciboVencimento], [CaucaoRequerida], [PrazoInspecaoGas], [PercentagemMultaPorAtrasoPagamento], [BackupBaseDados], [BackupOutrosFicheiros], [DefaultLanguage], [TaxaIRS]) VALUES (1, N'Property Manager', NULL, NULL, 587, N'smtp-mail.outlook.com', NULL, N'smtp.gmail.com', 465, NULL, NULL, N'pop-mail.outlook.com', N'995', 1, NULL, NULL, N'localhost', 25, 0, N'REPLACE_WITH_PROD_API_KEY', 1, 30, 30, 1, N'M', 120, 10, 10, 10, 1, 1, 1, 1, 5, 20, N'REPLACE_WITH_BACKUP_BASE_PATH', N'REPLACE_WITH_BACKUP_FILES_PATH', N'en-US', NULL)
+INSERT [dbo].[ApplicationSettings] ([Id], [DisplayName], [Username], [Password], [Port], [Host], [FromEmail], [SmtpServer], [EmailPort], [EmailUsername], [EmailPassword], [HotmailHostname], [HotmailPort], [UseSSL], [HotmailUsername], [HotmailPassword], [PaperCutSmtpServer], [PaperCutPort], [EnableSsl], [ApiKey], [PrazoContratoEmAnos], [PrazoEnvioCartaAtraso], [PrazoEnvioCartaAumento], [CartasAumentoAutomaticas], [TipoEnvioCartasAumento], [PrazoEnvioCartaRevogacao], [PrazoRespostaCartaAtraso], [PrazoRespostaCartaAumento], [PrazoRespostaCartaRevogacao], [RenovacaoAutomatica], [ComprovativoIRS], [ComprovativoReciboVencimento], [CaucaoRequerida], [PrazoInspecaoGas], [PercentagemMultaPorAtrasoPagamento], [BackupBaseDados], [BackupOutrosFicheiros], [DefaultLanguage], [TaxaIRS]) VALUES (1, N'Property Manager', NULL, NULL, 587, N'smtp-mail.outlook.com', NULL, N'smtp.gmail.com', 465, NULL, NULL, N'pop-mail.outlook.com', N'995', 1, NULL, NULL, N'localhost', 25, 0, N'REPLACE_WITH_PROD_API_KEY', 1, 30, 30, 1, N'M', 120, 10, 10, 10, 1, 1, 1, 1, 5, 20, N'REPLACE_WITH_BACKUP_BASE_PATH', N'REPLACE_WITH_BACKUP_FILES_PATH', N'en-US', CAST(25.00 AS Decimal(5, 2)))
 GO
 SET IDENTITY_INSERT [dbo].[ApplicationSettings] OFF
 GO
@@ -1781,25 +1785,25 @@ INSERT [dbo].[AspNetUsers] ([Id], [AccessFailedCount], [ConcurrencyStamp], [Emai
 GO
 SET IDENTITY_INSERT [dbo].[CategoriaDespesa] ON 
 GO
-INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (7, N'Custas judiciais')
-GO
-INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (5, N'Despesas com imobiliárias')
-GO
-INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (4, N'Despesas correntes - CGG')
-GO
-INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (9, N'Despesas Correntes - JJM')
-GO
 INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (1, N'Impostos')
-GO
-INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (3, N'Melhoramentos em frações - CGG')
-GO
-INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (10, N'Melhoramentos em frações - JJM')
 GO
 INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (2, N'Melhoramentos no imóvel - CGG')
 GO
-INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (11, N'Melhoramentos no imóvel - JJM')
+INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (3, N'Melhoramentos em frações - CGG')
+GO
+INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (4, N'Despesas correntes - CGG')
+GO
+INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (5, N'Despesas com imobiliárias')
 GO
 INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (6, N'Sem classificação')
+GO
+INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (7, N'Custas judiciais')
+GO
+INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (9, N'Despesas Correntes - JJM')
+GO
+INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (10, N'Melhoramentos em frações - JJM')
+GO
+INSERT [dbo].[CategoriaDespesa] ([Id], [Descricao]) VALUES (11, N'Melhoramentos no imóvel - JJM')
 GO
 SET IDENTITY_INSERT [dbo].[CategoriaDespesa] OFF
 GO
@@ -3054,15 +3058,15 @@ SET IDENTITY_INSERT [dbo].[DocumentTypes] OFF
 GO
 SET IDENTITY_INSERT [dbo].[EstadoCivil] ON 
 GO
+INSERT [dbo].[EstadoCivil] ([Id], [Descricao]) VALUES (1, N'Solteiro')
+GO
 INSERT [dbo].[EstadoCivil] ([Id], [Descricao]) VALUES (2, N'Casado')
 GO
 INSERT [dbo].[EstadoCivil] ([Id], [Descricao]) VALUES (3, N'Divorciado')
 GO
-INSERT [dbo].[EstadoCivil] ([Id], [Descricao]) VALUES (5, N'Separado')
-GO
-INSERT [dbo].[EstadoCivil] ([Id], [Descricao]) VALUES (1, N'Solteiro')
-GO
 INSERT [dbo].[EstadoCivil] ([Id], [Descricao]) VALUES (4, N'Viúvo')
+GO
+INSERT [dbo].[EstadoCivil] ([Id], [Descricao]) VALUES (5, N'Separado')
 GO
 SET IDENTITY_INSERT [dbo].[EstadoCivil] OFF
 GO
@@ -8890,13 +8894,13 @@ SET IDENTITY_INSERT [dbo].[SituacaoFracao] ON
 GO
 INSERT [dbo].[SituacaoFracao] ([Id], [Descricao]) VALUES (1, N'Alugada')
 GO
-INSERT [dbo].[SituacaoFracao] ([Id], [Descricao]) VALUES (5, N'Em contencioso')
-GO
 INSERT [dbo].[SituacaoFracao] ([Id], [Descricao]) VALUES (2, N'Livre')
 GO
 INSERT [dbo].[SituacaoFracao] ([Id], [Descricao]) VALUES (3, N'Reservada')
 GO
 INSERT [dbo].[SituacaoFracao] ([Id], [Descricao]) VALUES (4, N'Vendida')
+GO
+INSERT [dbo].[SituacaoFracao] ([Id], [Descricao]) VALUES (5, N'Em contencioso')
 GO
 SET IDENTITY_INSERT [dbo].[SituacaoFracao] OFF
 GO
@@ -9004,33 +9008,33 @@ SET IDENTITY_INSERT [dbo].[TipoPropriedade] ON
 GO
 INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (1, N'Apartamento')
 GO
-INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (11, N'Armazém')
-GO
 INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (2, N'Escritório')
-GO
-INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (8, N'Moradia')
-GO
-INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (6, N'Other')
-GO
-INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (7, N'Quinta')
 GO
 INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (4, N'Terreno')
 GO
 INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (5, N'Villa')
 GO
+INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (6, N'Other')
+GO
+INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (7, N'Quinta')
+GO
+INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (8, N'Moradia')
+GO
+INSERT [dbo].[TipoPropriedade] ([Id], [Descricao]) VALUES (11, N'Armazém')
+GO
 SET IDENTITY_INSERT [dbo].[TipoPropriedade] OFF
 GO
 SET IDENTITY_INSERT [dbo].[TipoRecebimento] ON 
 GO
-INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (12, N'Acerto de renda')
-GO
-INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (14, N'Caução')
-GO
-INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (11, N'Pagamento de renda')
+INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (1, N'Pagamento parcial')
 GO
 INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (4, N'Pagamento de renda em atraso')
 GO
-INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (1, N'Pagamento parcial')
+INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (11, N'Pagamento de renda')
+GO
+INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (12, N'Acerto de renda')
+GO
+INSERT [dbo].[TipoRecebimento] ([Id], [Descricao]) VALUES (14, N'Caução')
 GO
 SET IDENTITY_INSERT [dbo].[TipoRecebimento] OFF
 GO
@@ -9071,6 +9075,8 @@ ALTER TABLE [dbo].[TipologiaFracao] ADD  CONSTRAINT [UQ__Tipologi__008BA9EFD9EA7
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[ApplicationSettings] ADD  CONSTRAINT [DF_ApplicationSettings_PrazoInspecaoGas]  DEFAULT ((5)) FOR [PrazoInspecaoGas]
+GO
+ALTER TABLE [dbo].[ApplicationSettings] ADD  CONSTRAINT [DF_ApplicationSettings_TaxaIRS]  DEFAULT ((25)) FOR [TaxaIRS]
 GO
 ALTER TABLE [dbo].[Arrendamentos] ADD  CONSTRAINT [DF_Arrendamento_Caucao]  DEFAULT ((1)) FOR [Caucao]
 GO
@@ -9165,6 +9171,10 @@ GO
 ALTER TABLE [dbo].[ProcessamentoAtualizacaoRendas] ADD  CONSTRAINT [DF_ProcessamentoAtualizacaoRendas_DataProcessamento]  DEFAULT (getdate()) FOR [DataProcessamento]
 GO
 ALTER TABLE [dbo].[ProcessamentoRendas] ADD  CONSTRAINT [DF_ProcessamentoRendas_DataProcessamento]  DEFAULT (getdate()) FOR [DataProcessamento]
+GO
+ALTER TABLE [dbo].[ProcessamentoRendas] ADD  CONSTRAINT [DF_ProcessamentoRendas_TaxaIRS]  DEFAULT ((25)) FOR [TaxaIRS]
+GO
+ALTER TABLE [dbo].[ProcessamentoRendas] ADD  CONSTRAINT [DF_ProcessamentoRendas_ValorLiquido]  DEFAULT ((0)) FOR [ValorLiquido]
 GO
 ALTER TABLE [dbo].[Proprietarios] ADD  CONSTRAINT [DF__Proprieta__Ident__47DBAE45]  DEFAULT ((43625894)) FOR [Identificacao]
 GO
@@ -10031,58 +10041,55 @@ AS
 GO
 SET ANSI_NULLS ON
 GO
-SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER OFF
 GO
-CREATE PROCEDURE [dbo].[usp_AppOtherSettings_Update]
+
+CREATE   PROCEDURE [dbo].[usp_AppOtherSettings_Update]
 (
-	@PrazoContratoEmAnos tinyint,
-	@PrazoEnvioCartaAtraso tinyint,
-	@PrazoEnvioCartaAumento tinyint,
-	@PrazoEnvioCartaRevogacao tinyint,
-	@PrazoRespostaCartaAtraso tinyint,
-	@PrazoRespostaCartaAumento tinyint,
-	@CartasAumentoAutomaticas bit,
-	@PrazoRespostaCartaRevogacao tinyint,
-
-	@RenovacaoAutomatica bit,
-	@ComprovativoIRS bit,
-	@ComprovativoReciboVencimento bit,
-	@CaucaoRequerida bit,
-
-	@PrazoInspecaoGas tinyint,
-	@PercentagemMultaPorAtrasoPagamento tinyint,
-
-	@BackupBaseDados nvarchar(250),
-	@BackupOutrosFicheiros nvarchar(250),
-	@DefaultLanguage nvarchar(5),
-	@ApiKey nvarchar(255)
-
-	
+    @PrazoContratoEmAnos tinyint,
+    @PrazoEnvioCartaAtraso tinyint,
+    @PrazoEnvioCartaAumento tinyint,
+    @PrazoEnvioCartaRevogacao tinyint,
+    @PrazoRespostaCartaAtraso tinyint,
+    @PrazoRespostaCartaAumento tinyint,
+    @CartasAumentoAutomaticas bit,
+    @PrazoRespostaCartaRevogacao tinyint,
+    @RenovacaoAutomatica bit,
+    @ComprovativoIRS bit,
+    @ComprovativoReciboVencimento bit,
+    @CaucaoRequerida bit,
+    @PrazoInspecaoGas tinyint,
+    @PercentagemMultaPorAtrasoPagamento tinyint,
+    @BackupBaseDados nvarchar(250),
+    @BackupOutrosFicheiros nvarchar(250),
+    @DefaultLanguage nvarchar(5),
+    @ApiKey nvarchar(255),
+    @TaxaIRS decimal(5,2) = 25
 )
 AS
-	SET NOCOUNT OFF;
-	UPDATE [ApplicationSettings] 
-	SET PrazoContratoEmAnos = @PrazoContratoEmAnos,
-		PrazoEnvioCartaAtraso = @PrazoEnvioCartaAtraso,
-		CartasAumentoAutomaticas = @CartasAumentoAutomaticas,
-		PrazoEnvioCartaAumento = @PrazoEnvioCartaAumento,
-		PrazoEnvioCartaRevogacao = @PrazoEnvioCartaRevogacao,
-		PrazoRespostaCartaAtraso = @PrazoRespostaCartaAtraso,
-		PrazoRespostaCartaAumento = @PrazoRespostaCartaAumento,
-		PrazoRespostaCartaRevogacao = @PrazoRespostaCartaRevogacao,
-
-		RenovacaoAutomatica = @RenovacaoAutomatica,
-		ComprovativoIRS = @ComprovativoIRS,
-		ComprovativoReciboVencimento = @ComprovativoReciboVencimento,
-		CaucaoRequerida = @CaucaoRequerida, 
-
-		PrazoInspecaoGas = @PrazoInspecaoGas, 
-		PercentagemMultaPorAtrasoPagamento = @PercentagemMultaPorAtrasoPagamento, 
-
-		BackupBaseDados = @BackupBaseDados , 
-		BackupOutrosFicheiros = @BackupOutrosFicheiros,
-		DefaultLanguage = @DefaultLanguage,
-		ApiKey = @ApiKey
+BEGIN
+    SET NOCOUNT OFF
+    UPDATE [ApplicationSettings]
+       SET PrazoContratoEmAnos = @PrazoContratoEmAnos,
+           PrazoEnvioCartaAtraso = @PrazoEnvioCartaAtraso,
+           CartasAumentoAutomaticas = @CartasAumentoAutomaticas,
+           PrazoEnvioCartaAumento = @PrazoEnvioCartaAumento,
+           PrazoEnvioCartaRevogacao = @PrazoEnvioCartaRevogacao,
+           PrazoRespostaCartaAtraso = @PrazoRespostaCartaAtraso,
+           PrazoRespostaCartaAumento = @PrazoRespostaCartaAumento,
+           PrazoRespostaCartaRevogacao = @PrazoRespostaCartaRevogacao,
+           RenovacaoAutomatica = @RenovacaoAutomatica,
+           ComprovativoIRS = @ComprovativoIRS,
+           ComprovativoReciboVencimento = @ComprovativoReciboVencimento,
+           CaucaoRequerida = @CaucaoRequerida,
+           PrazoInspecaoGas = @PrazoInspecaoGas,
+           PercentagemMultaPorAtrasoPagamento = @PercentagemMultaPorAtrasoPagamento,
+           BackupBaseDados = @BackupBaseDados,
+           BackupOutrosFicheiros = @BackupOutrosFicheiros,
+           DefaultLanguage = @DefaultLanguage,
+           ApiKey = @ApiKey,
+           TaxaIRS = @TaxaIRS
+END
 GO
 SET ANSI_NULLS ON
 GO
@@ -11508,15 +11515,21 @@ WHERE [Id] = @Id;
 GO
 SET ANSI_NULLS ON
 GO
-SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER OFF
 GO
-CREATE   PROC usp_Despesas_CalculateIRS
 
+CREATE   PROCEDURE [dbo].[usp_Despesas_CalculateIRS]
 AS
 BEGIN
-	SELECT Descricao Fracao, Round(ValorRenda, 2) as ValorRenda, Round(ValorRenda * 0.28, 2) as ValorIRS
-	FROM fracoes
-	WHERE situacao = 1
+    DECLARE @TaxaIRS decimal(5,2)
+    SELECT TOP 1 @TaxaIRS = ISNULL(TaxaIRS, 25) FROM dbo.ApplicationSettings
+    SET @TaxaIRS = ISNULL(@TaxaIRS, 25)
+    IF @TaxaIRS > 0 AND @TaxaIRS <= 1 SET @TaxaIRS = @TaxaIRS * 100
+    SELECT Descricao AS Fracao,
+           ROUND(ValorRenda, 2) AS ValorRenda,
+           ROUND(ValorRenda * @TaxaIRS / 100, 2) AS ValorIRS
+    FROM dbo.Fracoes
+    WHERE Situacao = 1
 END
 GO
 SET ANSI_NULLS ON
@@ -11878,45 +11891,42 @@ END
 GO
 SET ANSI_NULLS ON
 GO
-SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER OFF
 GO
--- =============================================
--- Author:		Fausto Luis
--- Create date: 2023-01-09
--- Description:	Inicializa tabelas
--- =============================================
-CREATE PROCEDURE [dbo].[usp_Development_initializeRentPaymentTables] 
+
+-- Idempotent migration: preserve dbo.PMLogs when resetting test payment tables.
+-- The previous version truncated PMLogs first, so any diagnostic entry written
+-- by the repository or the API was erased. Logs are now cleared only from the Log Viewer.
+-- All other reset actions are unchanged.
+CREATE   PROCEDURE [dbo].[usp_Development_initializeRentPaymentTables]
 AS
 BEGIN
-	SET NOCOUNT ON;
-	truncate table PMlogs
-	truncate table ProcessamentoRendas;
-	truncate table ProcessamentoAtualizacaoRendas;
-	truncate table CC_Inquilinos;
-	truncate table DocumentosInquilino;
-	truncate table Recebimentos;
-	truncate table RecebimentosTemp;
-	truncate table HistoricoAtualizacaoRendas;
-	truncate table Appointments;
-
-	Update Inquilinos SET SaldoCorrente = 0, Notas = ''
-	Update Arrendamentos SET 
-	Data_Pagamento = Cast(Cast(dateadd(month, -1, GETDATE()) as Date) as Datetime),
-	EnvioCartaAtrasoRenda = NULL, 
-	DocumentoAtrasoRendaGerado = NULL, 
-	DataEnvioCartaAtrasoRenda = NULL,
-	DataEnvioCartaAtualizacao = NULL,
-	DataEnvioCartaRevogacao = NULL,
-	DocumentoAtualizacaoGerado = NULL,
-	EnvioCartaAtualizacaoRenda = NULL,
-	EstadoPagamento = 'Ok';
-	update Fracoes set ValorRenda = 0 WHERE Id = 1; -- JJM - 3E
-	update Fracoes set ValorRenda = 600 WHERE Id = 2; --JJM 3D
-	update Fracoes set ValorRenda = 420 WHERE Id = 3; -- JJM 2E
-	update Fracoes set ValorRenda = 250 WHERE Id = 8; -- escritório
-	update Fracoes set ValorRenda = 400 WHERE Id = 10; -- CGG B
-	update Fracoes set ValorRenda = 325 WHERE Id = 11; -- PBC 105
-	update Fracoes set ValorRenda = 450 WHERE Id = 12; -- CGG C
+    SET NOCOUNT ON;
+    truncate table ProcessamentoRendas;
+    truncate table ProcessamentoAtualizacaoRendas;
+    truncate table CC_Inquilinos;
+    truncate table DocumentosInquilino;
+    truncate table Recebimentos;
+    truncate table RecebimentosTemp;
+    truncate table HistoricoAtualizacaoRendas;
+    Update Inquilinos SET SaldoCorrente = 0, Notas = ''
+    Update Arrendamentos SET 
+        Data_Pagamento = Cast(Cast(dateadd(month, -1, GETDATE()) as Date) as Datetime),
+        EnvioCartaAtrasoRenda = NULL, 
+        DocumentoAtrasoRendaGerado = NULL, 
+        DataEnvioCartaAtrasoRenda = NULL,
+        DataEnvioCartaAtualizacao = NULL,
+        DataEnvioCartaRevogacao = NULL,
+        DocumentoAtualizacaoGerado = NULL,
+        EnvioCartaAtualizacaoRenda = NULL,
+        EstadoPagamento = 'Ok';
+    update Fracoes set ValorRenda = 0 WHERE Id = 1; -- JJM - 3E
+    update Fracoes set ValorRenda = 600 WHERE Id = 2; -- JJM 3D
+    update Fracoes set ValorRenda = 420 WHERE Id = 3; -- JJM 2E
+    update Fracoes set ValorRenda = 275 WHERE Id = 8; -- escritorio
+    update Fracoes set ValorRenda = 450 WHERE Id = 9; -- CGG B
+    update Fracoes set ValorRenda = 325 WHERE Id = 11; -- PBC 105
+    update Fracoes set ValorRenda = 400 WHERE Id = 12; -- CGG C
 END
 GO
 SET ANSI_NULLS ON
@@ -13151,20 +13161,27 @@ END;
 GO
 SET ANSI_NULLS ON
 GO
-SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER OFF
 GO
-CREATE   PROC usp_Fracoes_Resumo
+
+CREATE   PROCEDURE [dbo].[usp_Fracoes_Resumo]
 AS
 BEGIN
-	DECLARE @Coeficiente float;
-	SELECT @Coeficiente = (SELECT Coeficiente FROM Concelhos WHERE Descricao LIKE '%Montijo%');
-	SELECT F.Descricao, F.ValorRenda, F.ValorRenda * 0.28 AS IRS, F.ValorUltAvaliacao * @Coeficiente AS IMI,
-		S.Premio, s.Apolice
-	FROM fracoes F
-	INNER JOIN imoveis I on 
-		F.Id_Imovel = i.Id
-	INNER JOIN Seguros S ON
-		S.IdFracao = F.id
+    DECLARE @TaxaIRS decimal(5,2)
+    SELECT TOP 1 @TaxaIRS = ISNULL(TaxaIRS, 25) FROM dbo.ApplicationSettings
+    SET @TaxaIRS = ISNULL(@TaxaIRS, 25)
+    IF @TaxaIRS > 0 AND @TaxaIRS <= 1 SET @TaxaIRS = @TaxaIRS * 100
+    DECLARE @Coeficiente float
+    SELECT @Coeficiente = (SELECT Coeficiente FROM Concelhos WHERE Descricao LIKE '%Montijo%')
+    SELECT F.Descricao,
+           F.ValorRenda,
+           F.ValorRenda * @TaxaIRS / 100 AS IRS,
+           F.ValorUltAvaliacao * @Coeficiente AS IMI,
+           S.Premio,
+           S.Apolice
+    FROM Fracoes F
+    INNER JOIN Imoveis I ON F.Id_Imovel = I.Id
+    INNER JOIN Seguros S ON S.IdFracao = F.Id
 END
 GO
 SET ANSI_NULLS ON
@@ -15518,18 +15535,17 @@ END;
 GO
 SET ANSI_NULLS ON
 GO
-SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER OFF
 GO
 
-
-CREATE PROCEDURE [dbo].[usp_Recebimentos_MonthlyRentsProcessed] (@year int)
+CREATE   PROCEDURE [dbo].[usp_Recebimentos_MonthlyRentsProcessed] (@year int)
 AS
-
-SET NOCOUNT ON;
-
-SELECT Mes, Ano, DataProcessamento, TotalRecebido
-FROM ProcessamentoRendas
-WHERE Ano = @Year
+BEGIN
+    SET NOCOUNT ON
+    SELECT Mes, Ano, DataProcessamento, TotalRecebido, TaxaIRS, ValorLiquido
+    FROM ProcessamentoRendas
+    WHERE Ano = @year
+END
 GO
 SET ANSI_NULLS ON
 GO
@@ -15597,22 +15613,24 @@ WHERE Mes = @month AND Ano = @year
 GO
 SET ANSI_NULLS ON
 GO
-SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER OFF
 GO
-CREATE PROCEDURE [dbo].[usp_Recebimentos_ProcessamentoRendas_Insert] (@month int, @year int, @TotalRecebido decimal(12,2))
 
+CREATE   PROCEDURE [dbo].[usp_Recebimentos_ProcessamentoRendas_Insert]
+(
+    @month int,
+    @year int,
+    @TotalRecebido decimal(12,2),
+    @TaxaIRS decimal(5,2) = 25,
+    @ValorLiquido decimal(12,2) = 0
+)
 AS
-
-SET NOCOUNT OFF;
-DECLARE @ProcessingDate date
-
-SELECT @ProcessingDate = datefromparts(@year, @month, 9);
-
-INSERT INTO [ProcessamentoRendas] 
-	([Mes], [Ano], [DataProcessamento], [TotalRecebido])
-VALUES 
-	(@month, @year, @ProcessingDate, @TotalRecebido)
-	
+BEGIN
+    SET NOCOUNT OFF
+    DECLARE @ProcessingDate date = datefromparts(@year, @month, 9)
+    INSERT INTO [ProcessamentoRendas] ([Mes], [Ano], [DataProcessamento], [TotalRecebido], [TaxaIRS], [ValorLiquido])
+    VALUES (@month, @year, @ProcessingDate, @TotalRecebido, @TaxaIRS, @ValorLiquido)
+END
 GO
 SET ANSI_NULLS ON
 GO

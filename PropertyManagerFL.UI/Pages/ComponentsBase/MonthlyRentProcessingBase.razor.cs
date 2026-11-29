@@ -198,9 +198,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     // Ao serem os mostrados os movimentos (antes da confirmação), indicar
                     // quais as frações cujo valor da renda foi alterado.
 
-                    BatchTransactions = await GenerateRents(selectedMonth, selectedYear);
-                    if (BatchTransactions.Any())
+                    var generationResult = await GenerateRents(selectedMonth, selectedYear);
+                    if (generationResult.Status == RentGenerationStatus.Generated &&
+                        generationResult.Payments?.Any() == true)
                     {
+                        BatchTransactions = generationResult.Payments;
                         ToastTitle = L["TituloGerarPagamentos"];
                         ToastMessage = L["TituloSucesso"];
                         ToastCss = "e-toast-success";
@@ -213,7 +215,17 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     else
                     {
                         WarningVisibility = true;
-                        WarningMessage = L["TituloNaoHaPagamentosAProcessar"];
+                        WarningMessage = generationResult.Status switch
+                        {
+                            RentGenerationStatus.NoActiveLeases => L["TituloSemArrendamentosAtivos"],
+                            RentGenerationStatus.Error => L["TituloErroGeracaoPagamentosRendas"],
+                            _ => L["TituloNaoHaPagamentosAProcessar", selectedMonth, selectedYear]
+                        };
+
+                        if (generationResult.Status == RentGenerationStatus.Error)
+                        {
+                            _logger?.LogWarning("Falha ao gerar pagamentos de rendas: {Detail}", generationResult.ErrorDetail);
+                        }
                         return;
                     }
                 }
@@ -357,16 +369,20 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
         }
 
-        private async Task<IEnumerable<RecebimentoVM>> GenerateRents(int selectedMonth, int selectedYear)
+        private async Task<RentGenerationResult> GenerateRents(int selectedMonth, int selectedYear)
         {
             try
             {
-                return (await TransactionsService!.GeneratePagamentoRendas(selectedMonth, selectedYear)).ToList();
+                return await TransactionsService!.GeneratePagamentoRendas(selectedMonth, selectedYear);
             }
             catch (Exception ex)
             {
                 _logger?.LogError(ex.ToString(), ex);
-                return null;
+                return new RentGenerationResult
+                {
+                    Status = RentGenerationStatus.Error,
+                    ErrorDetail = ex.Message
+                };
             }
         }
 

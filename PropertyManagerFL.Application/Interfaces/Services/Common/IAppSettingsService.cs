@@ -7,5 +7,5 @@ public interface IAppSettingsService
     Task UpdateSettingsAsync(ApplicationSettingsVM settings);
     Task UpdateOtherSettingsAsync(ApplicationSettingsVM settings);
     Task<(string, bool)> UpdateLanguageAsync(string language);
-    Task<bool> InitializeRentProcessingTables();
+    Task<(bool Success, string? Error)> InitializeRentProcessingTables();
 }

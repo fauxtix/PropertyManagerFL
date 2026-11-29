@@ -570,17 +570,14 @@ namespace PropertyManagerFL.Api.Controllers
                 if (unitId == 0)
                     return NotFound("Fração não está arrendada");
 
-                if (!DataFormat.IsNumeric(oldValue))
+                if (!DecimalFormat.TryParseDecimal(oldValue, out var oldValueParsed))
                 {
                     return BadRequest("valor corrente da renda inválido");
                 }
-                if (!DataFormat.IsNumeric(newValue))
+                if (!DecimalFormat.TryParseDecimal(newValue, out var newValueParsed))
                 {
                     return BadRequest("Valor a atualizar inválido");
                 }
-
-                var oldValueParsed = DataFormat.DecimalParse(oldValue);
-                var newValueParsed = DataFormat.DecimalParse(newValue);
                 await _repoInquilinos.AtualizaRendaInquilino_Manual(unitId, leaseStart, oldValueParsed, newValueParsed);
 
                 return Ok();

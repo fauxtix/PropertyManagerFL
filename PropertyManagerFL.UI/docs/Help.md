@@ -219,7 +219,7 @@ A ficha reúne:
 
 Existem duas formas:
 
-- **Manual**: no menu de contexto do inquilino, escolha **Atualizar valor da renda** (`/updaterentvalue/{id}`).
+- **Manual**: em **Arrendamentos**, selecione o contrato e escolha **Atualizar valor da renda** na barra de ferramentas (abre `/updaterentvalue/{id}` para o inquilino do contrato).
 - **Por carta**: melalui **Arrendamentos → Atualização de rendas** (`/updaterentsletter`).
 
 ### 6.4 Cartas rápidas
@@ -231,6 +231,8 @@ O menu de contexto do inquilino permite gerar diretamente:
 - **Carta de atualização de rendas**.
 
 > ⚠️ Antes de gerar uma carta, confirme que os dados do contrato e do inquilino estão corretos — a carta usa os valores guardados.
+
+> ℹ️ O idioma do documento segue **Admin → Definições → idioma predefinido**: a aplicação escolhe o modelo com sufixo `_Portugues`, `_Ingles`, `_Frances` ou `_Espanhol` e formata os valores (moeda, decimais, mês e data) no mesmo idioma.
 
 ### 6.5 Arquivar inquilino ou fiador
 
@@ -263,6 +265,7 @@ A barra de ferramentas e o menu de contexto permitem:
 
 - **Ver o contrato** (`Visualizar contrato`).
 - **Estender o prazo do contrato**.
+- **Atualizar o valor da renda** (altera a renda da fração, usada no processamento de rendas).
 - **Atualizar rendas** e gerar a carta correspondente.
 - Consultar o **saldo corrente do inquilino** (`/saldocorrenteinquilino`).
 
@@ -279,11 +282,13 @@ Terminar é uma operação **transacional**: marca a data de saída, liberta a f
 
 > ℹ️ O diálogo também avisa, sem bloquear, sobre a **carta de revogação**: usa os prazos configurados para o envio e a resposta e pede confirmação quando não há registo de envio, a resposta está atrasada ou a carta foi enviada com pouca antecedência. A data do contrato nunca é alterada automaticamente.
 
-> 💡 `Data_Fim` não é editável no formulário. A **renovação automática** apenas produz um aviso para confirmar o termo; nunca altera a data sem confirmação. Para atualizar o prazo, use **Estender o prazo do contrato**.
+> 💡 `Data_Fim` não é editável no formulário. A **renovação automática** apenas produz um aviso para confirmar o termo; nunca altera a data sem confirmação. Para atualizar o prazo, selecione o contrato em **Arrendamentos** e use **Estender o prazo do contrato** na barra de ferramentas. Cada ação soma o prazo do contrato à `Data_Fim` atual; com prazos vencidos há anos podem ser precisas várias ações.
 
 ### 7.5 Coeficientes de atualização
 
 Em **Arrendamentos → Coeficientes** (`/updatecoefficients`) pode gerir os coeficientes usados no cálculo das atualizações anuais de renda.
+
+> ℹ️ O `Ano` tem 4 dígitos e o coeficiente deve estar entre 0 e 10 (até 5 casas decimais); são aceites tanto `.` como `,` como separador decimal. Se a gravação falhar, o toast apresenta o motivo e um ID de correlação — procure esse mesmo ID nos logs da aplicação.
 
 > 💡 Consoante a configuração da instalação, o menu *Arrendamentos* pode aparecer com submenus (Manutenção e Atualização de rendas) em vez de um único item.
 
@@ -315,11 +320,15 @@ A grelha permite pesquisar, ordenar e exportar a Excel.
 
 > ℹ️ Se não existirem arrendamentos ou frações registadas, o botão **Novo** fica desactivado e é apresentado o motivo. O ecrã deixa de ficar preso em "Preparando dados".
 
+> ℹ️ Ao gerar rendas para o mês/ano escolhido, a aplicação distingue três situações: **sem contratos ativos**, **contratos ativos sem rendas elegíveis no período** (por exemplo, contratos com data de fim ou saída anterior ao mês) e **erro ao gerar os pagamentos**. Cada situação apresenta uma mensagem própria; em caso de erro, verifique os registos.
+
 ### 8.3 Dashboard de pagamentos
 
 O dashboard (`/payments/dashboard`) resume os recebimentos por período e permite acompanhar o que foi pago e o que está pendente.
 
 Se não houver recebimentos registados, o painel apresenta **Sem dados para mostrar** em vez de cartões a zero e grelhas vazias.
+
+O painel apresenta também **Valor líquido** e **IRS retido** para o ano corrente e para o ano anterior. A taxa IRS em vigor no momento do processamento fica gravada em cada mês processado; os processamentos anteriores à migração usam `25%` como valor de backfill.
 
 ---
 
@@ -341,6 +350,8 @@ Em **Tipos de despesa** pode criar, editar e organizar as categorias usadas no l
 ### 9.3 Gráficos
 
 O dashboard apresenta gráficos de despesas por tipo e ao longo do tempo (linha e setor). Passe o rato sobre um ponto para ver o valor exato.
+
+> ℹ️ O cálculo do IRS usa a **Taxa de IRS (%)** definida em Definições (por omissão `25%`). Bases antigas com a taxa gravada como fração (`0,25`) são automaticamente convertidas para `25`.
 
 ---
 
@@ -432,6 +443,8 @@ As páginas `/maps` e `/gmap` mostram a localização dos imóveis num mapa.
 ### 14.1 Definições
 
 Página: **Definições** (`/admin/appsettings`). Permite configurar parâmetros gerais da aplicação, como o idioma predefinido e a atualização automática de rendas.
+
+Inclui também **Taxa de IRS (%)** (percentagem; por omissão `25`), usada no valor líquido dos processamentos de rendas e nos dashboards. Alterar o idioma predefinido aqui altera igualmente o idioma dos modelos e dos valores das cartas/contratos gerados.
 
 ### 14.2 Backups
 

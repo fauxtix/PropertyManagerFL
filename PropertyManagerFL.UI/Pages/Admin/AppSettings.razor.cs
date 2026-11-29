@@ -163,9 +163,28 @@ public partial class AppSettings
 
     private async Task InitializeTables()
     {
-        var processed = await AppSettingsService.InitializeRentProcessingTables();
-        InitializationMessage = processed ? L["Processo terminou com sucesso"] : L["Erro na inicialização. Verifique log, p.f."];
+        try
+        {
+            var result = await AppSettingsService!.InitializeRentProcessingTables();
+            if (result.Success)
+            {
+                InitializationMessage = L["Processo terminou com sucesso"];
+            }
+            else
+            {
+                var detail = string.IsNullOrWhiteSpace(result.Error) ? L["Erro na inicialização. Verifique log, p.f."] : result.Error;
+                InitializationMessage = $"{L["Erro na inicialização. Verifique log, p.f."]} {detail}";
+                logger?.LogError("Erro na inicialização das tabelas: {Detail}", detail);
+            }
+        }
+        catch (Exception ex)
+        {
+            InitializationMessage = $"{L["Erro na inicialização. Verifique log, p.f."]} {ex.Message}";
+            logger?.LogError(ex, "Erro na inicialização das tabelas");
+        }
+
         InitializationMessageVisibility = true;
+        StateHasChanged();
     }
 
     private async Task ShowToastMessage()

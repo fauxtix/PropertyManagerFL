@@ -74,25 +74,27 @@ public class WrapperAppSettings : IAppSettingsService
         await _httpClient.PutAsJsonAsync(_otherSettingsUrl, settings);
     }
 
-    public async Task<bool> InitializeRentProcessingTables()
+    public async Task<(bool Success, string? Error)> InitializeRentProcessingTables()
     {
         try
         {
             using (HttpResponseMessage response = await _httpClient.GetAsync(_initializeUrl))
             {
+                var responseBody = await response.Content.ReadAsStringAsync();
                 if (!response.IsSuccessStatusCode)
                 {
-                    _logger.LogError(response.ReasonPhrase, "Erro ao executar API (AppSettings/Initialize)");
-                    return false;
+                    var error = string.IsNullOrWhiteSpace(responseBody) ? response.ReasonPhrase : responseBody;
+                    _logger.LogError("Erro ao executar API (AppSettings/Initialize): {Status} - {Response}", (int)response.StatusCode, error);
+                    return (false, error);
                 }
 
-                return true;
+                return (true, null);
             }
         }
         catch (Exception exc)
         {
             _logger.LogError(exc, "Erro ao executar API (AppSettings/Initialize)");
-            return false;
+            return (false, exc.Message);
         }
     }
 

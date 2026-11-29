@@ -54,11 +54,6 @@
             new ContextMenuItemModel { Text =  L["TituloCartaRevogacao"], Target = ".e-content", Id = "ContractOpposition", IconCss = "fas fa-envelope-open-text" },
             new ContextMenuItemModel { Separator = true},
             new ContextMenuItemModel { Text =  L["TituloCartaAtualizacaoRendas"], Target = ".e-content", Id = "ManualRentUpdate", IconCss = "fas fa-envelope-open-text" },
-
-            new ContextMenuItemModel { Separator = true},
-            new ContextMenuItemModel { Text = L["TituloAtualizarValorRenda"], Target = ".e-content", Id = "RentIncrease", IconCss="fa fa-eur" },
-            new ContextMenuItemModel { Separator = true},
-            new ContextMenuItemModel { Text = L["TituloEstenderPrazoContrato"], Target = ".e-content", Id = "ExtendTermLease", IconCss="fa fa-calendar-plus" },
         });
 }
 
@@ -476,21 +471,6 @@ else
 <SfDialog CssClass="responsive-dialog-30"
           IsModal="true"
           ShowCloseIcon="false"
-          AllowDragging="true"
-          CloseOnEscape="false"
-          @bind-Visible="ConfirmManualUpdateRentDialogVisibility">
-    <DialogTemplates>
-        <Content>
-            <UpdateRentValue Id=SelectedTenant.Id OnTenantRentChange="HandleRentChange" />
-        </Content>
-    </DialogTemplates>
-    <DialogAnimationSettings Effect="@Effect" Duration=500></DialogAnimationSettings>
-</SfDialog>
-
-
-<SfDialog CssClass="responsive-dialog-30"
-          IsModal="true"
-          ShowCloseIcon="false"
           CloseOnEscape="false"
           @bind-Visible="AddEditDocumentVisibility">
     <DialogTemplates>
@@ -585,32 +565,6 @@ else
                    AlertMessage="@L["MSG_ConfirmarOperacao"]"
                    OnConfirmationYes="(modulo == Modules.Inquilinos? IgnoreTenantChangesAlert: IgnoreGuarantorChangesAlert)"
                    OnConfirmationNo="(modulo == Modules.Inquilinos? ContinueEditTenant : ContinueEditGuarantor)" />
-
-<ConfirmAppWarning AlertMessageType="@alertMessageType"
-                   DialogTitle="@L["TituloEstenderPrazoContrato"]"
-                   Message="@(modulo == Modules.Inquilinos? SelectedTenant?.Nome : SelectedGuarantor?.Nome)"
-                   Visible="@LeaseTermVisibility"
-                   AlertMessageNote="@LeaseTermCaptionNote"
-                   AlertMessage="@LeaseTermCaption"
-                   OnConfirmationYes="@(async ()=>await ExtendLeaseTerm())"
-                   OnConfirmationNo="@(()=>LeaseTermVisibility = false)" />
-
-
-<ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
-                   DialogTitle="Aumento do valor da renda"
-                   Message="@SelectedTenant?.Nome"
-                   Visible="@ConfirmUpdateRentDialogVisibility"
-                   AlertMessage="@L["MSG_ConfirmarOperacao"]"
-                   OnConfirmationYes="UpdateRentYes"
-                   OnConfirmationNo="@(()=>ConfirmUpdateRentDialogVisibility = false)" />
-
-<ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
-                   DialogTitle="Valor da renda alterado"
-                   Message="@SelectedTenant?.Nome"
-                   Visible="@ConfirmManualUpdateRentVisibility"
-                   AlertMessage="@L["MSG_ConfirmarOperacao"]"
-                   OnConfirmationYes="UpdateTenantRent_Manually"
-                   OnConfirmationNo="@(()=>ConfirmManualUpdateRentVisibility = false)" />
 
 <ConfirmDeleteComponent AlertMessageType="AlertMessageType.Warning"
                         DialogTitle="@(L["ArchiveMsg"] + " " + L["TituloInquilino"])"

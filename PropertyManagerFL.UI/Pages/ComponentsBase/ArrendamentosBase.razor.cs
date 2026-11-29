@@ -2,6 +2,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase;
 
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
@@ -32,6 +33,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     [Inject] protected IValidationService? validatorService { get; set; }
     [Inject] protected IStringLocalizer<App>? L { get; set; }
     [Inject] protected IAppSettingsService? appSettingsService { get; set; }
+    [Inject] public IConfiguration? _config { get; set; }
 
     protected IEnumerable<ArrendamentoVM>? leases { get; set; }
     protected IEnumerable<ArrendamentoVM>? activeLeases { get; set; }
@@ -56,6 +58,9 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     {
         LeaseFilter = filter;
         ShowToolbarEndLease = false;
+        ShowToolbarViewContract = false;
+        ShowToolbarContractLeaseTerm = false;
+        ShowToolbarUpdateRentValue = false;
         StateHasChanged();
     }
 
@@ -87,7 +92,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     protected bool ShowToolbarDueRentLetter { get; set; }
     protected bool ShowToolbaContractRevocationLetter { get; set; }
-    protected bool ShowToolbaContractLeaseTerm { get; set; }
+    protected bool ShowToolbarContractLeaseTerm { get; set; }
+    protected bool ShowToolbarUpdateRentValue { get; set; }
     protected bool ShowToolbarViewContract { get; set; }
 
     protected bool IsDirty = false;
@@ -104,6 +110,12 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected string? LeaseTermCaption { get; set; } = "";
     protected string? LeaseTermCaptionNote { get; set; } = "";
 
+    protected bool ConfirmUpdateRentDialogVisibility { get; set; } = false;
+    protected bool ConfirmManualUpdateRentDialogVisibility { get; set; } = false;
+    protected bool ConfirmManualUpdateRentVisibility { get; set; } = false;
+    protected decimal NewRentUpdated { get; set; }
+    protected bool AutomaticRentAdjustment { get; set; }
+
     protected SfGrid<ArrendamentoVM>? leasesGridObj { get; set; }
     protected SfGrid<CoeficienteAtualizacaoRendas>? coefsGridObj { get; set; }
     public DialogEffect Effect = DialogEffect.Zoom;
@@ -118,7 +130,6 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected DocumentoEmitido SendingLetterType { get; set; }
     protected bool SendLetterDialogVisibility { get; set; } = false;
 
-    protected bool contractAutomaticRenewals;
     protected string? PdfFilePath { get; set; }
     protected bool TableHasData { get; set; }
     protected string? ToastTitle;
@@ -161,8 +172,13 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         AppSettings = await GetSettings();
 
         ShowToolbarDueRentLetter = AppSettings.CartasAumentoAutomaticas;
-        ShowToolbaContractLeaseTerm = !AppSettings.RenovacaoAutomatica;
         DefaultLeaseTermInYears = AppSettings.PrazoContratoEmAnos;
+
+        var rentAdjustmentSetting = _config?.GetSection("AppSettings:AutomaticRentAdjustment").Value;
+        if (!string.IsNullOrEmpty(rentAdjustmentSetting) && bool.TryParse(rentAdjustmentSetting, out var automaticRentAdjustment))
+        {
+            AutomaticRentAdjustment = automaticRentAdjustment;
+        }
     }
 
     /// <summary>
@@ -204,7 +220,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         }
         catch (Exception ex)
         {
-            _logger!.LogError(ex.Message, ex);
+            _logger!.LogError(ex, "Erro ao pesquisar coeficientes de atualização de rendas");
             return null;
         }
     }
@@ -331,6 +347,27 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             return;
         }
 
+        // Estas ações incidem sobre a linha selecionada; não dependem de existirem contratos ativos na vista atual.
+        if (args.Item.Id == "ContractLeaseTerm")
+        {
+            if (SelectedLease is null || LeaseId <= 0)
+                return;
+
+            LeaseTermCaption = L["Confirma operação?"];
+            LeaseTermCaptionNote = SelectedLease.Data_Fim != default
+                ? $"{L["TituloFim"]}: {SelectedLease.Data_Fim.ToShortDateString()}"
+                : null;
+            alertMessageType = AlertMessageType.Info;
+            LeaseTermVisibility = true;
+            return;
+        }
+
+        if (args.Item.Id == "UpdateRentValue")
+        {
+            await OpenUpdateRentValueDialog();
+            return;
+        }
+
         activeLeases = leases?.Where(l => l.Ativo == true);
 
         if (activeLeases?.Count() == 0)
@@ -362,11 +399,6 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                 SendingLetterType = DocumentoEmitido.RendasEmAtraso;
                 SendLetterDialogVisibility = true;
                 break;
-            case "ContractLeaseTerm": // Estender prazo do contrato
-                LeaseTermCaption = L["Confirma operação?"];
-                alertMessageType = AlertMessageType.Info;
-                LeaseTermVisibility = true;
-                break;
             case "RisingRentsIncreaseLetter": // aumentos de renda
                 LeaseTermCaption = L["Confirma operação?"];
                 alertMessageType = AlertMessageType.Info;
@@ -379,6 +411,29 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             default:
                 break;
         }
+    }
+
+    private async Task OpenUpdateRentValueDialog()
+    {
+        if (SelectedLease is null || SelectedLease.ID_Inquilino <= 0)
+            return;
+
+        if (AutomaticRentAdjustment)
+        {
+            ConfirmUpdateRentDialogVisibility = true;
+            return;
+        }
+
+        var updateAlreadyMade = await inquilinosService!.PriorRentUpdates_ThisYear(SelectedLease.ID_Inquilino);
+        if (updateAlreadyMade)
+        {
+            alertTitle = L["TituloAtualizarValorRenda"];
+            WarningMessage = L["Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f."];
+            AlertVisibility = true;
+            return;
+        }
+
+        ConfirmManualUpdateRentDialogVisibility = true;
     }
 
     protected async Task ToolbarClickHandler_Coef(Syncfusion.Blazor.Navigations.ClickEventArgs args)
@@ -674,25 +729,17 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     protected async Task ExtendLeaseTerm(int Id)
     {
-        contractAutomaticRenewals = AppSettings!.RenovacaoAutomatica;
-        if (contractAutomaticRenewals == false)
-        {
-            ShowToolbaContractLeaseTerm = false;
-            ToastTitle = L["Atualização do termo do contrato"];
-            ToastMessage = L["Não aplicável. Ver 'Settings'"];
-            ToastCss = "e-toast-warning";
-            await InvokeAsync(StateHasChanged);
+        if (Id <= 0 || SelectedLease is null)
             return;
-        }
 
-        var resultOk = await arrendamentosService!.ExtendLeaseTerm(Id); // todos os contratos, onde aplicável
+        LeaseTermVisibility = false;
+        var resultOk = await arrendamentosService!.ExtendLeaseTerm(Id);
         if (resultOk)
         {
-            ShowToolbaContractLeaseTerm = false;
             ToastTitle = L["Atualização do termo do contrato"];
             ToastMessage = L["RegistoGravadoSucesso"];
             ToastCss = "e-toast-success";
-            await InvokeAsync(StateHasChanged);
+            await ShowToastMessage();
             await leasesGridObj!.Refresh();
             leases = await GetAllLeases();
         }
@@ -700,6 +747,76 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         {
             ErrorVisibility = true;
             ValidationMessages = new List<string> { L["Erro ao atualizar data-fim do contrato (Arrendamentos)"] };
+        }
+    }
+
+    protected void HandleRentChange(decimal updatedRent)
+    {
+        NewRentUpdated = updatedRent;
+        ConfirmManualUpdateRentDialogVisibility = false;
+        ConfirmManualUpdateRentVisibility = updatedRent > 0;
+    }
+
+    protected async Task UpdateTenantRent_Manually()
+    {
+        ConfirmManualUpdateRentVisibility = false;
+        if (SelectedLease is null || NewRentUpdated <= 0)
+            return;
+
+        alertTitle = L["TituloAtualizarValorRenda"];
+        alertMessageType = AlertMessageType.Warning;
+        AlertVisibility = true;
+
+        var tenantId = SelectedLease.ID_Inquilino;
+        var oldRentValue = await inquilinosService!.GetTenantRent(tenantId);
+        var updateAlreadyMade = await inquilinosService.PriorRentUpdates_ThisYear(tenantId);
+        if (updateAlreadyMade)
+        {
+            WarningMessage = L["Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f."];
+            return;
+        }
+
+        // O wrapper converte '.' em ',' para a API; evitar separadores de milhares (ex.: "1,234.00").
+        var result = await inquilinosService.AtualizaRendaInquilino_Manual(
+            tenantId,
+            oldRentValue.ToString("0.00", CultureInfo.InvariantCulture),
+            NewRentUpdated.ToString("0.00", CultureInfo.InvariantCulture));
+
+        if (string.IsNullOrEmpty(result))
+        {
+            alertMessageType = AlertMessageType.Info;
+            WarningMessage = L["Operação terminou com sucesso."];
+            leases = await GetAllLeases();
+            await leasesGridObj!.Refresh();
+        }
+        else
+        {
+            alertMessageType = AlertMessageType.Error;
+            WarningMessage = L["Operação terminou com erro ({0})", result];
+        }
+    }
+
+    protected async Task UpdateRentYes()
+    {
+        if (SelectedLease is null)
+            return;
+
+        ConfirmUpdateRentDialogVisibility = false;
+        alertTitle = L["Atualização de renda"];
+        AlertVisibility = true;
+
+        var result = await inquilinosService!.AtualizaRendaInquilino(SelectedLease.ID_Inquilino);
+        if (string.IsNullOrEmpty(result))
+        {
+            alertMessageType = AlertMessageType.Info;
+            WarningMessage = L["Operação terminou com sucesso."];
+            leases = await GetAllLeases();
+            await leasesGridObj!.Refresh();
+        }
+        else
+        {
+            alertMessageType = AlertMessageType.Error;
+            WarningMessage = result;
         }
     }
 
@@ -847,13 +964,22 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     {
         ToastTitle = L["TituloMenuCoeficientesRendas"];
 
-        if (Args.RequestType == Syncfusion.Blazor.Grids.Action.Save)
-        {
-            var rentCoefficient = Args.Data;
+        if (Args.RequestType != Syncfusion.Blazor.Grids.Action.Save)
+            return;
 
-            if (Args.Action.ToLower() == "add")
+        var rentCoefficient = Args.Data;
+        var correlationId = Guid.NewGuid().ToString("N")[..8];
+
+        _logger?.LogInformation(
+            "Gravar coeficiente. CorrelationId={CorrelationId}; RequestType={RequestType}; Action={Action}; Ano={Ano}; Coeficiente={Coeficiente}; DiplomaLegalPreenchido={HasDiplomaLegal}; UrlDiplomaPreenchido={HasUrlDiploma}",
+            correlationId, Args.RequestType, Args.Action, rentCoefficient?.Ano, rentCoefficient?.Coeficiente,
+            !string.IsNullOrWhiteSpace(rentCoefficient?.DiplomaLegal), !string.IsNullOrWhiteSpace(rentCoefficient?.UrlDiploma));
+
+        try
+        {
+            if (string.Equals(Args.Action, "add", StringComparison.OrdinalIgnoreCase))
             {
-                var insertOk = await arrendamentosService!.InsertRentCoefficient(rentCoefficient);
+                var (insertOk, error) = await arrendamentosService!.InsertRentCoefficient(rentCoefficient!, correlationId);
                 if (insertOk)
                 {
                     ToastMessage = L["TituloOperacaoOk"];
@@ -861,13 +987,17 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                 }
                 else
                 {
-                    ToastMessage = L["FalhaCriacaoRegisto"];
+                    _logger?.LogError(
+                        "Falha ao criar coeficiente. CorrelationId={CorrelationId}; Motivo={Error}; Ano={Ano}; Coeficiente={Coeficiente}",
+                        correlationId, error, rentCoefficient?.Ano, rentCoefficient?.Coeficiente);
+
+                    ToastMessage = L["Não foi possível concluir operação - Erro: {0}", $"{error} (ID {correlationId})"];
                     ToastCss = "e-toast-danger";
                 }
             }
             else
             {
-                var updateOk = await arrendamentosService!.UpdateRentCoefficient(rentCoefficient.Id, rentCoefficient);
+                var updateOk = await arrendamentosService!.UpdateRentCoefficient(rentCoefficient!.Id, rentCoefficient);
                 if (updateOk)
                 {
                     ToastMessage = L["RegistoGravadoSucesso"];
@@ -875,13 +1005,33 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                 }
                 else
                 {
-                    ToastMessage = L["FalhaGravacaoRegisto"];
+                    _logger?.LogError(
+                        "Falha ao atualizar coeficiente. CorrelationId={CorrelationId}; Id={Id}; Ano={Ano}",
+                        correlationId, rentCoefficient.Id, rentCoefficient.Ano);
+
+                    var failureMessage = L["FalhaGravacaoRegisto"];
+                    ToastMessage = $"{failureMessage} (ID {correlationId})";
                     ToastCss = "e-toast-danger";
                 }
             }
 
             rentCoefficients = await GetAllRentCoefficients();
+            if (coefsGridObj is not null)
+                await coefsGridObj.Refresh();
 
+            // A persistência é feita pela API; a grid não deve aplicar também a alteração localmente.
+            Args.Cancel = true;
+            await ShowToastMessage();
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogError(ex,
+                "Erro inesperado ao gravar coeficiente. CorrelationId={CorrelationId}; Action={Action}; Ano={Ano}",
+                correlationId, Args.Action, rentCoefficient?.Ano);
+
+            ToastMessage = L["Não foi possível concluir operação - Erro: {0}", $"{ex.Message} (ID {correlationId})"];
+            ToastCss = "e-toast-danger";
+            Args.Cancel = true;
             await ShowToastMessage();
         }
     }
@@ -1467,19 +1617,15 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     private void HideToolbar_LetterOptions()
     {
-        //        ShowToolbarDueRentLetter = false;
         ShowToolbarViewContract = false;
         ShowToolbarEndLease = false;
+        ShowToolbarContractLeaseTerm = false;
+        ShowToolbarUpdateRentValue = false;
     }
     private async Task ShowToolbar_LetterOptions()
     {
-        //        ShowToolbarDueRentLetter = true;
-
-        contractAutomaticRenewals = AppSettings.RenovacaoAutomatica;
-        if (contractAutomaticRenewals == false) // só mostra opção para estender prazo, se não houver renovação automática dos contratos
-        {
-            ShowToolbaContractLeaseTerm = true;
-        }
+        ShowToolbarContractLeaseTerm = true;
+        ShowToolbarUpdateRentValue = true;
 
         if (SelectedLease!.ContratoEmitido)
             ShowToolbarViewContract = true;

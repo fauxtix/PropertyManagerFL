@@ -219,7 +219,7 @@ The record brings together:
 
 There are two ways:
 
-- **Manually**: in the tenant context menu, choose **Update rent amount** (`/updaterentvalue/{id}`).
+- **Manually**: in **Leases**, select the lease and choose **Update rent amount** in the toolbar (opens `/updaterentvalue/{id}` for the lease's tenant).
 - **By letter**: via **Leases → Rent update** (`/updaterentsletter`).
 
 ### 6.4 Quick letters
@@ -231,6 +231,8 @@ The tenant context menu can generate directly:
 - **Rent update letter**.
 
 > ⚠️ Before generating a letter, check that the lease and tenant details are correct — the letter uses the stored values.
+
+> ℹ️ The document language follows **Admin → Settings → default language**: the app picks the template with the `_Portugues`, `_Ingles`, `_Frances` or `_Espanhol` suffix and formats the values (currency, decimals, month and date) in that same language.
 
 ### 6.5 Archiving a tenant or guarantor
 
@@ -263,6 +265,7 @@ The toolbar and context menu allow you to:
 
 - **View the contract** (`View contract`).
 - **Extend the contract term**.
+- **Update the rent amount** (changes the unit's rent, used by monthly rent processing).
 - **Update rents** and generate the corresponding letter.
 - Check the tenant's **current balance** (`/saldocorrenteinquilino`).
 
@@ -279,11 +282,13 @@ Ending is **transactional**: it sets the leave date, frees the unit, writes hist
 
 > ℹ️ The dialog also shows a non-blocking reminder about the **revocation letter**: it uses the configured send/response deadlines and asks for confirmation when there is no sent letter, the response is overdue, or the letter was sent too late. The lease date is never changed automatically.
 
-> 💡 `Data_Fim` is read-only. **Automatic renewal** only raises an alert to confirm the term; it never changes the date silently. To update the term, use **Extend the contract term**.
+> 💡 `Data_Fim` is read-only. **Automatic renewal** only raises an alert to confirm the term; it never changes the date silently. To update the term, select the lease in **Leases** and use **Extend the contract term** in the toolbar. Each action adds the contract term to the current `Data_Fim`; if the term expired years ago, several actions may be needed.
 
 ### 7.5 Update coefficients
 
 In **Leases → Coefficients** (`/updatecoefficients`) you can manage the coefficients used to calculate annual rent updates.
+
+> ℹ️ `Year` must have 4 digits and the coefficient must be between 0 and 10 (up to 5 decimal places); both `.` and `,` are accepted as the decimal separator. If saving fails, the toast shows the reason and a correlation ID — look for the same ID in the application logs.
 
 > 💡 Depending on the installation settings, the *Leases* menu may appear with submenus (Maintenance and Rent update) instead of a single item.
 
@@ -315,11 +320,15 @@ The grid allows searching, sorting and exporting to Excel.
 
 > ℹ️ If no leases or units are registered, the **New** button is disabled and the reason is shown. The page no longer stays on "Preparing data".
 
+> ℹ️ When generating rents for the selected month/year, the app distinguishes three situations: **no active leases**, **active leases with no rents eligible for the period** (for example, leases with an end or move-out date before that month), and **an error generating the payments**. Each situation shows its own message; if it is an error, check the logs.
+
 ### 8.3 Payments dashboard
 
 The dashboard (`/payments/dashboard`) summarises payments by period and helps you track what has been paid and what is outstanding.
 
 If no payments are registered, the dashboard shows **No data to display** instead of zero-value cards and empty grids.
+
+The dashboard also shows **Net amount** and **IRS withheld** for the current and previous year. The rate in force when each month was processed is stored with that processing run; runs created before the migration use `25%` as the backfilled rate.
 
 ---
 
@@ -341,6 +350,8 @@ In **Expense types** you can create, edit and organise the categories used when 
 ### 9.3 Charts
 
 The dashboard shows expenses by type and over time (line and pie charts). Hover over a point to see the exact value.
+
+> ℹ️ The IRS calculation uses the **IRS rate (%)** set in Settings (25% by default). Older databases that stored the rate as a fraction (`0.25`) are automatically converted to `25`.
 
 ---
 
@@ -432,6 +443,8 @@ The pages `/maps` and `/gmap` show the location of properties on a map.
 ### 14.1 Settings
 
 Page: **Settings** (`/admin/appsettings`). Configures general parameters such as the default language and automatic rent adjustment.
+
+It also includes **IRS rate (%)** (a percentage; 25 by default), used for the net amount of processed rents and in the dashboards. Changing the default language here also changes the language of the templates and values in generated letters/contracts.
 
 ### 14.2 Backups
 

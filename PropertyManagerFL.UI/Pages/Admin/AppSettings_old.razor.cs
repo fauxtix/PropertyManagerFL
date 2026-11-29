@@ -128,10 +128,12 @@ public partial class AppSettings_old
 
     }
 
-    private async void InitializeTables()
+    private async Task InitializeTables()
     {
-        var processed = await AppSettingsService.InitializeRentProcessingTables();
-        InitializationMessage = processed ? L["Processo terminou com sucesso"] : L["Erro na inicialização. Verifique log, p.f."];
+        var result = await AppSettingsService!.InitializeRentProcessingTables();
+        InitializationMessage = result.Success
+            ? L["Processo terminou com sucesso"]
+            : $"{L["Erro na inicialização. Verifique log, p.f."]} {result.Error}";
         InitializationMessageVisibility = true;
         StateHasChanged();
     }

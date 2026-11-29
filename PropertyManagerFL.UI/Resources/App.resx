@@ -1136,7 +1136,13 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
     <value>Não há meses processados</value>
   </data>
   <data name="TituloNaoHaPagamentosAProcessar" xml:space="preserve">
-    <value>Não há pagamentos de rendas a processar. Verifique, p.f.</value>
+    <value>Não há pagamentos de rendas a processar para {0}/{1}. Verifique as datas de fim ou saída dos contratos ativos, p.f.</value>
+  </data>
+  <data name="TituloSemArrendamentosAtivos" xml:space="preserve">
+    <value>Não há arrendamentos ativos. Verifique, p.f.</value>
+  </data>
+  <data name="TituloErroGeracaoPagamentosRendas" xml:space="preserve">
+    <value>Não foi possível gerar os pagamentos de rendas. Verifique os registos, p.f.</value>
   </data>
   <data name="TituloPagamentoRendasJaEfetuado" xml:space="preserve">
     <value>Processamento de rendas para o mês já foi efetuado! Verifique, p.f.</value>
@@ -3382,5 +3388,14 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   </data>
   <data name="ArchiveFailed" xml:space="preserve">
     <value>Não foi possível arquivar o registo. Verifique o log, p.f.</value>
+  </data>
+  <data name="TituloTaxaIRS" xml:space="preserve">
+    <value>Taxa de IRS (%)</value>
+  </data>
+  <data name="TituloValorLiquido" xml:space="preserve">
+    <value>Valor líquido</value>
+  </data>
+  <data name="TituloIRSRetido" xml:space="preserve">
+    <value>IRS retido</value>
   </data>
 </root>

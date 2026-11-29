@@ -37,7 +37,7 @@ namespace PropertyManagerFL.Application.Interfaces.Services.AppManager
         Task<DateTime> GetLastPaymentDate(int unitId);
 
         // Coeficientes de atualização de rendas
-        Task<bool> InsertRentCoefficient(CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas);
+        Task<(bool Success, string? Error)> InsertRentCoefficient(CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas, string correlationId);
         Task<bool> UpdateRentCoefficient(int id, CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas);
         Task<float> GetCurrentRentCoefficient(string? ano);
         Task<IEnumerable<CoeficienteAtualizacaoRendas>> GetRentUpdatingCoefficients();

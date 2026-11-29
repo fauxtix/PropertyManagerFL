@@ -3,6 +3,7 @@
 @using PropertyManagerFL.Application.Shared.Enums
 @using PropertyManagerFL.Application.ViewModels.Arrendamentos
 @using PropertyManagerFL.UI.Pages.ComponentsBase
+@using PropertyManagerFL.UI.Pages.Inquilinos
 @using System.Globalization;
 @using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions
 
@@ -53,7 +54,20 @@
         Id = "ContractLeaseTerm",
         ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
         ShowAlwaysInPopup = true,
-        Visible = ShowToolbaContractLeaseTerm,
+        Visible = ShowToolbarContractLeaseTerm,
+    },
+        new ItemModel()
+    {
+        Type = ItemType.Separator
+    },
+    new ItemModel()
+    {
+        PrefixIcon = "fa fa-eur", CssClass = "e-btn e-primary e-outline e-round-corner",
+        Text = L["TituloAtualizarValorRenda"],
+        Id = "UpdateRentValue",
+        ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
+        ShowAlwaysInPopup = true,
+        Visible = ShowToolbarUpdateRentValue,
     },
         new ItemModel()
     {
@@ -450,6 +464,40 @@ else
                       Visible="@SendLetterDialogVisibility"
                       OnConfirmationYes="HandleIssuedLetterConfirmation"
                       OnConfirmationNo="HandleIssuedLetterCancelation" />
+
+@* Atualização manual do valor da renda da fração do contrato selecionado. *@
+<SfDialog CssClass="responsive-dialog-30"
+          IsModal="true"
+          ShowCloseIcon="false"
+          AllowDragging="true"
+          CloseOnEscape="false"
+          @bind-Visible="ConfirmManualUpdateRentDialogVisibility">
+    <DialogTemplates>
+        <Content>
+            @if (SelectedLease is not null)
+            {
+                <UpdateRentValue Id="SelectedLease.ID_Inquilino" OnTenantRentChange="HandleRentChange" />
+            }
+        </Content>
+    </DialogTemplates>
+    <DialogAnimationSettings Effect="@Effect" Duration=500></DialogAnimationSettings>
+</SfDialog>
+
+<ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                   DialogTitle="@L["TituloAtualizarValorRenda"]"
+                   Message="@SelectedLease?.NomeInquilino"
+                   Visible="@ConfirmUpdateRentDialogVisibility"
+                   AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                   OnConfirmationYes="UpdateRentYes"
+                   OnConfirmationNo="@(()=>ConfirmUpdateRentDialogVisibility = false)" />
+
+<ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                   DialogTitle="@L["TituloAtualizarValorRenda"]"
+                   Message="@SelectedLease?.NomeInquilino"
+                   Visible="@ConfirmManualUpdateRentVisibility"
+                   AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                   OnConfirmationYes="UpdateTenantRent_Manually"
+                   OnConfirmationNo="@(()=>ConfirmManualUpdateRentVisibility = false)" />
 
 <ConfirmDeleteComponent AlertMessageType="AlertMessageType.Warning"
                         DialogTitle="@(L["DeleteMsg"] + " " + L["TituloArrendamento"])"

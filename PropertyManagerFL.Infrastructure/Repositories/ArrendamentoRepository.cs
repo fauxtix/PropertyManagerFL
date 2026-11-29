@@ -867,17 +867,18 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 
         public async Task<int> InsertRentCoefficient(CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas)
         {
-            _logger.LogInformation("Insere novo coeficiente de atualização de rendas na BD'");
+            _logger.LogInformation("Insere novo coeficiente de atualização de rendas na BD");
             var coef = coeficienteAtualizacaoRendas.Coeficiente;
             var newCoef = Convert.ToDouble(coef);
 
             var parameters = new DynamicParameters();
-            parameters.Add("@Ano", coeficienteAtualizacaoRendas.Ano);
+            parameters.Add("@Ano", NormalizeText(coeficienteAtualizacaoRendas.Ano, 4));
             parameters.Add("@Coeficiente", newCoef);
-            parameters.Add("@DiplomaLegal", coeficienteAtualizacaoRendas.DiplomaLegal);
-            parameters.Add("@UrlDiploma", coeficienteAtualizacaoRendas.UrlDiploma);
-            parameters.Add("@Lei", coeficienteAtualizacaoRendas.Lei);
-            parameters.Add("@DataPublicacao", coeficienteAtualizacaoRendas.DataPublicacao);
+            // DiplomaLegal e UrlDiploma são NOT NULL na tabela; a grid pode deixá-los vazios.
+            parameters.Add("@DiplomaLegal", NormalizeText(coeficienteAtualizacaoRendas.DiplomaLegal, 120));
+            parameters.Add("@UrlDiploma", NormalizeText(coeficienteAtualizacaoRendas.UrlDiploma, 256));
+            parameters.Add("@Lei", NormalizeText(coeficienteAtualizacaoRendas.Lei, 100));
+            parameters.Add("@DataPublicacao", NormalizeText(coeficienteAtualizacaoRendas.DataPublicacao, 30));
 
             using (var connection = _context.CreateConnection())
             {
@@ -887,14 +888,30 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                 return recordId;
             }
         }
+
+        private static string NormalizeText(string? value, int maxLength)
+        {
+            var text = value?.Trim() ?? string.Empty;
+            return text.Length <= maxLength ? text : text[..maxLength];
+        }
         public async Task<bool> UpdateRentCoefficient(CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas)
         {
             try
             {
+                // Mesmo endurecimento do Insert: a SP também escreve em colunas NOT NULL.
+                var parameters = new DynamicParameters();
+                parameters.Add("@Id", coeficienteAtualizacaoRendas.Id);
+                parameters.Add("@Ano", NormalizeText(coeficienteAtualizacaoRendas.Ano, 4));
+                parameters.Add("@Coeficiente", Convert.ToDouble(coeficienteAtualizacaoRendas.Coeficiente));
+                parameters.Add("@DiplomaLegal", NormalizeText(coeficienteAtualizacaoRendas.DiplomaLegal, 120));
+                parameters.Add("@UrlDiploma", NormalizeText(coeficienteAtualizacaoRendas.UrlDiploma, 256));
+                parameters.Add("@Lei", NormalizeText(coeficienteAtualizacaoRendas.Lei, 100));
+                parameters.Add("@DataPublicacao", NormalizeText(coeficienteAtualizacaoRendas.DataPublicacao, 30));
+
                 using (var connection = _context.CreateConnection())
                 {
                     var result = await connection.ExecuteAsync("usp_Arrendamentos_Update_RentCoefficient",
-                        param: coeficienteAtualizacaoRendas,
+                        param: parameters,
                         commandType: CommandType.StoredProcedure);
                     return true;
                 }

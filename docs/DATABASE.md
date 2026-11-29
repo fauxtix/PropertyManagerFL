@@ -2,7 +2,7 @@
 
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
-> **TL;DR (EN):** Install **SQL Server Developer** (dev/test) or **Community** (free, with limits), plus SSMS or `sqlcmd`. **Create an empty `PropertyManagerDB` first** — none of the scripts contains `CREATE DATABASE` or `DROP DATABASE`. Then choose **one** fresh-install path: run the individual scripts in the order below, or run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql`. The full script was regenerated on 2026-11-26 and is in sync with the modular scripts; it creates the `[Identity]` schema itself and contains **no operational/sample data**. Never run both paths. Existing Dev/test databases need the idempotent `EndLeaseAndArchiving.sql` migration described in section 4 (and possibly the one-time `SuggestedAction` upgrade below). Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
+> **TL;DR (EN):** Install **SQL Server Developer** (dev/test) or **Community** (free, with limits), plus SSMS or `sqlcmd`. **Create an empty `PropertyManagerDB` first** — none of the scripts contains `CREATE DATABASE` or `DROP DATABASE`. Then choose **one** fresh-install path: run the individual scripts in the order below, or run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql`. The full script was regenerated on 2026-11-28 and is in sync with the modular scripts; it creates the `[Identity]` schema itself and contains **no operational/sample data**. Never run both paths. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
 ## 1. Pré-requisitos
 
@@ -44,11 +44,13 @@ Nos dois caminhos de instalação fresca a BD **já tem de existir**: os ficheir
 | `Login_App.sql` | Login `IIS APPPOOL\PropertyManagerFL` (executado em `master`) |
 | `Login_Api.sql` | Login `IIS APPPOOL\PropertyManagerAPI` (executado em `master`) |
 | `EndLeaseAndArchiving.sql` | **Migração idempotente** para bases de dados Dev/test já existentes: arquivamento de inquilino/fiador, `ID_Arrendamento` nos movimentos de renda, `HistoricoArrendamentos`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` |
+| `TaxaIRSAndNetValues.sql` | **Migração idempotente**: `TaxaIRS` em `ApplicationSettings` (percentagem, default 25) e em `ProcessamentoRendas` (com `ValorLiquido`), backfill dos meses processados e atualização das procedures de configuração, processamento de rendas, IRS e resumo de frações |
+| `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 | `23012024_160350.Bak` | Backup antigo — alternativa aos scripts |
 
 ### `SqlData_Script/PropertyManagerDB.sql`
 
-Script completo **gerado** do snapshot limpo de 2026-11-25 mais a migração idempotente de 2026-11-26. Cria o schema `[Identity]`, 79 tabelas, 2 funções, 6 vistas e 297 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt` e a linha de `ApplicationSettings`.
+Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes de 2026-11-26 (`EndLeaseAndArchiving.sql`) e 2026-11-28 (`TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`). Cria o schema `[Identity]`, 79 tabelas, 2 funções, 6 vistas e 297 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt` e a linha de `ApplicationSettings` (com `TaxaIRS = 25`).
 
 **Não contém dados operacionais nem dados de exemplo** — imóveis, fracções, inquilinos, arrendamentos, recibos, documentos, mensagens, notificações e logs ficam vazios. Criar dados de teste é da responsabilidade de quem faz o clone, com nomes fictícios; nunca reutilizar dados reais de inquilinos.
 
@@ -64,9 +66,9 @@ WHERE Id = 1;
 
 > Este `ApiKey` da BD **não** é o cabeçalho verificado pelo `ApiKeyMiddleware` — esse vem dos user-secrets (Development) ou dos GitHub Secrets (Production) e tem de ser igual na API e na UI. Os campos SMTP da BD ficam `NULL`; a UI lê `EmailConfiguration` da configuração. A conta `admin@propertymanager.pt` é genérica e a palavra-passe não é documentada: **não a reutilizar**; registar um utilizador próprio pela UI (com e-mail confirmado — ver [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §5).
 
-**Não é um passo adicional**: usar este script *substitui* a execução dos ficheiros individuais. Não executar ambos. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot foi regenerado a 2026-11-26 e está sincronizado com os scripts modulares, incluindo `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive` e `usp_Fiadores_Archive`. Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
+**Não é um passo adicional**: usar este script *substitui* a execução dos ficheiros individuais. Não executar ambos. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot foi regenerado a 2026-11-28 e está sincronizado com os scripts modulares, incluindo `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido` e a versão corrigida de `usp_Development_initializeRentPaymentTables`. Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
 
-> **Não usar para criar ou atualizar Produção.** Aqui, “responsável da infraestrutura/DBA” significa simplesmente quem administra o SQL Server desse ambiente — num deploy no teu PC, és tu. O `cd.yml` publica API/UI e **não corre SQL**. Em `PropertyManagerDB_Production`, fazer backup e aplicar apenas a migração da secção 4, com autorização; nunca os scripts completos.
+> **Não usar para criar ou atualizar Produção.** Aqui, “responsável da infraestrutura/DBA” significa simplesmente quem administra o SQL Server desse ambiente — num deploy no teu PC, és tu. O `cd.yml` publica API/UI e **não corre SQL**. Em `PropertyManagerDB_Production`, fazer backup e aplicar apenas as migrações necessárias da secção 4, com autorização; nunca os scripts completos.
 
 ## 3. Instalação passo a passo (scripts individuais)
 
@@ -121,7 +123,7 @@ sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
 
 O script começa com `USE [PropertyManagerDB]`, pelo que a base de dados já tem de existir. O schema `[Identity]` é criado pelo próprio script — não executar o passo 2 da secção 3 neste caminho.
 
-> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Foi regenerado a 2026-11-26 a partir do snapshot limpo anterior + `EndLeaseAndArchiving.sql` e verificado num BD vazio (contagens de objetos e todas as 79 tabelas). Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
+> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Foi regenerado a 2026-11-28 a partir do snapshot limpo anterior + `EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql` e `DevelopmentInitializeLoggingFix.sql`, e verificado num BD vazio (contagens de objetos e todas as 79 tabelas). Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
 
 ### Alternativa B — restaurar o backup
 
@@ -153,6 +155,22 @@ O script:
 - cria `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` para o botão **Arquivar**: `Ativo=0`, nota com a data da decisão e bloqueio quando existe contrato ativo. Nunca apagam registos.
 
 Instalações frescas já incluem estas alterações nos scripts modulares e no snapshot regenerado; **não executar a migração após uma instalação fresca**. Em `PropertyManagerDB_Production`, só executar com autorização e backup prévio: o “responsável” é quem administra o SQL Server (num deploy local, o próprio utilizador). O CD não aplica esta migração.
+
+### Atualizar uma base de dados Dev/test já criada (IRS e valor líquido)
+
+Para usar o campo **Taxa de IRS (%)** em Definições e os cartões **Valor líquido / IRS retido**, aplicar a migração idempotente (após backup):
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB `
+  -i PropertyManagerFL.Infrastructure\Database\TaxaIRSAndNetValues.sql -b
+```
+
+O script:
+- adiciona `ApplicationSettings.TaxaIRS` (percentagem, default `25`) e converte valores antigos em fração (`0.25` → `25`);
+- adiciona `ProcessamentoRendas.TaxaIRS` e `ProcessamentoRendas.ValorLiquido`, com backfill dos meses já processados usando `25%` (a taxa antiga não estava gravada);
+- recria `usp_AppOtherSettings_Update`, `usp_Recebimentos_ProcessamentoRendas_Insert`, `usp_Recebimentos_MonthlyRentsProcessed`, `usp_Despesas_CalculateIRS` e `usp_Fracoes_Resumo`.
+
+`DevelopmentInitializeLoggingFix.sql` é **opcional e só para Dev/test**: substitui `usp_Development_initializeRentPaymentTables` para que o reset dos dados de pagamentos deixe de apagar `dbo.PMLogs`. Sem esta correção, os IDs de correlação usados no diagnóstico de erros desaparecem ao reinicializar as tabelas. Instalações frescas já incluem a versão corrigida no snapshot; em Produção não executar nenhum destes scripts sem autorização e backup.
 
 ## 5. Verificação
 
@@ -234,6 +252,8 @@ SELECT name FROM sys.database_principals WHERE name LIKE 'IIS APPPOOL\%';
 - As tabelas de *lookup* vêm preenchidas em português. Para usar outra língua, adaptar os dados (`LookupTablesWithData.sql` ou diretamente na BD) — ver a secção de localização no README.
 - O script completo não inclui dados operacionais nem de demonstração. Cada utilizador deve criar os seus próprios dados de teste (imóveis, inquilinos, rendas, etc.) com nomes fictícios. Nunca copiar dados reais de inquilinos para um ambiente partilhado.
 - Os modelos de cartas (`.dotx`) estão em `PropertyManagerFL.Api/Reports/Docs`. Cada país pode ter regras/modelos diferentes; traduzir o texto com Winword, preservando os *placeholders* dos campos variáveis.
+- Cada uma das 5 famílias de documentos tem 4 versões: sufixos `_Portugues`, `_Ingles`, `_Frances` e `_Espanhol`. `ApplicationSettings.DefaultLanguage` escolhe o sufixo usado na geração **e** a cultura de formatação dos valores (moeda, decimais, mês e data), pelo que o corpo e os números saem no mesmo idioma. Ao editar modelos, alterar o ficheiro do idioma pretendido.
+- A taxa de IRS é configuração da aplicação (`ApplicationSettings.TaxaIRS`, percentagem), não um dado de *lookup*; o valor predefinido no snapshot é `25`.
 - Não alterar ficheiros gerados (`*.Designer.cs`, `TableAdapters.Designer.cs`, `ScheduleData.cs`).
 
 ## 7. Próximo passo

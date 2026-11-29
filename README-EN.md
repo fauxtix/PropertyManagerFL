@@ -9,13 +9,14 @@ Application designed to assist landlords in managing their properties and rental
 - **What it is:** a localhost, single-user application with an **ASP.NET Core API** and a **Blazor Server UI** that must run **at the same time**. It manages properties, tenants, leases, rents, expenses, letters, messages and a **notification centre** (bell + inbox, SignalR with a 60-second polling fallback). Each alert can include a **suggested action** (open the tenant record, record a payment, generate a letter, etc.).
 - **Stack:** C#, .NET 10 LTS, Blazor, **Syncfusion 35.2.12**, Dapper, AutoMapper, FluentValidation, Serilog, SQL Server.
 - **Prerequisites:** .NET 10 SDK (`global.json`), **SQL Server Developer or Community** (both free) with the database created, SSMS/`sqlcmd`, a development HTTPS certificate, SMTP credentials and **your own Syncfusion licences**.
-- **Database:** manual setup — EF migrations are disabled. **No script creates the database**: create an empty `PropertyManagerDB` first. Then choose **one** path: the modular scripts (`PropertyManagerFL.Infrastructure/Database/*.sql`, in the order in [DATABASE.md](docs/DATABASE.md)) **or** the generated snapshot `SqlData_Script/PropertyManagerDB.sql` (regenerated on 2026-11-26 and in sync with the modular scripts). Both contain only configuration/reference data; **test data is the user's responsibility**.
+- **Database:** manual setup — EF migrations are disabled. **No script creates the database**: create an empty `PropertyManagerDB` first. Then choose **one** path: the modular scripts (`PropertyManagerFL.Infrastructure/Database/*.sql`, in the order in [DATABASE.md](docs/DATABASE.md)) **or** the generated snapshot `SqlData_Script/PropertyManagerDB.sql` (regenerated on 2026-11-28 and in sync with the modular scripts). Both contain only configuration/reference data; **test data is the user's responsibility**.
 - **Keys:** the UI and the API each register their own Syncfusion licence. In Development use `dotnet user-secrets set --project ...`; in Production use GitHub Secrets. **Choose a key for version 35.2.x with all editions** — see [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md).
 - **Run locally (Development, Kestrel):** API at `https://localhost:5001`, UI at `https://localhost:7181` — the original project ports, different from IIS (Production: 4300/4310), so both can run at the same time. Full commands in [LOCAL-SETUP.md](docs/LOCAL-SETUP.md).
 - **If you cloned this repo:** GitHub Secrets are **not copied by a clone**. Everyone creates their own database manually and needs their own credentials and licences. CD publishes the apps but **does not create or update databases**. Never reuse the maintainer's keys or commit any key.
 - **Production:** manual GitHub Actions deploy to IIS with secrets injected into `web.config` — **except the connection string**, which comes from `appsettings.Production.json` and points to `PropertyManagerDB_Production` — see [PRODUCTION.md](docs/PRODUCTION.md).
 - **Tests:** `dotnet test PropertyManagerFL.Tests/PropertyManagerFL.Tests.csproj`.
 - **Installing on another PC to test:** follow the single checklist in [INSTALL-NEW-PC.md](docs/INSTALL-NEW-PC.md) — prerequisites, database, secrets, first user (smtp4dev), startup, smoke test and optional IIS/CD.
+- **Latest version:** the remote repository [github.com/fauxtix/PropertyManagerFL](https://github.com/fauxtix/PropertyManagerFL) is the source of truth. Check its README and commit history before reporting a problem — the remote may already contain the fix that is missing from your local copy.
 
 ### Guides
 
@@ -36,6 +37,8 @@ Application designed to assist landlords in managing their properties and rental
 - **Rent Lease Creation**: PMFL simplifies the process of creating rent leases; new and existing ones.
 
 - **Rent Payment Tracking**: PMFL provides a comprehensive system for tracking rent payments, helping landlords stay updated on transactions and promptly address any overdue payments.
+
+- **Net amount and withheld IRS**: the IRS rate is configurable in **Settings** (percentage; 25% by default). Each monthly processing run records the rate in force and the net amount; the payment and expense dashboards show **Net amount** and **IRS withheld** per period.
 
 - **Notification centre**: a bell and an inbox with operational alerts and a **suggested action** on each alert. Each alert is a task that can be **marked done** or **reopened**; opening it only follows the suggested link. Alerts include overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, and a lease marked as issued without a generated document. Updates arrive via SignalR, with a 60-second polling fallback. On startup the API seeds the pending alerts for every user, even on a brand-new database.
 
@@ -74,7 +77,9 @@ Application designed to assist landlords in managing their properties and rental
 
 ## Localization, themes and documents
 
-The application supports Portuguese, English, French and Spanish (`en-US` is the default culture; `AppSettings:Language` is `pt-PT`). There is a light/dark theme toggle: **dark** is the default and the choice is persisted in the browser.
+The application supports Portuguese, English, French and Spanish (`en-US` is the UI's default culture; the effective language comes from `ApplicationSettings.DefaultLanguage`, saved under **Admin → Settings**). There is a light/dark theme toggle: **dark** is the default and the choice is persisted in the browser.
+
+Letter/contract templates exist in all four languages, with the suffixes `_Portugues`, `_Ingles`, `_Frances` and `_Espanhol` (5 families × 4 languages = 20 `.dotx` files). Generation selects the template and formats the values (currency, decimal separator, month and date) using the **same** language from `DefaultLanguage`. To change the wording, edit the suffixed file for that language and preserve the variable-field placeholders.
 
 Some of the tables used in the application (mainly **lookup** ones) will require user intervention, since Portuguese has been used as the native language for filling in/configuring them.
 
@@ -89,7 +94,7 @@ More details in [LOCAL-SETUP.md](docs/LOCAL-SETUP.md).
 
 ## Database
 
-The structure (tables, stored procedures, functions, views) is in the [database scripts folder](https://github.com/fauxtix/PropertyManagerFL/tree/master/PropertyManagerFL.Infrastructure/Database) and in the full script `SqlData_Script/PropertyManagerDB.sql`, regenerated on 2026-11-26 from the cleaned snapshot plus the end-lease/archiving migration. The notification centre and its procedures are part of those scripts — there is no separate script; the suggested-action column is already included. The full script contains only reference/configuration data (`ApiKey` and backup paths are placeholders); it has **no properties, tenants or other sample data** — each user creates their own with fictional names. EF migrations are disabled: create the empty database first, because no script contains `CREATE DATABASE`. **Never use these scripts to create or update the Production database** — CD only publishes the application; the database is managed by whoever administers SQL Server (for a local deploy, that is you). The execution order and the upgrade path for older databases are in [DATABASE.md](docs/DATABASE.md).
+The structure (tables, stored procedures, functions, views) is in the [database scripts folder](https://github.com/fauxtix/PropertyManagerFL/tree/master/PropertyManagerFL.Infrastructure/Database) and in the full script `SqlData_Script/PropertyManagerDB.sql`, regenerated on 2026-11-28 from the cleaned snapshot plus the end-lease/archiving, IRS/net-value and development-logging migrations. The notification centre and its procedures are part of those scripts — there is no separate script; the suggested-action column is already included. The full script contains only reference/configuration data (`ApiKey` and backup paths are placeholders); it has **no properties, tenants or other sample data** — each user creates their own with fictional names. EF migrations are disabled: create the empty database first, because no script contains `CREATE DATABASE`. **Never use these scripts to create or update the Production database** — CD only publishes the application; the database is managed by whoever administers SQL Server (for a local deploy, that is you). The execution order and the upgrade path for older databases are in [DATABASE.md](docs/DATABASE.md).
 
 ## Tests and deployment
 

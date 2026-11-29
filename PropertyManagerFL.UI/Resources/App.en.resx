@@ -2146,7 +2146,13 @@
     <value>No months processed</value>
   </data>
   <data name="TituloNaoHaPagamentosAProcessar" xml:space="preserve">
-    <value>There are no rent payments to process. Please check.</value>
+    <value>There are no rent payments to process for {0}/{1}. Please check the end or move-out dates of active leases.</value>
+  </data>
+  <data name="TituloSemArrendamentosAtivos" xml:space="preserve">
+    <value>There are no active leases. Please check.</value>
+  </data>
+  <data name="TituloErroGeracaoPagamentosRendas" xml:space="preserve">
+    <value>Could not generate the rent payments. Please check the logs.</value>
   </data>
   <data name="TituloPagamentoRendasJaEfetuado" xml:space="preserve">
     <value>Rent processing for the month has already been done! Please check.</value>
@@ -4389,5 +4395,14 @@
   </data>
   <data name="ArchiveFailed" xml:space="preserve">
     <value>Could not archive the record. Please check the log.</value>
+  </data>
+  <data name="TituloTaxaIRS" xml:space="preserve">
+    <value>IRS rate (%)</value>
+  </data>
+  <data name="TituloValorLiquido" xml:space="preserve">
+    <value>Net amount</value>
+  </data>
+  <data name="TituloIRSRetido" xml:space="preserve">
+    <value>IRS withheld</value>
   </data>
 </root>

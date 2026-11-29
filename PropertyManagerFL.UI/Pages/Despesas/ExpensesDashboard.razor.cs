@@ -87,6 +87,15 @@ public partial class ExpensesDashboard
 
         DateTime endOfWeek = startOfWeek.AddDays(7);
         var taxaIRS = (await AppSettingsService!.GetSettingsAsync()).TaxaIRS;
+        if (taxaIRS <= 0)
+        {
+            taxaIRS = 25;
+        }
+        // Legacy databases stored the rate as a fraction (0.25); the current convention is a percentage (25).
+        if (taxaIRS <= 1)
+        {
+            taxaIRS *= 100;
+        }
         try
         {
             AllUnits = (await fracoesService!.GetAll()).ToList();
@@ -107,7 +116,7 @@ public partial class ExpensesDashboard
                         {
                             Descricao = unit.Descricao,
                             ValorRenda = unit.ValorRenda * 12,
-                            ValorIRS = Math.Round((unit.ValorRenda * 12) * taxaIRS, 2)
+                            ValorIRS = Math.Round((unit.ValorRenda * 12) * taxaIRS / 100, 2)
                         }
                         );
                 }

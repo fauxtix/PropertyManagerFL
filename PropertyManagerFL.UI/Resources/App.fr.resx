@@ -2157,7 +2157,13 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Pas de mois traités</value>
   </data>
   <data name="TituloNaoHaPagamentosAProcessar" xml:space="preserve">
-    <value>Il n'y a pas de paiement de loyer à traiter. Veuillez vérifier.</value>
+    <value>Il n'y a pas de paiement de loyer à traiter pour {0}/{1}. Veuillez vérifier les dates de fin ou de sortie des baux actifs.</value>
+  </data>
+  <data name="TituloSemArrendamentosAtivos" xml:space="preserve">
+    <value>Il n'y a aucun bail actif. Veuillez vérifier.</value>
+  </data>
+  <data name="TituloErroGeracaoPagamentosRendas" xml:space="preserve">
+    <value>Impossible de générer les paiements de loyers. Veuillez vérifier les journaux.</value>
   </data>
   <data name="TituloPagamentoRendasJaEfetuado" xml:space="preserve">
     <value>Le traitement du loyer pour le mois a déjà été effectué ! Veuillez vérifier.</value>
@@ -4397,5 +4403,14 @@ Vérifiez les erreurs, s'il vous plaît</value>
   </data>
   <data name="ArchiveFailed" xml:space="preserve">
     <value>Impossible d'archiver l'enregistrement. Consultez le journal, s'il vous plaît.</value>
+  </data>
+  <data name="TituloTaxaIRS" xml:space="preserve">
+    <value>Taux d'IRS (%)</value>
+  </data>
+  <data name="TituloValorLiquido" xml:space="preserve">
+    <value>Montant net</value>
+  </data>
+  <data name="TituloIRSRetido" xml:space="preserve">
+    <value>IRS retenu</value>
   </data>
 </root>

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Newtonsoft.Json;
+using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.ViewModels.Recebimentos;
 using PropertyManagerFL.Core.Entities;
@@ -293,17 +294,31 @@ namespace PropertyManagerFL.UI.ApiWrappers
             }
         }
 
-        public async Task<IEnumerable<RecebimentoVM>> GeneratePagamentoRendas(int month, int year, bool automaticRentAdjustment = false)
+        public async Task<RentGenerationResult> GeneratePagamentoRendas(int month, int year, bool automaticRentAdjustment = false)
         {
             try
             {
-                var recebimentosGerados = await _httpClient.GetFromJsonAsync<IEnumerable<RecebimentoVM>>($"{_uri}/GeneratePagamentoRendas/{month}/{year}/{automaticRentAdjustment}");
-                return recebimentosGerados!;
+                // A API serializa enums como texto (StringEnumConverter); ler com Newtonsoft para manter o contrato.
+                using (var response = await _httpClient.GetAsync($"{_uri}/GeneratePagamentoRendas/{month}/{year}/{automaticRentAdjustment}"))
+                {
+                    response.EnsureSuccessStatusCode();
+                    var data = await response.Content.ReadAsStringAsync();
+                    var resultado = JsonConvert.DeserializeObject<RentGenerationResult>(data);
+                    return resultado ?? new RentGenerationResult
+                    {
+                        Status = RentGenerationStatus.Error,
+                        ErrorDetail = "Resposta vazia da API"
+                    };
+                }
             }
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Recebimentos/GeneratePagamentoRendas)");
-                return Enumerable.Empty<RecebimentoVM>();
+                return new RentGenerationResult
+                {
+                    Status = RentGenerationStatus.Error,
+                    ErrorDetail = exc.Message
+                };
             }
         }
 
@@ -453,7 +468,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
         {
             try
             {
-                var parAcerto = valorAcerto.ToString().Replace('.', ',');
+                // A API converte com CultureInfo.InvariantCulture: enviar sempre '.' como separador decimal.
+                var parAcerto = DecimalFormat.ToInvariantString(valorAcerto);
                 var response = await _httpClient.GetAsync($"{_uri}/AcertaPagamentoRenda/{idRecebimento}/{paymentState}/{parAcerto}");
                 if (response.IsSuccessStatusCode)
                 {

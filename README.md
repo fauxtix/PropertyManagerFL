@@ -9,13 +9,14 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 - **O que é:** aplicação localhost de utilizador único, com **API ASP.NET Core** e **UI Blazor Server** que têm de correr **em simultâneo**. Gere imóveis, inquilinos, contratos, rendas, despesas, cartas, mensagens e um **centro de notificações** (sino + caixa de entrada, SignalR com polling de 60 s). Cada aviso pode trazer uma **sugestão de ação** (abrir a ficha do inquilino, registar um pagamento, gerar uma carta, etc.).
 - **Tecnologias:** C#, .NET 10 LTS, Blazor, **Syncfusion 35.2.12**, Dapper, AutoMapper, FluentValidation, Serilog, SQL Server.
 - **Pré-requisitos:** SDK .NET 10 (`global.json`), **SQL Server Developer ou Community** (gratuitos) com a base de dados criada, SSMS/`sqlcmd`, certificado HTTPS de desenvolvimento, credenciais SMTP e **as suas próprias licenças Syncfusion**.
-- **Base de dados:** criação manual — não há EF migrations ativas. **Nenhum script cria a BD**: criar primeiro `PropertyManagerDB` vazia. Depois escolher **um** caminho: os scripts modulares (`PropertyManagerFL.Infrastructure/Database/*.sql`, pela ordem descrita em [DATABASE.md](docs/DATABASE.md)) **ou** o snapshot gerado `SqlData_Script/PropertyManagerDB.sql` (regenerado a 2026-11-26 e sincronizado com os scripts modulares). Ambos contêm só dados de configuração/referência; **dados de teste são da responsabilidade de cada utilizador**.
+- **Base de dados:** criação manual — não há EF migrations ativas. **Nenhum script cria a BD**: criar primeiro `PropertyManagerDB` vazia. Depois escolher **um** caminho: os scripts modulares (`PropertyManagerFL.Infrastructure/Database/*.sql`, pela ordem descrita em [DATABASE.md](docs/DATABASE.md)) **ou** o snapshot gerado `SqlData_Script/PropertyManagerDB.sql` (regenerado a 2026-11-28 e sincronizado com os scripts modulares). Ambos contêm só dados de configuração/referência; **dados de teste são da responsabilidade de cada utilizador**.
 - **Chaves:** a UI e a API registam cada uma a sua licença Syncfusion. Em Development usam `dotnet user-secrets set --project ...`; em Production usam GitHub Secrets. **Escolher uma chave para a versão 35.2.x e com todas as edições** — detalhes em [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md).
 - **Arranque local (Development, Kestrel):** API em `https://localhost:5001`, UI em `https://localhost:7181` — portas originais do projeto, distintas do IIS (Produção: 4300/4310), para poderem correr ao mesmo tempo. Ver [LOCAL-SETUP.md](docs/LOCAL-SETUP.md) para os comandos completos.
 - **Quem faz clone:** os GitHub Secrets **não vêm com o clone**. Cada pessoa cria a sua BD manualmente e precisa das suas credenciais e licenças. O CD publica a aplicação, mas **não cria nem atualiza bases de dados**. Nunca reutilizar chaves do mantenedor nem as committed.
 - **Produção:** deploy manual via GitHub Actions para IIS, com segredos injetados no `web.config` — **excepto a connection string**, que vem do `appsettings.Production.json` e aponta para `PropertyManagerDB_Production` — ver [PRODUCTION.md](docs/PRODUCTION.md).
 - **Testes:** `dotnet test PropertyManagerFL.Tests/PropertyManagerFL.Tests.csproj`.
 - **Instalar noutro PC para testar:** seguir o guia único [INSTALL-NEW-PC.md](docs/INSTALL-NEW-PC.md) — pré-requisitos, BD, segredos, primeiro utilizador (smtp4dev), arranque, smoke e IIS/CD opcional.
+- **Versão mais recente:** o repositório remoto [github.com/fauxtix/PropertyManagerFL](https://github.com/fauxtix/PropertyManagerFL) é a fonte canónica. Consulte lá o README e o histórico de commits antes de reportar problemas — o remoto pode já ter a correção que falta na sua cópia local.
 
 ### Guias
 
@@ -34,6 +35,8 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 - **Criação de contratos de arrendamento**: O PMFL simplifica o processo de criação de contratos de arrendamento (novos e existentes).
 
 - **Controlo de pagamentos de rendas**: O PMFL fornece um sistema abrangente de acompanhamento de pagamentos de rendas, ajudando os senhorios a manterem-se actualizados sobre as transacções e a tratarem prontamente de quaisquer pagamentos em atraso.
+
+- **Valor líquido e IRS retido**: a taxa de IRS é configurável em **Definições** (percentagem; por omissão 25%). Cada processamento mensal guarda a taxa em vigor e o valor líquido; os dashboards de pagamentos e despesas apresentam **Valor líquido** e **IRS retido** por período.
 
 - **Centro de notificações**: sino e caixa de entrada com alertas operacionais e uma **sugestão de ação** em cada aviso. Cada alerta é uma tarefa: pode ser **concluído** ou **reaberto**; abrir o aviso apenas segue o link sugerido. Os alertas incluem rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta e contrato emitido sem documento gerado. As atualizações chegam por SignalR, com polling de 60 segundos como alternativa. Ao arrancar, a API gera automaticamente os alertas pendentes de todos os utilizadores, mesmo numa base nova.
 
@@ -72,7 +75,9 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 
 ## Idiomas, temas e documentos
 
-A aplicação suporta os idiomas português, inglês, francês e espanhol (`en-US` é o culture por omissão; `AppSettings:Language` é `pt-PT`). Existe um interruptor de tema claro/escuro: o **dark** é o tema por omissão e a escolha fica guardada no browser.
+A aplicação suporta os idiomas português, inglês, francês e espanhol (`en-US` é a culture por omissão da UI; o idioma efetivo vem de `ApplicationSettings.DefaultLanguage`, gravado em **Admin → Definições**). Existe um interruptor de tema claro/escuro: o **dark** é o tema por omissão e a escolha fica guardada no browser.
+
+Os modelos de cartas/contratos existem nos quatro idiomas, com os sufixos `_Portugues`, `_Ingles`, `_Frances` e `_Espanhol` (5 famílias × 4 idiomas = 20 ficheiros `.dotx`). A geração escolhe o modelo e formata os valores (moeda, separador decimal, mês e data) com o **mesmo** idioma de `DefaultLanguage`. Para alterar o texto, editar o ficheiro sufixado do idioma correspondente e preservar os *placeholders* dos campos variáveis.
 
 Algumas das tabelas utilizadas na aplicação (principalmente as de **lookup**) necessitarão da intervenção do utilizador, uma vez que o Português foi utilizado como língua nativa para o seu preenchimento/configuração.
 
@@ -87,7 +92,7 @@ Mais detalhes em [LOCAL-SETUP.md](docs/LOCAL-SETUP.md).
 
 ## Base de dados
 
-A estrutura (tabelas, *stored procedures*, funções, vistas) está na [pasta de scripts da base de dados](https://github.com/fauxtix/PropertyManagerFL/tree/master/PropertyManagerFL.Infrastructure/Database) e no script completo `SqlData_Script/PropertyManagerDB.sql`, regenerado a 2026-11-26 a partir do snapshot limpo + migração de fim de contrato/arquivamento. O centro de notificações e as respetivas procedures fazem parte desses scripts — não há um script separado; a coluna da sugestão de ação já está incluída. O script completo traz apenas dados de referência/configuração (com `ApiKey` e caminhos de backup como *placeholders*); **não traz imóveis, inquilinos nem outros dados de exemplo** — cada utilizador cria os seus com nomes fictícios. As migrações EF estão desativadas: criar a BD vazia primeiro, pois nenhum script contém `CREATE DATABASE`. **Nunca usar estes scripts para criar ou atualizar a base de dados de Produção** — o CD só publica a aplicação; a BD é gerida por quem administra o SQL Server (num deploy local, o próprio utilizador). A ordem de execução e o caminho de atualização de bases antigas estão em [DATABASE.md](docs/DATABASE.md).
+A estrutura (tabelas, *stored procedures*, funções, vistas) está na [pasta de scripts da base de dados](https://github.com/fauxtix/PropertyManagerFL/tree/master/PropertyManagerFL.Infrastructure/Database) e no script completo `SqlData_Script/PropertyManagerDB.sql`, regenerado a 2026-11-28 a partir do snapshot limpo + migrações de fim de contrato/arquivamento, IRS/valor líquido e logging de desenvolvimento. O centro de notificações e as respetivas procedures fazem parte desses scripts — não há um script separado; a coluna da sugestão de ação já está incluída. O script completo traz apenas dados de referência/configuração (com `ApiKey` e caminhos de backup como *placeholders*); **não traz imóveis, inquilinos nem outros dados de exemplo** — cada utilizador cria os seus com nomes fictícios. As migrações EF estão desativadas: criar a BD vazia primeiro, pois nenhum script contém `CREATE DATABASE`. **Nunca usar estes scripts para criar ou atualizar a base de dados de Produção** — o CD só publica a aplicação; a BD é gerida por quem administra o SQL Server (num deploy local, o próprio utilizador). A ordem de execução e o caminho de atualização de bases antigas estão em [DATABASE.md](docs/DATABASE.md).
 
 ## Testes e deploy
 

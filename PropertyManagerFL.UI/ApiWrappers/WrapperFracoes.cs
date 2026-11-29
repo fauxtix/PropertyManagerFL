@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Core.Entities;
 using PropertyManagerFL.Application.ViewModels.Fracoes;
@@ -451,8 +452,9 @@ namespace PropertyManagerFL.UI.ApiWrappers
         {
             try
             {
-                var normalizeParValue = novoValorRenda.ToString().Replace('.', ',');
-                var response = await _httpClient.GetAsync($"{_uri}/AcertaPagamentoRenda/{Id}/{normalizeParValue}");
+                // A API converte com CultureInfo.InvariantCulture: enviar sempre '.' como separador decimal.
+                var normalizeParValue = DecimalFormat.ToInvariantString(novoValorRenda);
+                var response = await _httpClient.GetAsync($"{_uri}/UpdateRentValue/{Id}/{normalizeParValue}");
                 if (response.IsSuccessStatusCode)
                 {
                     var data = await response.Content.ReadAsStringAsync();

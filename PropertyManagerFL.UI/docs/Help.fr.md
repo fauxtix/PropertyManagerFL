@@ -219,7 +219,7 @@ La fiche regroupe :
 
 Deux possibilités :
 
-- **Manuellement** : dans le menu contextuel du locataire, choisissez **Mettre à jour le montant du loyer** (`/updaterentvalue/{id}`).
+- **Manuellement** : dans **Baux**, sélectionnez le bail et choisissez **Mettre à jour le montant du loyer** dans la barre d’outils (ouvre `/updaterentvalue/{id}` pour le locataire du bail).
 - **Par lettre** : via **Baux → Mise à jour des loyers** (`/updaterentsletter`).
 
 ### 6.4 Lettres rapides
@@ -231,6 +231,8 @@ Le menu contextuel du locataire permet de générer directement :
 - **Lettre de mise à jour des loyers**.
 
 > ⚠️ Avant de générer une lettre, vérifiez que les données du bail et du locataire sont correctes : la lettre utilise les valeurs enregistrées.
+
+> ℹ️ La langue du document suit **Administration → Paramètres → langue par défaut** : l’application choisit le modèle avec le suffixe `_Portugues`, `_Ingles`, `_Frances` ou `_Espanhol` et formate les valeurs (devise, décimales, mois et date) dans cette même langue.
 
 ### 6.5 Archiver un locataire ou un garant
 
@@ -263,6 +265,7 @@ La barre d’outils et le menu contextuel permettent de :
 
 - **Voir le contrat** (`Voir le contrat`).
 - **Prolonger la durée du contrat**.
+- **Mettre à jour le montant du loyer** (modifie le loyer de l’unité, utilisé par le traitement mensuel).
 - **Mettre à jour les loyers** et générer la lettre correspondante.
 - Consulter le **solde courant du locataire** (`/saldocorrenteinquilino`).
 
@@ -279,11 +282,13 @@ Terminer est une opération **transactionnelle** : elle fixe la date de sortie, 
 
 > ℹ️ Le dialogue affiche aussi un avertissement non bloquant sur la **lettre de révocation** : il utilise les délais configurés pour l’envoi et la réponse et demande confirmation en l’absence de lettre envoyée, si la réponse est en retard ou si la lettre a été envoyée trop tard. La date du bail n’est jamais modifiée automatiquement.
 
-> 💡 `Data_Fim` n’est pas modifiable. Le **renouvellement automatique** génère uniquement une alerte de confirmation ; il ne change jamais la date silencieusement. Pour modifier le terme, utilisez **Prolonger la durée du contrat**.
+> 💡 `Data_Fim` n’est pas modifiable. Le **renouvellement automatique** génère uniquement une alerte de confirmation ; il ne change jamais la date silencieusement. Pour modifier le terme, sélectionnez le bail dans **Baux** et utilisez **Prolonger la durée du contrat** dans la barre d’outils. Chaque action ajoute la durée du contrat à la `Data_Fim` actuelle ; si le terme est dépassé depuis plusieurs années, plusieurs actions peuvent être nécessaires.
 
 ### 7.5 Coefficients de mise à jour
 
 Dans **Baux → Coefficients** (`/updatecoefficients`), vous pouvez gérer les coefficients utilisés pour calculer les mises à jour annuelles du loyer.
+
+> ℹ️ L’**année** comporte 4 chiffres et le coefficient doit être compris entre 0 et 10 (jusqu’à 5 décimales) ; le séparateur décimal accepté est `.` ou `,`. En cas d’échec de l’enregistrement, le message affiche le motif et un ID de corrélation : recherchez cet ID dans les journaux de l’application.
 
 > 💡 Selon la configuration de l’installation, le menu *Baux* peut apparaître avec des sous-menus (Maintenance et Mise à jour des loyers) au lieu d’un seul élément.
 
@@ -315,11 +320,15 @@ La grille permet de rechercher, trier et exporter au format Excel.
 
 > ℹ️ Si aucun bail ni aucune unité n’est enregistré, le bouton **Nouveau** est désactivé et le motif est affiché. La page ne reste plus bloquée sur « Préparation des données ».
 
+> ℹ️ Lors de la génération des loyers pour le mois/année choisi, l’application distingue trois situations : **aucun bail actif**, **baux actifs sans loyer éligible pour la période** (par exemple, des baux dont la date de fin ou de sortie est antérieure au mois) et **une erreur lors de la génération des paiements**. Chaque situation affiche son propre message ; en cas d’erreur, vérifiez les journaux.
+
 ### 8.3 Tableau de bord des paiements
 
 Le tableau de bord (`/payments/dashboard`) résume les paiements par période et permet de suivre ce qui a été payé et ce qui reste dû.
 
 Si aucun paiement n’est enregistré, le tableau de bord affiche **Aucune donnée à afficher** au lieu de cartes à zéro et de grilles vides.
+
+Le tableau de bord affiche aussi **Montant net** et **IRS retenu** pour l’année en cours et l’année précédente. Le taux en vigueur lors du traitement de chaque mois est enregistré avec ce traitement ; les traitements antérieurs à la migration utilisent `25 %` comme valeur de rattrapage.
 
 ---
 
@@ -341,6 +350,8 @@ Dans **Types de dépense**, vous pouvez créer, modifier et organiser les catég
 ### 9.3 Graphiques
 
 Le tableau de bord affiche les dépenses par type et au fil du temps (graphiques en courbes et en secteurs). Survolez un point pour voir la valeur exacte.
+
+> ℹ️ Le calcul de l’IRS utilise le **taux d’IRS (%)** défini dans les paramètres (25 % par défaut). Les anciennes bases qui enregistraient le taux comme une fraction (`0,25`) sont automatiquement converties en `25`.
 
 ---
 
@@ -432,6 +443,8 @@ Les pages `/maps` et `/gmap` affichent la localisation des immeubles sur une car
 ### 14.1 Paramètres
 
 Page : **Paramètres** (`/admin/appsettings`). Permet de configurer les paramètres généraux, comme la langue par défaut et l’ajustement automatique des loyers.
+
+Elle contient aussi le **taux d’IRS (%)** (un pourcentage, 25 par défaut), utilisé pour le montant net des loyers traités et dans les tableaux de bord. Modifier la langue par défaut ici change également la langue des modèles et des valeurs des lettres/contrats générés.
 
 ### 14.2 Sauvegardes
 

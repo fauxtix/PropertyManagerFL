@@ -61,7 +61,7 @@ GO
 
 ### 3.2 Instalar o esquema — escolher **um** caminho
 
-**Recomendado num PC novo: snapshot gerado.** É o mesmo esquema dos scripts modulares, já inclui a migração de fim de contrato/arquivamento e as notificações, e não traz dados operacionais:
+**Recomendado num PC novo: snapshot gerado.** É o mesmo esquema dos scripts modulares, já inclui as migrações de fim de contrato/arquivamento, `TaxaIRS`/valor líquido e a correção do reset de logs, além das notificações; não traz dados operacionais:
 
 ```powershell
 sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
@@ -76,7 +76,10 @@ SELECT (SELECT COUNT(*) FROM sys.tables  WHERE is_ms_shipped=0) AS Tabelas,     
        (SELECT COUNT(*) FROM sys.views   WHERE is_ms_shipped=0) AS Vistas,       -- 6
        (SELECT COUNT(*) FROM sys.objects WHERE type IN ('FN','IF','TF') AND is_ms_shipped=0) AS Funcoes, -- 2
        (SELECT COUNT(*) FROM sys.procedures WHERE is_ms_shipped=0) AS Procedures; -- 297
+SELECT TaxaIRS FROM dbo.ApplicationSettings;  -- 25 (percentagem)
 ```
+
+> As contagens são as do snapshot verificado; o cabeçalho do próprio `SqlData_Script/PropertyManagerDB.sql` indica as migrações incluídas. Se o número de procedures diferir ligeiramente, confirmar o cabeçalho em vez de editar o script gerado.
 
 ### 3.4 Valores sanitizados do snapshot
 
@@ -90,6 +93,7 @@ SET ApiKey = N'<valor-local-a-escolher>',
 WHERE Id = 1;
 ```
 
+- O campo `TaxaIRS` vem com `25` (25%); ajustar em **Admin → Definições** se a taxa for diferente. Valores antigos em fração (`0.25`) são convertidos para `25` pela migração idempotente `TaxaIRSAndNetValues.sql`.
 - O `ApiKey` acima é um campo de configuração da aplicação; **não** é a chave do middleware. A chave do cabeçalho `ApiKey` é a dos user-secrets (§4) e tem de ser igual na API e na UI.
 - Os campos SMTP da BD ficam `NULL`; a UI lê `EmailConfiguration` da configuração/segredos (§4), não dessa linha.
 - O snapshot inclui a conta `admin@propertymanager.pt`, mas a palavra-passe não é documentada e não deve ser reutilizada. Criar o seu próprio utilizador pelo UI (§5).
@@ -195,6 +199,8 @@ Para obter o id na sua BD de teste: `SELECT Id, Email FROM dbo.AspNetUsers;`. Es
 
 Depois do login, fazer um smoke não destrutivo: sino e caixa de entrada, criar um imóvel/fração/inquilino fictício, registar uma renda, gerar uma carta/PDF e carregar um ficheiro. Para testar **Terminar contrato** e **Arquivar**, criar registos descartáveis: o contrato ativo bloqueia o arquivamento e a dívida não bloqueia o fim do contrato (gera apenas alerta). Ao arrancar, a API cria os alertas pendentes de todos os utilizadores — não é preciso povoar notificações à mão.
 
+Inclua ainda no smoke: gerar uma carta/contrato e confirmar que o texto e os valores (moeda, decimais, mês/data) saem no idioma definido em **Admin → Definições**; criar um coeficiente de atualização e verificar que, em caso de erro, o toast apresenta o motivo e um ID de correlação que também aparece em `dbo.PMLogs`.
+
 Mais detalhes: [LOCAL-SETUP.md](LOCAL-SETUP.md) e [DATABASE.md](DATABASE.md).
 
 ## 7. Opcional: IIS/CD no PC novo
@@ -202,7 +208,7 @@ Mais detalhes: [LOCAL-SETUP.md](LOCAL-SETUP.md) e [DATABASE.md](DATABASE.md).
 1. **Instalar antes do deploy:** IIS, **.NET Hosting Bundle/ANCM** (o `web.config` publicado usa `system.webServer/aspNetCore`) e o SDK .NET 10 no runner. O `deploy-iis.ps1` cria sites/pools se faltarem, mas não instala IIS nem o hosting bundle e não usa URL Rewrite.
 2. **Registar o runner** no mesmo repo/fork com `[self-hosted, Windows, iis-propertymanager]`. O serviço corre como `SYSTEM` (ou equivalente com permissão para IIS e certificados em `LocalMachine\My`). Usa Windows PowerShell.
 3. **Configurar os GitHub Secrets** listados em [PRODUCTION.md](PRODUCTION.md): `PM_API_KEY`, `PM_SYNCFUSION_LICENSE`, `PM_SYNCFUSION_LICENSE_API`, `PM_PMCONNECTION`, `PM_JWT_*`, `PM_EMAIL_*` e, opcionalmente, `PM_UI_CERT_THUMBPRINT`. `PM_PMCONNECTION` serve só ao script de deploy para ACLs; a connection string das apps vem de `appsettings.Production.json` → `PropertyManagerDB_Production`.
-4. **Preparar a BD antes do código:** criar `PropertyManagerDB_Production` vazia e instalar o esquema pela §3, **ou** fazer backup e aplicar apenas `EndLeaseAndArchiving.sql` se a BD já existir. Pools novos não têm login SQL: executar `Login_App.sql`, `Login_Api.sql` e `UsersAndSchemas.sql` e dar `db_owner`, ou usar os nomes `PropertyManagerApi` / `PropertyManagerFL` já configurados.
+4. **Preparar a BD antes do código:** criar `PropertyManagerDB_Production` vazia e instalar o esquema pela §3, **ou** fazer backup e aplicar apenas as migrações idempotentes necessárias (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`) se a BD já existir — sempre com autorização e backup prévio. Pools novos não têm login SQL: executar `Login_App.sql`, `Login_Api.sql` e `UsersAndSchemas.sql` e dar `db_owner`, ou usar os nomes `PropertyManagerApi` / `PropertyManagerFL` já configurados.
 5. **Disparar o CD** (num fork, trocar `--repo`):
 
    ```powershell
@@ -217,7 +223,7 @@ Mais detalhes: [LOCAL-SETUP.md](LOCAL-SETUP.md) e [DATABASE.md](DATABASE.md).
 ## 8. Checklist / problemas comuns
 
 - [ ] `dotnet --version` → 10.0.x; `dotnet dev-certs https --trust`
-- [ ] BD `PropertyManagerDB` criada **antes** dos scripts; contagens 79 / 6 / 2 / 297
+- [ ] BD `PropertyManagerDB` criada **antes** dos scripts; contagens 79 / 6 / 2 / 297 e `TaxaIRS = 25`
 - [ ] `ApiKey` igual na API e na UI; `JWT:Secret` com 32+ caracteres
 - [ ] Chave Syncfusion 35.2.x válida nos dois projetos
 - [ ] smtp4dev a correr na porta 2525 (web em 5002) durante registo/envio de mensagens

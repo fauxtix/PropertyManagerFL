@@ -916,29 +916,69 @@ namespace PropertyManagerFL.Api.Controllers
         public async Task<IActionResult> InsertRentCoefficient([FromBody] CoeficienteAtualizacaoRendas coeficienteAtualizacaoRendas)
         {
             var location = GetControllerActionNames();
+            var correlationId = GetCorrelationId();
             try
             {
+                _logger.LogInformation(
+                    "{Location}: criar coeficiente. CorrelationId={CorrelationId}; Ano={Ano}; Coeficiente={Coeficiente}",
+                    location, correlationId, coeficienteAtualizacaoRendas?.Ano, coeficienteAtualizacaoRendas?.Coeficiente);
+
                 if (coeficienteAtualizacaoRendas is null)
                 {
-                    return BadRequest();
+                    _logger.LogWarning("{Location}: coeficiente não fornecido. CorrelationId={CorrelationId}", location, correlationId);
+                    return BadRequest(new { message = "Dados do coeficiente inválidos.", correlationId });
+                }
+
+                var ano = coeficienteAtualizacaoRendas.Ano?.Trim();
+                if (!int.TryParse(ano, out var anoNumero) || ano!.Length != 4 || anoNumero < 1900 || anoNumero > 2100)
+                {
+                    _logger.LogWarning(
+                        "{Location}: ano inválido. CorrelationId={CorrelationId}; Ano={Ano}",
+                        location, correlationId, coeficienteAtualizacaoRendas.Ano);
+
+                    return BadRequest(new { message = "O ano deve ter 4 dígitos (ex.: 2026).", correlationId });
+                }
+
+                // Limite superior protege contra separadores decimais trocados (ex.: "1,02" lido como 102).
+                if (!float.IsFinite(coeficienteAtualizacaoRendas.Coeficiente) ||
+                    coeficienteAtualizacaoRendas.Coeficiente <= 0 ||
+                    coeficienteAtualizacaoRendas.Coeficiente > 10)
+                {
+                    _logger.LogWarning(
+                        "{Location}: coeficiente inválido. CorrelationId={CorrelationId}; Coeficiente={Coeficiente}",
+                        location, correlationId, coeficienteAtualizacaoRendas.Coeficiente);
+
+                    return BadRequest(new { message = "O coeficiente deve estar entre 0 e 10 (ex.: 1,02).", correlationId });
                 }
 
                 int insertedId = await _repoArrendamentos.InsertRentCoefficient(coeficienteAtualizacaoRendas);
                 if (insertedId < 1)
                 {
-                    _logger.LogError($"{location}: Erro no Insert (coefificiente). Verifique log, p.f.");
-                    return InternalError($"{location}: Erro no Insert (coefificiente). Verifique log, p.f.");
+                    _logger.LogError(
+                        "{Location}: erro no Insert (coeficiente). CorrelationId={CorrelationId}", location, correlationId);
+
+                    return CoefficientError("Erro no Insert (coeficiente). Verifique o log, p.f.", correlationId);
                 }
 
                 var viewRentCoefficient = await _repoArrendamentos.GetRentUpdatingCoefficient_ById(insertedId);
-                var actionReturned = CreatedAtAction(nameof(Get_RentCoefficient_ById), new { id = viewRentCoefficient.Id }, viewRentCoefficient);
+                if (viewRentCoefficient is null)
+                {
+                    _logger.LogError(
+                        "{Location}: coeficiente gravado mas não encontrado na leitura. CorrelationId={CorrelationId}; Id={Id}",
+                        location, correlationId, insertedId);
 
-                return actionReturned;
+                    return CoefficientError($"O coeficiente com o Id {insertedId} não foi encontrado após a gravação.", correlationId);
+                }
+
+                return CreatedAtAction(nameof(Get_RentCoefficient_ById), new { id = viewRentCoefficient.Id }, viewRentCoefficient);
             }
             catch (Exception e)
             {
-                _logger.LogError(e, "{Location}: Operation failed", location);
-                return InternalError($"{location}: {e.Message} - {e.InnerException}");
+                _logger.LogError(e,
+                    "{Location}: Operation failed. CorrelationId={CorrelationId}; Ano={Ano}; Coeficiente={Coeficiente}",
+                    location, correlationId, coeficienteAtualizacaoRendas?.Ano, coeficienteAtualizacaoRendas?.Coeficiente);
+
+                return CoefficientError($"{location}: {e.Message} - {e.InnerException?.Message}", correlationId);
             }
 
         }
@@ -964,6 +1004,15 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return BadRequest($"O id ({id}) passado como paràmetro é incorreto");
                 }
+
+                var ano = coeficienteAtualizacaoRendas.Ano?.Trim();
+                if (!int.TryParse(ano, out var anoNumero) || ano!.Length != 4 || anoNumero < 1900 || anoNumero > 2100)
+                    return BadRequest("O ano deve ter 4 dígitos (ex.: 2026).");
+
+                if (!float.IsFinite(coeficienteAtualizacaoRendas.Coeficiente) ||
+                    coeficienteAtualizacaoRendas.Coeficiente <= 0 ||
+                    coeficienteAtualizacaoRendas.Coeficiente > 10)
+                    return BadRequest("O coeficiente deve estar entre 0 e 10 (ex.: 1,02).");
 
                 var coefficientToUpdate = await _repoArrendamentos.GetRentUpdatingCoefficient_ById(id);
 
@@ -1211,6 +1260,23 @@ namespace PropertyManagerFL.Api.Controllers
             var action = ControllerContext.ActionDescriptor.ActionName;
 
             return $"{controller} - {action}";
+        }
+
+        private string GetCorrelationId()
+        {
+            if (Request.Headers.TryGetValue("X-Correlation-Id", out var headerValue))
+            {
+                var value = headerValue.ToString();
+                if (!string.IsNullOrWhiteSpace(value))
+                    return value;
+            }
+
+            return Guid.NewGuid().ToString("N")[..8];
+        }
+
+        private ObjectResult CoefficientError(string message, string correlationId)
+        {
+            return StatusCode(500, new { message, correlationId });
         }
 
         private ObjectResult InternalError(string message)

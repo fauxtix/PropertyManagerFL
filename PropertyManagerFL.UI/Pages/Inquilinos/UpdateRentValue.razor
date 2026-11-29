@@ -113,20 +113,11 @@
     private async Task<float?> GetRentncreasingCoefficient()
     {
         IEnumerable<CoeficienteAtualizacaoRendas> listOfCoefficients = (await ArrendamentoService!.GetRentUpdatingCoefficients()).ToList();
-        var currentCoefficientForThisYearExist = listOfCoefficients?
-            .Any(p => int.Parse(p.Ano) == DateTime.Now.Year);
-        if (currentCoefficientForThisYearExist.HasValue)
-        {
-            var currentYearCoefficient = listOfCoefficients
-                .SingleOrDefault(p => int.Parse(p.Ano) == DateTime.Now.Year).Coeficiente;
-            return currentYearCoefficient;
-        }
-        else
-        {
-            return -1;
-        }
+        var currentYearCoefficient = listOfCoefficients
+            .FirstOrDefault(p => int.TryParse(p.Ano, out var ano) && ano == DateTime.Now.Year);
 
-
+        // Sem coeficiente para o ano corrente, devolve -1 para mostrar o aviso e desativar Gravar.
+        return currentYearCoefficient is null ? -1 : currentYearCoefficient.Coeficiente;
     }
 
     private async Task InvokeSave()
