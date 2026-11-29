@@ -222,6 +222,8 @@ Deux possibilités :
 - **Manuellement** : dans **Baux**, sélectionnez le bail et choisissez **Mettre à jour le montant du loyer** dans la barre d’outils (ouvre `/updaterentvalue/{id}` pour le locataire du bail).
 - **Par lettre** : via **Baux → Mise à jour des loyers** (`/updaterentsletter`).
 
+> ℹ️ La lettre d’actualisation des loyers générée depuis **Baux** utilise l’augmentation manuelle du locataire pour l’année en cours et le coefficient de cette année. La période valide va de `Data_Fim - PrazoEnvioCartaAumento` jusqu’à `Data_Fim` (inclus) ; en dehors, un avertissement non bloquant s’affiche. Un délai de `0` désactive l’avertissement.
+
 ### 6.4 Lettres rapides
 
 Le menu contextuel du locataire permet de générer directement :
@@ -268,6 +270,8 @@ La barre d’outils et le menu contextuel permettent de :
 - **Mettre à jour le montant du loyer** (modifie le loyer de l’unité, utilisé par le traitement mensuel).
 - **Mettre à jour les loyers** et générer la lettre correspondante.
 - Consulter le **solde courant du locataire** (`/saldocorrenteinquilino`).
+
+> Dans **Historique**, seul **Voir le contrat** est disponible, et uniquement si le contrat a été émis ; les actions qui modifient le bail nécessitent un bail actif.
 
 ### 7.4 Terminer un bail (archivage)
 

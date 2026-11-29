@@ -6,6 +6,7 @@ using PropertyManagerFL.Application.Interfaces.Services.Common;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.ViewModels.LookupTables;
 using PropertyManagerFL.Application.ViewModels.Proprietarios;
+using PropertyManagerFL.UI.DirtyTracking;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Spinner;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
@@ -38,6 +39,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected List<string> ValidationsMessages = new();
         protected bool ErrorVisibility { get; set; } = false;
+        protected bool IsDirty = false;
+        protected ProprietarioVM? OriginalOwnerData;
+
+        protected bool CheckDirtyForNavigation()
+        {
+            return AddEditVisibility && DirtyState.HasChanges(Owner, OriginalOwnerData);
+        }
 
         protected int idxEstadoCivil;
         protected IEnumerable<LookupTableVM>? MaritalStatus { get; set; }
@@ -88,6 +96,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     RecordMode = OpcoesRegisto.Inserir;
                     HeaderCaption = L["NewMsg"] + " " + L["TituloMenuProprietario"];
                 }
+                OriginalOwnerData = DirtyState.Snapshot(Owner);
+                IsDirty = false;
                 AddEditVisibility = true;
 
             }
@@ -146,6 +156,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     }
                 }
 
+                IsDirty = false;
+                OriginalOwnerData = DirtyState.Snapshot(Owner);
                 AddEditVisibility = false;
                 StateHasChanged();
                 await Task.Delay(100);
@@ -160,9 +172,38 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
         }
 
+        protected void CheckIfOwnerData_Changed()
+        {
+            IsDirty = DirtyState.HasChanges(Owner, OriginalOwnerData);
+        }
+
         protected async Task GotoIndex()
         {
+            CheckIfOwnerData_Changed();
+            if (IsDirty)
+            {
+                StateHasChanged();
+                return;
+            }
+
             await Task.Delay(1000);
+            nav?.NavigateTo("/");
+        }
+
+        protected void ContinueEdit()
+        {
+            IsDirty = false;
+            AddEditVisibility = true;
+            StateHasChanged();
+        }
+
+        protected async Task IgnoreOwnerChangesAlert()
+        {
+            Owner = DirtyState.Snapshot(OriginalOwnerData) ?? new ProprietarioVM();
+            IsDirty = false;
+            ErrorVisibility = false;
+            AddEditVisibility = false;
+            await Task.Delay(100);
             nav?.NavigateTo("/");
         }
 

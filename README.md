@@ -60,11 +60,13 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
   >Aumentos de renda - o processo é automático para o ano seguinte, a partir da data de início do contrato, ou através de um procedimento manual para cada inquilino.
     Cada uma destas situações pressupõe uma carta a alertar para a alteração
 
+- A carta de atualização de rendas usa o aumento manual registado para o inquilino no ano corrente e o coeficiente do ano. Só deve ser enviada entre `Data_Fim - PrazoEnvioCartaAumento` e a própria `Data_Fim` (inclusive); fora dessa janela a aplicação mostra um aviso **não bloqueante**. Com prazo `0` a verificação fica desativada.
+
   >Comunicação com os condóminos - mensagens enviadas ou recebidas de/para os condóminos, através da utilização de correio eletrónico
 
 ### Fim de contrato, histórico e arquivamento
 
-- A grelha de **Arrendamentos** abre em **Activos**; também pode consultar **Histórico** e **Todos** (neste modo, a coluna *Estado* identifica cada contrato). **Terminar contrato** só fica disponível com um contrato ativo selecionado.
+- A grelha de **Arrendamentos** abre em **Activos**; também pode consultar **Histórico** e **Todos** (neste modo, a coluna *Estado* identifica cada contrato). **Terminar contrato** só fica disponível com um contrato ativo selecionado. Em **Histórico** só aparece **Visualizar contrato** quando o contrato foi emitido; as restantes ações exigem um contrato ativo.
 - Terminar um contrato é uma operação **transacional**: marca `Ativo=0` e `Data_Saida`, liberta a fração, grava `HistoricoArrendamentos`, mantém todos os registos consultáveis e anexa `Contrato já não está ativo; decisão tomada em <data>` às notas do contrato, do inquilino e do fiador elegível. Não se apagam inquilinos, fiadores nem contratos no fluxo normal.
 - O inquilino é arquivado (`Ativo=0`); o fiador só é arquivado se não estiver associado a outro contrato ativo. A dívida não bloqueia o fim do contrato: gera um alerta `LeaseEndedWithDebt` para todos os utilizadores, com sugestão de regularização.
 - O diálogo de fim de contrato apresenta um aviso informativo sobre a carta de revogação e os prazos configurados (`PrazoEnvioCartaRevogacao` / `PrazoRespostaCartaRevogacao`). O aviso não bloqueia a operação nem altera a data do contrato.

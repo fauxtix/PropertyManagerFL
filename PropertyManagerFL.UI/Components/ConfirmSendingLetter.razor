@@ -38,6 +38,12 @@
                                        Severity=MessageSeverity.Error ShowIcon=false
                                        ShowCloseIcon="false">@WarningMessage</SfMessage>
                         }
+                        @if (!string.IsNullOrEmpty(DeadlineWarning))
+                        {
+                            <SfMessage Variant="MessageVariant.Filled" CssClass="mb-1"
+                                       Severity=MessageSeverity.Warning ShowIcon=false
+                                       ShowCloseIcon="false">@DeadlineWarning</SfMessage>
+                        }
                         <hr style="color:var(--app-text-primary)" />
 
                         <SfMessage Severity=@MessageSeverityType ShowIcon="false" ShowCloseIcon="false">@AlertMessage</SfMessage>
@@ -79,6 +85,9 @@
     [Parameter] public bool Visible { get; set; } = false;
     [Parameter] public MessageSeverity MessageSeverityType { get; set; } = MessageSeverity.Warning;
     [Parameter] public DocumentoEmitido LetterType { get; set; }
+
+    /// <summary>Aviso informativo sobre o prazo da carta; não bloqueia a confirmação.</summary>
+    [Parameter] public string? DeadlineWarning { get; set; }
 
     protected string SubTitle { get; set; } = string.Empty;
     protected string WarningMessage { get; set; } = string.Empty;

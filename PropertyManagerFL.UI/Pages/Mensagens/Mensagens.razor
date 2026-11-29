@@ -6,6 +6,7 @@
 @using PropertyManagerFL.Application.ViewModels.Email;
 @using PropertyManagerFL.Application.ViewModels.LookupTables;
 @using PropertyManagerFL.Application.ViewModels.Messages;
+@using PropertyManagerFL.UI.DirtyTracking
 
 @using Syncfusion.Blazor.Navigations
 
@@ -207,7 +208,19 @@ else
             </TabItems>
         </SfTab>
     </div>
+
+    @*User cancelled message composition with unsaved text.*@
+    <ConfirmAppWarning AlertMessageType="PropertyManagerFL.Application.Shared.Enums.AppDefinitions.AlertMessageType.Warning"
+                       DialogTitle="@L["TituloDadosAlterados"]"
+                       Message="@_message?.SubjectTitle"
+                       Visible="@IsDirty"
+                       AlertMessage="@L["Ao confirmar, todas as alterações serão perdidas."]"
+                       OnConfirmationYes="DiscardMessageChanges"
+                       OnConfirmationNo="ContinueEditMessage" />
 }
+
+<UnsavedChangesGuard CheckDirty="@(() => CheckMessageDirty())"
+                     Message="@_message?.SubjectTitle" />
 
 @code {
     [Inject] IMessagesService? MessagesService { get; set; }
@@ -248,6 +261,30 @@ else
     protected DateTime MessageDate { get; set; }
 
     protected string? TenantName { get; set; }
+    protected bool IsDirty;
+    private MessageDraftState? originalMessageState;
+
+    private MessageDraftState CurrentMessageState => new()
+    {
+        SubjectTitle = _message?.SubjectTitle ?? string.Empty,
+        MessageContent = _message?.MessageContent ?? string.Empty,
+        DestinationEmail = _message?.DestinationEmail ?? string.Empty,
+        ReferenceId = _message?.ReferenceId ?? string.Empty,
+        TenantId = _message?.TenantId ?? 0,
+        MessageDate = MessageDate,
+        SentReceivedBy = SentReceivedBy
+    };
+
+    private sealed class MessageDraftState
+    {
+        public string SubjectTitle { get; set; } = string.Empty;
+        public string MessageContent { get; set; } = string.Empty;
+        public string DestinationEmail { get; set; } = string.Empty;
+        public string ReferenceId { get; set; } = string.Empty;
+        public int TenantId { get; set; }
+        public DateTime MessageDate { get; set; }
+        public string SentReceivedBy { get; set; } = string.Empty;
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -267,6 +304,41 @@ else
         user = await UserManager.FindByNameAsync(CurrentUser?.Identity?.Name);
         email = user.Email;
         await GetMessages();
+        SnapshotMessageDraft();
+    }
+
+    private void SnapshotMessageDraft()
+    {
+        originalMessageState = DirtyState.Snapshot(CurrentMessageState);
+        IsDirty = false;
+    }
+
+    protected bool CheckMessageDirty()
+    {
+        return DirtyState.HasChanges(CurrentMessageState, originalMessageState);
+    }
+
+    protected void ContinueEditMessage()
+    {
+        IsDirty = false;
+        StateHasChanged();
+    }
+
+    protected void DiscardMessageChanges()
+    {
+        var restored = DirtyState.Snapshot(originalMessageState);
+        _message = new ComposeMessageVM
+        {
+            SubjectTitle = restored?.SubjectTitle ?? string.Empty,
+            MessageContent = restored?.MessageContent ?? string.Empty,
+            DestinationEmail = restored?.DestinationEmail ?? string.Empty,
+            ReferenceId = restored?.ReferenceId ?? string.Empty,
+            TenantId = restored?.TenantId ?? 0
+        };
+        MessageDate = restored?.MessageDate ?? DateTime.Now.Date;
+        SentReceivedBy = restored?.SentReceivedBy ?? "0";
+        IsDirty = false;
+        NavigationManager.NavigateTo("/");
     }
 
     protected async Task SendMessage(int opcao)
@@ -363,6 +435,7 @@ else
         }
         StateHasChanged();
         _message = new();
+        SnapshotMessageDraft();
 
         await GetMessages();
 
@@ -457,6 +530,13 @@ else
 
     protected void GotoIndex()
     {
+        if (CheckMessageDirty())
+        {
+            IsDirty = true;
+            StateHasChanged();
+            return;
+        }
+
         NavigationManager.NavigateTo("/");
     }
 

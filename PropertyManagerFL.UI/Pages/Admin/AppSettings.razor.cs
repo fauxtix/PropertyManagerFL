@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
 using PropertyManagerFL.Application.ViewModels.AppSettings;
+using PropertyManagerFL.UI.DirtyTracking;
 using Syncfusion.Blazor.Buttons;
 using Syncfusion.Blazor.Notifications;
 
@@ -13,6 +14,9 @@ public partial class AppSettings
     [Inject] public IAppSettingsService? AppSettingsService { get; set; }
 
     private ApplicationSettingsVM? settings;
+    private ApplicationSettingsVM? originalSettings;
+    private bool IsDirty;
+    private string? pendingNode;
     private string? culture;
     private string selectedCulture = Thread.CurrentThread.CurrentCulture.Name;
 
@@ -56,6 +60,8 @@ public partial class AppSettings
             selectedCulture = settings.DefaultLanguage;
         }
 
+        originalSettings = DirtyState.Snapshot(settings);
+
         SettingsGroups = new List<SettingsGroup>
         {
             new("configuracao", "TituloDefinicoes", "fa-cog", new List<SettingsLeaf>
@@ -89,9 +95,42 @@ public partial class AppSettings
         }
     }
 
+    private bool CheckSettingsDirty()
+    {
+        return DirtyState.HasChanges(settings, originalSettings);
+    }
+
     private void SelectNode(string id)
     {
+        if (CheckSettingsDirty())
+        {
+            pendingNode = id;
+            IsDirty = true;
+            StateHasChanged();
+            return;
+        }
+
         SelectedNode = id;
+    }
+
+    private void ContinueEditSettings()
+    {
+        IsDirty = false;
+        pendingNode = null;
+        StateHasChanged();
+    }
+
+    private void DiscardSettingsChanges()
+    {
+        settings = DirtyState.Snapshot(originalSettings) ?? new();
+        selectedCulture = settings.DefaultLanguage ?? selectedCulture;
+        IsDirty = false;
+
+        if (!string.IsNullOrEmpty(pendingNode))
+            SelectedNode = pendingNode;
+
+        pendingNode = null;
+        StateHasChanged();
     }
 
     private async Task SaveCurrentSettings()
@@ -113,6 +152,7 @@ public partial class AppSettings
         try
         {
             await AppSettingsService.UpdateSettingsAsync(settings!);
+            originalSettings = DirtyState.Snapshot(settings);
             ToastCss = "e-toast-success";
             ToastMessage = $"{L["SuccessUpdate"]}";
             ToastIcon = "fas fa-check";
@@ -134,6 +174,7 @@ public partial class AppSettings
         try
         {
             await AppSettingsService.UpdateOtherSettingsAsync(settings!);
+            originalSettings = DirtyState.Snapshot(settings);
             ToastCss = "e-toast-success";
             ToastMessage = $"{L["SuccessUpdate"]}";
             ToastIcon = "fas fa-check";

@@ -274,6 +274,8 @@ else
     </SfToast>
 }
 
+<UnsavedChangesGuard CheckDirty="@(() => CheckDirtyForNavigation())" />
+
 <style>
     .e-attr {
         font-size: 18px;

@@ -16,6 +16,7 @@ using PropertyManagerFL.UI.DirtyTracking;
 using PropertyManagerFLApplication.Utilities;
 using Syncfusion.Blazor.Data;
 using Syncfusion.Blazor.Grids;
+using Syncfusion.Blazor.Navigations;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Popups;
 using Syncfusion.Blazor.Spinner;
@@ -54,14 +55,10 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         }
     }
 
-    protected void ChangeLeaseFilter(string filter)
+    protected async Task ChangeLeaseFilter(string filter)
     {
         LeaseFilter = filter;
-        ShowToolbarEndLease = false;
-        ShowToolbarViewContract = false;
-        ShowToolbarContractLeaseTerm = false;
-        ShowToolbarUpdateRentValue = false;
-        StateHasChanged();
+        await ClearLeaseSelectionAsync();
     }
 
     protected bool EndLeaseVisibility { get; set; } = false;
@@ -70,6 +67,14 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected string? EndLeaseReason { get; set; } = string.Empty;
     protected string? EndLeaseNotes { get; set; } = string.Empty;
     protected string? EndLeaseWarning { get; set; } = string.Empty;
+    protected bool IsEndLeaseDirty = false;
+    private EndLeaseState? originalEndLeaseState;
+    private EndLeaseState CurrentEndLeaseState => new()
+    {
+        LeaveDate = EndLeaveDate,
+        Reason = EndLeaseReason ?? string.Empty,
+        Notes = EndLeaseNotes ?? string.Empty
+    };
 
     protected IEnumerable<CoeficienteAtualizacaoRendas>? rentCoefficients { get; set; }
     protected ArrendamentoVM? SelectedLease { get; set; }
@@ -96,7 +101,19 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected bool ShowToolbarUpdateRentValue { get; set; }
     protected bool ShowToolbarViewContract { get; set; }
 
+    // Separadores só existem entre dois botões visíveis, para não deixar separadores órfãos.
+    protected bool ShowContextSeparator1 => ShowToolbarViewContract && ShowToolbarDueRentLetter;
+    protected bool ShowContextSeparator2 => ShowToolbarDueRentLetter && ShowToolbarContractLeaseTerm;
+    protected bool ShowContextSeparator3 => ShowToolbarContractLeaseTerm && ShowToolbarUpdateRentValue;
+    protected bool ShowContextSeparator4 => ShowToolbarUpdateRentValue && ShowToolbarEndLease;
+
     protected bool IsDirty = false;
+
+    protected bool CheckDirtyForNavigation()
+    {
+        return (AddEditLeaseVisibility && DirtyState.HasChanges(SelectedLease, OriginalLeaseData))
+            || (EndLeaseVisibility && DirtyState.HasChanges(CurrentEndLeaseState, originalEndLeaseState));
+    }
     protected bool CanAddLease { get; set; } = false;
     protected List<string> ValidationMessages = new();
 
@@ -110,6 +127,9 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected string? LeaseTermCaption { get; set; } = "";
     protected string? LeaseTermCaptionNote { get; set; } = "";
 
+    /// <summary>Aviso informativo sobre o prazo legal da carta de atualização (não bloqueia o envio).</summary>
+    protected string RentIncreaseDeadlineWarning { get; set; } = string.Empty;
+
     protected bool ConfirmUpdateRentDialogVisibility { get; set; } = false;
     protected bool ConfirmManualUpdateRentDialogVisibility { get; set; } = false;
     protected bool ConfirmManualUpdateRentVisibility { get; set; } = false;
@@ -118,6 +138,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     protected SfGrid<ArrendamentoVM>? leasesGridObj { get; set; }
     protected SfGrid<CoeficienteAtualizacaoRendas>? coefsGridObj { get; set; }
+
     public DialogEffect Effect = DialogEffect.Zoom;
     protected SfSpinner? SpinnerObj { get; set; }
     protected SfToast? ToastObj { get; set; }
@@ -171,7 +192,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
         AppSettings = await GetSettings();
 
-        ShowToolbarDueRentLetter = AppSettings.CartasAumentoAutomaticas;
+        // ShowToolbarDueRentLetter é definido em ShowToolbar_LetterOptions(): a carta é uma opção contextual.
         DefaultLeaseTermInYears = AppSettings.PrazoContratoEmAnos;
 
         var rentAdjustmentSetting = _config?.GetSection("AppSettings:AutomaticRentAdjustment").Value;
@@ -270,9 +291,12 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                     ToastMessage = L["Registo atualizado com sucesso"];
                     ToastCss = "e-toast-success";
 
+                    // Fechar o diálogo antes de limpar SelectedLease: o EditForm ainda está montado.
+                    AddEditLeaseVisibility = false;
                     StateHasChanged();
                     await Task.Delay(100);
                     await ToastObj!.ShowAsync();
+                    await ClearLeaseSelectionAsync();
                 }
             }
             else // Insert
@@ -368,18 +392,9 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             return;
         }
 
+        // Necessário para o relatório PDF; as ações contextuais incidem sobre a linha selecionada,
+        // que pode pertencer ao filtro Histórico/Todos (contrato já inativo).
         activeLeases = leases?.Where(l => l.Ativo == true);
-
-        if (activeLeases?.Count() == 0)
-        {
-            ToastTitle = L["TituloEnvioCartaInquilino"];
-            ToastMessage = L["TituloAlertaSemArrendamentos"];
-            ToastCss = "e-toast-warning";
-
-            await ShowToastMessage();
-            return;
-        }
-
 
         switch (args.Item.Id)
         {
@@ -397,12 +412,14 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                 }
 
                 SendingLetterType = DocumentoEmitido.RendasEmAtraso;
+                RentIncreaseDeadlineWarning = string.Empty;
                 SendLetterDialogVisibility = true;
                 break;
             case "RisingRentsIncreaseLetter": // aumentos de renda
                 LeaseTermCaption = L["Confirma operação?"];
                 alertMessageType = AlertMessageType.Info;
                 SendingLetterType = DocumentoEmitido.AtualizacaoRendas;
+                RentIncreaseDeadlineWarning = await BuildRentIncreaseDeadlineWarningAsync(SelectedLease);
                 SendLetterDialogVisibility = true;
                 break;
             case "ViewLeaseContract": // Visualizar Pdf do contrato de arrendamento
@@ -430,6 +447,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             alertTitle = L["TituloAtualizarValorRenda"];
             WarningMessage = L["Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f."];
             AlertVisibility = true;
+            await ClearLeaseSelectionAsync();
             return;
         }
 
@@ -459,6 +477,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         EndLeaseReason = string.Empty;
         EndLeaseNotes = string.Empty;
         EndLeaseWarning = await BuildRevocationWarningAsync(SelectedLease);
+        originalEndLeaseState = DirtyState.Snapshot(CurrentEndLeaseState);
+        IsEndLeaseDirty = false;
         EndLeaseVisibility = true;
         StateHasChanged();
     }
@@ -516,10 +536,42 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         return string.Join(" ", warnings);
     }
 
-    protected void CancelEndLease()
+    private void CheckIfEndLeaseData_Changed()
     {
+        IsEndLeaseDirty = DirtyState.HasChanges(CurrentEndLeaseState, originalEndLeaseState);
+    }
+
+    protected async Task CancelEndLease()
+    {
+        CheckIfEndLeaseData_Changed();
+        if (!IsEndLeaseDirty)
+        {
+            EndLeaseVisibility = false;
+            EndLeaseWarning = string.Empty;
+            await ClearLeaseSelectionAsync();
+            return;
+        }
+
+        StateHasChanged();
+    }
+
+    protected void ContinueEditEndLease()
+    {
+        IsEndLeaseDirty = false;
+        EndLeaseVisibility = true;
+        StateHasChanged();
+    }
+
+    protected async Task IgnoreEndLeaseChangesAlert()
+    {
+        var restored = DirtyState.Snapshot(originalEndLeaseState);
+        EndLeaveDate = restored?.LeaveDate ?? DateTime.Today;
+        EndLeaseReason = restored?.Reason ?? string.Empty;
+        EndLeaseNotes = restored?.Notes ?? string.Empty;
+        IsEndLeaseDirty = false;
         EndLeaseVisibility = false;
         EndLeaseWarning = string.Empty;
+        await ClearLeaseSelectionAsync();
     }
 
     /// <summary>
@@ -542,10 +594,9 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
             if (result.Success)
             {
+                IsEndLeaseDirty = false;
                 EndLeaseVisibility = false;
                 EndLeaseWarning = string.Empty;
-                ShowToolbarEndLease = false;
-                leases = await GetAllLeases();
 
                 ToastTitle = L["TituloTerminarContrato"];
                 ToastMessage = result.OutstandingDebt > 0
@@ -555,6 +606,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             }
             else
             {
+                EndLeaseVisibility = false;
                 EndLeaseWarning = result.Message;
                 ToastTitle = L["TituloTerminarContrato"];
                 ToastMessage = result.Message;
@@ -567,6 +619,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         catch (Exception ex)
         {
             _logger?.LogError(ex, "Operation failed");
+            EndLeaseVisibility = false;
             EndLeaseWarning = ex.Message;
             ToastTitle = L["TituloTerminarContrato"];
             ToastMessage = ex.Message;
@@ -577,6 +630,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         finally
         {
             await HideSpinner();
+            IsEndLeaseDirty = false;
+            await ClearLeaseSelectionAsync();
         }
     }
 
@@ -654,13 +709,16 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         IsDirty = DirtyState.HasChanges(SelectedLease, OriginalLeaseData);
     }
 
-    protected void CloseEditDialog()
+    protected async Task CloseEditDialog()
     {
         ErrorVisibility = false;
         CheckIfLeaseData_Changed();
 
         if (!IsDirty)
+        {
             AddEditLeaseVisibility = false;
+            await ClearLeaseSelectionAsync();
+        }
     }
 
     protected void ContinueEdit()
@@ -669,12 +727,20 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         AddEditLeaseVisibility = true;
     }
 
-    protected void IgnoreChangesAlert()
+    protected async Task IgnoreChangesAlert()
     {
         SelectedLease = DirtyState.Snapshot(OriginalLeaseData) ?? new ArrendamentoVM();
         IsDirty = false;
         ErrorVisibility = false;
         AddEditLeaseVisibility = false;
+        await ClearLeaseSelectionAsync();
+    }
+
+    protected sealed class EndLeaseState
+    {
+        public DateTime LeaveDate { get; set; }
+        public string Reason { get; set; } = string.Empty;
+        public string Notes { get; set; } = string.Empty;
     }
 
     protected async Task ConfirmDeleteYes()
@@ -702,8 +768,6 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                     ToastMessage = L["SuccessDelete"];
                     ToastCss = "e-toast-success";
 
-                    leases = await GetAllLeases();
-
                     await ShowToastMessage();
                 }
                 else
@@ -720,17 +784,25 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             ErrorVisibility = true;
             ValidationMessages = new List<string> { L["Não foi possível concluir operação. {0}", exc.Message] };
         }
+        finally
+        {
+            await ClearLeaseSelectionAsync();
+        }
     }
 
-    protected void ConfirmDeleteNo()
+    protected async Task ConfirmDeleteNo()
     {
         DeleteLeaseVisibility = false;
+        await ClearLeaseSelectionAsync();
     }
 
     protected async Task ExtendLeaseTerm(int Id)
     {
         if (Id <= 0 || SelectedLease is null)
+        {
+            await ClearLeaseSelectionAsync();
             return;
+        }
 
         LeaseTermVisibility = false;
         var resultOk = await arrendamentosService!.ExtendLeaseTerm(Id);
@@ -740,14 +812,14 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             ToastMessage = L["RegistoGravadoSucesso"];
             ToastCss = "e-toast-success";
             await ShowToastMessage();
-            await leasesGridObj!.Refresh();
-            leases = await GetAllLeases();
         }
         else
         {
             ErrorVisibility = true;
             ValidationMessages = new List<string> { L["Erro ao atualizar data-fim do contrato (Arrendamentos)"] };
         }
+
+        await ClearLeaseSelectionAsync();
     }
 
     protected void HandleRentChange(decimal updatedRent)
@@ -761,7 +833,10 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     {
         ConfirmManualUpdateRentVisibility = false;
         if (SelectedLease is null || NewRentUpdated <= 0)
+        {
+            await ClearLeaseSelectionAsync();
             return;
+        }
 
         alertTitle = L["TituloAtualizarValorRenda"];
         alertMessageType = AlertMessageType.Warning;
@@ -773,6 +848,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         if (updateAlreadyMade)
         {
             WarningMessage = L["Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f."];
+            await ClearLeaseSelectionAsync();
             return;
         }
 
@@ -786,20 +862,23 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         {
             alertMessageType = AlertMessageType.Info;
             WarningMessage = L["Operação terminou com sucesso."];
-            leases = await GetAllLeases();
-            await leasesGridObj!.Refresh();
         }
         else
         {
             alertMessageType = AlertMessageType.Error;
             WarningMessage = L["Operação terminou com erro ({0})", result];
         }
+
+        await ClearLeaseSelectionAsync();
     }
 
     protected async Task UpdateRentYes()
     {
         if (SelectedLease is null)
+        {
+            await ClearLeaseSelectionAsync();
             return;
+        }
 
         ConfirmUpdateRentDialogVisibility = false;
         alertTitle = L["Atualização de renda"];
@@ -810,14 +889,14 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         {
             alertMessageType = AlertMessageType.Info;
             WarningMessage = L["Operação terminou com sucesso."];
-            leases = await GetAllLeases();
-            await leasesGridObj!.Refresh();
         }
         else
         {
             alertMessageType = AlertMessageType.Error;
             WarningMessage = result;
         }
+
+        await ClearLeaseSelectionAsync();
     }
 
     /// <summary>
@@ -910,7 +989,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                     }
 
 
-                    leases = await GetAllLeases();
+                    await ClearLeaseSelectionAsync();
                     return;
                 }
 
@@ -920,6 +999,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                 await HideSpinner();
                 _logger.LogError(ex, "Operation failed");
             }
+
+            await ClearLeaseSelectionAsync();
         }
     }
 
@@ -1374,13 +1455,10 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     //}
     protected async Task RowSelectHandler(RowSelectEventArgs<ArrendamentoVM> args)
     {
-
         LeaseId = args.Data.Id;
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
 
-        ShowToolbarEndLease = SelectedLease?.Ativo == true;
-        await ShowToolbar_LetterOptions();
-
+        ShowToolbar_LetterOptions();
     }
 
     private async Task ViewLeaseContract()
@@ -1414,14 +1492,64 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     }
 
-    protected void RowDeselectHandler(RowDeselectEventArgs<ArrendamentoVM> args)
+    /// <summary>
+    /// Enquanto um diálogo contextual estiver aberto, SelectedLease é o modelo desse diálogo
+    /// (por exemplo, o EditForm de AddEditArrendamento) e não pode ser anulado pela grid.
+    /// </summary>
+    private bool ContextDialogOpen =>
+        AddEditLeaseVisibility || ErrorVisibility || DeleteLeaseVisibility ||
+        EndLeaseVisibility || IsEndLeaseDirty || LeaseTermVisibility ||
+        IssueRentalContractVisibility || SendLetterDialogVisibility ||
+        ConfirmUpdateRentDialogVisibility || ConfirmManualUpdateRentDialogVisibility ||
+        ConfirmManualUpdateRentVisibility || ShowPdfVisibility || IsDirty;
+
+    protected async Task RowDeselectHandler(RowDeselectEventArgs<ArrendamentoVM> args)
     {
+        // Ao trocar de linha, a grid dispara RowDeselected da linha antiga e RowSelected da nova.
+        // Só limpar o estado quando não existir outra linha selecionada.
+        await Task.Yield();
+        var anotherRowSelected = leasesGridObj is not null &&
+            (await leasesGridObj.GetSelectedRecordsAsync()).Any();
+        if (anotherRowSelected)
+            return;
+
         HideToolbar_LetterOptions();
+
+        if (ContextDialogOpen)
+            return;
+
+        SelectedLease = null;
+        OriginalLeaseData = null;
+        LeaseId = 0;
+        RentIncreaseDeadlineWarning = string.Empty;
+    }
+
+    /// <summary>
+    /// Repõe a página no estado inicial: sem linha selecionada, sem opções contextuais
+    /// e com os dados da grid recarregados.
+    /// </summary>
+    protected async Task ClearLeaseSelectionAsync()
+    {
+        if (leasesGridObj is not null)
+            await leasesGridObj.ClearSelectionAsync();
+
+        SelectedLease = null;
+        OriginalLeaseData = null;
+        LeaseId = 0;
+        RentIncreaseDeadlineWarning = string.Empty;
+        HideToolbar_LetterOptions();
+
+        leases = await GetAllLeases();
+        if (leasesGridObj is not null)
+            await leasesGridObj.Refresh();
+
+        StateHasChanged();
     }
 
     // Após confirmação de emissão de carta pelo utilizador
     protected async Task HandleIssuedLetterConfirmation(DocumentoEmitido letterType)
     {
+        SendLetterDialogVisibility = false;
         switch (letterType)
         {
             case DocumentoEmitido.ContratoArrendamento:
@@ -1440,6 +1568,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             default:
                 break;
         }
+
+        await ClearLeaseSelectionAsync();
     }
 
     protected async Task<bool> TenantHasUnpaidRents()
@@ -1453,10 +1583,39 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected async Task HandleIssuedLetterCancelation()
     {
         SendLetterDialogVisibility = false;
-        await leasesGridObj!.ClearSelectionAsync();
-        //ShowToolbaContractRevocationLetter = false;
-        //ShowToolbarDueRentLetter = false;
+        await ClearLeaseSelectionAsync();
     }
+
+    protected async Task CancelExtendLeaseTerm()
+    {
+        LeaseTermVisibility = false;
+        await ClearLeaseSelectionAsync();
+    }
+
+    protected async Task CancelIssueRentalContract()
+    {
+        IssueRentalContractVisibility = false;
+        await ClearLeaseSelectionAsync();
+    }
+
+    protected async Task CancelUpdateRent()
+    {
+        ConfirmUpdateRentDialogVisibility = false;
+        await ClearLeaseSelectionAsync();
+    }
+
+    protected async Task CancelManualUpdateRent()
+    {
+        ConfirmManualUpdateRentVisibility = false;
+        await ClearLeaseSelectionAsync();
+    }
+
+    protected async Task ClosePdfViewer()
+    {
+        ShowPdfVisibility = false;
+        await ClearLeaseSelectionAsync();
+    }
+
     protected int GetMonthDifference(DateTime startDate, DateTime endDate)
     {
         if (endDate.Date < startDate.Date)
@@ -1473,100 +1632,124 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         return await appSettingsService!.GetSettingsAsync();
     }
 
+    /// <summary>
+    /// Aviso não bloqueante: a carta de atualização só deve ser enviada entre
+    /// PrazoEnvioCartaAumento dias antes do fim do contrato e a própria data de fim.
+    /// </summary>
+    protected async Task<string> BuildRentIncreaseDeadlineWarningAsync(ArrendamentoVM? lease)
+    {
+        if (lease is null || lease.Data_Fim == default)
+            return string.Empty;
+
+        ApplicationSettingsVM? settings;
+        try
+        {
+            settings = await GetSettings();
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogWarning(ex, "Could not read application settings for the rent increase letter deadline");
+            return string.Empty;
+        }
+
+        var status = RentIncreaseLetterDeadline.Evaluate(
+            DateTime.Today, lease.Data_Fim, settings.PrazoEnvioCartaAumento);
+
+        return status switch
+        {
+            RentIncreaseLetterDeadlineStatus.TooEarly => string.Format(
+                L["RentIncreaseLetterTooEarly"], settings.PrazoEnvioCartaAumento, lease.Data_Fim.ToString("dd/MM/yyyy")),
+            RentIncreaseLetterDeadlineStatus.Expired => string.Format(
+                L["RentIncreaseLetterExpired"], lease.Data_Fim.ToString("dd/MM/yyyy"), settings.PrazoEnvioCartaAumento),
+            _ => string.Empty
+        };
+    }
+
     protected async Task SendIncreaseRentsLetter()
     {
         ToastTitle = L["Cartas de atualização de rendas"];
         alertTitle = ToastTitle;
 
+        if (SelectedLease is null)
+        {
+            AlertVisibility = true;
+            WarningMessage = L["EndLeaseSelectActive"];
+            SendLetterDialogVisibility = false;
+            return;
+        }
+
         try
         {
-            // TODO - antes de iniciar procedimento abaixo, verificar se os aumentos já foram feitos para os inquilinos
+            var lease = SelectedLease;
+            var tenantId = lease.ID_Inquilino;
+            var currentYear = DateTime.Today.Year;
 
-            decimal ValorRenda = 0;
-            decimal NovoValorRenda = 0;
-
-            foreach (var leaseRecord in leases!)
+            // A carta usa os valores do aumento manual registado para este inquilino no ano corrente.
+            var tenantRentUpdates = await inquilinosService!.GetRentUpdates_ByTenantId(tenantId);
+            var currentYearUpdateValues = tenantRentUpdates.FirstOrDefault(r => r.DateProcessed.Year == currentYear);
+            if (currentYearUpdateValues is null)
             {
-                var _tenantId = leaseRecord.ID_Inquilino;
+                AlertVisibility = true;
+                WarningMessage = L["Não foi registado aumento de renda para este inquilino no ano corrente"];
+                SendLetterDialogVisibility = false;
+                return;
+            }
 
-                var leaseId = leaseRecord.Id;
-                var tenantRentUpdates = await inquilinosService!.GetRentUpdates_ByTenantId(_tenantId);
+            var rentUpdateCoefficientData = (await arrendamentosService!.GetRentUpdatingCoefficients()).ToList();
+            var currentYearRentUpdateCoefficientData = rentUpdateCoefficientData
+                .FirstOrDefault(c => int.TryParse(c.Ano, out var ano) && ano == currentYear);
+            if (currentYearRentUpdateCoefficientData is null)
+            {
+                AlertVisibility = true;
+                WarningMessage = L["Não foram configurados dados dos aumentos para o ano corrente"];
+                SendLetterDialogVisibility = false;
+                return;
+            }
 
-                var currentYearAsString = DateTime.Now.Year.ToString();
-                var rentUpdateCoefficientData = (await arrendamentosService!.GetRentUpdatingCoefficients()).ToList();
+            var valorRenda = currentYearUpdateValues.PriorValue;
+            var novoValorRenda = currentYearUpdateValues.UpdatedValue;
 
-                if (tenantRentUpdates.Any())
+            var dadosInquilino = await inquilinosService.GetInquilino_ById(tenantId);
+            var rentUpdateData = await inquilinosService.GetDadosCartaAtualizacaoInquilino(lease, currentYearRentUpdateCoefficientData);
+            if (rentUpdateData is not null)
+            {
+                rentUpdateData.ValorRenda = valorRenda;
+                rentUpdateData.NomeInquilino = dadosInquilino.Nome;
+                rentUpdateData.Naturalidade = dadosInquilino.Naturalidade;
+                rentUpdateData.NovoValorRenda = novoValorRenda;
+
+                var docGerado = await inquilinosService.EmiteCartaAtualizacaoInquilino(rentUpdateData);
+                if (string.IsNullOrEmpty(docGerado))
                 {
-                    _logger?.LogWarning($"Já foi feito aumento manual de renda para o Inquilino {_tenantId}");
-                    continue;
-                }
-                var currentYearUpdateValues = tenantRentUpdates.FirstOrDefault(r => r.DateProcessed.Year == DateTime.Now.Year);
-                if (currentYearUpdateValues is null)
-                {
-                    AlertVisibility = true;
-                    WarningMessage = L["Não foram configurados dados dos aumentos para o ano corrente"];
-                    return;
-                }
-
-                ValorRenda = currentYearUpdateValues!.PriorValue;
-                NovoValorRenda = currentYearUpdateValues.UpdatedValue;
-
-
-                InquilinoVM DadosInquilino = await inquilinosService.GetInquilino_ById(_tenantId);
-                var currentYearRentUpdateCoefficientData = rentUpdateCoefficientData.FirstOrDefault(c => c.Ano == DateTime.Now.Year.ToString());
-
-                var rentUpdateData = await inquilinosService!.GetDadosCartaAtualizacaoInquilino(Lease, currentYearRentUpdateCoefficientData!);
-                if (rentUpdateData is not null)
-                {
-                    rentUpdateData.ValorRenda = ValorRenda;
-                    rentUpdateData.NomeInquilino = DadosInquilino.Nome;
-                    rentUpdateData.Naturalidade = DadosInquilino.Naturalidade;
-                    rentUpdateData.NovoValorRenda = NovoValorRenda;
-
-                    var docGerado = await inquilinosService.EmiteCartaAtualizacaoInquilino(rentUpdateData);
-                    if (string.IsNullOrEmpty(docGerado))
-                    {
-                        ToastMessage = L["Erro na emissão de carta. Verifique log, p.f."];
-                        ToastCss = "e-toast-danger";
-                    }
-                    else
-                    {
-                        var documentoARegistar = docGerado.Replace(".docx", ".pdf");
-                        try
-                        {
-                            var creationOk = await inquilinosService.CriaCartaAtualizacaoInquilinoDocumentosInquilino(_tenantId, documentoARegistar);
-                            if (creationOk)
-                            {
-                                ToastMessage = L["TituloOperacaoOk"];
-                                ToastCss = "e-toast-success";
-                            }
-                            else
-                            {
-                                ToastMessage = L["TituloOperacaoComErro"];
-                                ToastCss = "e-toast-danger";
-                            }
-                        }
-
-                        catch (Exception ex)
-                        {
-                            _logger?.LogError(ex, "Operation failed");
-                            ToastMessage = L["Erro ao registar envio de carta na BD ({0}). Processo terminou com erro! Contacte Administrador, p.f.", ex.Message];
-                            ToastCss = "e-toast-danger";
-                        }
-                    }
-                }
-
-                else
-                {
-                    ToastMessage = L["Erro ao obter dados para emissão de carta"];
+                    ToastMessage = L["Erro na emissão de carta. Verifique log, p.f."];
                     ToastCss = "e-toast-danger";
                 }
-
-                SendLetterDialogVisibility = false;
-
-                await ShowToastMessage();
-
+                else
+                {
+                    var documentoARegistar = docGerado.Replace(".docx", ".pdf");
+                    try
+                    {
+                        var creationOk = await inquilinosService.CriaCartaAtualizacaoInquilinoDocumentosInquilino(tenantId, documentoARegistar);
+                        ToastMessage = creationOk ? L["TituloOperacaoOk"] : L["TituloOperacaoComErro"];
+                        ToastCss = creationOk ? "e-toast-success" : "e-toast-danger";
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger?.LogError(ex, "Operation failed");
+                        ToastMessage = L["Erro ao registar envio de carta na BD ({0}). Processo terminou com erro! Contacte Administrador, p.f.", ex.Message];
+                        ToastCss = "e-toast-danger";
+                    }
+                }
             }
+            else
+            {
+                ToastMessage = L["Erro ao obter dados para emissão de carta"];
+                ToastCss = "e-toast-danger";
+            }
+
+            SendLetterDialogVisibility = false;
+            RentIncreaseDeadlineWarning = string.Empty;
+            await ShowToastMessage();
         }
         catch (Exception ex)
         {
@@ -1618,17 +1801,26 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     private void HideToolbar_LetterOptions()
     {
         ShowToolbarViewContract = false;
-        ShowToolbarEndLease = false;
+        ShowToolbarDueRentLetter = false;
         ShowToolbarContractLeaseTerm = false;
         ShowToolbarUpdateRentValue = false;
+        ShowToolbarEndLease = false;
     }
-    private async Task ShowToolbar_LetterOptions()
-    {
-        ShowToolbarContractLeaseTerm = true;
-        ShowToolbarUpdateRentValue = true;
 
-        if (SelectedLease!.ContratoEmitido)
-            ShowToolbarViewContract = true;
+    /// <summary>
+    /// As ações contextuais (carta, prazo, renda e fim) só se aplicam a contratos ativos.
+    /// A visualização do contrato é uma consulta e continua disponível em Histórico
+    /// quando o contrato foi emitido. A carta também depende de CartasAumentoAutomaticas.
+    /// </summary>
+    private void ShowToolbar_LetterOptions()
+    {
+        var isActive = SelectedLease?.Ativo == true;
+
+        ShowToolbarViewContract = SelectedLease?.ContratoEmitido == true;
+        ShowToolbarDueRentLetter = isActive && (AppSettings?.CartasAumentoAutomaticas == true);
+        ShowToolbarContractLeaseTerm = isActive;
+        ShowToolbarUpdateRentValue = isActive;
+        ShowToolbarEndLease = isActive;
     }
 
     private async Task ShowSpinner()

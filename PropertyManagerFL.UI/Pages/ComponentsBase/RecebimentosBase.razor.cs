@@ -76,6 +76,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected RecebimentoVM OriginalSelectedTransaction = new();
 
         protected bool IsDirty = false;
+
+        protected bool CheckDirtyForNavigation()
+        {
+            return EditTransationDialogVisibility && DirtyState.HasChanges(SelectedTransation, OriginalSelectedTransaction);
+        }
         protected List<string> ValidationsMessages = new();
         protected string? NewCaption { get; set; }
         protected string? EditCaption { get; set; }

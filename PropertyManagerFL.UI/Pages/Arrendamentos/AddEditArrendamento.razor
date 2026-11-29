@@ -10,7 +10,8 @@
 
 @inherits AddEditArrendamentoBase
 
-@if (ApplicableLaws is null && SelectedLease is null)
+@* O EditForm exige um Model não nulo, mesmo depois de ApplicableLaws carregado. *@
+@if (SelectedLease is null || ApplicableLaws is null)
 {
     <LoadingData />
 }

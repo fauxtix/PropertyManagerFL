@@ -1,0 +1,81 @@
+@using PropertyManagerFL.Application.Shared.Enums
+@implements IDisposable
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<App> L
+
+@* Blocks internal navigation (menu, breadcrumb, back, NavigateTo) while the host page has unsaved changes. *@
+<ConfirmAppWarning AlertMessageType="AppDefinitions.AlertMessageType.Warning"
+                   DialogTitle="TituloDadosAlterados"
+                   Message="@Message"
+                   Visible="@WarningVisible"
+                   AlertMessage="@L["Ao confirmar, todas as alterações serão perdidas."]"
+                   OnConfirmationYes="DiscardAndLeave"
+                   OnConfirmationNo="StayOnPage" />
+
+@code {
+    [Parameter] public bool IsDirty { get; set; }
+    [Parameter] public Func<bool>? CheckDirty { get; set; }
+    [Parameter] public string Message { get; set; } = string.Empty;
+
+    private IDisposable? registration;
+    private bool WarningVisible { get; set; }
+    private bool allowNavigation;
+    private string? pendingLocation;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+            registration = NavigationManager.RegisterLocationChangingHandler(OnLocationChanging);
+    }
+
+    private ValueTask OnLocationChanging(LocationChangingContext context)
+    {
+        if (allowNavigation)
+        {
+            allowNavigation = false;
+            return ValueTask.CompletedTask;
+        }
+
+        if (WarningVisible || string.Equals(context.TargetLocation, NavigationManager.Uri, StringComparison.OrdinalIgnoreCase))
+            return ValueTask.CompletedTask;
+
+        var isDirty = CheckDirty?.Invoke() ?? IsDirty;
+        if (!isDirty)
+            return ValueTask.CompletedTask;
+
+        context.PreventNavigation();
+        pendingLocation = context.TargetLocation;
+        WarningVisible = true;
+        _ = InvokeAsync(StateHasChanged);
+        return ValueTask.CompletedTask;
+    }
+
+    private void StayOnPage()
+    {
+        WarningVisible = false;
+        pendingLocation = null;
+        StateHasChanged();
+    }
+
+    private void DiscardAndLeave()
+    {
+        var target = pendingLocation;
+        WarningVisible = false;
+        pendingLocation = null;
+
+        if (!string.IsNullOrEmpty(target))
+        {
+            allowNavigation = true;
+            NavigationManager.NavigateTo(target);
+        }
+        else
+        {
+            StateHasChanged();
+        }
+    }
+
+    public void Dispose()
+    {
+        registration?.Dispose();
+    }
+}

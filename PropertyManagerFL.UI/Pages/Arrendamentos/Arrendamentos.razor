@@ -14,76 +14,9 @@
 
 
 @{
-    var Tool = (new List<object>() {
-        "Search",
-        "PdfExport",
-    new ItemModel()
-    {
-        Type = ItemType.Separator
-    },
-    new ItemModel()
-    {
-        PrefixIcon = "fa fa-file", CssClass = "e-btn e-primary e-outline e-round-corner my-1",
-        Text = L["TituloVisualizarContrato"],
-        Id = "ViewLeaseContract",
-        ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
-        ShowAlwaysInPopup = true,
-        Visible = ShowToolbarViewContract
-    },
-        new ItemModel()
-    {
-        Type = ItemType.Separator
-    },
-    new ItemModel()
-    {
-        PrefixIcon = "fa fa-file", CssClass = "e-btn e-outline e-warning e-round-corner",
-        Text = L["TituloMenuAtualizacaoRendas"],
-        Id = "RisingRentsIncreaseLetter",
-        ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
-        ShowAlwaysInPopup = true,
-        Visible = ShowToolbarDueRentLetter
-    },
-    new ItemModel()
-    {
-        Type = ItemType.Separator
-    },
-    new ItemModel()
-    {
-        PrefixIcon = "fa fa-file", CssClass = "e-btn e-primary e-outline e-round-corner",
-        Text = L["TituloEstenderPrazoContrato"],
-        Id = "ContractLeaseTerm",
-        ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
-        ShowAlwaysInPopup = true,
-        Visible = ShowToolbarContractLeaseTerm,
-    },
-        new ItemModel()
-    {
-        Type = ItemType.Separator
-    },
-    new ItemModel()
-    {
-        PrefixIcon = "fa fa-eur", CssClass = "e-btn e-primary e-outline e-round-corner",
-        Text = L["TituloAtualizarValorRenda"],
-        Id = "UpdateRentValue",
-        ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
-        ShowAlwaysInPopup = true,
-        Visible = ShowToolbarUpdateRentValue,
-    },
-        new ItemModel()
-    {
-        Type = ItemType.Separator
-    },
-    new ItemModel()
-    {
-        PrefixIcon = "fa fa-stop", CssClass = "e-btn e-danger e-outline e-round-corner",
-        Text = L["TituloTerminarContrato"],
-        Id = "EndLease",
-        ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
-        ShowAlwaysInPopup = true,
-        Visible = true,
-        Disabled = !ShowToolbarEndLease,
-    },
-    });
+    // O Grid só mantém as ações internas. As opções contextuais vivem num SfToolbar separado,
+    // que suporta mostrar/ocultar itens em runtime (o Toolbar do Grid não suporta).
+    var Tool = new List<object>() { "Search", "PdfExport" };
 }
 
 @if (leases is null)
@@ -125,6 +58,42 @@ else
 
         <hr class="divider" />
         <div class="table table-stripped table-hover">
+            @* Ações contextuais: o Visible está ligado aos flags para sobreviver aos re-renders do Blazor.
+               Um HideItemAsync imperativo era revertido no render seguinte porque o markup tinha Visible="false" fixo. *@
+            <SfToolbar CssClass="mb-2">
+                <ToolbarEvents Clicked="ToolbarClickHandler" />
+                <ToolbarItems>
+                    <ToolbarItem Id="ViewLeaseContract" Visible="@ShowToolbarViewContract" PrefixIcon="fa fa-file"
+                                 Text="@L["TituloVisualizarContrato"]"
+                                 CssClass="e-btn e-primary e-outline e-round-corner my-1"
+                                 ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
+                                 ShowAlwaysInPopup="true" />
+                    <ToolbarItem Type="ItemType.Separator" Visible="@ShowContextSeparator1" />
+                    <ToolbarItem Id="RisingRentsIncreaseLetter" Visible="@ShowToolbarDueRentLetter" PrefixIcon="fa fa-file"
+                                 Text="@L["TituloMenuAtualizacaoRendas"]"
+                                 CssClass="e-btn e-outline e-warning e-round-corner"
+                                 ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
+                                 ShowAlwaysInPopup="true" />
+                    <ToolbarItem Type="ItemType.Separator" Visible="@ShowContextSeparator2" />
+                    <ToolbarItem Id="ContractLeaseTerm" Visible="@ShowToolbarContractLeaseTerm" PrefixIcon="fa fa-file"
+                                 Text="@L["TituloEstenderPrazoContrato"]"
+                                 CssClass="e-btn e-primary e-outline e-round-corner"
+                                 ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
+                                 ShowAlwaysInPopup="true" />
+                    <ToolbarItem Type="ItemType.Separator" Visible="@ShowContextSeparator3" />
+                    <ToolbarItem Id="UpdateRentValue" Visible="@ShowToolbarUpdateRentValue" PrefixIcon="fa fa-eur"
+                                 Text="@L["TituloAtualizarValorRenda"]"
+                                 CssClass="e-btn e-primary e-outline e-round-corner"
+                                 ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
+                                 ShowAlwaysInPopup="true" />
+                    <ToolbarItem Type="ItemType.Separator" Visible="@ShowContextSeparator4" />
+                    <ToolbarItem Id="EndLease" Visible="@ShowToolbarEndLease" PrefixIcon="fa fa-stop"
+                                 Text="@L["TituloTerminarContrato"]"
+                                 CssClass="e-btn e-danger e-outline e-round-corner"
+                                 ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
+                                 ShowAlwaysInPopup="true" />
+                </ToolbarItems>
+            </SfToolbar>
             <SfGrid ID="Leases_Grid" @key="LeaseFilter"
                     Height="100%" @ref="leasesGridObj"
                     Toolbar="@Tool"
@@ -145,10 +114,10 @@ else
                             RowSelected="RowSelectHandler" RowDeselected="RowDeselectHandler"
                             OnToolbarClick="ToolbarClickHandler" CommandClicked="OnLeaseCommandClicked" TValue="ArrendamentoVM" />
                 <GridColumns>
-                    <GridColumn Field=@nameof(ArrendamentoVM.NomeInquilino) HeaderText="@L["TituloInquilino"]" Width="280"></GridColumn>
-                    <GridColumn Field=@nameof(ArrendamentoVM.Fracao) HeaderText="@L["TituloFracao"]" Width="150"></GridColumn>
-                    <GridColumn Field=@nameof(ArrendamentoVM.Ativo) HeaderText="@L["chkActive"]"
-                                TextAlign="TextAlign.Center" DisplayAsCheckBox="true" Width="100"></GridColumn>
+                    <GridColumn Field=@nameof(ArrendamentoVM.NomeInquilino) HeaderText="@L["TituloInquilino"]" Width="270"></GridColumn>
+                    <GridColumn Field=@nameof(ArrendamentoVM.Fracao) HeaderText="@L["TituloFracao"]" Width="130"></GridColumn>
+                    @* <GridColumn Field=@nameof(ArrendamentoVM.Ativo) HeaderText="@L["chkActive"]"
+                                TextAlign="TextAlign.Center" DisplayAsCheckBox="true" Width="100"></GridColumn> *@
                     @if (LeaseFilter == "All")
                     {
                         <GridColumn HeaderText="@L["LeaseState"]" Width="120" TextAlign="TextAlign.Center">
@@ -282,7 +251,7 @@ else
                             }
                         </Template>
                     </GridColumn>
-                    <GridColumn Field=@nameof(ArrendamentoVM.Valor_Renda) HeaderText="@L["TituloRenda"]" Width="100" Format="C2">
+                    <GridColumn Field=@nameof(ArrendamentoVM.Valor_Renda) HeaderText="@L["TituloRenda"]" Width="80" Format="C2">
                         <Template>
                             @{
                                 var currentLease = (context as ArrendamentoVM);
@@ -358,8 +327,8 @@ else
 <SfDialog Width="45%"
           Height="auto"
           IsModal="true"
-          ShowCloseIcon="true"
-          CloseOnEscape="true"
+          ShowCloseIcon="false"
+          CloseOnEscape="false"
           @bind-Visible="EndLeaseVisibility">
     <DialogTemplates>
         <Header>@L["TituloTerminarContrato"]</Header>
@@ -402,12 +371,21 @@ else
     </DialogTemplates>
 </SfDialog>
 
+@*User exited the end-lease dialog with data changed.*@
+<ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                   DialogTitle="@L["TituloDadosAlterados"]"
+                   Message="@SelectedLease?.NomeInquilino"
+                   Visible="@IsEndLeaseDirty"
+                   AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                   OnConfirmationYes="IgnoreEndLeaseChangesAlert"
+                   OnConfirmationNo="ContinueEditEndLease" />
+
 <SfDialog Target="#target"
           Width="50%"
           Height="85%"
           IsModal="true"
           ShowCloseIcon="false"
-          CloseOnEscape="true"
+          CloseOnEscape="false"
           @bind-Visible="ShowPdfVisibility">
     <DialogTemplates>
         <Content>
@@ -420,7 +398,7 @@ else
             <div>
                 <SfButton CssClass="e-outline e-round-corner"
                           IconCss="fas fa-times"
-                          @onclick="(()=>ShowPdfVisibility = false)">
+                          @onclick="ClosePdfViewer">
                     @L["Voltar"]
                 </SfButton>
             </div>
@@ -446,7 +424,7 @@ else
                    AlertMessageNote="@LeaseTermCaptionNote"
                    AlertMessage="@LeaseTermCaption"
                    OnConfirmationYes="@(()=>ExtendLeaseTerm(SelectedLease!.Id))"
-                   OnConfirmationNo="@(()=>LeaseTermVisibility = false)" />
+                   OnConfirmationNo="CancelExtendLeaseTerm" />
 
 <ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
                    DialogTitle="@L["SuccessInsert"]"
@@ -454,13 +432,14 @@ else
                    Visible="@IssueRentalContractVisibility"
                    AlertMessage="@L["TituloEmiteContrato"]"
                    OnConfirmationYes="@(async ()=>await Emite_Contrato())"
-                   OnConfirmationNo="@(()=>IssueRentalContractVisibility = false)" />
+                   OnConfirmationNo="CancelIssueRentalContract" />
 
 <ConfirmSendingLetter AlertMessageType="AlertMessageType.Warning"
                       DialogTitle="@L["TituloEnvioCartaInquilino"]"
                       Lease="@SelectedLease"
                       TenantName="@SelectedLease?.NomeInquilino"
                       LetterType="@SendingLetterType"
+                      DeadlineWarning="@RentIncreaseDeadlineWarning"
                       Visible="@SendLetterDialogVisibility"
                       OnConfirmationYes="HandleIssuedLetterConfirmation"
                       OnConfirmationNo="HandleIssuedLetterCancelation" />
@@ -489,7 +468,7 @@ else
                    Visible="@ConfirmUpdateRentDialogVisibility"
                    AlertMessage="@L["MSG_ConfirmarOperacao"]"
                    OnConfirmationYes="UpdateRentYes"
-                   OnConfirmationNo="@(()=>ConfirmUpdateRentDialogVisibility = false)" />
+                   OnConfirmationNo="CancelUpdateRent" />
 
 <ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
                    DialogTitle="@L["TituloAtualizarValorRenda"]"
@@ -497,7 +476,7 @@ else
                    Visible="@ConfirmManualUpdateRentVisibility"
                    AlertMessage="@L["MSG_ConfirmarOperacao"]"
                    OnConfirmationYes="UpdateTenantRent_Manually"
-                   OnConfirmationNo="@(()=>ConfirmManualUpdateRentVisibility = false)" />
+                   OnConfirmationNo="CancelManualUpdateRent" />
 
 <ConfirmDeleteComponent AlertMessageType="AlertMessageType.Warning"
                         DialogTitle="@(L["DeleteMsg"] + " " + L["TituloArrendamento"])"
@@ -536,6 +515,8 @@ else
 
     <ToastPosition X="Right" Y="Bottom"></ToastPosition>
 </SfToast>
+
+<UnsavedChangesGuard CheckDirty="@(() => CheckDirtyForNavigation())" Message="@SelectedLease?.NomeInquilino" />
 
 <style type="text/css" scoped>
     .source-options {

@@ -60,6 +60,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected DespesaVM OriginalSelectedExpense = new();
 
         protected bool IsDirty = false;
+
+        protected bool CheckDirtyForNavigation()
+        {
+            return EditExpenseDialogVisibility && DirtyState.HasChanges(SelectedExpense, OriginalSelectedExpense);
+        }
         protected List<string> ValidationsMessages = new();
 
         protected bool WarningVisibility { get; set; }

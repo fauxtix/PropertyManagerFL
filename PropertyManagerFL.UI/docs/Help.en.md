@@ -222,6 +222,8 @@ There are two ways:
 - **Manually**: in **Leases**, select the lease and choose **Update rent amount** in the toolbar (opens `/updaterentvalue/{id}` for the lease's tenant).
 - **By letter**: via **Leases → Rent update** (`/updaterentsletter`).
 
+> ℹ️ The rent increase letter generated from **Leases** uses the tenant's manual increase for the current year and the coefficient for that year. The valid window runs from `Data_Fim - PrazoEnvioCartaAumento` to `Data_Fim` (inclusive); outside it, a non-blocking warning is shown. A deadline of `0` disables the warning.
+
 ### 6.4 Quick letters
 
 The tenant context menu can generate directly:
@@ -268,6 +270,8 @@ The toolbar and context menu allow you to:
 - **Update the rent amount** (changes the unit's rent, used by monthly rent processing).
 - **Update rents** and generate the corresponding letter.
 - Check the tenant's **current balance** (`/saldocorrenteinquilino`).
+
+> In **History**, only **View the contract** is available, and only when the contract has been issued; actions that change the lease require an active lease.
 
 ### 7.4 Ending a lease (archiving)
 

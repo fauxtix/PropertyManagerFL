@@ -222,6 +222,8 @@ Hay dos formas:
 - **Manualmente**: en **Arrendamientos**, seleccione el contrato y elija **Actualizar importe de la renta** en la barra de herramientas (abre `/updaterentvalue/{id}` para el inquilino del contrato).
 - **Mediante carta**: en **Arrendamientos → Actualización de rentas** (`/updaterentsletter`).
 
+> ℹ️ La carta de actualización de rentas generada desde **Arrendamientos** usa la subida manual del inquilino en el año en curso y el coeficiente de ese año. El plazo válido va de `Data_Fim - PrazoEnvioCartaAumento` hasta `Data_Fim` (inclusive); fuera de él se muestra un aviso no bloqueante. Un plazo de `0` desactiva el aviso.
+
 ### 6.4 Cartas rápidas
 
 El menú contextual del inquilino permite generar directamente:
@@ -268,6 +270,8 @@ La barra de herramientas y el menú contextual permiten:
 - **Actualizar el importe de la renta** (cambia la renta de la unidad, usada en el procesamiento mensual).
 - **Actualizar rentas** y generar la carta correspondiente.
 - Consultar el **saldo corriente del inquilino** (`/saldocorrenteinquilino`).
+
+> En **Histórico** solo está disponible **Ver el contrato**, y solo si el contrato fue emitido; las acciones que modifican el contrato requieren un contrato activo.
 
 ### 7.4 Terminar un contrato (archivado)
 

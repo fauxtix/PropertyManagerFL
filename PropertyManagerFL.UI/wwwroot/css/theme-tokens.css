@@ -133,6 +133,11 @@ a,
     color: var(--app-text-primary) !important;
 }
 
+/* Substitui o azul fixo do Bootstrap (.text-primary) usado pelo LoadingData. */
+.text-primary {
+    color: var(--app-primary) !important;
+}
+
 hr,
 .divider {
     border-color: var(--app-border);
@@ -156,6 +161,20 @@ hr,
     .table td {
         border-top-color: var(--app-border);
     }
+
+/* Detalhe do inquilino — tabelas de leitura (antes: .table-success do Bootstrap,
+   cuja cor verde não acompanhava o tema). */
+.tenant-detail-table,
+.tenant-detail-table > :not(caption) > * > * {
+    background-color: var(--app-surface);
+    color: var(--app-text-primary);
+    border-color: var(--app-border);
+}
+
+.tenant-detail-table thead th {
+    background-color: var(--app-surface-alt);
+    color: var(--app-primary);
+}
 
 .bg-white {
     background-color: var(--app-surface) !important;

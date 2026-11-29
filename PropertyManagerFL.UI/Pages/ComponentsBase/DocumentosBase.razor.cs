@@ -57,6 +57,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected SfGrid<DocumentoVM>? DocumentsGridObj { get; set; }
 
         protected bool IsDirty = false;
+
+        protected bool CheckDirtyForNavigation()
+        {
+            return AddEditVisibility && DirtyState.HasChanges(SelectedDocument, OriginalDocumentData);
+        }
         protected List<string>? ValidationMessages = new();
         protected string? WarningTitle;
         protected AlertMessageType alertMessageType = AlertMessageType.Info;

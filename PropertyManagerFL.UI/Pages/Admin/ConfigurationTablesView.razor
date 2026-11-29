@@ -11,6 +11,7 @@
 
 @using System.Dynamic;
 @using Microsoft.Extensions.Localization
+@using PropertyManagerFL.UI.DirtyTracking
 
 @inject NavigationManager NavManager
 
@@ -58,7 +59,7 @@
         }
         <hr />
         <div class="container-fluid d-none d-md-block mt-2">
-            <div id="target" class="table table-striped">
+            <div id="target">
                 <SfGrid ID="TablesGrid" @ref="@gridObj"
                         Width="50%"
                         Height="80%"
@@ -163,6 +164,15 @@
             </FooterTemplate>
         </DialogTemplates>
     </SfDialog>
+
+    @*User exited the lookup-table dialog with data changed.*@
+    <ConfirmAppWarning AlertMessageType="AppDefinitions.AlertMessageType.Warning"
+                       DialogTitle="@L["TituloDadosAlterados"]"
+                       Message="@(SelectedRecord is null ? "" : ItemText(SelectedRecord))"
+                       Visible="@IsDirty"
+                       AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                       OnConfirmationYes="IgnoreChangesAlert"
+                       OnConfirmationNo="ContinueEdit" />
 
     @if (SelectedRecord is not null)
     {
@@ -278,6 +288,12 @@
 @code {
 
     protected TItem? SelectedRecord;
+    private LookupRecordState? originalRecordState;
+    private LookupRecordState CurrentRecordState => new()
+    {
+        Codigo = SelectedRecord is null ? 0 : ItemValue(SelectedRecord),
+        Descricao = SelectedRecord is null ? string.Empty : ItemText(SelectedRecord)
+    };
     protected string OptionsColumnWidth = "20%";
 
     private Dictionary<string, object> NumberOfRows = new Dictionary<string, object>()
@@ -368,6 +384,43 @@
     {
         UpdateNavigationHistory(NavManager.Uri);
     }
+    private void SnapshotCurrentRecord()
+    {
+        originalRecordState = DirtyState.Snapshot(CurrentRecordState);
+        IsDirty = false;
+    }
+
+    protected override bool CheckRecordChanges()
+    {
+        return DirtyState.HasChanges(CurrentRecordState, originalRecordState);
+    }
+
+    protected void IgnoreChangesAlert()
+    {
+        var restored = DirtyState.Snapshot(originalRecordState);
+        if (SelectedRecord is not null && restored is not null)
+            UpdateDescription(SelectedRecord, restored.Descricao);
+
+        IsDirty = false;
+        editRecord = true;
+        EditDialogVisibility = false;
+        StateHasChanged();
+    }
+
+    private void UpdateDescription(TItem record, string description)
+    {
+        if (record is ExpandoObject expando)
+            UpdateDescricao(expando, description);
+        else
+            record.GetType().GetProperty(TextPropertyName)!.SetValue(record, description);
+    }
+
+    private sealed class LookupRecordState
+    {
+        public int Codigo { get; set; }
+        public string Descricao { get; set; } = string.Empty;
+    }
+
     protected void onChangeDescription(Microsoft.AspNetCore.Components.ChangeEventArgs args)
     {
         try
@@ -423,7 +476,7 @@
         SelectedRecord = rec;
         // SelectedRecord = (TItem)Activator.CreateInstance(typeof(TItem));
 
-
+        SnapshotCurrentRecord();
         editRecord = false;  // Insert flag
         dialogHeight = "220px";
         EditDialogVisibility = true;
@@ -443,6 +496,7 @@
         SelectedRecord = Items.Where(p => ItemValue(p) == RecordId).FirstOrDefault();
         if (args.CommandColumn.Type == CommandButtonType.Edit)
         {
+            SnapshotCurrentRecord();
             dialogHeight = "300px";
             EditDialogVisibility = true;
         }
@@ -526,6 +580,7 @@
                 }
             }
 
+            SnapshotCurrentRecord();
             EditDialogVisibility = false;
 
             await Task.Delay(200);

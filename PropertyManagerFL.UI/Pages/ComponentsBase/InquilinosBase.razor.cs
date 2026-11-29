@@ -103,6 +103,14 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
 
         protected bool IsDirty = false;
+        protected bool IsDocumentDirty = false;
+
+        protected bool CheckDirtyForNavigation()
+        {
+            return (AddEditTenantVisibility && DirtyState.HasChanges(SelectedTenant, OriginalTenantData))
+                || (AddEditFiadorVisibility && DirtyState.HasChanges(SelectedGuarantor, OriginalGuarantorData))
+                || (AddEditDocumentVisibility && DirtyState.HasChanges(TenantDocument, OriginalTenantDocumentData));
+        }
         protected List<string> ValidationsMessages = new();
 
         protected Modules modulo { get; set; }
@@ -457,8 +465,9 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             TenantDocumentId = args.RowData.Id;
             DeleteCaption = "";
 
+            IsDocumentDirty = false;
             TenantDocument = await inquilinoService!.GetDocumentoById(TenantDocumentId);
-            OriginalTenantDocumentData = await inquilinoService.GetDocumentoById(TenantDocumentId);
+            OriginalTenantDocumentData = DirtyState.Snapshot(TenantDocument);
             DeleteCaption = TenantDocument.DocumentPath;
 
 
@@ -711,11 +720,45 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 }
             }
 
+            IsDocumentDirty = false;
+            OriginalTenantDocumentData = DirtyState.Snapshot(TenantDocument);
             AddEditDocumentVisibility = false;
 
             StateHasChanged();
             await Task.Delay(100);
             await ToastObj!.ShowAsync();
+        }
+
+        private void CheckIfTenantDocumentData_Changed()
+        {
+            IsDocumentDirty = DirtyState.HasChanges(TenantDocument, OriginalTenantDocumentData);
+        }
+
+        protected void CloseTenantDocumentDialog()
+        {
+            ErrorVisibility = false;
+            CheckIfTenantDocumentData_Changed();
+
+            if (!IsDocumentDirty)
+                AddEditDocumentVisibility = false;
+
+            StateHasChanged();
+        }
+
+        protected void ContinueEditTenantDocument()
+        {
+            IsDocumentDirty = false;
+            AddEditDocumentVisibility = true;
+            StateHasChanged();
+        }
+
+        protected void IgnoreTenantDocumentChangesAlert()
+        {
+            TenantDocument = DirtyState.Snapshot(OriginalTenantDocumentData) ?? new DocumentoInquilinoVM();
+            IsDocumentDirty = false;
+            ErrorVisibility = false;
+            AddEditDocumentVisibility = false;
+            StateHasChanged();
         }
 
         private void CheckIfTenantData_Changed()
@@ -763,6 +806,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public void onAddTenantDocument(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
         {
             RecordMode = OpcoesRegisto.Inserir;
+            IsDocumentDirty = false;
             NewCaption = $"{L["NewMsg"]} {L["TituloDocumento"]}";
             TenantDocument = new DocumentoInquilinoVM()
             {
@@ -775,6 +819,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 StorageType = 'C',
                 StorageFolder = "tenants"
             };
+            OriginalTenantDocumentData = DirtyState.Snapshot(TenantDocument);
 
             AddEditDocumentVisibility = true;
         }

@@ -484,7 +484,7 @@ else
                           @onclick="SaveTenantDocument" Content="@L["btnSalvar"]">
                 </SfButton>
                 <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
-                          @onclick="(()=>AddEditDocumentVisibility = false)" Content="@L["BtnSalir"]">
+                          @onclick="CloseTenantDocumentDialog" Content="@L["BtnSalir"]">
                 </SfButton>
             </div>
         </FooterTemplate>
@@ -565,6 +565,14 @@ else
                    AlertMessage="@L["MSG_ConfirmarOperacao"]"
                    OnConfirmationYes="(modulo == Modules.Inquilinos? IgnoreTenantChangesAlert: IgnoreGuarantorChangesAlert)"
                    OnConfirmationNo="(modulo == Modules.Inquilinos? ContinueEditTenant : ContinueEditGuarantor)" />
+
+<ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                   DialogTitle="@L["TituloDadosAlterados"]"
+                   Message="@TenantDocument?.Descricao"
+                   Visible="@IsDocumentDirty"
+                   AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                   OnConfirmationYes="IgnoreTenantDocumentChangesAlert"
+                   OnConfirmationNo="ContinueEditTenantDocument" />
 
 <ConfirmDeleteComponent AlertMessageType="AlertMessageType.Warning"
                         DialogTitle="@(L["ArchiveMsg"] + " " + L["TituloInquilino"])"
@@ -652,6 +660,9 @@ else
     }
 
 }
+
+<UnsavedChangesGuard CheckDirty="@(() => CheckDirtyForNavigation())" Message="@SelectedTenant?.Nome" />
+
 <style type="text/css" scoped>
     .e-toolbar-right {
         left: 0;

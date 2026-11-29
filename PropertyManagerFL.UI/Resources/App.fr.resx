@@ -2916,6 +2916,15 @@ Vérifiez les erreurs, s'il vous plaît</value>
   <data name="Não foram configurados dados dos aumentos para o ano corrente" xml:space="preserve">
     <value>Aucune donnée relative aux augmentations n’a été configurée pour l’année en cours</value>
   </data>
+  <data name="Não foi registado aumento de renda para este inquilino no ano corrente" xml:space="preserve">
+    <value>Aucune augmentation de loyer n’a été enregistrée pour ce locataire au cours de l’année en cours. Mettez à jour le loyer avant d’émettre la lettre.</value>
+  </data>
+  <data name="RentIncreaseLetterTooEarly" xml:space="preserve">
+    <value>La lettre est envoyée trop tôt : le délai est de {0} jours avant la fin du contrat ({1}). Vous pouvez continuer, mais vérifiez la situation.</value>
+  </data>
+  <data name="RentIncreaseLetterExpired" xml:space="preserve">
+    <value>Le contrat a pris fin le {0} et le délai d’envoi était de {1} jours avant la fin. Vous pouvez continuer, mais vérifiez la situation.</value>
+  </data>
   <data name="Erro na emissão de carta. Verifique log, p.f." xml:space="preserve">
     <value>Erreur lors de l’émission de la lettre. Veuillez vérifier le journal.</value>
   </data>

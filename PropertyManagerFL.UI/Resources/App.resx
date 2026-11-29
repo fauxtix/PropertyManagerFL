@@ -1901,6 +1901,15 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   <data name="Não foram configurados dados dos aumentos para o ano corrente" xml:space="preserve">
     <value>Não foram configurados dados dos aumentos para o ano corrente</value>
   </data>
+  <data name="Não foi registado aumento de renda para este inquilino no ano corrente" xml:space="preserve">
+    <value>Não foi registado aumento de renda para este inquilino no ano corrente. Atualize a renda antes de emitir a carta.</value>
+  </data>
+  <data name="RentIncreaseLetterTooEarly" xml:space="preserve">
+    <value>A carta está a ser enviada demasiado cedo: o prazo é de {0} dias antes do fim do contrato ({1}). Pode continuar, mas confirme a situação.</value>
+  </data>
+  <data name="RentIncreaseLetterExpired" xml:space="preserve">
+    <value>O contrato terminou em {0} e o prazo de envio era de {1} dias antes do fim. Pode continuar, mas confirme a situação.</value>
+  </data>
   <data name="Erro na emissão de carta. Verifique log, p.f." xml:space="preserve">
     <value>Erro na emissão de carta. Verifique log, p.f.</value>
   </data>

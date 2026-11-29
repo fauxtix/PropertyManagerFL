@@ -1,6 +1,7 @@
 @page "/updaterentvalue/{Id:int}"
 @using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 @using PropertyManagerFL.Core.Entities
+@using PropertyManagerFL.UI.DirtyTracking
 @using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 <div>
@@ -58,6 +59,17 @@
                         Message="@WarningMessage"
                         OnCloseDialog="(()=>AlertVisibility=false)"></AlertUserComponent>
 
+    @*User exited with a new rent value typed but not saved.*@
+    <ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                       DialogTitle="@L["TituloDadosAlterados"]"
+                       Message="@TenantName"
+                       Visible="@IsDirty"
+                       AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                       OnConfirmationYes="DiscardRentChanges"
+                       OnConfirmationNo="ContinueEdit" />
+
+    <UnsavedChangesGuard CheckDirty="@(() => CheckRentDirtyForNavigation())" Message="@TenantName" />
+
     @code {
 
     [Inject] public IInquilinoService? InquilinoService { get; set; }
@@ -84,9 +96,29 @@
     protected float? coefficient;
     protected decimal expecteRentValueAfterIncrease;
     protected bool disableSaveButton = true;
+    protected bool IsDirty = false;
+    protected RentValueState? OriginalRentState;
+    private int? initializedForTenantId;
+
+    private RentValueState CurrentRentState => new()
+    {
+        NewRentValue = NewRentValue,
+        InputAmount = InputAmount
+    };
+
+    private bool CheckRentDirtyForNavigation()
+    {
+        CheckIfRentValue_Changed();
+        return IsDirty;
+    }
 
     protected override async Task OnParametersSetAsync()
     {
+        if (initializedForTenantId == Id)
+            return;
+
+        initializedForTenantId = Id;
+        IsDirty = false;
         AlertVisibility = false;
         WarningMessage = "";
 
@@ -108,6 +140,8 @@
             InputAmount = NewRentValue;
             disableSaveButton = false;
         }
+
+        OriginalRentState = DirtyState.Snapshot(CurrentRentState);
     }
 
     private async Task<float?> GetRentncreasingCoefficient()
@@ -147,15 +181,48 @@
             return;
         }
 
+        IsDirty = false;
+        OriginalRentState = DirtyState.Snapshot(CurrentRentState);
         await OnTenantRentChange.InvokeAsync(NewRentValue);
     }
+
+    private void CheckIfRentValue_Changed()
+    {
+        IsDirty = DirtyState.HasChanges(CurrentRentState, OriginalRentState);
+    }
+
     private async Task InvokeCancel()
     {
+        CheckIfRentValue_Changed();
+        if (!IsDirty)
+            await OnTenantRentChange.InvokeAsync(-1);
+    }
+
+    protected void ContinueEdit()
+    {
+        IsDirty = false;
+        StateHasChanged();
+    }
+
+    protected async Task DiscardRentChanges()
+    {
+        var restored = DirtyState.Snapshot(OriginalRentState);
+        NewRentValue = restored?.NewRentValue ?? CurrentRentValue;
+        InputAmount = NewRentValue;
+        IsDirty = false;
         await OnTenantRentChange.InvokeAsync(-1);
     }
+
     protected void onAmountChanged(Syncfusion.Blazor.Inputs.ChangeEventArgs<decimal> args)
     {
         InputAmount = args.Value;
+        NewRentValue = args.Value;
+    }
+
+    protected sealed class RentValueState
+    {
+        public decimal NewRentValue { get; set; }
+        public decimal InputAmount { get; set; }
     }
 }
 

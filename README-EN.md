@@ -62,11 +62,13 @@ Application designed to assist landlords in managing their properties and rental
   >Rent increases - process is automatic for the following year, from the start date of the contract, or through a manual procedure for each tenant.
     Each of these situations presupposes a letter alerting them to the change
 
+- The rent increase letter uses the manual rent increase recorded for the tenant in the current year and the coefficient for that year. It should only be sent between `Data_Fim - PrazoEnvioCartaAumento` and `Data_Fim` itself (inclusive); outside that window the application shows a **non-blocking** warning. A deadline of `0` disables the check.
+
   >Communicating with tenants - messages sent or received to/from tenants, through the use of e-mail
 
 ### Ending a lease, history and archiving
 
-- The **Leases** grid opens on **Active**; **History** and **All** are also available (in **All**, the *State* column identifies each contract). **End lease** is enabled only while an active lease is selected.
+- The **Leases** grid opens on **Active**; **History** and **All** are also available (in **All**, the *State* column identifies each contract). **End lease** is enabled only while an active lease is selected. In **History**, only **View contract** appears when the lease was issued; the other actions require an active lease.
 - Ending a lease is **transactional**: it sets `Ativo=0` and `Data_Saida`, frees the unit, writes `HistoricoArrendamentos`, keeps every record queryable and appends `Contrato já não está ativo; decisão tomada em <date>` to the lease, tenant and eligible guarantor notes. Tenants, guarantors and leases are never hard-deleted in the normal flow.
 - The tenant is archived (`Ativo=0`); the guarantor is archived only when it has no other active lease. Outstanding debt does not block termination: it raises a `LeaseEndedWithDebt` warning alert for all users, with a suggested action to settle it.
 - The end-lease dialog shows an informational warning about the revocation letter and the configured deadlines (`PrazoEnvioCartaRevogacao` / `PrazoRespostaCartaRevogacao`). It never blocks the operation or changes the lease date.

@@ -50,7 +50,7 @@
                         <ContentTemplate>
                             <div class="w-75">
                                 <SfMessage>@L["Conta-corrente (10 ultºs movimentos)"]</SfMessage>
-                                <table class="table table-success table-responsive-md" border="1">
+                                <table class="table table-responsive-md tenant-detail-table" border="1">
                                     <thead>
                                         <tr>
                                             <th width="10%">@L["Data"]</th>
@@ -76,7 +76,7 @@
                             </div>
                             <div class="w-75">
                                 <SfMessage>@L["Documentos"]</SfMessage>
-                                <table class="table table-success table-responsive-md" border="1">
+                                <table class="table table-responsive-md tenant-detail-table" border="1">
                                     <thead>
                                         <tr>
                                             <th width="30%" align="center">@L["Nome"]</th>
@@ -114,7 +114,7 @@
                             </div>
                             <div class="w-75">
                                 <SfMessage>@L["Aumentos de renda"]</SfMessage>
-                                <table class="table table-success table-responsive-md" border="1">
+                                <table class="table table-responsive-md tenant-detail-table" border="1">
                                     <thead>
                                         <tr>
                                             <th width="10%">@L["Data"]</th>
@@ -154,7 +154,7 @@
                             </div>
                         </ContentTemplate>
                     </AccordionItem>
-                }dminpanel
+                }
             </AccordionItems>
         </SfAccordion>
         <SfSpinner @ref="SpinnerObj"
@@ -247,25 +247,3 @@
     }
 
 }
-
-@* <style>
-    .e-accordion#Acrdn .e-acrdn-item.Item1 .e-acrdn-header:hover {
-        background-color: var(--app-info-bg) !important; /*To Apply the backgroud color while hovering accordion item based on CssClass*/
-    }
-
-    .e-accordion .e-acrdn-item.e-select.e-selected.e-expand-state > .e-acrdn-header {
-        background: none !important; /*To Remove selected item(expanded) backgroud color*/
-    }
-
-    .e-accordion .e-acrdn-item.e-select.e-expand-state > .e-acrdn-header {
-        background: none !important; /*To Remove selected item(collapsed) background color*/
-    }
-
-        .e-accordion .e-acrdn-item.e-select.e-selected.e-expand-state > .e-acrdn-header .e-acrdn-header-content, .e-accordion .e-acrdn-item.e-select.e-expand-state > .e-acrdn-header .e-acrdn-header-content {
-            color: var(--app-primary) !important; /* To Apply the font color to selected accordion header*/
-        }
-
-        .e-accordion .e-acrdn-item.e-select.e-selected.e-expand-state > .e-acrdn-header > .e-toggle-icon, .e-accordion .e-acrdn-item.e-select.e-expand-state > .e-acrdn-header > .e-toggle-icon {
-            color: none !important; /* To Apply the color to navigation incon for selected accordion header*/
-        }
-</style> *@

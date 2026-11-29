@@ -54,6 +54,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected SfToast? ToastObj { get; set; }
 
         protected bool IsDirty = false;
+
+        protected bool CheckDirtyForNavigation()
+        {
+            return AddEditVisibility && DirtyState.HasChanges(SelectedContact, OriginalContactData);
+        }
         protected List<string>? ValidationMessages = new();
 
         protected string? ToastTitle;

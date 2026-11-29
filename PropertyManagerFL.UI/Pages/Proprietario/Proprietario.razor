@@ -148,9 +148,20 @@ else
         </ToastButtons>
         <ToastPosition X="Right" Y="Bottom"></ToastPosition>
     </SfToast>
+
+    @*User exited the landlord form with unsaved changes.*@
+    <ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                       DialogTitle="@L["TituloDadosAlterados"]"
+                       Message="@Owner?.Nome"
+                       Visible="@IsDirty"
+                       AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                       OnConfirmationYes="IgnoreOwnerChangesAlert"
+                       OnConfirmationNo="ContinueEdit" />
 }
 
 
 
 @code {
 }
+
+<UnsavedChangesGuard CheckDirty="@(() => CheckDirtyForNavigation())" Message="@Owner?.Nome" />

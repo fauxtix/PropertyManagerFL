@@ -221,6 +221,8 @@
     }
 }
 
+<UnsavedChangesGuard CheckDirty="@(() => CheckDirtyForNavigation())" Message="@PageTitle" />
+
 <style>
     .e-back-icon:before {
         content: "\e728";

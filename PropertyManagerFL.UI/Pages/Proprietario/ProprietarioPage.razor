@@ -37,6 +37,17 @@ else
         <DialogAnimationSettings Effect="DialogEffect.FadeZoom" Duration=600></DialogAnimationSettings>
     </SfDialog>
 
+    @*User exited the landlord dialog with unsaved changes.*@
+    <ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                       DialogTitle="@L["TituloDadosAlterados"]"
+                       Message="@Owner?.Nome"
+                       Visible="@IsDirty"
+                       AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                       OnConfirmationYes="IgnoreOwnerChangesAlert"
+                       OnConfirmationNo="ContinueEdit" />
+
+    <UnsavedChangesGuard CheckDirty="@(() => CheckDirtyForNavigation())" Message="@Owner?.Nome" />
+
     <SfSpinner @ref="SpinnerObj"
            Label="@L["MSG_PreparandoDados"]"
            Type="SpinnerType.Bootstrap5"

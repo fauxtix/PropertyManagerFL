@@ -57,6 +57,10 @@ public partial class LetterTemplates
     [Inject] public NavigationManager? NavManager { get; set; }
 
     protected bool IsFullScreen { get; private set; }
+    protected bool IsDirty { get; private set; }
+    protected bool WarningVisible { get; private set; }
+    private Action? pendingAction;
+    private bool suppressContentChange;
     protected bool FieldPanelVisible { get; set; }
     protected bool TemplatesLoaded { get; private set; }
     protected IReadOnlyList<MergeField> AvailableFields =>
@@ -197,12 +201,49 @@ public partial class LetterTemplates
         DisplayResult(Localized("lt-upload-error-title"), args.Response.StatusText, AlertMessageType.Error);
     }
 
+    private void OnContentChanged()
+    {
+        if (!suppressContentChange)
+            IsDirty = true;
+    }
+
+    private void ContinueEditTemplate()
+    {
+        WarningVisible = false;
+        pendingAction = null;
+        StateHasChanged();
+    }
+
+    private void IgnoreTemplateChanges()
+    {
+        WarningVisible = false;
+        IsDirty = false;
+        var action = pendingAction;
+        pendingAction = null;
+        action?.Invoke();
+        StateHasChanged();
+    }
+
+    private void LeavePage(string url)
+    {
+        if (IsDirty)
+        {
+            pendingAction = () => NavManager?.NavigateTo(url);
+            WarningVisible = true;
+            StateHasChanged();
+            return;
+        }
+
+        NavManager?.NavigateTo(url);
+    }
+
     private async void OnCreated()
     {
         var documentEditor = container.DocumentEditor;
 
         if (!string.IsNullOrEmpty(filePath) && documentEditor != null)
         {
+            suppressContentChange = true;
             try
             {
                 if (!File.Exists(filePath))
@@ -223,6 +264,11 @@ public partial class LetterTemplates
             catch (Exception ex)
             {
                 DisplayResult(string.Format(Localized("lt-file-load-error"), filePath), $"{ex.Message}");
+            }
+            finally
+            {
+                suppressContentChange = false;
+                IsDirty = false;
             }
         }
     }
@@ -267,6 +313,7 @@ public partial class LetterTemplates
 
         stream.Close();
         stream = null;
+        IsDirty = false;
         DisplayResult(Localized("lt-save-title"), Localized("lt-save-success"), AlertMessageType.Info);
     }
 
@@ -344,9 +391,9 @@ public partial class LetterTemplates
 
     void CloseFieldPanel() => FieldPanelVisible = false;
 
-    void OpenFullScreen() => NavManager?.NavigateTo("/LetterTemplates");
+    void OpenFullScreen() => LeavePage("/LetterTemplates");
 
-    void BackToMenu() => NavManager?.NavigateTo("/admin/appsettings");
+    void BackToMenu() => LeavePage("/admin/appsettings");
 
 
     protected void OnSelectTemplate(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, TemplateFileName> args)
@@ -354,14 +401,27 @@ public partial class LetterTemplates
         if (args.ItemData is null)
             return;
 
-        idxFileSelected = args.ItemData.Id;
+        if (IsDirty)
+        {
+            pendingAction = () => ApplyTemplate(args.ItemData);
+            WarningVisible = true;
+            StateHasChanged();
+            return;
+        }
+
+        ApplyTemplate(args.ItemData);
+    }
+
+    private void ApplyTemplate(TemplateFileName itemData)
+    {
+        idxFileSelected = itemData.Id;
         if (idxFileSelected < 0 || idxFileSelected >= FileList.Count)
             return;
 
         ClosePreview();
-        filePath = args.ItemData.FilePath ?? FileList[idxFileSelected];
+        filePath = itemData.FilePath ?? FileList[idxFileSelected];
         currentTemplateName = Path.GetFileNameWithoutExtension(filePath);
-        currentTemplateDisplayName = args.ItemData.TemplateFile ?? GetTemplateDisplayName(currentTemplateName);
+        currentTemplateDisplayName = itemData.TemplateFile ?? GetTemplateDisplayName(currentTemplateName);
         OnCreated();
 
         StateHasChanged();

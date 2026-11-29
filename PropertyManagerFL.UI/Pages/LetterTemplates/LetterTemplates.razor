@@ -66,7 +66,7 @@ else
         <div class="lt-body">
             <div class="lt-editor control-section">
                 <SfDocumentEditorContainer @ref="container" Height="80%" ToolbarItems="Items">
-                    <DocumentEditorContainerEvents Created="OnCreated" OnToolbarClick="onItemClick"></DocumentEditorContainerEvents>
+                    <DocumentEditorContainerEvents Created="OnCreated" ContentChanged="OnContentChanged" OnToolbarClick="onItemClick"></DocumentEditorContainerEvents>
                 </SfDocumentEditorContainer>
             </div>
             @if (IsFullScreen || FieldPanelVisible)
@@ -122,8 +122,19 @@ else
                 <DialogAnimationSettings Effect="DialogEffect.FadeZoom" Duration="300"></DialogAnimationSettings>
             </SfDialog>
         }
+
+        @*User left a modified template without saving.*@
+        <ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                           DialogTitle="@L["TituloDadosAlterados"]"
+                           Message="@currentTemplateDisplayName"
+                           Visible="@WarningVisible"
+                           AlertMessage="@L["Ao confirmar, todas as alterações serão perdidas."]"
+                           OnConfirmationYes="IgnoreTemplateChanges"
+                           OnConfirmationNo="ContinueEditTemplate" />
     </div>
 }
+
+<UnsavedChangesGuard IsDirty="@IsDirty" Message="@currentTemplateDisplayName" />
 
 <style type="text/css" scoped>
     /* To specify font size and color upload button */

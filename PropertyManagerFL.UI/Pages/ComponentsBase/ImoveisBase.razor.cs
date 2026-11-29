@@ -60,6 +60,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
 
         protected bool IsDirty = false;
+
+        protected bool CheckDirtyForNavigation()
+        {
+            return (AddEditPropertyVisibility && DirtyState.HasChanges(SelectedProperty, OriginalPropertyData))
+                || (AddEditUnitVisibility && DirtyState.HasChanges(SelectedUnit, OriginalUnitData));
+        }
         protected List<string> ValidationsMessages = new();
         public bool ErrorVisibility { get; set; } = false;
 

@@ -302,7 +302,19 @@ else
             </div>
         </EditForm>
     </div>
+
+    @*User left a settings section with unsaved changes.*@
+    <ConfirmAppWarning AlertMessageType="PropertyManagerFL.Application.Shared.Enums.AppDefinitions.AlertMessageType.Warning"
+                       DialogTitle="@L["TituloDadosAlterados"]"
+                       Message="@SelectedLeafTitle"
+                       Visible="@IsDirty"
+                       AlertMessage="@L["Ao confirmar, todas as alterações serão perdidas."]"
+                       OnConfirmationYes="DiscardSettingsChanges"
+                       OnConfirmationNo="ContinueEditSettings" />
 }
+
+<UnsavedChangesGuard CheckDirty="@(() => CheckSettingsDirty())"
+                     Message="@SelectedLeafTitle" />
 
 <SfToast ID="toast_custom" @ref="ToastObj" ShowProgressBar=true
          Title="@ToastTitle" Icon="@ToastIcon"

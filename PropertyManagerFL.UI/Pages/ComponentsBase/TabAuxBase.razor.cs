@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Localization;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
+using PropertyManagerFL.UI.DirtyTracking;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Popups;
 using System.Collections;
@@ -26,6 +27,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected bool ValidationErrorsVisibility { get; set; } = false;
         protected bool DeleteConfirmVisibility { get; set; } = false;
         protected bool ErrorVisibility { get; set; } = false;
+        protected bool IsDirty = false;
 
         protected string ToastTitle = "";
         protected string ToastContent = "";
@@ -104,9 +106,29 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         public void CloseEditDialog()
         {
-            editRecord = true;
+            IsDirty = CheckRecordChanges();
+            if (!IsDirty)
+            {
+                editRecord = true;
+                EditDialogVisibility = false;
+            }
 
-            EditDialogVisibility = false;
+            StateHasChanged();
+        }
+
+        /// <summary>Overridden by the lookup-table editor to compare the current row with its snapshot.</summary>
+        protected virtual bool CheckRecordChanges() => false;
+
+        protected bool CheckDirtyForNavigation()
+        {
+            return EditDialogVisibility && CheckRecordChanges();
+        }
+
+        protected void ContinueEdit()
+        {
+            IsDirty = false;
+            EditDialogVisibility = true;
+            StateHasChanged();
         }
 
         public void Dispose()

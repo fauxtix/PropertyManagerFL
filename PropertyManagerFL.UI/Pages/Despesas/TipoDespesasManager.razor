@@ -6,6 +6,7 @@
 @using PropertyManagerFL.Application.Interfaces.Services.AppManager
 @using PropertyManagerFL.Application.Interfaces.Services.Validation
 @using PropertyManagerFL.Application.ViewModels.TipoDespesa
+@using PropertyManagerFL.UI.DirtyTracking
 @using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions
 
 @*@attribute [Authorize]
@@ -164,7 +165,7 @@ else
                                       @onclick="AddOrSaveTipoDespesa" Content="@L["btnSalvar"]">
                             </SfButton>
                             <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times" Content="@L["MSG_GoBack"]"
-                                      @onclick="@(()=>EditTipoDespesaDialogVisibility = false)">
+                                      @onclick="CloseEditDialog">
                             </SfButton>
                         </div>
                     </FooterTemplate>
@@ -173,6 +174,18 @@ else
             </SfDialog>
         </div>
     </div>
+
+    @*User exited insert/edit action with data changed.*@
+    <ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                       DialogTitle="@L["TituloDadosAlterados"]"
+                       Message="@SelectedTipoDespesa?.Descricao"
+                       Visible="@IsDirty"
+                       AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                       OnConfirmationYes="IgnoreChangesAlert"
+                       OnConfirmationNo="ContinueEdit" />
+
+    <UnsavedChangesGuard CheckDirty="@(() => CheckDirtyForNavigation())"
+                         Message="@SelectedTipoDespesa?.Descricao" />
 
     <AlertUserComponent AlertMessageType="AlertMessageType.Warning"
                         Title="@alertTitle"
@@ -233,6 +246,14 @@ else
     public bool ErrorVisibility { get; set; } = false;
 
     protected TipoDespesaVM SelectedTipoDespesa = new();
+    protected TipoDespesaVM? OriginalTipoDespesaData;
+    protected bool IsDirty = false;
+
+    protected bool CheckDirtyForNavigation()
+    {
+        return EditTipoDespesaDialogVisibility
+            && DirtyState.HasChanges(SelectedTipoDespesa, OriginalTipoDespesaData);
+    }
     protected IEnumerable<TipoDespesaVM>? subCategoriesList { get; set; }
 
     protected TipoDespesaVM? tipoDespesa { get; set; }
@@ -272,6 +293,8 @@ else
 
         if (args.CommandColumn.Type == CommandButtonType.Edit)
         {
+            IsDirty = false;
+            OriginalTipoDespesaData = DirtyState.Snapshot(SelectedTipoDespesa);
             editRecord = true;
             EditTipoDespesaDialogVisibility = true;
         }
@@ -298,12 +321,14 @@ else
     {
 
         editRecord = false;
+        IsDirty = false;
         SelectedTipoDespesa = new()
             {
                 Id = 0,
                 Descricao = "",
                 Id_CategoriaDespesa = 0
             };
+        OriginalTipoDespesaData = DirtyState.Snapshot(SelectedTipoDespesa);
 
         EditTipoDespesaDialogVisibility = true;
 
@@ -357,6 +382,8 @@ else
                 }
             }
 
+            IsDirty = false;
+            OriginalTipoDespesaData = DirtyState.Snapshot(SelectedTipoDespesa);
             EditTipoDespesaDialogVisibility = false;
 
             //tipoDespesa = new();
@@ -373,6 +400,39 @@ else
             await SpinnerObj.HideAsync();
             ErrorVisibility = true;
         }
+    }
+
+    protected void CheckIfTipoDespesaData_Changed()
+    {
+        IsDirty = DirtyState.HasChanges(SelectedTipoDespesa, OriginalTipoDespesaData);
+    }
+
+    protected void CloseEditDialog()
+    {
+        ErrorVisibility = false;
+        CheckIfTipoDespesaData_Changed();
+
+        if (!IsDirty)
+            EditTipoDespesaDialogVisibility = false;
+
+        StateHasChanged();
+    }
+
+    protected void ContinueEdit()
+    {
+        IsDirty = false;
+        EditTipoDespesaDialogVisibility = true;
+        StateHasChanged();
+    }
+
+    protected async Task IgnoreChangesAlert()
+    {
+        SelectedTipoDespesa = DirtyState.Snapshot(OriginalTipoDespesaData) ?? new();
+        IsDirty = false;
+        ErrorVisibility = false;
+        EditTipoDespesaDialogVisibility = false;
+        await GetSubCategories();
+        StateHasChanged();
     }
 
     void Opened(Syncfusion.Blazor.Popups.OpenEventArgs args)

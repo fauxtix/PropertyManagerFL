@@ -16,6 +16,8 @@
 }
 
 
+<UnsavedChangesGuard CheckDirty="@(() => CheckDirtyForNavigation())" Message="@SelectedDocument?.Title" />
+
 <style type="text/css" scoped>
     .source-options {
         display: flex;

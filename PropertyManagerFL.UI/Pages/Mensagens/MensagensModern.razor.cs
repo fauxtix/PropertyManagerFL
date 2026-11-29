@@ -8,6 +8,7 @@ using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.ViewModels.Email;
 using PropertyManagerFL.Application.ViewModels.LookupTables;
 using PropertyManagerFL.Application.ViewModels.Messages;
+using PropertyManagerFL.UI.DirtyTracking;
 using PropertyManagerFL.UI.Shared;
 using Syncfusion.Blazor;
 using Syncfusion.Blazor.Buttons;
@@ -59,6 +60,30 @@ public partial class MensagensModern
     protected DateTime MessageDate { get; set; }
 
     protected string? TenantName { get; set; }
+    protected bool IsDirty;
+    private MessageDraftState? originalMessageState;
+
+    private MessageDraftState CurrentMessageState => new()
+    {
+        SubjectTitle = _message?.SubjectTitle ?? string.Empty,
+        MessageContent = _message?.MessageContent ?? string.Empty,
+        DestinationEmail = _message?.DestinationEmail ?? string.Empty,
+        ReferenceId = _message?.ReferenceId ?? string.Empty,
+        TenantId = _message?.TenantId ?? 0,
+        MessageDate = MessageDate,
+        SentReceivedBy = SentReceivedBy
+    };
+
+    private sealed class MessageDraftState
+    {
+        public string SubjectTitle { get; set; } = string.Empty;
+        public string MessageContent { get; set; } = string.Empty;
+        public string DestinationEmail { get; set; } = string.Empty;
+        public string ReferenceId { get; set; } = string.Empty;
+        public int TenantId { get; set; }
+        public DateTime MessageDate { get; set; }
+        public string SentReceivedBy { get; set; } = string.Empty;
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -78,6 +103,41 @@ public partial class MensagensModern
         user = await UserManager.FindByNameAsync(CurrentUser?.Identity?.Name);
         email = user.Email;
         await GetMessages();
+        SnapshotMessageDraft();
+    }
+
+    private void SnapshotMessageDraft()
+    {
+        originalMessageState = DirtyState.Snapshot(CurrentMessageState);
+        IsDirty = false;
+    }
+
+    protected bool CheckMessageDirty()
+    {
+        return DirtyState.HasChanges(CurrentMessageState, originalMessageState);
+    }
+
+    protected void ContinueEditMessage()
+    {
+        IsDirty = false;
+        StateHasChanged();
+    }
+
+    protected void DiscardMessageChanges()
+    {
+        var restored = DirtyState.Snapshot(originalMessageState);
+        _message = new ComposeMessageVM
+        {
+            SubjectTitle = restored?.SubjectTitle ?? string.Empty,
+            MessageContent = restored?.MessageContent ?? string.Empty,
+            DestinationEmail = restored?.DestinationEmail ?? string.Empty,
+            ReferenceId = restored?.ReferenceId ?? string.Empty,
+            TenantId = restored?.TenantId ?? 0
+        };
+        MessageDate = restored?.MessageDate ?? DateTime.Now.Date;
+        SentReceivedBy = restored?.SentReceivedBy ?? "0";
+        IsDirty = false;
+        NavigationManager.NavigateTo("/");
     }
 
     protected async Task SendMessage(int opcao)
@@ -174,6 +234,7 @@ public partial class MensagensModern
         }
         StateHasChanged();
         _message = new();
+        SnapshotMessageDraft();
 
         await GetMessages();
 
@@ -268,6 +329,13 @@ public partial class MensagensModern
 
     protected void GotoIndex()
     {
+        if (CheckMessageDirty())
+        {
+            IsDirty = true;
+            StateHasChanged();
+            return;
+        }
+
         NavigationManager.NavigateTo("/");
     }
 

@@ -214,7 +214,19 @@ else
             </section>
         }
     </div>
+
+    @*User cancelled message composition with unsaved text.*@
+    <ConfirmAppWarning AlertMessageType="PropertyManagerFL.Application.Shared.Enums.AppDefinitions.AlertMessageType.Warning"
+                       DialogTitle="@L["TituloDadosAlterados"]"
+                       Message="@_message?.SubjectTitle"
+                       Visible="@IsDirty"
+                       AlertMessage="@L["Ao confirmar, todas as alterações serão perdidas."]"
+                       OnConfirmationYes="DiscardMessageChanges"
+                       OnConfirmationNo="ContinueEditMessage" />
 }
+
+<UnsavedChangesGuard CheckDirty="@(() => CheckMessageDirty())"
+                     Message="@_message?.SubjectTitle" />
 
 @code {
     private int activeTab;
