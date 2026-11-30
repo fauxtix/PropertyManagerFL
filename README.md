@@ -1,6 +1,6 @@
 # PropertyManagerFL
 
-<img width="1080" height="640" alt="PropertyManagerFL_1" src="https://github.com/user-attachments/assets/e79fc29d-67ed-48d9-9aef-f3092665a49b" />
+<img width="800" height="600" alt="PropertyManagerFL_1" src="https://github.com/user-attachments/assets/e79fc29d-67ed-48d9-9aef-f3092665a49b" />
 
 
 [English](https://github.com/fauxtix/PropertyManagerFL/blob/master/README-EN.md)
