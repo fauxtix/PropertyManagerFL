@@ -74,7 +74,7 @@ builder.Services.AddScoped<AuthenticationStateProvider, RevalidatingIdentityAuth
 builder.Services.AddSyncfusionBlazor();
 builder.Services.AddAutoMapperConfiguration();
 builder.Services.AddFluentValidationConfiguration();
-builder.Services.AddServicesDependencyInjectionConfiguration();
+builder.Services.AddServicesDependencyInjectionConfiguration(builder.Environment);
 
 
 

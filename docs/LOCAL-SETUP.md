@@ -4,7 +4,7 @@
 
 > Para instalar a aplicação num PC limpo, seguir primeiro o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md) — este ficheiro é a referência detalhada de configuração, portas e resolução de problemas.
 
-> **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Developer/Community, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)) and SMTP settings. **Create an empty `PropertyManagerDB` first** — no repo script contains `CREATE DATABASE`; then install the schema with one of the two paths in [DATABASE.md](DATABASE.md). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.
+> **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Developer/Community, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)) and, for Production only, SMTP settings. **Create an empty `PropertyManagerDB` first** — no repo script contains `CREATE DATABASE`; then install the schema with one of the two paths in [DATABASE.md](DATABASE.md). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.
 
 ## 1. Pré-requisitos
 
@@ -13,7 +13,7 @@
 - [ ] **SSMS** ou `sqlcmd` para gerir a base de dados.
 - [ ] **Certificado HTTPS de desenvolvimento**: `dotnet dev-certs https --trust`.
 - [ ] **Conta Syncfusion e chaves próprias** para a UI e para a API — ver [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md).
-- [ ] **Credenciais SMTP** (a UI exige a secção `EmailConfiguration` no arranque; valores de exemplo servem se não for testar envio de correio).
+- [ ] **SMTP** só é necessário em Production. Em Development o registo não envia e-mail real: a mensagem fica no log (`dbo.PMLogs`) e a confirmação usa o link mostrado na página.
 - [ ] **Git** e, opcionalmente, **GitHub CLI (`gh`)**.
 
 > Um `git clone` **não copia** os GitHub Secrets do repositório nem os user-secrets do mantenedor. Cada pessoa cria a sua BD manualmente e precisa das suas credenciais e licenças. O CD publica a aplicação, mas não cria nem atualiza a BD — ver [DATABASE.md](DATABASE.md) e [PRODUCTION.md](PRODUCTION.md).
@@ -78,22 +78,14 @@ dotnet user-secrets set --project PropertyManagerFL.Api "JWT:ExpiraEmMinutos" "1
 |---|---|
 | `ApiKey` | **mesmo valor** da API; é o cabeçalho `ApiKey` que o `ApiKeyMiddleware` exige |
 | `SyncfusionLicenseKey` | a sua chave Syncfusion da UI — pode ser igual à da API se a chave cobrir todas as edições |
-| `EmailConfiguration:Username` | utilizador SMTP |
-| `EmailConfiguration:SmtpServer` | servidor SMTP |
-| `EmailConfiguration:Port` | porta SMTP, por exemplo `587` |
-| `EmailConfiguration:Password` | palavra-passe SMTP / app password |
-| `EmailConfiguration:From` | remetente |
 | `ConnectionStrings:PMConnection` | opcional; só se a instância SQL diferir do `appsettings.Development.json` |
 
 ```powershell
 dotnet user-secrets set --project PropertyManagerFL.UI "ApiKey" "<mesma-api-key-local>"
 dotnet user-secrets set --project PropertyManagerFL.UI "SyncfusionLicenseKey" "<chave-syncfusion-da-ui>"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:Username" "<utilizador-smtp>"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:SmtpServer" "<servidor-smtp>"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:Port" "<porta-smtp>"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:Password" "<palavra-passe-smtp>"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:From" "<remetente>"
 ```
+
+Em Development a UI usa um `IEmailSender` que não abre SMTP: a mensagem fica no log e a confirmação usa o link da página. As chaves `EmailConfiguration:*` só são necessárias para envio real (Production, via `PM_EMAIL_*`).
 
 > O Serilog está configurado em **código** para gravar na tabela `dbo.PMLogs` da **`PropertyManagerDB`**, usando `ConnectionStrings:PMConnection` (tanto na API como na UI). As secções `Serilog` dos `appsettings`/user-secrets são ignoradas; a tabela é criada automaticamente (`AutoCreateSqlTable = true`). A conta que executa a aplicação precisa de permissões de escrita na BD.
 
@@ -137,14 +129,15 @@ Se a base de dados foi criada antes desta alteração, aplicar primeiro o pequen
 
 ### Primeiro utilizador / primeiro login
 
-A UI exige confirmação de e-mail (`RequireConfirmedAccount = true`) e o registo envia o e-mail **antes** de mostrar a página de confirmação. Para um PC novo sem credenciais SMTP reais, o caminho recomendado é:
+Não existe conta pronta a usar: os scripts SQL criam as tabelas de Identity (`dbo.AspNetUsers`, etc.), mas a `admin@propertymanager.pt` do snapshot não tem palavra-passe documentada. O “primeiro utilizador” é a conta que **você** cria em `/Identity/Account/Register`; a aplicação grava-a nessas tabelas.
 
-1. Instalar e arrancar o [smtp4dev](https://github.com/rnwood/smtp4dev) (`winget install Rnwood.Smtp4dev`), com `ServerOptions__Urls=http://localhost:5002`, `ServerOptions__Port=2525`, `ServerOptions__AuthenticationRequired=true` e `ServerOptions__SmtpAllowAnyCredentials=true` — a porta 5000 já é usada pela API.
-2. Apontar as cinco chaves `EmailConfiguration:*` da UI para `localhost:2525` (utilizador/palavra-passe arbitrários, por exemplo `dev`/`dev`).
-3. Registar em `/Identity/Account/Register` e clicar em **Click here to confirm your account** na página *Register confirmation* (o link também chega ao interface web do smtp4dev).
-4. Fazer login com o e-mail e a palavra-passe escolhidos.
+Em Development **não é preciso SMTP**: o registo usa um sender que escreve a mensagem (com o link) no log (`dbo.PMLogs`), e a página *Register confirmation* mostra o link **Click here to confirm your account**.
 
-A conta `admin@propertymanager.pt` incluída no snapshot não tem palavra-passe documentada: criar um utilizador próprio. O passo a passo completo está em [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §5.
+1. Abrir `/Identity/Account/Register` e criar a conta com um e-mail e palavra-passe à sua escolha.
+2. Na página *Register confirmation*, clicar em **Click here to confirm your account**.
+3. Fazer login com essas credenciais.
+
+Em Production o envio é real e usa os Secrets `PM_EMAIL_*`. O passo a passo completo está em [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §5.
 
 ## 5. Idiomas, temas e documentos
 
@@ -160,7 +153,7 @@ A conta `admin@propertymanager.pt` incluída no snapshot não tem palavra-passe 
 |---|---|---|
 | API devolve `401` | Falta o cabeçalho `ApiKey` ou o valor difere da UI | Usar `ApiKey: <valor>`; confirmar o segredo nos dois projetos |
 | API não arranca: `JWT secret must be set...` | Falta `JWT:Secret` ou começa por `<` | Definir um segredo com 32+ caracteres |
-| UI não arranca: `Email configuration is missing or invalid` | Falta a secção `EmailConfiguration` | Definir as cinco chaves `EmailConfiguration:*` |
+| UI não arranca: `Email configuration is missing or invalid` | Falta a secção `EmailConfiguration` no `appsettings.json` | Restaurar a secção base (em Development os valores não são usados) |
 | Mensagem da Syncfusion | Chave ausente/inválida/errada para a versão | Ver [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) |
 | Erro `Login failed for user ...` | A conta Windows/app pool não tem acesso ao SQL | Ver a secção de IIS em [DATABASE.md](DATABASE.md) e [PRODUCTION.md](PRODUCTION.md) |
 | `dotnet dev-certs` / aviso de certificado | Certificado de desenvolvimento não confiável | `dotnet dev-certs https --clean` e depois `--trust` |
@@ -171,7 +164,7 @@ A conta `admin@propertymanager.pt` incluída no snapshot não tem palavra-passe 
 | Carta/contrato com texto e valores em idiomas diferentes | `DefaultLanguage` desatualizado ou ficheiro sufixado editado no idioma errado | Definir o idioma em **Admin → Definições** e editar o `.dotx` com o sufixo correspondente |
 | Falha ao criar/editar coeficiente com `ID <...>` no toast | Validação (`Ano` 4 dígitos, `0 < Coeficiente <= 10`) ou erro SQL | O toast traz o motivo e o ID de correlação; procurar o mesmo ID em `dbo.PMLogs` (API e UI) |
 | Documentos estáticos desapareceram após **Inicializar tabelas** | Versão antiga apagava todos os ficheiros das pastas de documentos | Agora só são removidos os ficheiros gerados com os prefixos `ActR_`, `Ctr_`, `OpoRC_` e `RenA_` |
-| Registo devolve `500` | SMTP inacessível ou sem AUTH; `SendEmailAsync` falha antes da confirmação | Arrancar smtp4dev com as variáveis da secção anterior e conferir `EmailConfiguration:*` |
+| Registo devolve `500` em Production | SMTP real inacessível ou sem AUTH; `SendEmailAsync` falha antes da confirmação | Confirmar os Secrets `PM_EMAIL_*` e o acesso ao servidor SMTP (em Development não há envio real) |
 | `/Notifications/unread-count` ou `/Notifications` devolvem `400` | Falta `X-User-Id` | Usar o `Id` de `dbo.AspNetUsers`; ver os exemplos de smoke acima |
 | Não conseguir fazer login com `admin@propertymanager.pt` | Palavra-passe dessa conta do snapshot não é documentada | Registar e confirmar um utilizador próprio (ver secção anterior) |
 

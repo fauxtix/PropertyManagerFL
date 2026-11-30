@@ -26,13 +26,14 @@ This is the entry guide to **install the application on a clean PC and test it**
 | **SSMS** or `sqlcmd` | Required to create the database and run the scripts | `sqlcmd` on the server, if the migration is manual |
 | **Dev HTTPS certificate** | `dotnet dev-certs https --trust` | Not applicable (CD uses a certificate in `LocalMachine\My`) |
 | **Your own Syncfusion account** | **35.2.x key with all editions**, for the UI **and** the API — [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) (PT) | Two GitHub Secrets, ideally with the same value |
-| **Test SMTP** | [smtp4dev](https://github.com/rnwood/smtp4dev) (free) or real credentials — needed to register the first user (§5) | `PM_EMAIL_*` in the Secrets |
+| **SMTP** | Not needed in Development — the e-mail is written to the log and confirmation uses the page link | `PM_EMAIL_*` in the Secrets (required for IIS/CD) |
 | **Git** / **GitHub CLI (`gh`)** | Required / recommended | `gh` to trigger the CD |
 | **IIS + .NET Hosting Bundle (ANCM)** | Not needed | Required **before** the first deploy: `deploy-iis.ps1` creates sites/pools, but does **not install** IIS or the Hosting Bundle. The current script does not use URL Rewrite. |
 | **Self-hosted Windows runner** | Not needed | Registered **in this repo/fork** with the label `iis-propertymanager`; `shell: powershell` (not `pwsh`) |
 
 Notes:
 
+- In Development the UI does not contact any SMTP server: the Development `IEmailSender` writes the message to the log and the confirmation page shows the link. In Production the e-mail is actually sent.
 - On SQL Server **Express**, `BACKUP DATABASE ... WITH COMPRESSION` fails with `Msg 1844` — use a backup without compression.
 - The Development ports are `5001/5000` (API) and `7181/5152` (UI). Ports `4300` (API) and `4310` (UI) belong to IIS; do not use them in Development. This way both environments can coexist on the same PC.
 - If the PC has Visual Studio holding the DLLs, `dotnet build` may fail with MSB3027; it is not a code problem — close VS or use another `OutputPath`.
@@ -95,7 +96,7 @@ WHERE Id = 1;
 
 - The `TaxaIRS` field comes as `25` (25%); adjust it in **Admin → Settings** if the rate is different. Old values in fraction form (`0.25`) are converted to `25` by the idempotent migration `TaxaIRSAndNetValues.sql`.
 - The `ApiKey` above is an application configuration field; it is **not** the middleware key. The `ApiKey` header key is the one from user-secrets (§4) and must be the same in the API and the UI.
-- The SMTP fields in the database stay `NULL`; the UI reads `EmailConfiguration` from configuration/secrets (§4), not from that row.
+- The SMTP fields in the database stay `NULL`; the UI reads `EmailConfiguration` from configuration (Production: `PM_EMAIL_*` Secrets), not from that row.
 - The snapshot includes the `admin@propertymanager.pt` account, but the password is not documented and must not be reused. Create your own user through the UI (§5).
 - The snapshot **does not** contain properties, tenants, leases or notifications. Create test data with fictional names.
 - If the database already exists from a previous version, do **not** run the snapshot: make a backup and apply the idempotent migration `EndLeaseAndArchiving.sql` (see [DATABASE.md](DATABASE.md) (PT), §4).
@@ -123,45 +124,29 @@ dotnet user-secrets set --project PropertyManagerFL.Api "JWT:ExpiraEmMinutos" "1
 ```powershell
 dotnet user-secrets set --project PropertyManagerFL.UI "ApiKey" "<same-local-api-key>"
 dotnet user-secrets set --project PropertyManagerFL.UI "SyncfusionLicenseKey" "<syncfusion-key>"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:SmtpServer" "localhost"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:Port" "2525"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:Username" "dev"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:Password" "dev"
-dotnet user-secrets set --project PropertyManagerFL.UI "EmailConfiguration:From" "dev@localhost"
 dotnet user-secrets set --project PropertyManagerFL.UI "ConnectionStrings:PMConnection" "Data Source=.\SQLEXPRESS;Initial Catalog=PropertyManagerDB;Integrated Security=True;TrustServerCertificate=True;Encrypt=False"
 ```
 
-The UI `ApiKey` must be **exactly the same** as the API one. The `EmailConfiguration` section is mandatory at startup; the values above point to smtp4dev (§5). Syncfusion must be the **same valid 35.2.x key** in both projects, with all editions.
+The UI `ApiKey` must be **exactly the same** as the API one. Syncfusion must be the **same valid 35.2.x key** in both projects, with all editions. Development does **not** need `EmailConfiguration` values: the base section already exists in `appsettings.json` and the Development sender does not open SMTP. In Production, real delivery uses the `PM_EMAIL_*` Secrets (§7).
 
 > In `Production` user-secrets are **not** loaded — see §7 and [PRODUCTION.md](PRODUCTION.md) (PT).
 
 ## 5. First user and first login
 
-The UI requires e-mail confirmation (`RequireConfirmedAccount = true`). Registration calls `EmailSender.SendEmailAsync` **before** showing the confirmation page, so a working SMTP is required — even though the page shows the confirmation link. To test without real credentials, use smtp4dev.
+There is no ready-to-use login account: the SQL scripts create the Identity tables (`dbo.AspNetUsers`, etc.), but the snapshot's `admin@propertymanager.pt` account has no known password. The “first user” is the account **you** create at `/Identity/Account/Register`; the application writes it to those tables, not the database scripts.
 
-### 5.1 Local SMTP (recommended)
+Development needs **no SMTP**: registration uses the Development sender, which writes the message (including the link) to the log (`dbo.PMLogs`) instead of sending it, and the **Register confirmation** page shows the **Click here to confirm your account** link. In Production delivery is real and uses the `PM_EMAIL_*` Secrets (§7).
 
-```powershell
-winget install Rnwood.Smtp4dev        # or: dotnet tool install -g Rnwood.Smtp4dev
-$env:ServerOptions__Urls = 'http://localhost:5002'   # 5000 is taken by the API
-$env:ServerOptions__Port = '2525'
-$env:ServerOptions__AuthenticationRequired = 'true'
-$env:ServerOptions__SmtpAllowAnyCredentials = 'true'
-smtp4dev
-```
-
-Leave this window open. The smtp4dev web interface is at `http://localhost:5002`. The `AuthenticationRequired`/`SmtpAllowAnyCredentials` variables make the server advertise AUTH and accept the fictitious credentials `dev`/`dev` used in §4 (the application's MailKit always authenticates).
-
-### 5.2 Register and confirm
+### 5.1 Register and confirm (Development)
 
 1. Open `https://localhost:7181/` → **Register** (or `https://localhost:7181/Identity/Account/Register?returnUrl=%2F`).
 2. Enter a test e-mail and password (minimum 6 characters) and submit.
-3. The **Register confirmation** page shows the **Click here to confirm your account** link (the same link also appears in the smtp4dev inbox). Click that link.
+3. The **Register confirmation** page shows the **Click here to confirm your account** link. Click that link.
 4. Log in with the e-mail and password from step 2.
 
-If registration returns `500`, SMTP is unreachable or does not advertise AUTH — check smtp4dev and the five `EmailConfiguration:*` keys. If the link expires, reload the confirmation page: a new link is generated. Do **not** edit the database to set `EmailConfirmed=1`: that does not prevent the error in step 2 and leaves the user without a coherent confirmation e-mail. The snapshot's `admin@propertymanager.pt` account is only a reference; its password is unknown — create your own.
+If the link expires, reload the confirmation page: a new link is generated. Do **not** edit the database to set `EmailConfirmed=1`: that leaves the user without a coherent confirmation. The snapshot's `admin@propertymanager.pt` account is only a reference; its password is unknown — create your own.
 
-To send messages/letters through the UI after logging in, keep smtp4dev running or replace the secrets with a real SMTP server that accepts login.
+To send messages/letters through the UI after logging in, Development also writes them to the log. For real delivery, use Production with SMTP configured in the `PM_EMAIL_*` Secrets.
 
 ## 6. Development startup and smoke test
 
@@ -218,7 +203,7 @@ More details: [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) and [DATABASE.md](DATABASE.m
    The order is always **database → CD → verification**. The CD never creates, drops or migrates databases.
 6. **Verify** with the commands in section 4 of [PRODUCTION.md](PRODUCTION.md) (PT): API `401` without a key and `200` with a key, `unread-count`/inbox `200` with `X-User-Id`, `302` on the UI, 5 `.dotx` templates, bindings `HTTP://*:4300/` and `HTTPS://*:4310/`. Do not run end-lease/archiving on real data without authorisation and a backup.
 
-> First login in IIS/Production: the same flow as §5, but with the real SMTP configured in the `PM_EMAIL_*` Secrets (or an smtp4dev reachable by the server). The Production UI also requires a confirmed e-mail.
+> First login in IIS/Production: the same flow as §5, but delivery is real — configure the `PM_EMAIL_*` Secrets so the confirmation e-mail reaches the user's inbox. The Production UI also requires a confirmed e-mail.
 
 ## 8. Checklist / common problems
 
@@ -226,7 +211,7 @@ More details: [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) and [DATABASE.md](DATABASE.m
 - [ ] `PropertyManagerDB` created **before** the scripts; counts 79 / 6 / 2 / 297 and `TaxaIRS = 25`
 - [ ] `ApiKey` identical in the API and the UI; `JWT:Secret` with 32+ characters
 - [ ] Valid 35.2.x Syncfusion key in both projects
-- [ ] smtp4dev running on port 2525 (web on 5002) during registration/message sending
+- [ ] In Production, `PM_EMAIL_*` configured with a real SMTP (Development does not need it)
 - [ ] User registered **and** confirmed; login successful
 - [ ] API + UI running simultaneously on ports 5001 / 7181
 - [ ] Smoke test with `ApiKey` and `X-User-Id` completed
@@ -235,8 +220,8 @@ More details: [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) and [DATABASE.md](DATABASE.m
 |---|---|---|
 | `401` from the API | Missing `ApiKey` header or different values | Confirm both user-secrets; the header is `ApiKey`, not `X-ApiKey` |
 | API does not start: `JWT secret must be set...` | `JWT:Secret` missing/short/starts with `<` | Set 32+ characters |
-| UI does not start: `Email configuration is missing or invalid` | Missing `EmailConfiguration:*` keys | Set the five keys (§4) |
-| Registration returns `500` | SMTP unreachable or without AUTH | Start smtp4dev with the §5.1 variables; confirm `Port=2525` in the UI |
+| UI does not start: `Email configuration is missing or invalid` | `EmailConfiguration` section missing | Restore the base `appsettings.json` section (Development does not use the values) |
+| Registration returns `500` in Production | Real SMTP unreachable or without AUTH | Confirm the `PM_EMAIL_*` Secrets and access to the SMTP server |
 | Confirmation page without a link | Wrong page or expired link | Go back to `/Identity/Account/Register` or reload the confirmation |
 | `/Notifications/unread-count` → `400` | Missing `X-User-Id` | Use the `Id` from `dbo.AspNetUsers` (§6) |
 | Syncfusion warning/watermark | Invalid key, wrong version or only in one project | [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) (PT) |
@@ -250,4 +235,3 @@ More details: [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) and [DATABASE.md](DATABASE.m
 - [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) — ports, secrets, themes/languages, troubleshooting
 - [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) (PT) — key version/edition
 - [PRODUCTION.md](PRODUCTION.md) (PT) — IIS, GitHub Secrets, post-deploy verification
-- [smtp4dev](https://github.com/rnwood/smtp4dev) — test SMTP server

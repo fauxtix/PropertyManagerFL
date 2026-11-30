@@ -27,4 +27,4 @@ Before running the solution, read the **Summary** and the **Guides** table in [R
 3. [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) — which Syncfusion key/version/edition to choose. The repo currently uses **35.2.12**; a key must match the version of the NuGet packages.
 4. [PRODUCTION.md](docs/PRODUCTION.md) — GitHub Secrets and IIS deployment (maintainers only).
 
-GitHub Secrets are **not copied by a clone**: use your own `dotnet user-secrets`, your own database, SMTP credentials and your own Syncfusion licences for the API and the UI. Never commit keys, connection strings or tenant data.
+GitHub Secrets are **not copied by a clone**: use your own `dotnet user-secrets`, your own database and your own Syncfusion licences for the API and the UI. SMTP credentials are only needed for Production; Development writes e-mails to the log. Never commit keys, connection strings or tenant data.

@@ -27,7 +27,8 @@ public static class DependencyInjectionConfig
     /// Add Dependency Injection Configuration
     /// </summary>
     /// <param name="services"></param>
-    public static void AddServicesDependencyInjectionConfiguration(this IServiceCollection services)
+    /// <param name="environment"></param>
+    public static void AddServicesDependencyInjectionConfiguration(this IServiceCollection services, IWebHostEnvironment environment)
     {
         services.AddTransient<IValidationService, ValidationService>();
         services.AddScoped<IDataSecurityRepository, DataSecurityRepository>();
@@ -68,7 +69,16 @@ public static class DependencyInjectionConfig
         services.AddTransient<IDistritosConcelhosService, WrapperDistritosConcelhos>();
         services.AddTransient<HttpClientConfigurationService>();
 
-        services.AddScoped<IEmailSender, EmailSender>();
+        if (environment.IsDevelopment())
+        {
+            // Em Development não há SMTP: o e-mail (incluindo o link de confirmação)
+            // vai para o log e o registo fica utilizável sem servidor de correio.
+            services.AddScoped<IEmailSender, DevelopmentEmailSender>();
+        }
+        else
+        {
+            services.AddScoped<IEmailSender, EmailSender>();
+        }
 
         services.AddScoped<IAppSettingsService, WrapperAppSettings>();
         services.AddScoped<IAppointmentsService, WrapperAppointments>();
