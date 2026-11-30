@@ -1,5 +1,7 @@
 # Configuração local (.NET 10)
 
+> **Idioma:** guia em português; o resumo em inglês (`TL;DR`) está abaixo. A versão inglesa completa existe apenas para o [guia de instalação](INSTALL-NEW-PC.en.md).
+
 > Para instalar a aplicação num PC limpo, seguir primeiro o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md) — este ficheiro é a referência detalhada de configuração, portas e resolução de problemas.
 
 > **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Developer/Community, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)) and SMTP settings. **Create an empty `PropertyManagerDB` first** — no repo script contains `CREATE DATABASE`; then install the schema with one of the two paths in [DATABASE.md](DATABASE.md). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.

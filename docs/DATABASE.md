@@ -1,5 +1,7 @@
 # Base de dados — instalação (SQL Server)
 
+> **Idioma:** guia em português; o resumo em inglês (`TL;DR`) está abaixo. A versão inglesa completa existe apenas para o [guia de instalação](INSTALL-NEW-PC.en.md).
+
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
 > **TL;DR (EN):** Install **SQL Server Developer** (dev/test) or **Community** (free, with limits), plus SSMS or `sqlcmd`. **Create an empty `PropertyManagerDB` first** — none of the scripts contains `CREATE DATABASE` or `DROP DATABASE`. Then choose **one** fresh-install path: run the individual scripts in the order below, or run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql`. The full script was regenerated on 2026-11-28 and is in sync with the modular scripts; it creates the `[Identity]` schema itself and contains **no operational/sample data**. Never run both paths. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
@@ -46,7 +48,6 @@ Nos dois caminhos de instalação fresca a BD **já tem de existir**: os ficheir
 | `EndLeaseAndArchiving.sql` | **Migração idempotente** para bases de dados Dev/test já existentes: arquivamento de inquilino/fiador, `ID_Arrendamento` nos movimentos de renda, `HistoricoArrendamentos`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` |
 | `TaxaIRSAndNetValues.sql` | **Migração idempotente**: `TaxaIRS` em `ApplicationSettings` (percentagem, default 25) e em `ProcessamentoRendas` (com `ValorLiquido`), backfill dos meses processados e atualização das procedures de configuração, processamento de rendas, IRS e resumo de frações |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
-| `23012024_160350.Bak` | Backup antigo — alternativa aos scripts |
 
 ### `SqlData_Script/PropertyManagerDB.sql`
 
@@ -115,7 +116,7 @@ WHERE Id = 1;
 
    `-b` faz o `sqlcmd` terminar com erro se o script falhar.
 
-### Alternativa A — script completo
+### Script completo (`SqlData_Script/PropertyManagerDB.sql`)
 
 ```powershell
 sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
@@ -124,10 +125,6 @@ sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
 O script começa com `USE [PropertyManagerDB]`, pelo que a base de dados já tem de existir. O schema `[Identity]` é criado pelo próprio script — não executar o passo 2 da secção 3 neste caminho.
 
 > ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Foi regenerado a 2026-11-28 a partir do snapshot limpo anterior + `EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql` e `DevelopmentInitializeLoggingFix.sql`, e verificado num BD vazio (contagens de objetos e todas as 79 tabelas). Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
-
-### Alternativa B — restaurar o backup
-
-No SSMS: botão direito em **Databases → Restore Database… → Device → Add…** e escolher `PropertyManagerFL.Infrastructure/Database/23012024_160350.Bak`. **Não recomendado num PC novo**: o backup é antigo, pode conter dados reais de inquilinos e não garante os objetos da secção 4; para testar, usar o snapshot limpo. Se ainda assim for usado, confirmar os objetos e nunca expor dados reais num ambiente partilhado.
 
 ## 4. Atenção: os scripts não são idempotentes
 

@@ -1,5 +1,7 @@
 # Instalar noutro PC para testar (guia único)
 
+> **Idioma:** guia em português. Versão inglesa completa: [INSTALL-NEW-PC.en.md](INSTALL-NEW-PC.en.md).
+
 > **TL;DR (EN):** Clone the repo, install the .NET 10 SDK (`global.json`), SQL Server Developer/Express + SSMS/`sqlcmd`, trust the dev HTTPS certificate and get **your own Syncfusion 35.2.x key**. Create an empty `PropertyManagerDB` first, then install **one** schema path (the generated `SqlData_Script/PropertyManagerDB.sql` is recommended for a clean PC). Set user-secrets **per project** (API and UI), point the UI's `EmailConfiguration` at a local [smtp4dev](https://github.com/rnwood/smtp4dev) so registration works, register your own user at `/Identity/Account/Register` and confirm it via the link shown on the confirmation page. Set `ASPNETCORE_ENVIRONMENT=Development`, run the API (`https://localhost:5001`) **and** the UI (`https://localhost:7181`) in two terminals. IIS/CD is optional and needs IIS + the .NET Hosting Bundle + a self-hosted runner registered **in your repo** with label `iis-propertymanager`; the CD publishes apps only and never touches SQL. GitHub Secrets, user-secrets, licences and databases are **not** copied by a clone.
 
 Este é o guia de entrada para **instalar a aplicação num PC limpo e testá-la**. Está escrito em ordem de execução; os guias mais detalhados estão no fim de cada secção. O caminho recomendado é **Development/Kestrel** (§1–§6). O IIS/CD é opcional (§7).
@@ -67,7 +69,7 @@ GO
 sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
 ```
 
-Alternativa: executar os scripts modulares pela ordem indicada em [DATABASE.md](DATABASE.md) (`WorkingTables.sql`, `LookupTablesWithData.sql`, `UserDefinedFunctions.sql`, `StoredProcedures.sql`, `Views.sql`). **Nunca executar ambos os caminhos na mesma BD.** O backup antigo `23012024_160350.Bak` **não é recomendado** para máquina nova: é antigo, pode conter dados reais e não garante os objetos atuais.
+Alternativa: executar os scripts modulares pela ordem indicada em [DATABASE.md](DATABASE.md) (`WorkingTables.sql`, `LookupTablesWithData.sql`, `UserDefinedFunctions.sql`, `StoredProcedures.sql`, `Views.sql`). **Nunca executar ambos os caminhos na mesma BD.**
 
 ### 3.3 Verificar
 

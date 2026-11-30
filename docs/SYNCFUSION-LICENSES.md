@@ -1,5 +1,7 @@
 # Licenças Syncfusion — qual chave escolher e onde a colocar
 
+> **Idioma:** guia em português; o resumo em inglês (`TL;DR`) está abaixo. A versão inglesa completa existe apenas para o [guia de instalação](INSTALL-NEW-PC.en.md).
+
 > **TL;DR (EN):** Choose a key for the **same version as the NuGet packages (currently 35.2.12 → select 35.2.x)** and for the **edition(s)** used by this repo (Community/Enterprise: select all five editions). In Development set `SyncfusionLicenseKey` **per project** with `dotnet user-secrets`. In Production use the two GitHub Secrets `PM_SYNCFUSION_LICENSE` (UI) and `PM_SYNCFUSION_LICENSE_API` (API). Keys are version-specific: regenerate them when you upgrade Syncfusion. Never commit a key.
 
 ## Resumo em 4 pontos

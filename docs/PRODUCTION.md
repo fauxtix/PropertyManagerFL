@@ -1,5 +1,7 @@
 # Produção — deploy IIS, segredos e verificação
 
+> **Idioma:** guia em português; o resumo em inglês (`TL;DR`) está abaixo. A versão inglesa completa existe apenas para o [guia de instalação](INSTALL-NEW-PC.en.md).
+
 > Para preparar um servidor/PC novo do zero, ver o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §7. Este ficheiro é a referência detalhada de segredos, IIS e verificação.
 
 > **TL;DR (EN):** Production uses GitHub Secrets (never committed). Deploy with `gh workflow run cd.yml --repo fauxtix/PropertyManagerFL --ref master`; it needs a self-hosted runner registered in **this repo** with label `iis-propertymanager`. The script injects secrets into the published `web.config` as environment variables (Production does not load user-secrets), except the connection string, which comes from `appsettings.Production.json`. Two Syncfusion secrets are required: `PM_SYNCFUSION_LICENSE` (UI) and `PM_SYNCFUSION_LICENSE_API` (API). Pools `PropertyManagerApi` and `PropertyManagerFL` already have SQL logins/`db_owner`. **The CD publishes the apps only: it never creates, drops or migrates a database.**

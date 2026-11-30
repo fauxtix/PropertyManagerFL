@@ -22,7 +22,7 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 
 | Guia | O que explica |
 |---|---|
-| [INSTALL-NEW-PC.md](docs/INSTALL-NEW-PC.md) | **Comece aqui num PC limpo**: checklist linear para Development e, opcionalmente, IIS/CD |
+| [INSTALL-NEW-PC.md](docs/INSTALL-NEW-PC.md) · [EN](docs/INSTALL-NEW-PC.en.md) | **Comece aqui num PC limpo**: checklist linear para Development e, opcionalmente, IIS/CD |
 | [DATABASE.md](docs/DATABASE.md) | Instalar SQL Server, criar `PropertyManagerDB`, ordem dos scripts, verificação |
 | [LOCAL-SETUP.md](docs/LOCAL-SETUP.md) | Portas, user-secrets por projeto, arranque, temas/idiomas, resolução de problemas |
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | **Qual chave escolher (versão/edição)**, onde configurá-la e como resolver avisos de licença |
