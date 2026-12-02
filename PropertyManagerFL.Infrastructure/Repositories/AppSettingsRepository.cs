@@ -117,11 +117,12 @@ public class AppSettingsRepository : IAppSettingsRepository
                 var result = (await connection.ExecuteAsync(sp_Name, param: parameters, commandType: CommandType.StoredProcedure));
 
                 await connection.ExecuteAsync(
-                    "UPDATE ApplicationSettings SET MesesCaucao = @MesesCaucao, ValidadeCertificadoEnergeticoEmAnos = @ValidadeCertificadoEnergeticoEmAnos",
+                    "UPDATE ApplicationSettings SET MesesCaucao = @MesesCaucao, ValidadeCertificadoEnergeticoEmAnos = @ValidadeCertificadoEnergeticoEmAnos, MarketProfile = @MarketProfile",
                     new
                     {
                         MesesCaucao = settings!.MesesCaucao,
-                        ValidadeCertificadoEnergeticoEmAnos = settings!.ValidadeCertificadoEnergeticoEmAnos
+                        ValidadeCertificadoEnergeticoEmAnos = settings!.ValidadeCertificadoEnergeticoEmAnos,
+                        MarketProfile = string.IsNullOrWhiteSpace(settings.MarketProfile) ? "PT" : settings.MarketProfile
                     });
 
                 return;

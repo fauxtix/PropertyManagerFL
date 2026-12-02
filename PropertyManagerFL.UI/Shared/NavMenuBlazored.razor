@@ -1,6 +1,7 @@
 ﻿@using Microsoft.Extensions.Localization;
 @using Microsoft.AspNetCore.Components.Authorization;
 @using Microsoft.AspNetCore.Identity;
+@using PropertyManagerFL.Application.Interfaces.Services.Common;
 
 @inject NavigationManager Navigation
 @inject IStringLocalizer<App> L
@@ -129,23 +130,26 @@
                     <p class="dropdown-divider m-0" />
                 </div>
             </BlazoredMenuItem>
-            <BlazoredSubMenu Header="@L["TituloCalculadoras"]">
-                <HeaderTemplate>
-                    <i class="fas fa-calculator position-sticky" aria-hidden="true" />&nbsp;&nbsp;@L["TituloCalculadoras"]
-                </HeaderTemplate>
-                <MenuTemplate>
-                    <BlazoredMenuItem Css="nav-item px-3">
-                        <NavLink href="/CalculadoraIMI">
-                            <i class="fas fa-images" aria-hidden="true" />&nbsp;&nbsp;@L["TituloIMI"]
-                        </NavLink>
-                    </BlazoredMenuItem>
-                    <BlazoredMenuItem Css="nav-item px-3">
-                        <NavLink href="/CalculadoraVPT">
-                            <i class="fas fa-images" aria-hidden="true" />&nbsp;&nbsp;@L["TituloVPT"]
-                        </NavLink>
-                    </BlazoredMenuItem>
-                </MenuTemplate>
-            </BlazoredSubMenu>
+            @if (showPTCalculators)
+            {
+                <BlazoredSubMenu Header="@L["TituloCalculadoras"]">
+                    <HeaderTemplate>
+                        <i class="fas fa-calculator position-sticky" aria-hidden="true" />&nbsp;&nbsp;@L["TituloCalculadoras"]
+                    </HeaderTemplate>
+                    <MenuTemplate>
+                        <BlazoredMenuItem Css="nav-item px-3">
+                            <NavLink href="/CalculadoraIMI">
+                                <i class="fas fa-images" aria-hidden="true" />&nbsp;&nbsp;@L["TituloIMI"]
+                            </NavLink>
+                        </BlazoredMenuItem>
+                        <BlazoredMenuItem Css="nav-item px-3">
+                            <NavLink href="/CalculadoraVPT">
+                                <i class="fas fa-images" aria-hidden="true" />&nbsp;&nbsp;@L["TituloVPT"]
+                            </NavLink>
+                        </BlazoredMenuItem>
+                    </MenuTemplate>
+                </BlazoredSubMenu>
+            }
 
             <BlazoredMenuItem>
                 <div>
@@ -249,6 +253,24 @@
 
     [CascadingParameter]
     protected Task<AuthenticationState> authenticationStateTask { get; set; } = default!;
+
+    [Inject] public IAppSettingsService appSettingsService { get; set; } = default!;
+
+    private bool showPTCalculators = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var settings = await appSettingsService!.GetSettingsAsync();
+            showPTCalculators = string.IsNullOrWhiteSpace(settings?.MarketProfile)
+                || settings!.MarketProfile!.Equals("PT", StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            showPTCalculators = true;
+        }
+    }
 
     protected System.Security.Claims.ClaimsPrincipal CurrentUser = default!;
     protected int doctorId;

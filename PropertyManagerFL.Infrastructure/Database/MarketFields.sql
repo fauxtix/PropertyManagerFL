@@ -41,3 +41,11 @@ BEGIN
             CONSTRAINT DF_ApplicationSettings_ValidadeCertificadoEnergeticoEmAnos DEFAULT (10);
 END
 GO
+
+IF COL_LENGTH('dbo.ApplicationSettings', 'MarketProfile') IS NULL
+BEGIN
+    ALTER TABLE dbo.ApplicationSettings
+        ADD MarketProfile nvarchar(10) NOT NULL
+            CONSTRAINT DF_ApplicationSettings_MarketProfile DEFAULT ('PT');
+END
+GO

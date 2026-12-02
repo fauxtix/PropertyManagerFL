@@ -47,7 +47,7 @@ Nos dois caminhos de instalação fresca a BD **já tem de existir**: os ficheir
 | `Login_Api.sql` | Login `IIS APPPOOL\PropertyManagerAPI` (executado em `master`) |
 | `EndLeaseAndArchiving.sql` | **Migração idempotente** para bases de dados Dev/test já existentes: arquivamento de inquilino/fiador, `ID_Arrendamento` nos movimentos de renda, `HistoricoArrendamentos`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` |
 | `TaxaIRSAndNetValues.sql` | **Migração idempotente**: `TaxaIRS` em `ApplicationSettings` (percentagem, default 25) e em `ProcessamentoRendas` (com `ValorLiquido`), backfill dos meses processados e atualização das procedures de configuração, processamento de rendas, IRS e resumo de frações |
-| `MarketFields.sql` | **Migração idempotente**: `Proprietarios.IBAN`, `Fracoes.DataEmissaoCertificadoEnergetico`, `ApplicationSettings.MesesCaucao` (default 1) e `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default 10) — usados na geração do contrato |
+| `MarketFields.sql` | **Migração idempotente**: `Proprietarios.IBAN`, `Fracoes.DataEmissaoCertificadoEnergetico`, `ApplicationSettings.MesesCaucao` (default 1), `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default 10) e `ApplicationSettings.MarketProfile` (default `PT`) — usados no contrato e no perfil de mercado |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 
 ### `SqlData_Script/PropertyManagerDB.sql`
@@ -183,7 +183,8 @@ O script:
 - adiciona `Proprietarios.IBAN` (o contrato passa a usar o IBAN real do senhorio, em vez do NIB fixo);
 - adiciona `Fracoes.DataEmissaoCertificadoEnergetico` (a validade no contrato passa a ser emissão + anos configurados);
 - adiciona `ApplicationSettings.MesesCaucao` (default `1`; a caução no contrato passa a ser `renda × meses`);
-- adiciona `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default `10`).
+- adiciona `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default `10`);
+- adiciona `ApplicationSettings.MarketProfile` (default `PT`): fora de `PT`, o menu esconde as calculadoras IMI/VPT (específicas de Portugal).
 
 Os novos campos são editáveis em **Proprietários** (IBAN), **Fração** (data do certificado) e **Definições** (meses de caução e validade do certificado). O CD não aplica este script: em Produção, só com autorização e backup prévio.
 

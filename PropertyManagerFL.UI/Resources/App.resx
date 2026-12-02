@@ -1081,6 +1081,9 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   <data name="TituloCertificadoEnergeticoEmissao" xml:space="preserve">
     <value>Certificado energético - data de emissão</value>
   </data>
+  <data name="TituloMarketProfile" xml:space="preserve">
+    <value>Perfil de mercado (PT/ES/FR/EN)</value>
+  </data>
   <data name="TituloChaveApi" xml:space="preserve">
     <value>Chave Api</value>
   </data>

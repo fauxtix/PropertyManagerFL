@@ -1077,6 +1077,9 @@
   <data name="TituloCertificadoEnergeticoEmissao" xml:space="preserve">
     <value>Certificat énergétique - date d'émission</value>
   </data>
+  <data name="TituloMarketProfile" xml:space="preserve">
+    <value>Profil de marché (PT/ES/FR/EN)</value>
+  </data>
   <data name="TituloChaveApi" xml:space="preserve">
     <value>Clé d'api</value>
   </data>
