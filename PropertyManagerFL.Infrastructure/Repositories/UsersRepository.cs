@@ -160,7 +160,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             {
                 throw;
             }
-            return returnUser;
+            return returnUser!;
         }
 
         public async Task<Users> AddUser(string username, string password, string role)
@@ -214,10 +214,10 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     {
 
                         returnUser.UserId = Convert.ToInt32(reader["user_id"]);
-                        returnUser.Username = Convert.ToString(reader["username"]);
+                        returnUser.Username = Convert.ToString(reader["username"])!;
                         returnUser.PasswordHash = "XXXX";
                         returnUser.Salt = "XXXX";
-                        returnUser.Role = Convert.ToString(reader["user_role"]);
+                        returnUser.Role = Convert.ToString(reader["user_role"])!;
                     }
                 }
             }
@@ -235,10 +235,10 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             Users u = new Users()
             {
                 UserId = Convert.ToInt32(reader["user_id"]),
-                Username = Convert.ToString(reader["username"]),
-                PasswordHash = Convert.ToString(reader["password_hash"]),
-                Salt = Convert.ToString(reader["salt"]),
-                Role = Convert.ToString(reader["user_role"]),
+                Username = Convert.ToString(reader["username"])!,
+                PasswordHash = Convert.ToString(reader["password_hash"])!,
+                Salt = Convert.ToString(reader["salt"])!,
+                Role = Convert.ToString(reader["user_role"])!,
             };
 
             return u;

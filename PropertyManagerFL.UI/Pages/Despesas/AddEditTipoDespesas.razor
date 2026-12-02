@@ -29,7 +29,7 @@ else
             }
             else
             {
-                <SfDropDownList @bind-Value="@SelectedTipoDespesa.Id_CategoriaDespesa"
+                <SfDropDownList @bind-Value="@SelectedTipoDespesa!.Id_CategoriaDespesa"
                         Placeholder="@L["msgSelect"]"
                         TItem="LookupTableVM"
                         TValue="int"
@@ -58,9 +58,9 @@ else
 
 @code {
 
-    [Inject] Microsoft.Extensions.Localization.IStringLocalizer<App> L { get; set; }
-    [Inject] ITipoDespesaService tipoDespesasServices { get; set; }
-    [Inject] ILookupTableService categoriaDespesasService { get; set; }
+    [Inject] Microsoft.Extensions.Localization.IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] ITipoDespesaService tipoDespesasServices { get; set; } = default!;
+    [Inject] ILookupTableService categoriaDespesasService { get; set; } = default!;
 
     [Parameter] public TipoDespesaVM? SelectedTipoDespesa { get; set; }
     [Parameter] public bool EditMode { get; set; } = true;
@@ -78,12 +78,12 @@ else
     protected async override Task OnParametersSetAsync()
     {
         CategoriaDespesasList = await categoriaDespesasService.GetLookupTableData("CategoriaDespesa");
-        idCategoriaTipoDespesa = SelectedTipoDespesa.Id_CategoriaDespesa;
+        idCategoriaTipoDespesa = SelectedTipoDespesa!.Id_CategoriaDespesa;
     }
 
     public async Task Created()
     {
-        await DescricaoTipoDespesaTextBox.FocusAsync();
+        await DescricaoTipoDespesaTextBox!.FocusAsync();
     }
 
     private void OnChangeCategoriaDespesa(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, LookupTableVM> args)

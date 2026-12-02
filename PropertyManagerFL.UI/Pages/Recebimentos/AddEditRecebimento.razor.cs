@@ -10,11 +10,11 @@ namespace PropertyManagerFL.UI.Pages.Recebimentos;
 public partial class AddEditRecebimento
 {
 
-    [Inject] public IArrendamentoService? ArrendamentosService { get; set; }
-    [Inject] public IFracaoService? FracoesService { get; set; }
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] IRecebimentoService? RecebimentosService { get; set; }
-    [Inject] IStringLocalizer<App>? L { get; set; }
+    [Inject] public IArrendamentoService ArrendamentosService { get; set; } = default!;
+    [Inject] public IFracaoService FracoesService { get; set; } = default!;
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] IRecebimentoService RecebimentosService { get; set; } = default!;
+    [Inject] IStringLocalizer<App> L { get; set; } = default!;
 
     public IEnumerable<LookupTableVM>? TiposRecebimento { get; set; }
     public IEnumerable<LookupTableVM>? Fracoes { get; set; }
@@ -66,7 +66,7 @@ public partial class AddEditRecebimento
 
     protected override void OnInitialized()
     {
-        idFracao = SelectedRecord.ID_Propriedade;
+        idFracao = SelectedRecord!.ID_Propriedade;
         EnableValue = false;
         HideTenantName = true;
         PagamentoRenda = true;
@@ -75,7 +75,7 @@ public partial class AddEditRecebimento
     }
     protected override async Task OnParametersSetAsync()
     {
-        PagamentoRenda = SelectedRecord.Renda;
+        PagamentoRenda = SelectedRecord!.Renda;
 
         if (EditMode)
         {
@@ -115,14 +115,14 @@ public partial class AddEditRecebimento
             Fracoes = (await FracoesService.GetFracoes_Disponiveis()).ToList();
         }
 
-        SelectedRecord.ID_TipoRecebimento = idxTipoRecebimento;
+        SelectedRecord!.ID_TipoRecebimento = idxTipoRecebimento;
         StateHasChanged();
     }
 
     protected async Task onChangeFracao(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, LookupTableVM> args)
     {
         idxFracao = args.Value;
-        SelectedRecord.ID_Propriedade = idxFracao;
+        SelectedRecord!.ID_Propriedade = idxFracao;
         var unit = await FracoesService.GetFracao_ById(idxFracao);
 
         if (PagamentoRenda)
@@ -163,7 +163,7 @@ public partial class AddEditRecebimento
 
     protected void OnDateChange(ChangedEventArgs<DateTime> args)
     {
-        SelectedRecord.DataMovimento = args.Value;
+        SelectedRecord!.DataMovimento = args.Value;
         StateHasChanged();
     }
 

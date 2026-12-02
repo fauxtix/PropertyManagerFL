@@ -13,7 +13,6 @@
 
     protected override void OnParametersSet()
     {
-        var folderName = "/images/";
         string? fileName = Path.GetFileName(ImageName);
         if(!string.IsNullOrEmpty(fileName))
         {
@@ -22,7 +21,7 @@
             else
                 imageSource = $"{ImageName}.png";
         }
-        if (!fileName.StartsWith("/images"))
+        if (!fileName!.StartsWith("/images"))
             imageSource = $"/images/{imageSource}";
     }
 }

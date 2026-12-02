@@ -115,8 +115,8 @@
 
 @code {
 
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] public IProprietarioService? proprietarioService { get; set; }
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] public IProprietarioService proprietarioService { get; set; } = default!;
 
     [Parameter] public ProprietarioVM? Owner { get; set; }
     [Parameter] public OpcoesRegisto EditMode { get; set; }

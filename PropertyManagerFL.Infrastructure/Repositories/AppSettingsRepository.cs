@@ -156,7 +156,7 @@ public class AppSettingsRepository : IAppSettingsRepository
                     commandType: CommandType.StoredProcedure));
             }
         }
-        catch (Exception ex)
+        catch (Exception)
         {
 
             throw;

@@ -13,12 +13,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 {
     public class ViewAppLogsBase : ComponentBase, IDisposable
     {
-        [Inject] UserManager<IdentityUser>? UserManager { get; set; }
+        [Inject] UserManager<IdentityUser> UserManager { get; set; } = default!;
 
-        [Inject] public ILogService? logService { get; set; }
-        [Inject] public ILogger<ViewAppLogsBase>? logger { get; set; }
-        [Inject] public IWebHostEnvironment? hostEnvironment { get; set; }
-        [Inject] protected IStringLocalizer<App>? L { get; set; }
+        [Inject] public ILogService logService { get; set; } = default!;
+        [Inject] public ILogger<ViewAppLogsBase> logger { get; set; } = default!;
+        [Inject] public IWebHostEnvironment hostEnvironment { get; set; } = default!;
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
 
         [CascadingParameter] protected Task<AuthenticationState>? authenticationStateTask { get; set; }
 
@@ -53,8 +53,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async override Task OnInitializedAsync()
         {
             CurrentUser = (await authenticationStateTask!).User;
-            user = await UserManager!.FindByNameAsync(CurrentUser?.Identity?.Name);
-            email = user.Email;
+            user = await UserManager!.FindByNameAsync(CurrentUser?.Identity?.Name!);
+            email = user!.Email!;
 
 
             pageBadgeCaption = L["TituloTodosRegistos"];
@@ -64,7 +64,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task OnAppLogDoubleClickHandler(RecordDoubleClickEventArgs<AppLogDto> args)
         {
 
-            LogId = args.RowData.Id;
+            LogId = args!.RowData!.Id;
             SelectedAppLog = await logService.GetLog_ById(LogId);
 
             ViewLogVisibility = true;
@@ -75,7 +75,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task AppLogRowSelectHandler(RowSelectEventArgs<AppLogDto> args)
         {
 
-            LogId = args.Data.Id;
+            LogId = args!.Data!.Id;
             SelectedAppLog = await logService!.GetLog_ById(LogId);
             ViewLogVisibility = true;
             ViewLogCaption = L["Visualizar Log"];
@@ -85,10 +85,10 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public async Task OnAppLogCommandClicked(CommandClickEventArgs<AppLogDto> args)
         {
 
-            LogId = args.RowData.Id;
+            LogId = args!.RowData!.Id;
             SelectedAppLog = await logService.GetLog_ById(LogId);
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 ViewLogVisibility = true;
                 ViewLogCaption = L["Ver dados da entrada no Log"];
@@ -112,7 +112,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             if (result is not null && result.Any())
             {
                 alertTitle = L["Log Viewer"];
-                DeleteLogEntryCaption = L["Marcou {0} registos para apagar. Não tem reversão! Backup recomendado antes de continuar", FilteredRecords?.Count()];
+                DeleteLogEntryCaption = L["Marcou {0} registos para apagar. Não tem reversão! Backup recomendado antes de continuar", FilteredRecords?.Count() ?? 0];
                 DeleteLogsDialogVisibility = true;
                 StateHasChanged();
             }
@@ -273,7 +273,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             if (args.RequestType.Equals(Syncfusion.Blazor.Grids.Action.Filtering) && args.CurrentFilteringColumn.Equals("TimeStamp"))
             {
                 args.Cancel = true; //cancel default filter action
-                if (LogGrid.FilterSettings.Columns == null)
+                if (LogGrid!.FilterSettings!.Columns == null)
                 {
 #pragma warning disable BL0005 // Component parameter should not be set outside of its component.
                     LogGrid.FilterSettings.Columns = new List<GridFilterColumn>();

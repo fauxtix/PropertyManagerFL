@@ -15,11 +15,11 @@ using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 namespace PropertyManagerFL.UI.Pages.LetterTemplates;
 public partial class LetterTemplates
 {
-    [Inject] ILetterTemplatesService? documentsSevice { get; set; }
-    [Inject] public IAppSettingsService? appSettingsService { get; set; }
+    [Inject] ILetterTemplatesService documentsSevice { get; set; } = default!;
+    [Inject] public IAppSettingsService appSettingsService { get; set; } = default!;
 
-    [Inject] public IStringLocalizer<App>? L { get; set; }
-    [Inject] public ILogger<LetterTemplates>? Logger { get; set; }
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] public ILogger<LetterTemplates> Logger { get; set; } = default!;
 
     protected List<Template> Templates { get; set; } = new();
 
@@ -28,7 +28,6 @@ public partial class LetterTemplates
     string fileName = string.Empty;
     string filePath = string.Empty;
     string ext = string.Empty;
-    bool HideErrroMessage = true;
     ImportFormatType formatType;
 
     protected List<string> FileList { get; set; } = new();
@@ -54,7 +53,7 @@ public partial class LetterTemplates
     private SfPdfViewer2? previewViewer;
     private bool previewLoaded;
 
-    [Inject] public NavigationManager? NavManager { get; set; }
+    [Inject] public NavigationManager NavManager { get; set; } = default!;
 
     protected bool IsFullScreen { get; private set; }
     protected bool IsDirty { get; private set; }
@@ -85,7 +84,7 @@ public partial class LetterTemplates
         previewLoaded = true;
         try
         {
-            await previewViewer.LoadAsync(PreviewPdfBytes, null);
+            await previewViewer.LoadAsync(PreviewPdfBytes, null!);
         }
         catch (Exception ex)
         {
@@ -167,14 +166,14 @@ public partial class LetterTemplates
             formatType = ImportFormatType.Doc;
         }
         string? data = base64?.Split(',')[1];
-        byte[] bytes = Convert.FromBase64String(s: data);
+        byte[] bytes = Convert.FromBase64String(s: data!);
         using (Stream? stream = new MemoryStream(bytes))
         {
             WordDocument? document = WordDocument.Load(stream, formatType);
             string? sfdtString = JsonSerializer.Serialize(document);
             document.Dispose();
             document = null;
-            SfDocumentEditor editor = container.DocumentEditor;
+            SfDocumentEditor editor = container!.DocumentEditor;
             await editor.OpenAsync(sfdtString);
             sfdtString = null;
         }
@@ -193,7 +192,7 @@ public partial class LetterTemplates
             AlertTitle = "";
             WarningMessage = "";
         }
-        _ = uploader.ClearAllAsync();
+        _ = uploader!.ClearAllAsync();
     }
 
     private void OnFailure(FailureEventArgs args)
@@ -239,7 +238,7 @@ public partial class LetterTemplates
 
     private async void OnCreated()
     {
-        var documentEditor = container.DocumentEditor;
+        var documentEditor = container!.DocumentEditor;
 
         if (!string.IsNullOrEmpty(filePath) && documentEditor != null)
         {
@@ -258,7 +257,7 @@ public partial class LetterTemplates
                     WordDocument document = WordDocument.Load(fileStream, ImportFormatType.Docx);
                     await documentEditor.OpenAsync(JsonSerializer.Serialize(document));
                     document.Dispose();
-                    document = null;
+                    document = null!;
                 }
             }
             catch (Exception ex)
@@ -302,7 +301,7 @@ public partial class LetterTemplates
         SfDocumentEditor editor = container!.DocumentEditor;
         string base64Data = await editor.SaveAsBlobAsync(FormatType.Dotx);
         byte[] data = Convert.FromBase64String(base64Data);
-        base64Data = null;
+        base64Data = null!;
 
         Stream stream = new MemoryStream(data);
         using (var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write))
@@ -312,7 +311,7 @@ public partial class LetterTemplates
         }
 
         stream.Close();
-        stream = null;
+        stream = null!;
         IsDirty = false;
         DisplayResult(Localized("lt-save-title"), Localized("lt-save-success"), AlertMessageType.Info);
     }

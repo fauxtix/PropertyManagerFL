@@ -111,14 +111,7 @@ else
                                                                 HeaderText="@L["TituloIdentificacao"]" Width="250"></GridColumn>
                                                     <GridColumn Field=@nameof(FracaoVM.Andar) HeaderText="@L["TituloAndar"]" Width="90" TextAlign="TextAlign.Center"></GridColumn>
                                                     <GridColumn Field=@nameof(FracaoVM.Lado) HeaderText="@L["TituloLado"]" Width="90" TextAlign="TextAlign.Center"></GridColumn>
-                                                    <GridColumn Field=@nameof(FracaoVM.ValorRenda) HeaderText="@L["TituloRenda"]" Width="100" Format="C2">
-                                                        <Template Context="Registo">
-                                                            @{
-                                                                var currenUnit = (Registo as FracaoVM);
-                                                                <span>@currenUnit!.ValorRenda.ToString("C2", CultureInfo.CreateSpecificCulture("pt-PT"))</span>
-                                                            }
-                                                        </Template>
-                                                    </GridColumn>
+                                                    <GridColumn Field=@nameof(FracaoVM.ValorRenda) HeaderText="@L["TituloRenda"]" Width="110" Format="C2" TextAlign="TextAlign.Right"></GridColumn>
                                                     <GridColumn Field=@nameof(FracaoVM.EstadoConservacao) HeaderText="@L["TituloConservacao"]" Width="130"></GridColumn>
                                                     <GridColumn Field=@nameof(FracaoVM.SituacaoFracao) HeaderText="@L["TituloSituacao"]" Width="130">
                                                     </GridColumn>

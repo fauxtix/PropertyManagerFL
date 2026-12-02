@@ -152,7 +152,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Operation failed");
-                return null;
+                return null!;
             }
         }
     }

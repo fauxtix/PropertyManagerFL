@@ -51,7 +51,7 @@ namespace PropertyManagerFL.Api.Controllers
             }
         }
 
-        private byte[] ExecuteReport(string rdlcFile, string dsName, object reportList, ReportParameter[] parameters = null)
+        private byte[] ExecuteReport(string rdlcFile, string dsName, object reportList, ReportParameter[]? parameters = null)
         {
             try
             {
@@ -78,7 +78,7 @@ namespace PropertyManagerFL.Api.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Operation failed");
-                return null;
+                return null!;
             }
         }
 

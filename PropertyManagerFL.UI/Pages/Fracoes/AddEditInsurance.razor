@@ -43,8 +43,8 @@ else
     @* </div> *@
 }
 @code {
-    [Inject] public IStringLocalizer<App>? L { get; set; }
-    [Inject] public IImovelService? PropertiesService { get; set; }
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] public IImovelService PropertiesService { get; set; } = default!;
 
 
     [Parameter] public SeguroVM? SelectedRecord { get; set; } = new();

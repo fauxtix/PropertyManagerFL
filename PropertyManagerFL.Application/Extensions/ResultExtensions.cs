@@ -35,7 +35,7 @@ namespace PropertyManagerFL.Application.Extensions
             {
                 PropertyNameCaseInsensitive = true
             });
-            return responseObject;
+            return responseObject!;
         }
     }
 }

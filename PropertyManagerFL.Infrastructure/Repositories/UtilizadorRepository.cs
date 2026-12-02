@@ -47,13 +47,13 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 			}
 		}
 
-		public UserVM? GetData_ID(int Id)
+		public UserVM GetData_ID(int Id)
 		{
 			using (var connection = _context.CreateConnection())
 			{
 				string sql = "SELECT * FROM vwUtilizadores WHERE Id = @Id";
 
-				var result = connection.Query<UserVM>(sql, new { Id }).FirstOrDefault();
+				var result = connection.Query<UserVM>(sql, new { Id }).FirstOrDefault()!;
 				return result;
 			}
 		}
@@ -110,7 +110,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 				string query = sb.ToString();
 				//connection.Open();
 				var result = connection.Query<User_Info>(query, new { Id }).FirstOrDefault();
-				return result;
+				return result!;
 			}
 		}
 
@@ -129,7 +129,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 			string query = "SELECT Pwd FROM User_Info WHERE Id=@Id";
 			using (var connection = _context.CreateConnection())
 			{
-				string pwd = connection.Query<string>(query, new { Id }).FirstOrDefault();
+				string pwd = connection.Query<string>(query, new { Id }).FirstOrDefault()!;
 				if (pwd.Trim().Equals(password))
 					return true;
 				else
@@ -221,7 +221,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 
 				if (roleDetails != null)
 				{
-					string role = roleDetails.Descricao;
+					string role = roleDetails.Descricao!;
 					switch (role.ToString().ToUpper())
 					{
 						case "ADMIN":
@@ -308,7 +308,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 			throw new NotImplementedException();
 		}
 
-		public IEnumerable<User_Info> Query(string where = "")
+		public IEnumerable<User_Info> Query(string? where = "")
 		{
 			throw new NotImplementedException();
 		}

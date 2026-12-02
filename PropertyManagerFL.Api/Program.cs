@@ -22,7 +22,7 @@ var emailConfig = configuration
     .GetSection("EmailConfiguration")
     .Get<EmailConfiguration>();
 
-builder.Services.AddSingleton(emailConfig);
+builder.Services.AddSingleton(emailConfig!);
 
 builder.Services.AddHttpClient();
 builder.Services.AddDataProtection().SetApplicationName("PropertyManagerFL");
@@ -37,6 +37,7 @@ builder.Services.AddDependencyInjectionConfiguration();
 builder.Services.AddHostedService<NotificationSeedingHostedService>();
 builder.Services.AddSwaggerConfiguration();
 
+#pragma warning disable ASP0013 // Serilog sink is configured in this legacy callback; no config sources are added here.
 builder.Host.ConfigureAppConfiguration((hostingContext, config) =>
 {
     Log.Logger = new LoggerConfiguration()
@@ -54,6 +55,7 @@ builder.Host.ConfigureAppConfiguration((hostingContext, config) =>
         //        .WriteTo.Console()
         .CreateLogger();
 }).UseSerilog();
+#pragma warning restore ASP0013
 
 
 var app = builder.Build();

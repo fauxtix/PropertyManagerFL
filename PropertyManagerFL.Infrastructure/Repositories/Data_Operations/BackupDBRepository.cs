@@ -25,7 +25,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories.Data_Operations
             try
             {
                 var settings = await _settings_Repo.GetSettingsAsync();
-                string backupDIR = settings.BackupBaseDados;
+                string backupDIR = settings.BackupBaseDados!;
                 if (string.IsNullOrWhiteSpace(backupDIR))
                 {
                     throw new InvalidOperationException("O caminho de backup não está configurado (ApplicationSettings.BackupBaseDados).");

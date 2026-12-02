@@ -189,7 +189,7 @@ else
 <SfDialog Visible="ResultVisibility" CssClass="responsive-dialog-30" IsModal="true">
     <DialogTemplates>
         <Header>
-            <div><i class="fas fa-calculator"></i><span style="color:var(--app-info-text)">&nbsp;&nbsp;@L["Resultado para {0} ({1})", DescricaoImovel, DescricaoFracao]</span></div>
+            <div><i class="fas fa-calculator"></i><span style="color:var(--app-info-text)">&nbsp;&nbsp;@L["Resultado para {0} ({1})", DescricaoImovel!, DescricaoFracao ?? ""]</span></div>
         </Header>
         <Content>
             <div class="row mx-1 my-1">

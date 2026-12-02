@@ -12,11 +12,11 @@ namespace PropertyManagerFL.UI.Pages.Simuladores;
 
 public partial class CalculadoraVPT
 {
-    [Inject] public IImovelService? ImoveisService { get; set; }
-    [Inject] public IFracaoService? FracoesService { get; set; }
-    [Inject] public IStringLocalizer<App> L { get; set; }
+    [Inject] public IImovelService ImoveisService { get; set; } = default!;
+    [Inject] public IFracaoService FracoesService { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
     [Inject] public IConfiguration Configuration { get; set; } = default!;
-    [Inject] public NavigationManager? navigation { get; set; }
+    [Inject] public NavigationManager navigation { get; set; } = default!;
 
 
     protected IEnumerable<LookupTableVM>? PropertiesLookup { get; set; }

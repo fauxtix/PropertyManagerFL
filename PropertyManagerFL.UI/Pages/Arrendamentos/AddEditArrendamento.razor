@@ -225,6 +225,12 @@ else
                         <div class="mt-1" hidden="@(SelectedLease.EnvioCartaRevogacao == false)">
                             <SfMessage Severity="MessageSeverity.Info" ShowIcon="true" Variant="MessageVariant.Text">@L["Carta de revogação enviada em {0}", SelectedLease.DataEnvioCartaRevogacao.ToShortDateString()]</SfMessage>
                             <SfMessage Severity="MessageSeverity.Info" ShowIcon="true" Visible="@(SelectedLease.RespostaCartaRevogacao == true)" Variant="MessageVariant.Text">@L["Data de resposta em {0}", SelectedLease.DataRespostaCartaRevogacao.ToShortDateString()]</SfMessage>
+                            @if (SelectedLease.RespostaCartaRevogacao == false)
+                            {
+                                <button type="button" class="e-btn e-small e-primary mt-1" @onclick="RegisterTenantReplyToRevocationLetter">
+                                    <i class="fas fa-reply"></i> @L["Registar resposta do inquilino"]
+                                </button>
+                            }
                         </div>
                     </div>
                 </div>

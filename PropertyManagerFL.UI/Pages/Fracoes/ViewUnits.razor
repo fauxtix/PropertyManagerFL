@@ -43,7 +43,7 @@ else
                                     </div>
                                     <div class="card-body-a">
                                         <div class="price-box d-flex">
-                                            <span class="price-a">@L["renda"] | @Unit.ValorRenda</span>
+                                            <span class="price-a">@L["TituloRenda"] | @Unit.ValorRenda</span>
                                         </div>
                                         <a href="#" class="link-a">
                                             Click here to view
@@ -61,7 +61,7 @@ else
                                             </li>
                                             <li>
                                                 <h4 class="card-info-title">@L["Quartos"]</h4>
-                                                <span>@GetRooms(Unit.TipologiaFracao)</span>
+                                                <span>@GetRooms(Unit.TipologiaFracao!)</span>
                                             </li>
                                             <li>
                                                 <h4 class="card-info-title">@L["Casas banho"]</h4>
@@ -86,8 +86,8 @@ else
 <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
 
 @code {
-    [Inject] protected IFracaoService? UnitsService { get; set; }
-    [Inject] protected NavigationManager? NavigationManager { get; set; }
+    [Inject] protected IFracaoService UnitsService { get; set; } = default!;
+    [Inject] protected NavigationManager NavigationManager { get; set; } = default!;
     protected IEnumerable<FracaoVM>? Units { get; set; }
     protected FracaoVM? SelectedUnit { get; set; }
     public bool HideUnitDiv { get; set; } = true;

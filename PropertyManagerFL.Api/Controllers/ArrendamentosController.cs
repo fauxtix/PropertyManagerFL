@@ -29,8 +29,8 @@ namespace PropertyManagerFL.Api.Controllers
         /// <param name="mapper"></param>
         /// <param name="logger"></param>
         /// <param name="repoInquilinos"></param>
-        /// <param name=
-        /// "></param>
+        /// <param name="environment"></param>
+        /// <param name="repoNotifications"></param>
         public ArrendamentosController(IArrendamentoRepository repoArrendamentos,
                                        IMapper mapper,
                                        ILogger<ArrendamentosController> logger,
@@ -715,6 +715,40 @@ namespace PropertyManagerFL.Api.Controllers
             {
                 _logger.LogError(e, "{Location}: Operation failed", location);
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// Regista a resposta do inquilino à carta de revogação/oposição.
+        /// </summary>
+        /// <param name="id">Id do arrendamento</param>
+        /// <param name="answerDate">Data da resposta (por omissão, data atual)</param>
+        [HttpGet("RegistaRespostaCartaRevogacao/{id:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+
+        public async Task<IActionResult> RegistaRespostaCartaRevogacao(int id, [FromQuery] DateTime? answerDate)
+        {
+            var location = GetControllerActionNames();
+
+            try
+            {
+                if (id < 1)
+                {
+                    return BadRequest();
+                }
+
+                var registered = await _repoArrendamentos.RegistaRespostaCartaRevogacao(id, answerDate ?? DateTime.UtcNow);
+                if (registered)
+                    return Ok(registered);
+                else
+                    return InternalError($"{location}: Erro ao registar resposta da carta de revogação.");
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "{Location}: Operation failed", location);
+                return InternalError($"{location}: {e.Message} - {e.InnerException}");
             }
         }
 

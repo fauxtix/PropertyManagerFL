@@ -57,7 +57,7 @@ public class DataSecurityRepositoryTests
     private static string LegacyEncrypt(string value)
     {
         var key = ASCIIEncoding.ASCII.GetBytes("ZeroCool");
-        using var crypto = new DESCryptoServiceProvider();
+        using var crypto = DES.Create();
         using var memory = new MemoryStream();
         using (var stream = new CryptoStream(memory, crypto.CreateEncryptor(key, key), CryptoStreamMode.Write))
         {

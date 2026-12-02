@@ -225,6 +225,8 @@ DELETE FROM dbo.Notifications;
 
 Não é necessária nenhuma alteração de *stored procedures* nem de colunas para esta mudança.
 
+O registo da resposta do inquilino à carta de revogação — botão **Registar resposta do inquilino** na edição do contrato — grava `RespostaCartaRevogacao = 1` e `DataRespostaCartaRevogacao` em `dbo.Arrendamentos`. Tal como acima, **não requer migração**: as colunas já existem.
+
 ### Atualização de uma BD já criada (coluna `SuggestedAction`)
 
 As notificações passam a guardar também uma **sugestão de ação** para o utilizador. Bases criadas com o script completo já a têm; em bases criadas antes desta alteração, executar apenas:

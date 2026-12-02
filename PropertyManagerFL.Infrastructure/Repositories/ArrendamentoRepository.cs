@@ -671,6 +671,28 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             }
         }
 
+        public async Task<bool> RegistaRespostaCartaRevogacao(int id, DateTime answerDate)
+        {
+            try
+            {
+                _logger.LogInformation("Regista resposta do inquilino à carta de revogação");
+
+                using (var connection = _context.CreateConnection())
+                {
+                    var affected = await connection.ExecuteAsync(
+                        "UPDATE [Arrendamentos] SET RespostaCartaRevogacao = 1, DataRespostaCartaRevogacao = @AnswerDate WHERE Id = @Id",
+                        new { Id = id, AnswerDate = answerDate });
+
+                    return affected > 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Operation failed");
+                return false;
+            }
+        }
+
         public async Task<bool> RegistaCartaAtraso(int id, DateTime? referralDate, string tentativa, string docGerado)
         {
 
@@ -976,7 +998,6 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 
         public void CriaRegistoHistorico(Arrendamento arrendamento)
         {
-            HistoricoAtualizacaoRenda histArrendamento;
 
         }
 

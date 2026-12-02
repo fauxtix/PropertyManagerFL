@@ -71,7 +71,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
         public List<string> ValidatePropertyEntries(ImovelVM SelectedProperty)
         {
@@ -87,7 +87,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
 
         public List<string> ValidateUnitEntries(FracaoVM UnitToValidate)
@@ -104,7 +104,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
 
         public List<string> ValidateContactsEntries(ContactoVM contactToValidate)
@@ -121,7 +121,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
 
 
@@ -139,7 +139,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
 
         public List<string> ValidateLeasesEntries(ArrendamentoVM leaseToValidate)
@@ -156,7 +156,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
 
         }
 
@@ -174,7 +174,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
 
         }
         public List<string> ValidateExpenseTypeEntries(TipoDespesaVM expenseTypeToValidate)
@@ -191,7 +191,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
 
         }
 
@@ -209,7 +209,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
 
         }
 
@@ -228,7 +228,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
 
         public List<string> ValidateFiadorEntries(FiadorVM selectedFiador)
@@ -245,7 +245,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
 
 
@@ -263,7 +263,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
 
         public List<string> ValidateLandlordEntry(ProprietarioVM landlordToValidate)
@@ -280,7 +280,7 @@ namespace PropertyManagerFL.Application.Validator
                 return sValidationErrors;
             }
             else
-                return null;
+                return null!;
         }
     }
 }

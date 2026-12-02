@@ -59,9 +59,9 @@ else
 
 
 @code {
-    [Inject] public IArrendamentoService? arrendamentosService { get; set; }
-    [Inject] public IRecebimentoService? rentsService { get; set; }
-    [Inject] public NavigationManager? navigationManager { get; set; }
+    [Inject] public IArrendamentoService arrendamentosService { get; set; } = default!;
+    [Inject] public IRecebimentoService rentsService { get; set; } = default!;
+    [Inject] public NavigationManager navigationManager { get; set; } = default!;
 
     protected IEnumerable<ArrendamentoVM>? leases { get; set; }
     protected IEnumerable<ArrendamentoVM>? activeLeases { get; set; }
@@ -106,7 +106,7 @@ else
         {
             return await arrendamentosService!.GetAll() ?? Enumerable.Empty<ArrendamentoVM>();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             throw;
         }

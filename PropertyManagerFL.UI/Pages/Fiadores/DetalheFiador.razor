@@ -119,10 +119,10 @@
 
 
 @code {
-    [Parameter] public FiadorVM SelectedFiador { get; set; }
+    [Parameter] public FiadorVM SelectedFiador { get; set; } = default!;
 
-    [Parameter] public EventCallback<int> OnFiadorEdit { get; set; }
-    [Parameter] public EventCallback OnFiadorExit { get; set; }
+    [Parameter] public EventCallback<int> OnFiadorEdit { get; set; } = default!;
+    [Parameter] public EventCallback OnFiadorExit { get; set; } = default!;
 
     protected override Task OnParametersSetAsync()
     {

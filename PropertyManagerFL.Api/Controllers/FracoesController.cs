@@ -151,7 +151,6 @@ namespace PropertyManagerFL.Api.Controllers
         /// <summary>
         /// Cria nova apólice da fração
         /// </summary>
-        /// <param name="seguro"></param>
         /// <returns></returns>
 
         /// <summary>
@@ -193,7 +192,7 @@ namespace PropertyManagerFL.Api.Controllers
 
                 var unitToUpdate = _mapper.Map<AlteraFracao>(updatedUnit);
                 var policyToUpdate = _mapper.Map<Seguro>(updatedUnit.Apolice);
-                var fracaoAlterada = await _repoFracoes.AtualizaFracao(unitToUpdate, imagensFracao, policyToUpdate);
+                var fracaoAlterada = await _repoFracoes.AtualizaFracao(unitToUpdate, imagensFracao!, policyToUpdate);
                 return NoContent();
             }
             catch (Exception e)

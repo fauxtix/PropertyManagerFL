@@ -63,7 +63,7 @@ namespace PropertyManagerFL.Infrastructure.Security
         {
             try
             {
-                using var cryptoProvider = new DESCryptoServiceProvider();
+                using var cryptoProvider = DES.Create();
                 using var memoryStream = new MemoryStream(Convert.FromBase64String(cryptedString));
                 using var cryptoStream = new CryptoStream(memoryStream,
                     cryptoProvider.CreateDecryptor(LegacyKey, LegacyKey), CryptoStreamMode.Read);

@@ -11,7 +11,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
     public class EmailRepository : IEmailRepository
     {
         private readonly EmailSettings _mailConfig;
-        private static string _mailResponse;
+        private static string _mailResponse = default!;
 
         public EmailRepository(EmailSettings mailConfig)
         {

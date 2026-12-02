@@ -100,7 +100,7 @@
     }
 </style>
 @code{
-    SfCircularGauge gauge1, gauge2, gauge3;
+    SfCircularGauge gauge1 = default!, gauge2 = default!, gauge3 = default!;
     public void GaugeRefresh(){
        this.gauge2.RefreshAsync();
        this.gauge3.RefreshAsync();

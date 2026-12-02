@@ -261,12 +261,13 @@ else
 }
 
 @code {
+#pragma warning disable CS0618 // Syncfusion UploadFiles.Stream is obsolete; File.OpenReadStream requires an explicit max size (deferred).
 
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] public IFracaoService? UnitsService { get; set; }
-    [Inject] public IImovelService? PropertiesService { get; set; }
-    [Inject] public IWebHostEnvironment? HostingEnvironment { get; set; }
-    [Inject] public IStringLocalizer<App>? L { get; set; }
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] public IFracaoService UnitsService { get; set; } = default!;
+    [Inject] public IImovelService PropertiesService { get; set; } = default!;
+    [Inject] public IWebHostEnvironment HostingEnvironment { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     [Parameter] public FracaoVM? PropertyUnit { get; set; }
     [Parameter] public OpcoesRegisto EditMode { get; set; }
@@ -320,7 +321,7 @@ else
         try
         {
 
-            var unitProperty = await PropertiesService!.GetImovel_ById(PropertyUnit.Id_Imovel);
+            var unitProperty = await PropertiesService!.GetImovel_ById(PropertyUnit!.Id_Imovel);
             DescricaoImovel = unitProperty.Descricao;
 
             if (PropertyUnit!.Imagens is not null)
@@ -424,7 +425,7 @@ else
     /// </summary>
     protected async Task OnAtivaChanged(Syncfusion.Blazor.Buttons.ChangeEventArgs<bool> args)
     {
-        PropertyUnit.Ativa = args.Checked;
+        PropertyUnit!.Ativa = args.Checked;
         idxSituationState = await UnitsService!.GetIDSituacao_ByDescription(args.Checked ? "Livre" : "Reservada");
         PropertyUnit.Situacao = idxSituationState;
         UnitStatus = await LookupTablesService!.GetDescription(idxSituationState, "SituacaoFracao");
@@ -436,7 +437,7 @@ else
         var data = (await UnitsService.GetAll());
         if (data is not null)
         {
-            var data2 = data.Where(f => f.Id_Imovel == PropertyUnit.Id_Imovel);
+            var data2 = data.Where(f => f.Id_Imovel == PropertyUnit!.Id_Imovel);
             var output = data2.ToList().OrderByDescending(f => f.Id).FirstOrDefault();
             if (output is not null)
             {

@@ -155,11 +155,10 @@ public class WrapperDistritosConcelhos : IDistritosConcelhosService
     {
         try
         {
-            IFormatProvider culture;
             var coefIMI = coeficienteIMI.ToString();
             var app = await _appSettings.GetSettingsAsync();
             var appLanguage = app.DefaultLanguage;
-            if ((!appLanguage.ToLower().Contains("en")))
+            if ((!appLanguage!.ToLower().Contains("en")))
             {
                 coefIMI = ConvertToUSFormat(coefIMI);
             }

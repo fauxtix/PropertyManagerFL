@@ -35,7 +35,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<ExpensesSummaryData>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {
@@ -63,7 +63,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<ExpensesSummaryData>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {
@@ -91,7 +91,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<ExpensesSummaryData>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {
@@ -120,7 +120,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<ExpensesSummaryDataByType>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {
@@ -149,7 +149,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<ExpensesSummaryDataByType>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {
@@ -177,7 +177,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<ExpensesSummaryData>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {
@@ -205,7 +205,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<PaymentsSummaryData>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {
@@ -233,7 +233,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<PaymentsSummaryData>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {
@@ -261,7 +261,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var data = await response.Content.ReadAsStringAsync();
                         var output = JsonConvert.DeserializeObject<IEnumerable<PaymentsSummaryData>>(data);
-                        return output.ToList();
+                        return output!.ToList();
                     }
                     else
                     {

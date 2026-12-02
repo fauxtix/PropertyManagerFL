@@ -25,6 +25,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <param name="logger"></param>
         /// <param name="httpClient"></param>
         /// <param name="mapper"></param>
+        /// <param name="httpClientConfigService"></param>
         public WrapperContactos(IConfiguration env,
                                 ILogger<WrapperContactos> logger,
                                 HttpClient httpClient,

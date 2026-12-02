@@ -184,7 +184,7 @@ curl.exe -k -s -H "ApiKey: <api-key-local>" -H "X-User-Id: <id-do-utilizador>" "
 
 Para obter o id na sua BD de teste: `SELECT Id, Email FROM dbo.AspNetUsers;`. Esperado: `200` nos dois endpoints; sem `X-User-Id` devolvem `400`.
 
-Depois do login, fazer um smoke não destrutivo: sino e caixa de entrada, criar um imóvel/fração/inquilino fictício, registar uma renda, gerar uma carta/PDF e carregar um ficheiro. Para testar **Terminar contrato** e **Arquivar**, criar registos descartáveis: o contrato ativo bloqueia o arquivamento e a dívida não bloqueia o fim do contrato (gera apenas alerta). Ao arrancar, a API cria os alertas pendentes de todos os utilizadores — não é preciso povoar notificações à mão.
+Depois do login, fazer um smoke não destrutivo: sino e caixa de entrada, criar um imóvel/fração/inquilino fictício, registar uma renda, gerar uma carta/PDF e carregar um ficheiro. Para testar **Terminar contrato** e **Arquivar**, criar registos descartáveis: o contrato ativo bloqueia o arquivamento e a dívida não bloqueia o fim do contrato (gera apenas alerta). Ao arrancar, a API cria os alertas pendentes de todos os utilizadores — não é preciso povoar notificações à mão. Numa carta de revogação emitida, usar **Registar resposta do inquilino** na edição do contrato e confirmar que o alerta «carta de revogação sem resposta» desaparece.
 
 Inclua ainda no smoke: gerar uma carta/contrato e confirmar que o texto e os valores (moeda, decimais, mês/data) saem no idioma definido em **Admin → Definições**; criar um coeficiente de atualização e verificar que, em caso de erro, o toast apresenta o motivo e um ID de correlação que também aparece em `dbo.PMLogs`.
 

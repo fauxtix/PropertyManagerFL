@@ -20,27 +20,27 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         /// <summary>
         /// guarantors service
         /// </summary>
-        [Inject] public IFiadorService? Fiadoreservice { get; set; }
-        [Inject] public IRecebimentoService? recebimentosService { get; set; }
-        [Inject] public IArrendamentoService? arrendamentoService { get; set; }
-        [Inject] public IWebHostEnvironment _env { get; set; }
-        [Inject] public NavigationManager nav { get; set; }
-        [Inject] protected IValidationService validatorService { get; set; }
-        [Inject] protected IStringLocalizer<App>? L { get; set; }
+        [Inject] public IFiadorService Fiadoreservice { get; set; } = default!;
+        [Inject] public IRecebimentoService recebimentosService { get; set; } = default!;
+        [Inject] public IArrendamentoService arrendamentoService { get; set; } = default!;
+        [Inject] public IWebHostEnvironment _env { get; set; } = default!;
+        [Inject] public NavigationManager nav { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
 
 
         /// <summary>
         /// list of guarantors
         /// </summary>
-        protected IEnumerable<FiadorVM> Guarantors { get; set; }
-        protected FiadorVM? SelectedGuarantor { get; set; }
-        protected FiadorVM? OriginalGuarantorData { get; set; }
-        protected OpcoesRegisto RecordMode { get; set; }
+        protected IEnumerable<FiadorVM> Guarantors { get; set; } = default!;
+        protected FiadorVM? SelectedGuarantor { get; set; } = default!;
+        protected FiadorVM? OriginalGuarantorData { get; set; } = default!;
+        protected OpcoesRegisto RecordMode { get; set; } = default!;
         protected int guarantorId { get; set; }
-        protected string? NewCaption { get; set; }
-        protected string? EditCaption { get; set; }
+        protected string? NewCaption { get; set; } = default!;
+        protected string? EditCaption { get; set; } = default!;
         protected string? DeleteCaption;
-        protected string? WarningMessage { get; set; }
+        protected string? WarningMessage { get; set; } = default!;
 
         protected bool AddEditVisibility { get; set; }
         protected bool DeleteVisibility { get; set; }
@@ -63,11 +63,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected List<string> ValidationsMessages = new();
 
 
-        protected Modules modulo { get; set; }
+        protected Modules modulo { get; set; } = default!;
         protected AlertMessageType? alertMessageType = AlertMessageType.Info;
         protected string? alertTitle = "";
 
-        protected string? guarantorName { get; set; }
+        protected string? guarantorName { get; set; } = default!;
         protected int MaxFileSize = 5 * 1024 * 1024; // 5 MB
 
         protected int dataSourceFilter;
@@ -121,7 +121,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task OnGuarantorDoubleClickHandler(RecordDoubleClickEventArgs<FiadorVM> args)
         {
             IsDirty = false;
-            guarantorId = args.RowData.Id;
+            guarantorId = args!.RowData!.Id;
             modulo = Modules.Fiadores;
 
             SelectedGuarantor = await Fiadoreservice!.GetFiador_ById(guarantorId);
@@ -135,7 +135,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public async Task OnGuarantorCommandClicked(CommandClickEventArgs<FiadorVM> args)
         {
             IsDirty = false;
-            guarantorId = args.RowData.Id;
+            guarantorId = args!.RowData!.Id;
             modulo = Modules.Fiadores;
             DeleteCaption = "";
 
@@ -144,7 +144,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             DeleteCaption = SelectedGuarantor.Nome;
 
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 AddEditVisibility = true;
                 EditCaption = L["Editar dados do Fiador"];
@@ -207,7 +207,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 //AddEditVisibility = true;
                 ErrorVisibility = true;
                 await Task.Delay(100);
-                await SpinnerObj.HideAsync();
+                await SpinnerObj!.HideAsync();
             }
 
             AddEditVisibility = false;

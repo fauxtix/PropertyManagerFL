@@ -29,6 +29,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <param name="logger"></param>
         /// <param name="httpClient"></param>
         /// <param name="mapper"></param>
+        /// <param name="httpClientConfigService"></param>
         public WrapperFiadores(IConfiguration env,
                                  ILogger<WrapperFiadores> logger,
                                  HttpClient httpClient,
@@ -209,7 +210,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Fiadores/GetFiadores_ForLookUp)");
-                return null;
+                return null!;
             }
 
         }
@@ -224,7 +225,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, $"Erro ao pesquisar API - GetFiador_Inquilino({id})");
-                return null;
+                return null!;
             }
 
         }
@@ -255,7 +256,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             try
             {
                 var fiador = await _httpClient.GetFromJsonAsync<FiadorVM>($"{_uri}/GetFiadorById/{id}");
-                return fiador;
+                return fiador!;
             }
             catch (Exception exc)
             {

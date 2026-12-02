@@ -57,10 +57,10 @@
 
 
 @code {
-    [Parameter] public List<string> ValidationMessages { get; set; }
+    [Parameter] public List<string> ValidationMessages { get; set; } = default!;
     [Parameter] public int DialogDuration { get; set; } = 600;
     [Parameter] public Syncfusion.Blazor.Popups.DialogEffect DialogEffect { get; set; } = DialogEffect.FadeZoom;
-    [Parameter] public EventCallback OnCloseDialog { get; set; }
+    [Parameter] public EventCallback OnCloseDialog { get; set; } = default!;
     [Parameter] public bool Visible { get; set; } = false;
     [Parameter] public string DialogTitle { get; set; } = "";
     [Parameter] public string DialogSubTitle { get; set; } = "";

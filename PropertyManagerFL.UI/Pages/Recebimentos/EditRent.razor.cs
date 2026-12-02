@@ -7,9 +7,9 @@ namespace PropertyManagerFL.UI.Pages.Recebimentos;
 public partial class EditRent
 {
 
-    [Inject] public IArrendamentoService? ArrendamentosService { get; set; }
-    [Inject] IRecebimentoService? RecebimentosService { get; set; }
-    [Inject] protected IStringLocalizer<App>? L { get; set; }
+    [Inject] public IArrendamentoService ArrendamentosService { get; set; } = default!;
+    [Inject] IRecebimentoService RecebimentosService { get; set; } = default!;
+    [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
 
     [Parameter] public RecebimentoVM? SelectedRecord { get; set; }
     [Parameter] public string? HeaderCaption { get; set; }
@@ -59,7 +59,7 @@ public partial class EditRent
 
     protected override void OnInitialized()
     {
-        idFracao = SelectedRecord.ID_Propriedade;
+        idFracao = SelectedRecord!.ID_Propriedade;
         EnableValue = false;
         HideTenantName = true;
         PagamentoRenda = true;
@@ -70,7 +70,7 @@ public partial class EditRent
     }
     protected override async Task OnParametersSetAsync()
     {
-        PagamentoRenda = SelectedRecord.Renda;
+        PagamentoRenda = SelectedRecord!.Renda;
 
         ValorRenda = SelectedRecord!.ValorRecebido;
         ValorEmFalta = SelectedRecord.ValorEmFalta;

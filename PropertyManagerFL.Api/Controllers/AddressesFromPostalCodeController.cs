@@ -7,8 +7,8 @@ namespace PropertyManagerFL.Api.Controllers
     [ApiController]
     public class AddressesFromPostalCodeController : ControllerBase
     {
-        private string _apiUri;
-        private string _apiKey;
+        private string _apiUri = default!;
+        private string _apiKey = default!;
         private readonly HttpClient _httpClient;
         private readonly ILogger<AddressesFromPostalCodeController> _logger;
         public AddressesFromPostalCodeController(HttpClient http, ILogger<AddressesFromPostalCodeController> logger)

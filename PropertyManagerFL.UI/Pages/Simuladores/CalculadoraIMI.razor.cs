@@ -16,11 +16,11 @@ public partial class CalculadoraIMI
     * A partir de 500 euros, o valor de IMI � pago em tr�s presta��es, em maio, agosto e novembro.
     */
 
-    [Inject] public IImovelService? ImoveisService { get; set; }
-    [Inject] public IFracaoService? FracoesService { get; set; }
-    [Inject] public IDistritosConcelhosService? DistritosConcelhosService { get; set; }
-    [Inject] public IStringLocalizer<App> L { get; set; }
-    [Inject] public NavigationManager? navigation { get; set; }
+    [Inject] public IImovelService ImoveisService { get; set; } = default!;
+    [Inject] public IFracaoService FracoesService { get; set; } = default!;
+    [Inject] public IDistritosConcelhosService DistritosConcelhosService { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] public NavigationManager navigation { get; set; } = default!;
 
 
     protected IEnumerable<LookupTableVM>? PropertiesLookup { get; set; }
@@ -70,7 +70,7 @@ public partial class CalculadoraIMI
     protected List<LookupTableVM> TiposImovel { get; set; } = new List<LookupTableVM>()
 {
     new LookupTableVM{Id = 1, Descricao = "Urbano"},
-    new LookupTableVM{Id = 2, Descricao = "R�stico"}
+    new LookupTableVM{Id = 2, Descricao = "Rústico"}
 };
     protected override async Task OnInitializedAsync()
     {

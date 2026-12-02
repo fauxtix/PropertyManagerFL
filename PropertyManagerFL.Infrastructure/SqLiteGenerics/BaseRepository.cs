@@ -52,9 +52,9 @@ namespace PropertyManagerFL.Infrastructure.SqLiteGenerics
 				ex.DataAccessStatusInfo.Status = "Erro";
 				ex.DataAccessStatusInfo.OperationSucceeded = false;
 				ex.DataAccessStatusInfo.CustomMessage = $"Erro na inserção de registo (tabela '{typeof(T).Name}').";
-				ex.DataAccessStatusInfo.ExceptionMessage = string.Copy(ex.Message);
-				ex.DataAccessStatusInfo.StackTrace = string.Copy(ex.StackTrace);
-				throw ex;
+				ex.DataAccessStatusInfo.ExceptionMessage = ex.Message;
+				ex.DataAccessStatusInfo.StackTrace = ex.StackTrace;
+				throw;
 			}
 		}
 
@@ -74,9 +74,9 @@ namespace PropertyManagerFL.Infrastructure.SqLiteGenerics
 				ex.DataAccessStatusInfo.Status = "Erro";
 				ex.DataAccessStatusInfo.OperationSucceeded = false;
 				ex.DataAccessStatusInfo.CustomMessage = $"Erro na anulação de registo (tabela '{typeof(T).Name}').";
-				ex.DataAccessStatusInfo.ExceptionMessage = string.Copy(ex.Message);
-				ex.DataAccessStatusInfo.StackTrace = string.Copy(ex.StackTrace);
-				throw ex;
+				ex.DataAccessStatusInfo.ExceptionMessage = ex.Message;
+				ex.DataAccessStatusInfo.StackTrace = ex.StackTrace;
+				throw;
 			}
 		}
 
@@ -98,13 +98,13 @@ namespace PropertyManagerFL.Infrastructure.SqLiteGenerics
 				ex.DataAccessStatusInfo.Status = "Erro";
 				ex.DataAccessStatusInfo.OperationSucceeded = false;
 				ex.DataAccessStatusInfo.CustomMessage = $"Erro na atualização de registo (tabela '{typeof(T).Name}').";
-				ex.DataAccessStatusInfo.ExceptionMessage = string.Copy(ex.Message);
-				ex.DataAccessStatusInfo.StackTrace = string.Copy(ex.StackTrace);
-				throw ex;
+				ex.DataAccessStatusInfo.ExceptionMessage = ex.Message;
+				ex.DataAccessStatusInfo.StackTrace = ex.StackTrace;
+				throw;
 			}
 		}
 
-		public virtual IEnumerable<T> Query(string where = "")
+		public virtual IEnumerable<T> Query(string? where = "")
 		{
 			var query = $"SELECT * FROM {typeof(T).Name} ";
 
@@ -125,7 +125,7 @@ namespace PropertyManagerFL.Infrastructure.SqLiteGenerics
 			using (IDbConnection connection = ConnectionManager.GetConnection())
 			{
 				return connection.Query<T>($"SELECT * FROM {typeof(T).Name} WHERE Id=@Id",
-					new { Id }).FirstOrDefault();
+					new { Id }).FirstOrDefault()!;
 			}
 		}
 
@@ -221,9 +221,9 @@ namespace PropertyManagerFL.Infrastructure.SqLiteGenerics
 				ex.DataAccessStatusInfo.Status = "Erro";
 				ex.DataAccessStatusInfo.OperationSucceeded = false;
 				ex.DataAccessStatusInfo.CustomMessage = $"Erro na atualização de registo (tabela '{typeof(T).Name}').";
-				ex.DataAccessStatusInfo.ExceptionMessage = string.Copy(ex.Message);
-				ex.DataAccessStatusInfo.StackTrace = string.Copy(ex.StackTrace);
-				throw ex;
+				ex.DataAccessStatusInfo.ExceptionMessage = ex.Message;
+				ex.DataAccessStatusInfo.StackTrace = ex.StackTrace;
+				throw;
 			}
 		}
 
@@ -243,9 +243,9 @@ namespace PropertyManagerFL.Infrastructure.SqLiteGenerics
 				ex.DataAccessStatusInfo.Status = "Erro";
 				ex.DataAccessStatusInfo.OperationSucceeded = false;
 				ex.DataAccessStatusInfo.CustomMessage = $"Erro na anulação - tabela '{typeof(T).Name}'.";
-				ex.DataAccessStatusInfo.ExceptionMessage = string.Copy(ex.Message);
-				ex.DataAccessStatusInfo.StackTrace = string.Copy(ex.StackTrace);
-				throw ex;
+				ex.DataAccessStatusInfo.ExceptionMessage = ex.Message;
+				ex.DataAccessStatusInfo.StackTrace = ex.StackTrace;
+				throw;
 			}
 		}
 	}

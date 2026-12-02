@@ -29,7 +29,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         private readonly IAppSettingsService _appSettingsService;
 
 
-        ArrendamentoVM _arrendamento;
+        ArrendamentoVM _arrendamento = default!;
 
         public WrapperContratos(ILogger<WrapperContratos> logger,
                                 IProprietarioService repoProprietarios,
@@ -86,9 +86,9 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
 
             string[] aDados = new string[] {
-                contrato.Proprietario.Nome,
-                contrato.Inquilino.Nome,
-                contrato.Fiador.Nome,
+                contrato!.Proprietario!.Nome,
+                contrato!.Inquilino!.Nome,
+                contrato!.Fiador!.Nome,
 
                 contrato.Proprietario.DataNascimento.ToString("d", letterCulture),
                 contrato.Inquilino.DataNascimento.ToString("d", letterCulture),
@@ -118,18 +118,18 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 contrato.Inquilino.NIF,
                 contrato.Fiador.NIF,
 
-                contrato.LetraFracao,
-                contrato.Andar,
-                contrato.Lado,
+                contrato.LetraFracao!,
+                contrato.Andar!,
+                contrato.Lado!,
 
                 contrato.MoradaImovel + ", " + contrato.Numero,
-                contrato.FreguesiaFracao,
-                contrato.ConcelhoFracao,
+                contrato.FreguesiaFracao!,
+                contrato.ConcelhoFracao!,
 
-                contrato.Artigo,
-                contrato.LicencaHabitacao,
+                contrato.Artigo!,
+                contrato.LicencaHabitacao!,
                 contrato.DataEmissaoLicencaHabitacao.ToString("d", letterCulture),
-                contrato.Quartos,
+                contrato.Quartos!,
                 "36",
 
                 contrato.Inicio.ToString("d", letterCulture),
@@ -201,14 +201,14 @@ namespace PropertyManagerFL.UI.ApiWrappers
             {
                 Proprietario = new DadosOutorgante()
                 {
-                    Nome = DadosProprietario.Nome,
+                    Nome = DadosProprietario.Nome!,
                     DataNascimento = DadosProprietario.DataNascimento,
-                    Morada = DadosProprietario.Morada,
-                    Naturalidade = DadosProprietario.Naturalidade,
+                    Morada = DadosProprietario.Morada!,
+                    Naturalidade = DadosProprietario.Naturalidade!,
                     EstadoCivil = estadoCivilProprietario,
-                    Identificação = DadosProprietario.Identificacao,
+                    Identificação = DadosProprietario.Identificacao!,
                     Validade_CC = DadosProprietario.ValidadeCC,
-                    NIF = DadosProprietario.NIF
+                    NIF = DadosProprietario.NIF!
                 },
                 Inquilino = new DadosOutorgante()
                 {
@@ -218,18 +218,18 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     Morada = DadosInquilino.Morada,
                     Naturalidade = DadosInquilino.Naturalidade,
                     EstadoCivil = estadoCivilInquilino,
-                    Identificação = DadosInquilino.Identificacao,
+                    Identificação = DadosInquilino.Identificacao!,
                     Validade_CC = DadosInquilino.ValidadeCC,
-                    NIF = DadosInquilino.NIF
+                    NIF = DadosInquilino.NIF!
                 },
                 Fiador = new DadosOutorgante()
                 {
-                    Nome = DadosFiador.Nome,
-                    Morada = DadosFiador.Morada,
+                    Nome = DadosFiador.Nome!,
+                    Morada = DadosFiador.Morada!,
                     EstadoCivil = estadoCivilFiador,
-                    Identificação = DadosFiador.Identificacao,
+                    Identificação = DadosFiador.Identificacao!,
                     Validade_CC = DadosFiador.ValidadeCC,
-                    NIF = DadosFiador.NIF
+                    NIF = DadosFiador.NIF!
                 },
                 IdFracao = DadosFracao.Id,
                 LetraFracao = DadosFracao.Lado,  // TODO - não existe esta informação, será necessária?

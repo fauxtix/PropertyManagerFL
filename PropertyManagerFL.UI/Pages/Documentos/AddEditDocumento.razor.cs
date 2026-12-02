@@ -13,9 +13,9 @@ namespace PropertyManagerFL.UI.Pages.Documentos;
 public partial class AddEditDocumento
 {
 
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] public IDocumentosService? documentsService { get; set; }
-    [Inject] public IStringLocalizer<App> L { get; set; }
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] public IDocumentosService documentsService { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     [Parameter] public DocumentoVM? Document { get; set; }
     [Parameter] public OpcoesRegisto EditMode { get; set; }
@@ -65,13 +65,13 @@ public partial class AddEditDocumento
         DocumentTypes = (await GetDocumentTypes());
         HideUploader = false;
 
-        PdfOrUrlCaption = Document.URL.ToLower().EndsWith("pdf") ? "Pdf" : L["Url do site"];
+        PdfOrUrlCaption = Document!.URL!.ToLower().EndsWith("pdf") ? "Pdf" : L["Url do site"];
         if (EditMode == OpcoesRegisto.Gravar)
         {
 
             idxTipoCategoriaDocumento = Document!.DocumentTypeId;
 
-            idxTipoDocumento = DocumentTypes.FirstOrDefault(o => o.Id == idxTipoCategoriaDocumento).TypeCategoryId;
+            idxTipoDocumento = DocumentTypes!.FirstOrDefault(o => o.Id == idxTipoCategoriaDocumento)!.TypeCategoryId;
             documentTypeCaption = DocumentTypes?.FirstOrDefault(o => o.Id == idxTipoCategoriaDocumento)?.Name;
             documentCategoryCaption = DocumentCategories?.FirstOrDefault(c => c.Id == idxTipoDocumento)?.Descricao?.Trim();
             HideUploader = true;
@@ -90,7 +90,7 @@ public partial class AddEditDocumento
         Document!.DocumentCategoryId = idxTipoCategoriaDocumento;
 
         DocumentTypes = DocumentTypes?.Where(dt => dt.TypeCategoryId == idxTipoCategoriaDocumento);
-        documentCategoryFolder = DocumentCategories?.SingleOrDefault(dc => args.Value == dc.Id).Descricao.Trim();
+        documentCategoryFolder = DocumentCategories?.SingleOrDefault(dc => args.Value == dc.Id)?.Descricao?.Trim();
 
         StateHasChanged();
     }
@@ -99,7 +99,7 @@ public partial class AddEditDocumento
     {
         if (args == null || args.Value == 0) return;
         idxTipoDocumento = args.Value;
-        Document.DocumentTypeId = idxTipoDocumento;
+        Document!.DocumentTypeId = idxTipoDocumento;
         HideDocumentCategory = false;
         if (EditMode != OpcoesRegisto.Inserir)
             return;

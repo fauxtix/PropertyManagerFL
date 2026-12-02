@@ -24,7 +24,6 @@
 
 
 @code {
-    bool ViewVisibility = false;
 
     public string? DocumentPath { get; set; }
 
@@ -35,12 +34,10 @@
 
     protected override void OnInitialized()
     {
-        ViewVisibility = false;
     }
 
     private void ViewFile()
     {
-        ViewVisibility = true;
         StateHasChanged();
     }
 

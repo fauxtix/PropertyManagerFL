@@ -248,11 +248,11 @@
 @code {
 
     [CascadingParameter]
-    protected Task<AuthenticationState> authenticationStateTask { get; set; }
+    protected Task<AuthenticationState> authenticationStateTask { get; set; } = default!;
 
-    protected System.Security.Claims.ClaimsPrincipal CurrentUser;
+    protected System.Security.Claims.ClaimsPrincipal CurrentUser = default!;
     protected int doctorId;
-    protected string urlStats;
+    protected string urlStats = default!;
 
     private bool collapseNavMenu = true;
 

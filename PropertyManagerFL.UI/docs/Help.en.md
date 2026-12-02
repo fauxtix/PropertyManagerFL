@@ -10,6 +10,7 @@
 
 ## Contents
 
+- [Scope and limitations (Portugal)](#ambito-portugal)
 - [1. Getting started](#primeiros-passos)
 - [2. Overview and navigation](#navegacao)
 - [3. Dashboard](#dashboard)
@@ -27,6 +28,23 @@
 - [15. Troubleshooting](#resolucao)
 - [16. Frequently asked questions](#faq)
 - [Appendix A — Main routes](#rotas)
+
+---
+
+## Scope and limitations (Portugal) {#ambito-portugal}
+
+> **This application is for Portugal.** The UI and templates are available in four languages, but the tax, registry and coefficient rules are Portuguese. Translating the UI or a template does not change the jurisdiction.
+
+- **It is not professional advice.** Confirm values, deadlines and obligations with an accountant, lawyer, the Portuguese Tax Authority, the municipality or the land registry.
+- **Currency.** The symbol follows the UI language: PT/FR/ES use `€`; EN uses `$`. Separators and order follow the active culture.
+- **IMI and VPT are estimates.** The official VPT is on the Caderneta Predial; IMI depends on the municipal coefficient and may include exemptions/reductions the application does not apply. The coefficient is updated manually.
+- **PIT and income.** The rate is configurable and does not distinguish residents from non-residents; it does not replace tax returns. The minimum annual PIT (Portuguese IRS) and monthly income thresholds used by the application are configurable by the installation, must be reviewed annually and are not permanent legal values.
+- **Rent coefficients and letters.** The annual coefficient is entered manually; letter deadlines and renewal/revocation rules are configurable but do not legally validate the action.
+- **Portuguese data.** Portuguese NIFs are validated; a foreign tax ID may be rejected. Caderneta Predial/Matriz, energy certificate, gas inspection, licence and insurance are informational records — confirm their legal validity.
+- **What the application does not do.** It does not issue certified invoices/electronic receipts/e-fatura/SAF-T, report leases to the Tax Authority, file IMI/PIT, or handle debt collection/eviction. Receipts are internal records.
+- **Personal data.** The application stores NIFs, identification, income and documents; backups contain personal data. Restrict access, define retention, and remember that archiving does not delete.
+
+> These limitations apply in particular to sections 5 (units), 6 (tenants), 7 (leases), 12 (letter templates), 13 (calculators) and 14.2 (backups).
 
 ---
 
@@ -386,6 +404,7 @@ The **bell** in the top bar opens the notification centre. You can also open the
 - Alerts include: overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, and a lease marked as issued without a generated document.
 - Unread messages are highlighted.
 - Each alert behaves like a task: use **Mark done** to complete it and **Reopen** to make it pending again. Opening an alert only follows its suggested link — it does not complete it.
+- The **revocation letter with no reply** alert is closed by registering the tenant's reply: in the lease edit form, the **Register tenant's reply** button records the response date.
 - The **All** tab shows both pending and completed alerts; **To do** shows only pending ones. The bell counter shows pending alerts.
 - The panel footer has **Mark all as done** (asks for confirmation); the header icon opens the full list at `/notifications`, which has a button to close it.
 - Pending alerts are generated automatically when the API starts, even on a new database; opening the bell does not duplicate them.

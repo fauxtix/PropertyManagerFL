@@ -14,22 +14,22 @@ namespace PropertyManagerFL.Application.Validator
         protected override void OnInitialized()
         {
             validator = new TValidator();
-            var messages = new ValidationMessageStore(EditContext);
+            var messages = new ValidationMessageStore(EditContext!);
 
             // Revalidate when any field changes, or if the entire form requests validation
             // (e.g., on submit)
 
-            EditContext.OnFieldChanged += (sender, eventArgs)
-                => ValidateModel((EditContext)sender, messages);
+            EditContext!.OnFieldChanged += (sender, eventArgs)
+                => ValidateModel((EditContext)sender!, messages);
 
             EditContext.OnValidationRequested += (sender, eventArgs)
-                => ValidateModel((EditContext)sender, messages);
+                => ValidateModel((EditContext)sender!, messages);
         }
 
         private void ValidateModel(EditContext editContext, ValidationMessageStore messages)
         {
             var context = new ValidationContext<object>(editContext.Model);
-            var validationResult = validator.Validate(context);
+            var validationResult = validator!.Validate(context);
             messages.Clear();
             foreach (var error in validationResult.Errors)
             {
@@ -66,9 +66,9 @@ namespace PropertyManagerFL.Application.Validator
                     // This code assumes C# conventions (one indexer named Item with one param)
                     nextToken = nextToken.Substring(0, nextToken.Length - 1);
                     var prop = obj.GetType().GetProperty("Item");
-                    var indexerType = prop.GetIndexParameters()[0].ParameterType;
+                    var indexerType = prop!.GetIndexParameters()[0].ParameterType;
                     var indexerValue = Convert.ChangeType(nextToken, indexerType);
-                    newObj = prop.GetValue(obj, new object[] { indexerValue });
+                    newObj = prop.GetValue(obj, new object[] { indexerValue })!;
                 }
                 else
                 {
@@ -78,7 +78,7 @@ namespace PropertyManagerFL.Application.Validator
                     {
                         throw new InvalidOperationException($"Could not find property named {nextToken} on object of type {obj.GetType().FullName}.");
                     }
-                    newObj = prop.GetValue(obj);
+                    newObj = prop.GetValue(obj)!;
                 }
 
                 if (newObj == null)

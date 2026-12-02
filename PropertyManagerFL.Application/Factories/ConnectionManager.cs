@@ -38,7 +38,7 @@ namespace CommonLayer.Factories
         /// <returns>Conexão à base de dados</returns>
         public static IDbConnection GetConnection()
         {
-            IDbConnection connection = null;
+            IDbConnection connection = null!;
             string connectionString = ApplicationConfiguration.ConnectionString;
             string provider = ApplicationConfiguration.DBProvider;
             
@@ -67,7 +67,7 @@ namespace CommonLayer.Factories
                     break;
             }
 
-            return connection;
+            return connection!;
         }
 
         public void Dispose()

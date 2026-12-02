@@ -17,11 +17,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
     {
         [CascadingParameter]
         protected Task<AuthenticationState>? authenticationStateTask { get; set; }
-        [Inject] protected IStringLocalizer<App>? L { get; set; }
-        [Inject] protected IDespesaService? expensesService { get; set; }
-        [Inject] protected IConfiguration? config { get; set; }
-        [Inject] protected HttpClient? _httpClient { get; set; }
-        [Inject] protected IValidationService? validatorService { get; set; }
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+        [Inject] protected IDespesaService expensesService { get; set; } = default!;
+        [Inject] protected IConfiguration config { get; set; } = default!;
+        [Inject] protected HttpClient _httpClient { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
 
         protected IEnumerable<DespesaVM>? expensesList { get; set; }
 
@@ -179,7 +179,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 NumeroDocumento = "",
                 Notas = ""
             };
-            OriginalSelectedExpense = DirtyState.Snapshot(SelectedExpense);
+            OriginalSelectedExpense = DirtyState.Snapshot(SelectedExpense)!;
 
             EditExpenseDialogVisibility = true;
         }
@@ -256,7 +256,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             await GetExpenses(); // return 'expensesList'
 
-            if (expensesList.Count() == 0)
+            if (expensesList!.Count() == 0)
             {
                 ToastTitle = L[""];
                 ToastMessage = L["TituloManutencaoDespesas"];
@@ -305,7 +305,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
             else if (args.Item.Id == "ThisMonth")
             {
-                var monthQry = expensesList
+                var monthQry = expensesList!
                 .Where(p => p.DataMovimento.Year == DateTime.Today.Year &&
                 p.DataMovimento.Date.Month == DateTime.Today.Month);
                 pageBadgeCaption = L["TituloMesAnterior"]; ;
@@ -322,10 +322,10 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task OnExpenseDoubleClickHandler(RecordDoubleClickEventArgs<DespesaVM> args)
         {
             IsDirty = false;
-            expenseId = args.RowData.Id;
+            expenseId = args!.RowData!.Id;
             modulo = Modules.Pagamentos;
             SelectedExpense = await expensesService!.GetDespesa_ById(expenseId);
-            OriginalSelectedExpense = DirtyState.Snapshot(SelectedExpense);
+            OriginalSelectedExpense = DirtyState.Snapshot(SelectedExpense)!;
 
             EditExpenseDialogVisibility = true;
 
@@ -336,16 +336,16 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public async Task OnExpenseCommandClicked(CommandClickEventArgs<DespesaVM> args)
         {
             IsDirty = false;
-            expenseId = args.RowData.Id;
+            expenseId = args!.RowData!.Id;
             modulo = Modules.Pagamentos;
             DeleteCaption = "";
 
             SelectedExpense = await expensesService!.GetDespesa_ById(expenseId);
-            OriginalSelectedExpense = DirtyState.Snapshot(SelectedExpense);
+            OriginalSelectedExpense = DirtyState.Snapshot(SelectedExpense)!;
             DeleteCaption = SelectedExpense.DataMovimento.ToShortDateString(); ;
 
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
 
                 EditExpenseDialogVisibility = true;

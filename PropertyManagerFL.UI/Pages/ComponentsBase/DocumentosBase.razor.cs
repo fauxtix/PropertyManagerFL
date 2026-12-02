@@ -23,12 +23,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         /// <summary>
         /// Documents service
         /// </summary>
-        [Inject] public IDocumentosService? DocumentsService { get; set; }
-        [Inject] protected IValidationService? validatorService { get; set; }
-        [Inject] protected IStringLocalizer<App>? L { get; set; }
-        [Inject] protected NavigationManager? NavigationManager { get; set; }
-        [Inject] protected IJSRuntime? JSRuntime { get; set; }
-        [Inject] protected ILogger<App>? _logger{ get; set; }
+        [Inject] public IDocumentosService DocumentsService { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+        [Inject] protected NavigationManager NavigationManager { get; set; } = default!;
+        [Inject] protected IJSRuntime JSRuntime { get; set; } = default!;
+        [Inject] protected ILogger<App> _logger { get; set; } = default!;
 
 
         /// <summary>
@@ -132,12 +132,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             // Do not overwrite SelectedDocument here: the grid row is a partial copy of the
             // record and can arrive after the edit dialog captured its snapshot, making an
             // untouched record look dirty (and saving could lose fields such as DocumentCategoryId).
-            primaryIndex = await DocumentsGridObj!.GetRowIndexByPrimaryKeyAsync(args.Data.Id);
+            primaryIndex = await DocumentsGridObj!.GetRowIndexByPrimaryKeyAsync(args!.Data!.Id);
         }
         protected async Task OnDocumentDoubleClickHandler(RecordDoubleClickEventArgs<DocumentoVM> args)
         {
             IsDirty = false;
-            DocumentId = args.RowData.Id;
+            DocumentId = args!.RowData!.Id;
             SelectedDocument = await DocumentsService!.GetDocument_ById(DocumentId);
             AddEditVisibility = true;
             EditCaption = L["editionMsg"] + " " + L["TituloDocumento"]; ;
@@ -161,13 +161,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             var data = args.RowData;
 
             IsDirty = false;
-            DocumentId = args.RowData.Id;
+            DocumentId = args!.RowData!.Id;
             SelectedDocument = await DocumentsService!.GetDocument_ById(DocumentId);
             var documentCategoryId = SelectedDocument.DocumentCategoryId;
 
             DeleteCaption = SelectedDocument?.Title;
 
-            primaryIndex = await DocumentsGridObj!.GetRowIndexByPrimaryKeyAsync(data.Id);
+            primaryIndex = await DocumentsGridObj!.GetRowIndexByPrimaryKeyAsync(data!.Id);
 
             if (primaryIndex >= 0)
             {
@@ -176,7 +176,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
 
             OriginalDocumentData = DirtyState.Snapshot(SelectedDocument);
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 AddEditVisibility = true;
                 EditCaption = L["editionMsg"] + " " + L["TituloDocumento"]; ;
@@ -511,7 +511,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 await ToastObj!.ShowAsync();
 
             }
-            catch (Exception exc)
+            catch (Exception)
             {
 
                 ToastTitle = L["Error"];

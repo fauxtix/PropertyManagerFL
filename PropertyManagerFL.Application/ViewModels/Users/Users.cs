@@ -3,10 +3,10 @@
     public class Users
     {
         public int UserId { get; set; }
-        public string Username { get; set; }
-        public string PasswordHash { get; set; }
-        public string Salt { get; set; }
-        public string Role { get; set; }
+        public string Username { get; set; } = default!;
+        public string PasswordHash { get; set; } = default!;
+        public string Salt { get; set; } = default!;
+        public string Role { get; set; } = default!;
     }
 
     /// <summary>
@@ -15,8 +15,8 @@
     public class ReturnUser
     {
         public int UserId { get; set; }
-        public string Username { get; set; }
-        public string Role { get; set; }
+        public string Username { get; set; } = default!;
+        public string Role { get; set; } = default!;
     }
 
     /// <summary>
@@ -24,8 +24,8 @@
     /// </summary>
     public class LoginResponse
     {
-        public ReturnUser User { get; set; }
-        public string Token { get; set; }
+        public ReturnUser User { get; set; } = default!;
+        public string Token { get; set; } = default!;
     }
 
     /// <summary>
@@ -33,8 +33,8 @@
     /// </summary>
     public class LoginUser
     {
-        public string Username { get; set; }
-        public string Password { get; set; }
+        public string Username { get; set; } = default!;
+        public string Password { get; set; } = default!;
     }
 
     /// <summary>
@@ -42,9 +42,9 @@
     /// </summary>
     public class RegisterUser
     {
-        public string Username { get; set; }
-        public string Password { get; set; }
-        public string ConfirmPassword { get; set; }
-        public string Role { get; set; }
+        public string Username { get; set; } = default!;
+        public string Password { get; set; } = default!;
+        public string ConfirmPassword { get; set; } = default!;
+        public string Role { get; set; } = default!;
     }
 }

@@ -7,10 +7,11 @@
 
 @code {
     [Parameter]
-    public string Message { get; set; }
+    public string Message { get; set; } = default!;
 
     private AppDefinitions.AlertMessageType messageType;
 
+    #pragma warning disable BL0007 // setter intentionally maps the enum to the CSS class
     [Parameter]
     public AppDefinitions.AlertMessageType MessageType
     {
@@ -38,6 +39,7 @@
             }
         }       
     }
+    #pragma warning restore BL0007
 
     protected string alertClass { get; set; } = "alert-info";
 

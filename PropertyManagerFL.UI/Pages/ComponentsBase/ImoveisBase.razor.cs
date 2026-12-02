@@ -21,11 +21,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
     /// </summary>
     public class ImoveisBase : ComponentBase, IDisposable
     {
-        [Inject] public IImovelService? propertiesService { get; set; }
-        [Inject] public IFracaoService? unitsService { get; set; }
-        [Inject] protected IValidationService? validatorService { get; set; }
-        [Inject] public IWebHostEnvironment? hostingEnvironment { get; set; }
-        [Inject] public IStringLocalizer<App>? L { get; set; }
+        [Inject] public IImovelService propertiesService { get; set; } = default!;
+        [Inject] public IFracaoService unitsService { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
+        [Inject] public IWebHostEnvironment hostingEnvironment { get; set; } = default!;
+        [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
         protected IEnumerable<ImovelVM>? properties { get; set; }
         protected IEnumerable<FracaoVM>? units { get; set; }
@@ -136,7 +136,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 propertyUnitsList.OrderByDescending(p => p.Id).ToList();
                 return propertyUnitsList;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 throw;
             }
@@ -145,7 +145,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task PropertyDoubleClickHandler(RecordDoubleClickEventArgs<ImovelVM> args)
         {
             IsDirty = false;
-            PropertyId = args.RowData.Id;
+            PropertyId = args!.RowData!.Id;
             modulo = Modules.Imoveis;
             SelectedProperty = await propertiesService!.GetImovel_ById(PropertyId);
             OriginalPropertyData = DirtyState.Snapshot(SelectedProperty);
@@ -389,7 +389,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public async Task OnPropertyCommandClicked(CommandClickEventArgs<ImovelVM> args)
         {
             IsDirty = false;
-            PropertyId = args.RowData.Id;
+            PropertyId = args!.RowData!.Id;
             modulo = Modules.Imoveis;
             DeletePropertyCaption = "";
             DeleteUnitCaption = "";
@@ -399,7 +399,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             DeletePropertyCaption = SelectedProperty.Descricao;
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 AddEditPropertyVisibility = true;
                 EditCaption = L["EditMsg"] + " " + L["TituloImovel"];
@@ -417,7 +417,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task UnitDoubleClickHandler(RecordDoubleClickEventArgs<FracaoVM> args)
         {
             IsDirty = false;
-            UnitId = args.RowData.Id;
+            UnitId = args!.RowData!.Id;
             modulo = Modules.Fracoes;
             SelectedUnit = await unitsService!.GetFracao_ById(UnitId);
             SelectedUnit.Apolice = await unitsService.GetApoliceFracao_ById(UnitId);
@@ -436,7 +436,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public async Task OnUnitCommandClicked(CommandClickEventArgs<FracaoVM> args)
         {
             IsDirty = false;
-            UnitId = args.RowData.Id;
+            UnitId = args!.RowData!.Id;
             modulo = Modules.Fracoes;
             SelectedUnit = await unitsService!.GetFracao_ById(UnitId);
             SelectedUnit.Apolice = await unitsService.GetApoliceFracao_ById(UnitId);
@@ -445,7 +445,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             DeleteUnitCaption = SelectedUnit.Descricao;
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 EditCaption = L["EditMsg"] + " " + L["TituloFracao"];
                 RecordMode = OpcoesRegisto.Gravar;
@@ -505,7 +505,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 else // Insert
                 {
                     ToastTitle = L["NewMsg"] + " " + L["TituloImovel"];
-                    if (string.IsNullOrEmpty(SelectedProperty.Foto))
+                    if (string.IsNullOrEmpty(SelectedProperty!.Foto))
                     {
                         ValidationsMessages = new List<string> { L["Escolha foto da propriedade, p.f."] };
                         ErrorVisibility = true;

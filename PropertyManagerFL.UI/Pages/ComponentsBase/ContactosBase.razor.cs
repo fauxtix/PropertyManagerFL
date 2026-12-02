@@ -22,10 +22,10 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         /// <summary>
         /// contacts service
         /// </summary>
-        [Inject] public IContactosService? contactsService { get; set; }
-        [Inject] public IInquilinoService? TenantsService { get; set; }
-        [Inject] protected IValidationService? validatorService { get; set; }
-        [Inject] protected IStringLocalizer<App>? L { get; set; }
+        [Inject] public IContactosService contactsService { get; set; } = default!;
+        [Inject] public IInquilinoService TenantsService { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
 
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task OnContactDoubleClickHandler(RecordDoubleClickEventArgs<ContactoVM> args)
         {
             IsDirty = false;
-            ContactId = args.RowData.Id;
+            ContactId = args!.RowData!.Id;
             SelectedContact = await contactsService!.GetContacto_ById(ContactId);
             OriginalContactData = DirtyState.Snapshot(SelectedContact);
             AddEditVisibility = true;
@@ -152,13 +152,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public async Task OnContactCommandClicked(CommandClickEventArgs<ContactoVM> args)
         {
             IsDirty = false;
-            ContactId = args.RowData.Id;
+            ContactId = args!.RowData!.Id;
             SelectedContact = await contactsService!.GetContacto_ById(ContactId);
 
             DeleteCaption = SelectedContact?.Nome;
 
             OriginalContactData = DirtyState.Snapshot(SelectedContact);
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 AddEditVisibility = true;
                 EditCaption = $"{L["EditMsg"]} {L["TituloCampo3Editoras"]}";
@@ -238,7 +238,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             };
 #pragma warning restore BL0005 // Component parameter should not be set outside of its component.
 
-            await contactsGridObj.ExportToPdfAsync(ExportProperties);
+            await contactsGridObj!.ExportToPdfAsync(ExportProperties);
 
         }
 
@@ -415,7 +415,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 await ToastObj!.ShowAsync();
 
             }
-            catch (Exception exc)
+            catch (Exception)
             {
 
                 ToastTitle = L["Error"];

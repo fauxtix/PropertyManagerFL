@@ -14,12 +14,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 {
     public class MonthlyRentProcessingBase : ComponentBase, IDisposable
     {
-        [Inject] protected IStringLocalizer<App> L { get; set; }
-        [Inject] protected IRecebimentoService TransactionsService { get; set; }
-        [Inject] protected IFracaoService UnitsService { get; set; }
-        [Inject] protected IArrendamentoService LeasesService { get; set; }
-        [Inject] protected NavigationManager NavigationManager { get; set; }
-        [Inject] protected ILogger<App> _logger { get; set; }
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+        [Inject] protected IRecebimentoService TransactionsService { get; set; } = default!;
+        [Inject] protected IFracaoService UnitsService { get; set; } = default!;
+        [Inject] protected IArrendamentoService LeasesService { get; set; } = default!;
+        [Inject] protected NavigationManager NavigationManager { get; set; } = default!;
+        [Inject] protected ILogger<App> _logger { get; set; } = default!;
 
 
         protected IEnumerable<RecebimentoVM>? Transactions { get; set; }
@@ -118,7 +118,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             catch (Exception ex)
             {
                 _logger.LogError(ex.ToString(), ex);
-                return null;
+                return null!;
             }
         }
         private async Task<string> CheckIfConditionsMet()
@@ -152,7 +152,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             {
                 return await LeasesService!.GetAll();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 throw;
             }
@@ -263,7 +263,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     _logger?.LogError(WarningMessage);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 WarningType = OpcoesRegisto.Error;
                 WarningMessage = L["TituloErroCriacaoPagamentos"];
@@ -395,7 +395,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             catch (Exception ex)
             {
                 _logger?.LogError(ex.ToString(), ex);
-                return null;
+                return null!;
             }
         }
 

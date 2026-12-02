@@ -133,7 +133,6 @@ namespace PropertyManagerFL.Api.Controllers
         /// <summary>
         /// Get Fiadores disponíveis
         /// </summary>
-        /// <param name="titular">true/false</param>
         /// <returns></returns>
         [HttpGet("GetFiadoresDisponiveis")]
         public async Task<IActionResult> GetFiadoresDisponiveis()

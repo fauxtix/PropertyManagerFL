@@ -127,7 +127,7 @@ else
                                                     <Template Context="CC_ctx">
                                                         @{
                                                             var rec = (CC_ctx as CC_InquilinoVM);
-                                                            var monthTran = rec.DataMovimento.ToString("MMMM").ToTitleCase();
+                                                            var monthTran = rec!.DataMovimento.ToString("MMMM").ToTitleCase();
                                                             var yearTran = rec.DataMovimento.ToString("yyyy");
                                                             var caption = $"{monthTran}-{yearTran}";
                                                             <div>@caption</div>
@@ -326,17 +326,17 @@ else
                                                 <GridColumns>
                                                     <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.DateProcessed) HeaderText="@L["MSG_CriadoEm"]" Width="130" Format="d"></GridColumn>
                                                     <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.DescricaoFracao) HeaderText="@L["TituloFracao"]" Width="200"></GridColumn>
-                                                    <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.PriorValue) TextAlign="TextAlign.Center" HeaderText="@L["TituloAntes"]" Format="c" Width="80"></GridColumn>
-                                                    <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.UpdatedValue) TextAlign="TextAlign.Center" HeaderText="@L["TituloDepois"]" Format="c" Width="80"></GridColumn>
-                                                    <GridColumn TextAlign="TextAlign.Center" HeaderText="Perc%" Format="c" Width="80">
+                                                    <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.PriorValue) TextAlign="TextAlign.Right" HeaderText="@L["TituloAntes"]" Format="C2" Width="110"></GridColumn>
+                                                    <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.UpdatedValue) TextAlign="TextAlign.Right" HeaderText="@L["TituloDepois"]" Format="C2" Width="110"></GridColumn>
+                                                    <GridColumn TextAlign="TextAlign.Right" HeaderText="Perc%" Width="90">
                                                         <Template Context="ctxUpdates">
                                                             @{
                                                                 var ctx = (ctxUpdates as HistoricoAtualizacaoRendasVM);
-                                                                var initialRent = ctx.PriorValue;
+                                                                var initialRent = ctx!.PriorValue;
                                                                 var currentRent = ctx.UpdatedValue;
                                                                 var resultAsPercentage = Math.Round(Math.Abs((initialRent - currentRent) / currentRent * 100), 2);
                                                             }
-                                                            <span>@resultAsPercentage</span>
+                                                            <span>@resultAsPercentage%</span>
                                                         </Template>
                                                     </GridColumn>
                                                 </GridColumns>
@@ -362,15 +362,7 @@ else
                                 TextAlign="TextAlign.Center"></GridColumn>
                     <GridColumn Field=@nameof(InquilinoVM.eMail) HeaderText="eMail" HideAtMedia="(min-width: 900px)" Width="250"></GridColumn>
                     <GridColumn HeaderText="@L["TituloSaldoPrevisto"]"
-                                Width="110" TextAlign="TextAlign.Right" Format="C2">
-                        <Template>
-                            @{
-                                var inquilino = (context as InquilinoVM);
-                                var SaldoPrevisto = inquilino?.SaldoPrevisto;
-                                <span>@inquilino!.SaldoPrevisto.ToString("C2", CultureInfo.CreateSpecificCulture("pt-PT"))</span>
-                            }
-                        </Template>
-                    </GridColumn>
+                                Width="110" TextAlign="TextAlign.Right" Format="C2"></GridColumn>
                     <GridColumn Field=@nameof(InquilinoVM.SaldoCorrente) HeaderText="@L["TituloSaldoCorrente"]"
                                 Width="110" TextAlign="TextAlign.Right" Format="C2">
                         <Template>
@@ -378,7 +370,7 @@ else
                                 var inquilino = (context as InquilinoVM);
                                 var saldoCorrente = inquilino?.SaldoCorrente;
                                 var balanceClass = saldoCorrente < 0 ? "tenant-amount tenant-amount--due" : "tenant-amount";
-                                <span class="@balanceClass">@inquilino?.SaldoCorrente.ToString("C2", CultureInfo.CreateSpecificCulture("pt-PT"))</span>
+                                <span class="@balanceClass" style="display:block;text-align:right;">@inquilino?.SaldoCorrente.ToString("C2")</span>
                             }
                         </Template>
                     </GridColumn>
@@ -390,7 +382,7 @@ else
                                 var saldoCorrente = inquilino?.SaldoCorrente;
                                 var diferenca = inquilino!.SaldoPrevisto > 0 ? inquilino.SaldoPrevisto - inquilino.SaldoCorrente : 0;
                                 var differenceClass = diferenca > 0 ? "tenant-amount tenant-amount--due" : "tenant-amount";
-                                <span class="@differenceClass">@diferenca.ToString("C2", CultureInfo.CreateSpecificCulture("pt-PT"))</span>
+                                <span class="@differenceClass" style="display:block;text-align:right;">@diferenca.ToString("C2")</span>
                             }
                         </Template>
                     </GridColumn>
@@ -652,10 +644,10 @@ else
     @code {
     protected void RowBound(RowDataBoundEventArgs<CC_InquilinoVM> Args)
     {
-        bool dueValue = Args.Data.ValorEmDivida > 0;
+        bool dueValue = Args!.Data!.ValorEmDivida > 0;
         if (dueValue)
         {
-            Args.Row.AddClass(new string[] { "set-warning-color" });
+            Args!.Row!.AddClass(new string[] { "set-warning-color" });
         }
     }
 

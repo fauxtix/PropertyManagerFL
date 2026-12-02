@@ -28,19 +28,19 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         /// <summary>
         /// tenants service
         /// </summary>
-        [Inject] public IAppSettingsService? appSettingsService { get; set; }
-        [Inject] public IInquilinoService? inquilinoService { get; set; }
-        [Inject] public IFracaoService? fracaoService { get; set; }
-        [Inject] public IFiadorService? FiadorService { get; set; }
-        [Inject] public IArrendamentoService? arrendamentosService { get; set; }
+        [Inject] public IAppSettingsService appSettingsService { get; set; } = default!;
+        [Inject] public IInquilinoService inquilinoService { get; set; } = default!;
+        [Inject] public IFracaoService fracaoService { get; set; } = default!;
+        [Inject] public IFiadorService FiadorService { get; set; } = default!;
+        [Inject] public IArrendamentoService arrendamentosService { get; set; } = default!;
 
-        [Inject] public IRecebimentoService? recebimentosService { get; set; }
-        [Inject] public IArrendamentoService? arrendamentoService { get; set; }
-        [Inject] public IWebHostEnvironment _env { get; set; }
-        [Inject] public NavigationManager nav { get; set; }
-        [Inject] protected IValidationService validatorService { get; set; }
-        [Inject] protected IStringLocalizer<App> L { get; set; }
-        [Inject] public ILogger<App>? _logger { get; set; }
+        [Inject] public IRecebimentoService recebimentosService { get; set; } = default!;
+        [Inject] public IArrendamentoService arrendamentoService { get; set; } = default!;
+        [Inject] public IWebHostEnvironment _env { get; set; } = default!;
+        [Inject] public NavigationManager nav { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+        [Inject] public ILogger<App> _logger { get; set; } = default!;
 
         protected IEnumerable<CC_InquilinoVM>? TenantPaymentsHistory { get; set; }
         protected IEnumerable<InquilinoVM>? Tenants { get; set; }
@@ -228,7 +228,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task OnTenantDoubleClickHandler(RecordDoubleClickEventArgs<InquilinoVM> args)
         {
             IsDirty = false;
-            TenantId = args.RowData.Id;
+            TenantId = args!.RowData!.Id;
             modulo = Modules.Inquilinos;
 
             SelectedTenant = await inquilinoService!.GetInquilino_ById(TenantId);
@@ -246,7 +246,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             SelectedTenant = DirtyState.Snapshot(args.RowData) ?? new InquilinoVM();
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 OriginalTenantData = DirtyState.Snapshot(SelectedTenant);
 
@@ -265,7 +265,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public async Task OnGuarantorCommandClicked(CommandClickEventArgs<FiadorVM> args)
         {
             IsDirty = false;
-            FiadorId = args.RowData.Id;
+            FiadorId = args!.RowData!.Id;
             modulo = Modules.Fiadores;
             DeleteCaption = $"{L["DeleteMsg"]} {L["TituloFiador"]}";
             EditCaption = $"{L["EditMsg"]} {L["TituloFiador"]}";
@@ -276,7 +276,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             DeleteCaption = SelectedGuarantor.Nome;
 
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 AddEditFiadorVisibility = true;
                 RecordMode = OpcoesRegisto.Gravar;
@@ -292,7 +292,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task OnGuarantorDoubleClickHandler(RecordDoubleClickEventArgs<FiadorVM> args)
         {
             IsDirty = false;
-            FiadorId = args.RowData.Id;
+            FiadorId = args!.RowData!.Id;
             modulo = Modules.Fiadores;
 
             SelectedGuarantor = DirtyState.Snapshot(args.RowData) ?? new FiadorVM();
@@ -313,11 +313,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             if (args.Item.Text == L["TituloExpandir"])
             {
-                await tenantsGridObj.ExpandAllDetailRowAsync();
+                await tenantsGridObj!.ExpandAllDetailRowAsync();
             }
             if (args.Item.Text == L["TituloRecolher"])
             {
-                await tenantsGridObj.CollapseAllDetailRowAsync();
+                await tenantsGridObj!.CollapseAllDetailRowAsync();
             }
 
             switch (args.Item.Id)
@@ -386,7 +386,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 return;
             }
 
-            switch (args.Item.Id)
+            switch (args!.Item!.Id)
             {
                 case "DueRentLetter": // carta de renda em atraso
 
@@ -462,7 +462,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         public async Task OnTenantDocumentCommandClicked(CommandClickEventArgs<DocumentoInquilinoVM> args)
         {
-            TenantDocumentId = args.RowData.Id;
+            TenantDocumentId = args!.RowData!.Id;
             DeleteCaption = "";
 
             IsDocumentDirty = false;
@@ -471,7 +471,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             DeleteCaption = TenantDocument.DocumentPath;
 
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 AddEditDocumentVisibility = true;
                 EditCaption = $"{L["EditMsg"]} {L["TituloDocumento"]}";
@@ -496,7 +496,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                 if (storageType == 'S')
                 {
-                    documentFilePath = await inquilinoService.GetServerPdfFileName(folderName, fileName);
+                    documentFilePath = await inquilinoService.GetServerPdfFileName(folderName!, fileName!);
                 }
                 else
                 {
@@ -998,7 +998,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     ToastIcon = "fas fa-check";
 
                     await Task.Delay(100);
-                    await ToastObj.ShowAsync();
+                    await ToastObj!.ShowAsync();
                 }
                 else
                 {
@@ -1075,7 +1075,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             // Verificar se inquilino tem rendas em atraso
             var _payments = await recebimentosService.GetAll();
-            var _tenantId = SelectedTenant.Id;
+            var _tenantId = SelectedTenant!.Id;
             var tenantHaveOwedPayments = _payments.Where(p => p.Estado == 3 && p.ID_Inquilino == _tenantId).ToList();
             return tenantHaveOwedPayments.Any();
         }
@@ -1136,7 +1136,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 return;
             }
 
-            var alreadySent = await arrendamentosService.VerificaSeExisteCartaRevogacao(Lease.Id);
+            var alreadySent = await arrendamentosService.VerificaSeExisteCartaRevogacao(Lease!.Id);
 
             if (alreadySent)
             {
@@ -1258,7 +1258,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                 List<DateTime> dueLettersSent = new();
 
-                var dueMonths = tenantDuePayments.Count();
+                var dueMonths = tenantDuePayments!.Count();
 
 
                 var tenantDocuments = await inquilinoService.GetDocumentosInquilino(TenantId);
@@ -1280,7 +1280,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                         tenantDueLettersSent = tenantDueLettersSent.OrderByDescending(tdl => tdl.CreationDate).ToList();
                         var lastDueLetterSentDate = tenantDueLettersSent.FirstOrDefault()?.CreationDate; // get the date of the last letter created
-                        tenantDuePayments = tenantDuePayments.OrderByDescending(tdp => tdp.DataMovimento).ToList();
+                        tenantDuePayments = tenantDuePayments!.OrderByDescending(tdp => tdp.DataMovimento).ToList();
                         var lastPaymentDue = tenantDuePayments.FirstOrDefault()?.DataMovimento; // get the date of the last due payment
                         var nextAttempt = tenantDueLettersSent.Count + 1;
 
@@ -1320,7 +1320,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     .GetAll())
                     .FirstOrDefault(l => l.ID_Inquilino == TenantId);
 
-                var leaseId = Lease.Id;
+                var leaseId = Lease!.Id;
 
                 var latePaymentLetterData = await arrendamentosService!.GetDadosCartaRendasAtraso(Lease);
                 if (latePaymentLetterData is not null)
@@ -1364,8 +1364,6 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected async Task IssueRentUpdateLetter()
         {
-            DateTime? referralDate = null;
-            string tentativa = "";
             ToastTitle = L["Carta de atualização de rendas para o inquilino"];
             alertTitle = ToastTitle;
 
@@ -1375,7 +1373,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     .GetAll())
                     .FirstOrDefault(l => l.ID_Inquilino == TenantId);
 
-                var leaseId = Lease.Id;
+                var leaseId = Lease!.Id;
                 var allrentUpdates = await inquilinoService.GetAllRentUpdates();
 
                 if (allrentUpdates == null)
@@ -1474,7 +1472,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected async Task RowSelectHandler(RowSelectEventArgs<InquilinoVM> args)
         {
-            TenantId = args.Data.Id;
+            TenantId = args!.Data!.Id;
             SelectedTenant = await inquilinoService!.GetInquilino_ById(TenantId);
 
             ShowToolbar_LetterOptions();

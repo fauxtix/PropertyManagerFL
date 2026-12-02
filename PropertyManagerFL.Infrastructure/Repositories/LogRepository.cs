@@ -72,9 +72,9 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     connection.Execute(SpName, paramCollection, commandType: CommandType.StoredProcedure);
                 }
             }
-            catch (Exception exc)
+            catch (Exception)
             {
-                throw exc;
+                throw;
             }
         }
 
@@ -107,9 +107,9 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     connection.Execute(SpName, paramCollection, commandType: CommandType.StoredProcedure);
                 }
             }
-            catch (Exception exc)
+            catch (Exception)
             {
-                throw exc;
+                throw;
             }
         }
 
@@ -123,9 +123,9 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     return await connection.QueryAsync<LoginLogVM>(SpName, commandType: CommandType.StoredProcedure);
                 }
             }
-            catch (Exception exc)
+            catch (Exception)
             {
-                throw exc;
+                throw;
             }
         }
 
@@ -141,9 +141,9 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                        commandType: CommandType.StoredProcedure);
                 }
             }
-            catch (Exception exc)
+            catch (Exception)
             {
-                throw exc;
+                throw;
             }
         }
 
@@ -165,7 +165,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Operation failed");
-                return null;
+                return null!;
             }
         }
         public async Task<AppLog> GetAppLog_ById(int Id)
@@ -183,7 +183,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Operation failed");
-                return null;
+                return null!;
             }
         }
         public async Task DeleteAll()
@@ -257,7 +257,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Operation failed");
-                return null;
+                return null!;
             }
         }
     }

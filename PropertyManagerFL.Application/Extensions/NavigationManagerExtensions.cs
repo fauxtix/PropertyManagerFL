@@ -30,7 +30,7 @@ namespace PropertyManagerFL.Application.Extensions
                 }
             }
 
-            value = default;
+            value = default!;
             return false;
         }
     }

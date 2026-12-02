@@ -101,7 +101,7 @@ namespace PropertyManagerFL.Api.Controllers
 
                 FileStream fileStreamPath = new FileStream(sSourceDoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
                 WordDocument document = new WordDocument(fileStreamPath, FormatType.Dotx);
-                document.MailMerge.Execute(model.MergeFields, model.ValuesFields);
+                document.MailMerge.Execute(model.MergeFields!, model.ValuesFields!);
 
                 outputWord = outputWord.Replace(@"\\\", @"\").Replace(@"\\", @"\");
                 outputWord += ".docx";

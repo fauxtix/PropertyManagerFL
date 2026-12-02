@@ -16,7 +16,7 @@
               ShowCloseIcon="false">
         <DialogTemplates>
             <Header>
-                <div class="ml-1 mr-1 font-weight-bold" style="color:@TitleColor">@L[DialogTitle]</div>
+                <div class="ml-1 mr-1 font-weight-bold" style="color:@TitleColor">@L[DialogTitle!]</div>
             </Header>
             <Content>
                 <div class="group-box m-2 p-2">
@@ -64,10 +64,10 @@
     </div>
 
     @code {
-    [Parameter] public string? DialogTitle { get; set; }
+    [Parameter] public string? DialogTitle { get; set; } = default!;
     [Parameter] public string Message { get; set; } = string.Empty;
-    [Parameter] public EventCallback<EventCallbackArgs> OnConfirmationYes { get; set; }
-    [Parameter] public EventCallback OnConfirmationNo { get; set; }
+    [Parameter] public EventCallback<EventCallbackArgs> OnConfirmationYes { get; set; } = default!;
+    [Parameter] public EventCallback OnConfirmationNo { get; set; } = default!;
     [Parameter] public AppDefinitions.AlertMessageType AlertMessageType { get; set; } = AppDefinitions.AlertMessageType.Info;
     [Parameter] public AppDefinitions.OpcoesRegisto IconType { get; set; } = AppDefinitions.OpcoesRegisto.Info;
     [Parameter] public string DialogWidth { get; set; } = "25%";
@@ -77,18 +77,17 @@
     [Parameter] public string? PositionX { get; set; } = "center";
     [Parameter] public string? PositionY { get; set; } = "center";
 
-    protected EventCallbackArgs args { get; set; }
+    protected EventCallbackArgs args { get; set; } = default!;
 
     private string TitleColor { get; set; } = "var(--app-info-text)";
     private string OkButtonColor { get; set; } = "e-danger e-round-corner";
     private string? AlertMessage = "";
     private bool HideMessage = false;
 
-    private string cssClass;
     private DialogEffect Effects = DialogEffect.FadeZoom;
 
-    protected SfComboBox<int, string?>? cboMeses { get; set; }
-    protected SfComboBox<int, string?>? cboAnos { get; set; }
+    protected SfComboBox<int, string?>? cboMeses { get; set; } = default!;
+    protected SfComboBox<int, string?>? cboAnos { get; set; } = default!;
 
     protected int SelectedMonth { get; set; } = DateTime.Now.Month; // + 1;
     protected int SelectedYear { get; set; } = DateTime.Now.Year;
@@ -109,7 +108,6 @@
 
     protected override void OnInitialized()
     {
-        cssClass = "notify-info";
         TitleColor = "var(--app-info-text)";
         MonthList = GetMonths();
         YearsList = GetYears();
@@ -120,28 +118,24 @@
         switch (AlertMessageType)
         {
             case AppDefinitions.AlertMessageType.Error:
-                cssClass = "notify-error";
                 TitleColor = "var(--app-danger-text)";
                 break;
             case AppDefinitions.AlertMessageType.Warning:
-                cssClass = "notify-warning";
                 TitleColor = "var(--app-danger-text)";
                 OkButtonColor = "e-warning e-round-corner";
                 break;
             case AppDefinitions.AlertMessageType.Info:
-                cssClass = "notify-info";
                 TitleColor = "var(--app-info-text)";
                 OkButtonColor = "e-info e-round-corner";
                 break;
             default:
-                cssClass = "notify-warning";
                 TitleColor = "var(--app-danger-text)";
                 break;
         }
 
         if (SelectedMonth == 13) SelectedMonth = 1;
 
-        var MesageCaption = $"{MonthList?.FirstOrDefault(p => p.Id == SelectedMonth).Descricao} de {YearsList.FirstOrDefault(y => y.Id == SelectedYear).Descricao}";
+        var MesageCaption = $"{MonthList?.FirstOrDefault(p => p.Id == SelectedMonth)?.Descricao} de {YearsList!.FirstOrDefault(y => y.Id == SelectedYear)?.Descricao}";
         AlertMessage = $"{L["TituloConfirmarProcessamento"]}  {MesageCaption}?";
         StateHasChanged();
     }
@@ -177,12 +171,12 @@
 
     protected class Mes
     {
-        public string? Descricao { get; set; }
+        public string? Descricao { get; set; } = default!;
         public int Id { get; set; }
     }
     protected class Ano
     {
-        public string? Descricao { get; set; }
+        public string? Descricao { get; set; } = default!;
         public int Id { get; set; }
     }
 

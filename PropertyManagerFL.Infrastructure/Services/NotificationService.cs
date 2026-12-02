@@ -169,7 +169,7 @@ public class NotificationService : INotificationService
                                 Kind = "RentLetter",
                                 Severity = "Success",
                                 Title = "Necessário envio de carta de atualização",
-                                Body = doc.NomeInquilino,
+                                Body = doc.NomeInquilino!,
                                 Link = "/tenants",
                                 ResourceType = "TenantDocument",
                                 ResourceId = doc.Id,

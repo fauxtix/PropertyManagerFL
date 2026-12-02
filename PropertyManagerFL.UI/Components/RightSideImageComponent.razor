@@ -4,10 +4,10 @@
 </div>
 
 @code{
-    protected string ImageFile { get; set; }
+    protected string ImageFile { get; set; } = default!;
 
     [Parameter]
-    public AppDefinitions.OpcoesRegisto Operation { get; set; }
+    public AppDefinitions.OpcoesRegisto Operation { get; set; } = default!;
 
     protected override void OnParametersSet()
     {

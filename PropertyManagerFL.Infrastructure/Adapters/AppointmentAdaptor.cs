@@ -14,7 +14,7 @@ namespace PropertyManagerFL.Infrastructure.Adapters
         }
 
         IEnumerable<AppointmentVM>? EventData; 
-        public override async Task<object> ReadAsync(DataManagerRequest dataManagerRequest, string key = null)
+        public override async Task<object> ReadAsync(DataManagerRequest dataManagerRequest, string? key = null)
         {
             await Task.Delay(100); //To mimic asynchronous operation, we delayed this operation using Task.Delay
             EventData = await GetAppts();

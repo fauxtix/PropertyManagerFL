@@ -3,6 +3,6 @@
     public class SelectItem
     {
         public long Key { get; set; }
-        public string Value { get; set; }
+        public string Value { get; set; } = default!;
     }
 }

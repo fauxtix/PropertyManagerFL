@@ -261,7 +261,7 @@ namespace PropertyManagerFLApplication.Utilities
 		/// <returns></returns>
 		public bool IsSQLServer()
 		{
-			string connectionString = ApplicationConfiguration.DefaultConnection.ToString();
+			string connectionString = ApplicationConfiguration.DefaultConnection!.ToString();
 
 			if (connectionString.ToLower().Contains("sqlserver"))
 				return true;
@@ -275,7 +275,7 @@ namespace PropertyManagerFLApplication.Utilities
 		/// <returns></returns>
 		public bool IsAccess()
 		{
-			string connectionString = ApplicationConfiguration.DefaultConnection.ToString();
+			string connectionString = ApplicationConfiguration.DefaultConnection!.ToString();
 
 			if (connectionString.ToLower().StartsWith("msaccess"))
 				return true;
@@ -289,7 +289,7 @@ namespace PropertyManagerFLApplication.Utilities
 		/// <returns></returns>
 		public bool IsMySQLServer()
 		{
-			string connectionString = ApplicationConfiguration.DefaultConnection.ToString();
+			string connectionString = ApplicationConfiguration.DefaultConnection!.ToString();
 
 			if (connectionString.ToLower().StartsWith("mysql"))
 				return true;
@@ -303,7 +303,7 @@ namespace PropertyManagerFLApplication.Utilities
 		/// <returns></returns>
 		public bool IsSQLite()
 		{
-			string connectionString = ApplicationConfiguration.DefaultConnection.ToString();
+			string connectionString = ApplicationConfiguration.DefaultConnection!.ToString();
 
 			if (connectionString.ToLower().StartsWith("sqlite"))
 				return true;
@@ -322,7 +322,7 @@ namespace PropertyManagerFLApplication.Utilities
 			RegistryView registryView = Environment.Is64BitOperatingSystem ? RegistryView.Registry64 : RegistryView.Registry32;
 			using (RegistryKey hklm = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, registryView))
 			{
-				RegistryKey instanceKey = hklm.OpenSubKey(@"SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names\SQL", false);
+				RegistryKey instanceKey = hklm.OpenSubKey(@"SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names\SQL", false)!;
 				if (instanceKey != null)
 				{
 					blnInstalled = true;
@@ -418,27 +418,27 @@ namespace PropertyManagerFLApplication.Utilities
 
 		private static int GetOSArchitecture()
 		{
-			string pa = Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE");
+			string pa = Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE")!;
 			return ((String.IsNullOrEmpty(pa) || String.Compare(pa, 0, "x86", 0, 3, true) == 0) ? 32 : 64);
 		}
 
 		public bool IsAccessDatabaseEngineInstalled()
 		{
 			bool llretval = false;
-			RegistryKey rkACDBKey = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Classes\Installer\Products");
+			RegistryKey rkACDBKey = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Classes\Installer\Products")!;
 			if (rkACDBKey != null)
 			{
 				//int lnSubKeyCount = 0;
 				//lnSubKeyCount =rkACDBKey.SubKeyCount; 
 				foreach (string subKeyName in rkACDBKey.GetSubKeyNames())
 				{
-					using (RegistryKey RegSubKey = rkACDBKey.OpenSubKey(subKeyName))
+					using (RegistryKey? RegSubKey = rkACDBKey.OpenSubKey(subKeyName))
 					{
-						foreach (string valueName in RegSubKey.GetValueNames())
+						foreach (string valueName in RegSubKey!.GetValueNames())
 						{
 							if (valueName.ToUpper() == "PRODUCTNAME")
 							{
-								string AccessDBAsValue = (string)RegSubKey.GetValue(valueName.ToUpper());
+								string AccessDBAsValue = (string)RegSubKey.GetValue(valueName.ToUpper())!;
 								if (AccessDBAsValue.Contains("Access database engine"))
 								{
 									llretval = true;
@@ -663,7 +663,7 @@ namespace PropertyManagerFLApplication.Utilities
 				uriNew = GetUri(sUrlName);
 				string sUrl = uriNew.AbsoluteUri;
 
-				bool result = Uri.TryCreate(sUrl, UriKind.Absolute, out Uri uriResult)
+				bool result = Uri.TryCreate(sUrl, UriKind.Absolute, out Uri? uriResult)
 					&& (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
 				return result;
 
@@ -682,13 +682,13 @@ namespace PropertyManagerFLApplication.Utilities
 		public List<string> PopulateUrlList()
 		{
 			string regKey = "Software\\Microsoft\\Internet Explorer\\TypedURLs";
-			RegistryKey subKey = Registry.CurrentUser.OpenSubKey(regKey);
+			RegistryKey subKey = Registry.CurrentUser.OpenSubKey(regKey)!;
 			List<string> urlList = new List<string>();
 			int counter = 1;
 			while (true)
 			{
 				string sValName = "url" + counter.ToString();
-				string url = (string)subKey.GetValue(sValName) ;
+				string url = (string)subKey.GetValue(sValName) !;
 				if (url is null)
 				{
 					break; // TODO: might not be correct. Was : Exit While

@@ -10,7 +10,7 @@
         {
             <CarouselItem>
                 <div style="display:flex;height:100%">
-                    @foreach (CarouselItemModel item in data.Items)
+                    @foreach (CarouselItemModel item in data!.Items!)
                     {
                         <figure class="img-container">
                             <img src="Images/units/@item.ImageName" style="height:100%;width:100%;" />

@@ -32,6 +32,19 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | **Qual chave escolher (versão/edição)**, onde configurá-la e como resolver avisos de licença |
 | [PRODUCTION.md](docs/PRODUCTION.md) | GitHub Secrets, runner IIS, pools, deploy, rotação de chaves |
 
+## Âmbito, fontes oficiais e limites (Portugal)
+
+- **Mercado-alvo:** a aplicação foi pensada para o arrendamento em Portugal. A interface e os modelos existem em quatro idiomas, mas as regras fiscais, registrais e os coeficientes são portugueses; traduzir a interface ou um modelo não altera a jurisdição.
+- **Não substitui aconselhamento profissional:** é uma ferramenta de gestão. Confirme sempre valores, prazos e obrigações com um contabilista, advogado, a Autoridade Tributária, a câmara municipal ou a Conservatória do Registo Predial.
+- **Moeda:** o símbolo segue o idioma da interface — PT/FR/ES usam `€`; EN usa `$` — e os separadores/ordem acompanham a cultura ativa.
+- **IMI e VPT são estimativas.** O VPT oficial consta na Caderneta Predial; o IMI depende do coeficiente municipal e de regras que a aplicação não aplica automaticamente (isenções, reduções ou regimes especiais). O coeficiente é mantido em **Admin → Definições → Coeficientes de IMI** e deve ser revisto quando for atualizado.
+- **IRS e rendimentos:** a aplicação calcula a retenção e o valor líquido com a taxa configurada; não distingue residente/não residente nem substitui declarações. Os limites mínimos de IRS anual/vencimento usados nas validações são configuráveis em `AppSettings:TenantValidation` (`MinAnnualIRS`/`MinMonthlyIncome`); são regras internas sujeitas a revisão anual, não valores legais permanentes.
+- **Rendas e coeficientes:** o coeficiente anual de atualização é introduzido manualmente; a aplicação não o obtém do Diário da República. Prazos de cartas e regras de renovação/revogação são configuráveis e não constituem validação jurídica.
+- **Dados portugueses:** o NIF português (9 dígitos) é validado; um NIF estrangeiro pode ser rejeitado. Caderneta Predial/Matriz, distrito/concelho/freguesia, certificado energético, inspeção de gás, licença e seguro são registos informativos: confirme a validade legal dos documentos.
+- **O que a aplicação não faz:** não emite faturas certificadas, recibos eletrónicos, e-fatura ou SAF-T; não comunica contratos à Autoridade Tributária; não submete IMI/IRS; não cobra dívidas nem conduz processos de despejo. Os recebimentos são registos internos.
+- **Caução e seguro:** a caução é sobretudo um requisito/checkbox, não um livro de depósito com devoluções ou retenções; o seguro é um registo informativo.
+- **Dados pessoais:** a aplicação guarda NIF, identificação, rendimentos, IRS anual e documentos. Os backups contêm dados pessoais: restrinja o acesso e defina uma política de retenção. Arquivar não apaga registos.
+
 ## Principais características
 
 - **Informação centralizada sobre propriedades e inquilinos**: O PMFL permite que os proprietários armazenem todos os detalhes da propriedade e do inquilino num único local conveniente. Desde especificações de propriedades a registos de inquilinos e informações de contacto, tudo é facilmente acessível sempre que precisar.
@@ -42,7 +55,7 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 
 - **Valor líquido e IRS retido**: a taxa de IRS é configurável em **Definições** (percentagem; por omissão 25%). Cada processamento mensal guarda a taxa em vigor e o valor líquido; os dashboards de pagamentos e despesas apresentam **Valor líquido** e **IRS retido** por período.
 
-- **Centro de notificações**: sino e caixa de entrada com alertas operacionais e uma **sugestão de ação** em cada aviso. Cada alerta é uma tarefa: pode ser **concluído** ou **reaberto**; abrir o aviso apenas segue o link sugerido. Os alertas incluem rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta e contrato emitido sem documento gerado. As atualizações chegam por SignalR, com polling de 60 segundos como alternativa. Ao arrancar, a API gera automaticamente os alertas pendentes de todos os utilizadores, mesmo numa base nova.
+- **Centro de notificações**: sino e caixa de entrada com alertas operacionais e uma **sugestão de ação** em cada aviso. Cada alerta é uma tarefa: pode ser **concluído** ou **reaberto**; abrir o aviso apenas segue o link sugerido. Os alertas incluem rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta e contrato emitido sem documento gerado. As atualizações chegam por SignalR, com polling de 60 segundos como alternativa. Ao arrancar, a API gera automaticamente os alertas pendentes de todos os utilizadores, mesmo numa base nova. A resposta do inquilino à carta de revogação pode ser registada na edição do contrato (botão **Registar resposta do inquilino**), o que fecha o alerta correspondente.
 
 - **Acompanhamento das despesas do imóvel alugado**: como proprietário, ficará perdido (mesmo com um contabilista) se não acompanhar corretamente as despesas do imóvel alugado.
   Manter registos detalhados das despesas não só o ajudará a sentir-se mais organizado, como também facilitará o preenchimento dos seus impostos, permitindo-lhe ver mais oportunidades de deduções e compreender o retorno de cada um dos seus investimentos em arrendamento.

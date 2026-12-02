@@ -128,7 +128,7 @@ else
 
 @code {
 
-    [Inject] ILogService _logService { get; set; }
+    [Inject] ILogService _logService { get; set; } = default!;
     List<LoginLogVM> LogRecords { get; set; }
 
 

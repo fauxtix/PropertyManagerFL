@@ -16,9 +16,9 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected int RecordId;
         protected int ToastTimeOut = 3000;
 
-        [Inject] protected ILookupTableService? auxTablesService { get; set; }
-        [Inject] protected IValidationService? validatorService { get; set; }
-        [Inject] protected IStringLocalizer<App> L { get; set; }
+        [Inject] protected ILookupTableService auxTablesService { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
 
 
 
@@ -34,7 +34,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected string ToastCssClass = "";
 
         protected bool editRecord = true;
-        protected List<string?>? lstErrorMsg;  // validation message(s)
+        protected List<string>? lstErrorMsg;  // validation message(s)
 
         protected SfToast? ToastObj { get; set; }
         protected DialogEffect efeitos = DialogEffect.Zoom;

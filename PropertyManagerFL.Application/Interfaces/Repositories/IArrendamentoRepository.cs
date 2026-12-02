@@ -44,6 +44,7 @@ namespace PropertyManagerFL.Application.Interfaces.Repositories
         Task<bool> RegistaCartaRevogacao(int id, string docGerado);
         Task<bool> VerificaSeExisteCartaRevogacao(int id);
         Task<bool> VerificaSeExisteRespostaCartaRevogacao(int id);
+        Task<bool> RegistaRespostaCartaRevogacao(int id, DateTime answerDate);
 
         Task<bool> VerificaEnvioCartaAtrasoEfetuado(int id);
         Task<bool> RegistaCartaAtraso(int id, DateTime? referralDate, string tentativa, string docGerado);

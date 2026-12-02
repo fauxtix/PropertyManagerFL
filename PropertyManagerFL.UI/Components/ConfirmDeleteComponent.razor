@@ -60,7 +60,6 @@
 
     private string TitleColor { get; set; } = "var(--app-info-text)";
 
-    private string? cssClass;
     private string? moduleDescription;
 
     private DialogEffect Effects = DialogEffect.SlideBottom;
@@ -72,7 +71,6 @@
 
     protected override void OnInitialized()
     {
-        cssClass = "notify-info";
         TitleColor = "var(--app-info-text)";
 
     }
@@ -84,19 +82,15 @@
         switch (AlertMessageType)
         {
             case AppDefinitions.AlertMessageType.Error:
-                cssClass = "notify-error";
                 TitleColor = "var(--app-danger-text)";
                 break;
             case AppDefinitions.AlertMessageType.Warning:
-                cssClass = "notify-warning";
                 TitleColor = "var(--app-danger-text)";
                 break;
             case AppDefinitions.AlertMessageType.Info:
-                cssClass = "notify-info";
                 TitleColor = "var(--app-info-text)";
                 break;
             default:
-                cssClass = "notify-warning";
                 TitleColor = "var(--app-danger-text)";
                 break;
         }

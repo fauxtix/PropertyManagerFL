@@ -20,7 +20,7 @@
         <hr style="color:var(--app-text-primary);" />
         <div class="d-flex justify-content-between align-items-center gap-2">
             <SfMessage CssClass="text-center" Severity="MessageSeverity.Normal" Variant="MessageVariant.Outlined" ShowIcon="false">@L["Valor corrente {0}", CurrentRentValue.ToString("C")]</SfMessage>
-            <SfMessage CssClass="text-center" Severity="MessageSeverity.Info" Variant="MessageVariant.Text" ShowIcon="false">@L["Coeficiente {0} {1}%", DateTime.Now.Year.ToString(), coefficient]</SfMessage>
+            <SfMessage CssClass="text-center" Severity="MessageSeverity.Info" Variant="MessageVariant.Text" ShowIcon="false">@L["Coeficiente {0} {1}%", DateTime.Now.Year.ToString(), coefficient ?? 0]</SfMessage>
             <SfMessage CssClass="text-center" Severity="MessageSeverity.Success" Variant="MessageVariant.Outlined" ShowIcon="false">@L["Valor esperado {0}", expecteRentValueAfterIncrease.ToString("C")]</SfMessage>
             <SfMessage CssClass="text-center" Severity="MessageSeverity.Warning" Variant="MessageVariant.Filled" ShowIcon="false">@L["Aumento {0}", (NewRentValue - CurrentRentValue).ToString("C")]</SfMessage>
         </div>
@@ -72,10 +72,10 @@
 
     @code {
 
-    [Inject] public IInquilinoService? InquilinoService { get; set; }
-    [Inject] public IArrendamentoService? ArrendamentoService { get; set; }
-    [Inject] public IConfiguration _env { get; set; }
-    [Inject] public IStringLocalizer<App>? L { get; set; }
+    [Inject] public IInquilinoService InquilinoService { get; set; } = default!;
+    [Inject] public IArrendamentoService ArrendamentoService { get; set; } = default!;
+    [Inject] public IConfiguration _env { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
 
     [Parameter] public int Id { get; set; }
@@ -135,7 +135,7 @@
         }
         else
         {
-            expecteRentValueAfterIncrease = Math.Round(decimal.Multiply(CurrentRentValue, (decimal)coefficient.Value), 2);
+            expecteRentValueAfterIncrease = Math.Round(decimal.Multiply(CurrentRentValue, (decimal)(coefficient ?? 0)), 2);
             NewRentValue = Math.Floor(expecteRentValueAfterIncrease);
             InputAmount = NewRentValue;
             disableSaveButton = false;

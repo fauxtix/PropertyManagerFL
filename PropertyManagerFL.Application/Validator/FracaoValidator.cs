@@ -63,10 +63,10 @@ public class FracaoValidator : AbstractValidator<FracaoVM>
             .NotNull().WithMessage("Certificado Energético requerido");
 
         // insurance data
-            RuleFor(p => p.Apolice.Apolice)
+            RuleFor(p => p!.Apolice!.Apolice)
                 .NotEmpty()
                 .NotNull().NotEmpty().WithMessage("Preencha número da apólice");
-            RuleFor(p => p.Apolice.Premio)
+            RuleFor(p => p!.Apolice!.Premio)
                 .GreaterThan(0).WithMessage("Valor do prémio da apólice requerido");
     }
 

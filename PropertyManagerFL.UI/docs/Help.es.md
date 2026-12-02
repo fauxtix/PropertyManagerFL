@@ -10,6 +10,7 @@
 
 ## Índice
 
+- [Ámbito y límites (Portugal)](#ambito-portugal)
 - [1. Primeros pasos](#primeiros-passos)
 - [2. Visión general y navegación](#navegacao)
 - [3. Panel de control](#dashboard)
@@ -27,6 +28,23 @@
 - [15. Resolución de problemas](#resolucao)
 - [16. Preguntas frecuentes](#faq)
 - [Apéndice A — Rutas principales](#rotas)
+
+---
+
+## Ámbito y límites (Portugal) {#ambito-portugal}
+
+> **Esta aplicación está pensada para Portugal.** La interfaz y las plantillas existen en cuatro idiomas, pero las reglas fiscales, registrales y los coeficientes son portugueses. Traducir la interfaz o una plantilla no cambia la jurisdicción.
+
+- **No sustituye el asesoramiento profesional.** Confirme valores, plazos y obligaciones con un contable, abogado, la Autoridad Tributaria portuguesa, el ayuntamiento o el registro de la propiedad.
+- **Moneda.** El símbolo sigue el idioma de la interfaz: PT/FR/ES usan `€`; EN usa `$`. Los separadores y el orden siguen la cultura activa.
+- **IMI y VPT son estimaciones.** El VPT oficial figura en la Caderneta Predial; el IMI depende del coeficiente municipal y puede incluir exenciones/reducciones que la aplicación no aplica. El coeficiente se actualiza manualmente.
+- **IRPF e ingresos.** El tipo es configurable y no distingue residentes de no residentes; no sustituye las declaraciones fiscales. Los límites mínimos de IRPF anual/ingreso mensual usados por la aplicación son configurables por la instalación, deben revisarse anualmente y no son valores legales permanentes.
+- **Coeficientes de renta y cartas.** El coeficiente anual se introduce manualmente; los plazos de las cartas y las reglas de renovación/revocación son configurables pero no validan jurídicamente el acto.
+- **Datos portugueses.** Se validan los NIF portugueses; un identificador fiscal extranjero puede rechazarse. Caderneta Predial/Matriz, certificado energético, inspección de gas, licencia y seguro son registros informativos: confirme su validez legal.
+- **Lo que la aplicación no hace.** No emite facturas certificadas/recibos electrónicos/e-fatura/SAF-T, no comunica contratos a la Autoridad Tributaria, no presenta IMI/IRPF y no gestiona cobros coercitivos ni desahucios. Los cobros son registros internos.
+- **Datos personales.** La aplicación guarda NIF, identificación, ingresos y documentos; las copias de seguridad contienen datos personales. Restrinja el acceso, defina retención y recuerde que archivar no elimina.
+
+> Estas limitaciones se aplican en especial a las secciones 5 (unidades), 6 (inquilinos), 7 (arrendamientos), 12 (plantillas de cartas), 13 (calculadoras) y 14.2 (copias de seguridad).
 
 ---
 
@@ -386,6 +404,7 @@ La **campana** de la barra superior abre el centro de notificaciones. También p
 - Los avisos incluyen: rentas atrasadas, falta de carta de aviso, rentas próximas a vencer, carta de revocación sin respuesta y contrato marcado como emitido sin documento generado.
 - Los mensajes sin leer aparecen destacados.
 - Cada aviso funciona como una tarea: use **Marcar como hecho** para concluirlo y **Reabrir** para devolverlo a pendiente. Abrir el aviso solo navega a la página sugerida; no lo concluye.
+- La alerta **carta de revocación sin respuesta** se cierra al registrar la respuesta del inquilino: en la edición del contrato, el botón **Registrar respuesta del inquilino** guarda la fecha de respuesta.
 - La pestaña **Todas** muestra pendientes y hechos; la pestaña **Pendientes** muestra solo los pendientes. El contador de la campana cuenta los pendientes.
 - El pie del panel tiene **Marcar todas como hechas** (pide confirmación); el icono del encabezado abre la lista completa en `/notifications`, que tiene un botón para cerrarla.
 - Los avisos pendientes se generan automáticamente al arrancar la API, incluso en una base nueva; abrir la campana no los duplica.

@@ -33,8 +33,7 @@ public class PasswordHasherTests
     {
         const string password = "legacy-password";
         var salt = RandomNumberGenerator.GetBytes(8);
-        using var rfc = new Rfc2898DeriveBytes(password, salt, 10_000, HashAlgorithmName.SHA1);
-        var legacyHash = rfc.GetBytes(20);
+        var legacyHash = Rfc2898DeriveBytes.Pbkdf2(password, salt, 10_000, HashAlgorithmName.SHA1, 20);
 
         var verified = _hasher.VerifyHashMatch(
             Convert.ToBase64String(legacyHash),

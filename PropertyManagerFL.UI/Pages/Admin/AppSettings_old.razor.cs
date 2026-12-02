@@ -11,21 +11,19 @@ namespace PropertyManagerFL.UI.Pages.Admin;
 public partial class AppSettings_old
 {
 
-    [Inject] public IStringLocalizer<App>? L { get; set; }
-    [Inject] public ILogger<App>? logger { get; set; }
-    [Inject] public IAppSettingsService? AppSettingsService { get; set; }
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] public ILogger<App> logger { get; set; } = default!;
+    [Inject] public IAppSettingsService AppSettingsService { get; set; } = default!;
 
 
     private ApplicationSettingsVM? settings;
     private SfButton? ToggleBtnObj;
-    private string IconCss = "fa fa-play";
-    private string Content = "Ssl";
 
     private string? culture;
     private string selectedCulture = Thread.CurrentThread.CurrentCulture.Name;
 
-    private string portugues;
-    protected SfToast? ToastObj { get; set; }
+    private string portugues = default!;
+    protected SfToast? ToastObj { get; set; } = default!;
 
     protected string? ToastTitle;
     protected string? ToastMessage;
@@ -60,15 +58,11 @@ public partial class AppSettings_old
         if (ToggleBtnObj?.Content == "Ssl")
         {
             settings!.EnableSSL = true; // Hotmail
-            Content = "No Ssl";
-            IconCss = "fa fa-pause";
         }
         else
         {
             settings!.EnableSSL = false;
 
-            Content = "Ssl";
-            IconCss = "fa fa-play";
         }
     }
 
@@ -164,8 +158,8 @@ public partial class AppSettings_old
     public class CountryModel
     {
         public string ID { get; set; } = string.Empty;
-        public string? Text { get; set; }
-        public string? Pic { get; set; }
+        public string? Text { get; set; } = default!;
+        public string? Pic { get; set; } = default!;
     }
 
 

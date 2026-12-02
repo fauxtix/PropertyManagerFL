@@ -24,7 +24,7 @@ namespace PropertyManagerFL.Infrastructure.Services.UserServices
 			List<User_Info> output = new List<User_Info>();
 			foreach (var user in users)
 			{
-				user.User_Name = _securityProvider.Decrypt(user.User_Name);
+				user.User_Name = _securityProvider.Decrypt(user.User_Name!);
 				user.EMail = !string.IsNullOrEmpty(user.EMail) ? _securityProvider.Decrypt(user.EMail) : "";
 				user.Mobile = !string.IsNullOrEmpty(user.Mobile) ? _securityProvider.Decrypt(user.Mobile) : "";
 				output.Add(user);
@@ -49,7 +49,7 @@ namespace PropertyManagerFL.Infrastructure.Services.UserServices
 			RolesDetail roleDetails = GetRoleDetails(Id);
 			if (roleDetails != null)
 			{
-				string role = roleDetails.Descricao;
+				string role = roleDetails.Descricao!;
 				switch (role.ToString().ToUpper())
 				{
 					case "ADMIN":

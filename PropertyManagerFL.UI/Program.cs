@@ -90,7 +90,7 @@ builder.Services.AddLocalization(options => options.ResourcesPath = "Resources")
 builder.Services.AddSingleton(typeof(ISyncfusionStringLocalizer), typeof(SyncfusionLocalizer));
 
 // defines the list of cultures that the app will support
-var supportedCultures = new[] { "en-US", "es", "fr", "pt-PT" };
+var supportedCultures = new[] { "en-US", "es", "es-ES", "fr", "fr-FR", "pt-PT" };
 
 var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture(supportedCultures[0])

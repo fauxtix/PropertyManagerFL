@@ -16,17 +16,17 @@ namespace PropertyManagerFL.Application.Validator
 
         private string ItemTextValue(T Item, string sDescription)
         {
-            if (Item is ExpandoObject)
+            if (Item is IDictionary<string, object> dictionary_object)
             {
-                IDictionary<string, object> dictionary_object = (Item as ExpandoObject);
-                return (string)dictionary_object[sDescription];
+                
+                return dictionary_object[sDescription]?.ToString() ?? string.Empty;
             }
             else
             {
                 string? DescriptionField = GetFieldNames()[1];
 
-                var output = Item.GetType()
-                .GetProperty(DescriptionField)
+                var output = Item!.GetType()
+                .GetProperty(DescriptionField)!
                 .GetValue(Item, null);
 
                 string? sRet = output == null ? "" : output.ToString();

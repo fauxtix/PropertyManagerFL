@@ -72,7 +72,7 @@ public class NotificationsController : ControllerBase
         var id = await _service.NotifyAsync(notification);
         if (id <= 0) return BadRequest("Notification could not be created.");
 
-        await NotifyClientAsync(notification.RecipientUserId);
+        await NotifyClientAsync(notification.RecipientUserId!);
         return Ok(id);
     }
 

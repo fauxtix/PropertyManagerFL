@@ -22,7 +22,7 @@
 </div>
 @code {
 
-    [Parameter] public AppLogDto SelectedLogEntry { get; set; }
+    [Parameter] public AppLogDto SelectedLogEntry { get; set; } = default!;
 
     protected Dictionary<string, object> ExceptionAttribute = new Dictionary<string, object>()
     {

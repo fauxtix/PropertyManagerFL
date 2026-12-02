@@ -54,8 +54,7 @@ namespace PropertyManagerFL.Infrastructure.Services.SecurityServices
             HashAlgorithmName algorithm,
             int hashSize)
         {
-            using var rfc = new Rfc2898DeriveBytes(password, salt, iterations, algorithm);
-            return rfc.GetBytes(hashSize);
+            return Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, algorithm, hashSize);
         }
     }
 }

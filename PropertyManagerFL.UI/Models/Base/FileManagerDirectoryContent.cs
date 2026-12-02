@@ -7,19 +7,19 @@ namespace Syncfusion.EJ2.FileManager.Base
 {
     public class FileManagerDirectoryContent
     {
-        public string Path { get; set; }
+        public string Path { get; set; } = default!;
 
-        public string Action { get; set; }
+        public string Action { get; set; } = default!;
 
-        public string NewName { get; set; }
+        public string NewName { get; set; } = default!;
 
-        public string[] Names { get; set; }
+        public string[] Names { get; set; } = default!;
 
-        public string Name { get; set; }
+        public string Name { get; set; } = default!;
 
         public long Size { get; set; }
 
-        public string PreviousName { get; set; }
+        public string PreviousName { get; set; } = default!;
 
         public DateTime DateModified { get; set; }
 
@@ -29,34 +29,34 @@ namespace Syncfusion.EJ2.FileManager.Base
 
         public bool IsFile { get; set; }
 
-        public string Type { get; set; }
+        public string Type { get; set; } = default!;
 
-        public string Id { get; set; }
+        public string Id { get; set; } = default!;
 
-        public string FilterPath { get; set; }
+        public string FilterPath { get; set; } = default!;
 
-        public string FilterId { get; set; }
+        public string FilterId { get; set; } = default!;
 
-        public string ParentId { get; set; }
+        public string ParentId { get; set; } = default!;
 
-        public string TargetPath { get; set; }
+        public string TargetPath { get; set; } = default!;
 
-        public string[] RenameFiles { get; set; }
+        public string[] RenameFiles { get; set; } = default!;
 
-        public IList<IFormFile> UploadFiles { get; set; }
+        public IList<IFormFile> UploadFiles { get; set; } = default!;
 
         public bool CaseSensitive { get; set; }
 
-        public string SearchString { get; set; }
+        public string SearchString { get; set; } = default!;
 
         public bool ShowHiddenItems { get; set; }
 
         public bool ShowFileExtension { get; set; }
 
-        public FileManagerDirectoryContent[] Data { get; set; }
+        public FileManagerDirectoryContent[] Data { get; set; } = default!;
 
-        public FileManagerDirectoryContent TargetData { get; set; }
+        public FileManagerDirectoryContent TargetData { get; set; } = default!;
 
-        public AccessPermission Permission { get; set; }
+        public AccessPermission Permission { get; set; } = default!;
     }
 }

@@ -17,8 +17,8 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             {
                 string sql = "SELECT * FROM vwHelp WHERE Id_Projeto = @IdProjeto AND NomeForm = @NomeForm";
 
-                HelpViewModel result = connection.Query<HelpViewModel>(sql, new { IdProjeto, NomeForm }).SingleOrDefault();
-                return result;
+                HelpViewModel result = connection.Query<HelpViewModel>(sql, new { IdProjeto, NomeForm }).SingleOrDefault()!;
+                return result!;
             }
         }
 

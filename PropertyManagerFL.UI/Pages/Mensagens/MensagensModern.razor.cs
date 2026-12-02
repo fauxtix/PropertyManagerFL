@@ -22,13 +22,13 @@ using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 namespace PropertyManagerFL.UI.Pages.Mensagens;
 public partial class MensagensModern
 {
-    [Inject] IMessagesService? MessagesService { get; set; }
-    [Inject] IEmailSender? EmailService { get; set; }
-    [Inject] UserManager<IdentityUser>? UserManager { get; set; }
-    [Inject] NavigationManager? NavigationManager { get; set; }
-    [Inject] public IInquilinoService? inquilinosService { get; set; }
-    [Inject] public IStringLocalizer<App>? L { get; set; }
-    [Inject] public IConfiguration? Config { get; set; }
+    [Inject] IMessagesService MessagesService { get; set; } = default!;
+    [Inject] IEmailSender EmailService { get; set; } = default!;
+    [Inject] UserManager<IdentityUser> UserManager { get; set; } = default!;
+    [Inject] NavigationManager NavigationManager { get; set; } = default!;
+    [Inject] public IInquilinoService inquilinosService { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] public IConfiguration Config { get; set; } = default!;
 
     [CascadingParameter]
     protected Task<AuthenticationState>? authenticationStateTask { get; set; }
@@ -100,8 +100,8 @@ public partial class MensagensModern
 
         await GetTenants();
         CurrentUser = (await authenticationStateTask!).User;
-        user = await UserManager.FindByNameAsync(CurrentUser?.Identity?.Name);
-        email = user.Email;
+        user = await UserManager.FindByNameAsync(CurrentUser?.Identity?.Name!);
+        email = user!.Email!;
         await GetMessages();
         SnapshotMessageDraft();
     }
@@ -147,7 +147,7 @@ public partial class MensagensModern
 
         if (selectedOption == 0)
             validationMessages.Add(L["Não escolheu opção"]);
-        else if (selectedOption < 3 && _message.TenantId == 0)
+        else if (selectedOption < 3 && _message!.TenantId == 0)
             validationMessages.Add(L["Escolha Inquilino"]);
         else if (string.IsNullOrEmpty(_message!.SubjectTitle))
             validationMessages.Add(L["Assunto em falta"]);
@@ -206,7 +206,7 @@ public partial class MensagensModern
                                 var emailMessage = new EmailService.Message(new string[]
                                     {_message.SenderEmail },
                                     _message.SubjectTitle,
-                                    _message.MessageContent, TenantName!, null);
+                                    _message.MessageContent, TenantName!, null!);
 
                                 await EmailService.SendEmailAsync(emailMessage);
                             }
@@ -284,7 +284,7 @@ public partial class MensagensModern
 
         selectedOption = int.Parse(SentReceivedBy);
 
-        _message.MessageType = selectedOption;
+        _message!.MessageType = selectedOption;
         _message.TenantId = 0;
 
         ShowSenderReceiver = true;
@@ -374,7 +374,7 @@ public partial class MensagensModern
         if (args.RequestType == Syncfusion.Blazor.Grids.Action.Save)
         {
             var data = args.Data;
-            var messageId = data.MessageId;
+            var messageId = data!.MessageId;
 
             var updateOk = await MessagesService!.Save(messageId, data);
             if (updateOk)
@@ -398,7 +398,7 @@ public partial class MensagensModern
         else if (args.RequestType == Syncfusion.Blazor.Grids.Action.Delete)
         {
             var data = args.Data;
-            var messageId = data.MessageId;
+            var messageId = data!.MessageId;
             var deleteOk = await MessagesService!.Delete(messageId);
             if (deleteOk)
             {

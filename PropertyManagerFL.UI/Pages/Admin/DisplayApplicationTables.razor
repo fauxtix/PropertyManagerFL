@@ -47,7 +47,7 @@
 
 @code {
     [Inject]
-    public IStringLocalizer<App> L { get; set; }
+    public IStringLocalizer<App> L { get; set; } = default!;
 
     private string? EstadoCivilTitle;
     private string? EstadoConservacaoTitle;

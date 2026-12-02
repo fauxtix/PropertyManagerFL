@@ -4,6 +4,10 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- This solution is deployed only to Windows/IIS. Registry, OleDbConnection and the
+         other Windows-only APIs used here are intentional; silence the cross-platform
+         analyzer (CA1416) instead of sprinkling [SupportedOSPlatform] on every call site. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

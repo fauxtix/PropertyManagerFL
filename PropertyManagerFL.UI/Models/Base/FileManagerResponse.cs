@@ -10,12 +10,12 @@ namespace Syncfusion.EJ2.FileManager.Base
 
     public class FileManagerResponse
     {
-        public FileManagerDirectoryContent CWD { get; set; }
-        public IEnumerable<FileManagerDirectoryContent> Files { get; set; }
+        public FileManagerDirectoryContent CWD { get; set; } = default!;
+        public IEnumerable<FileManagerDirectoryContent> Files { get; set; } = default!;
 
-        public ErrorDetails Error { get; set; }
+        public ErrorDetails Error { get; set; } = default!;
 
-        public FileDetails Details { get; set; }
+        public FileDetails Details { get; set; } = default!;
 
     }
 

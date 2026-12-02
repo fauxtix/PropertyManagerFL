@@ -42,16 +42,16 @@
     private string? Descricao;
 
     [CascadingParameter]
-    protected Task<AuthenticationState>? authenticationStateTask { get; set; }
+    protected Task<AuthenticationState>? authenticationStateTask { get; set; } = default!;
 
-    protected System.Security.Claims.ClaimsPrincipal CurrentUser;
+    protected System.Security.Claims.ClaimsPrincipal CurrentUser = default!;
 
-    [Parameter] public string? WorkTableName { get; set; }
-    [Parameter] public string? PageTitle { get; set; }
-    [Parameter] public string? FkFieldNameToValidate { get; set; }
-    [Parameter] public string? ChildTableToValidate { get; set; }
+    [Parameter] public string? WorkTableName { get; set; } = default!;
+    [Parameter] public string? PageTitle { get; set; } = default!;
+    [Parameter] public string? FkFieldNameToValidate { get; set; } = default!;
+    [Parameter] public string? ChildTableToValidate { get; set; } = default!;
 
-    [Parameter] public List<TModel>? ItemsList { get; set; }
+    [Parameter] public List<TModel>? ItemsList { get; set; } = default!;
 
     protected bool AlertVisibility = false;
     protected string alertMessage = "";
@@ -161,9 +161,9 @@
 
     protected string[] GetFieldNames(TModel Item)
     {
-        if (Item is ExpandoObject)
+        if (Item is IDictionary<string, object?> dictionary_object)
         {
-            IDictionary<string, object> dictionary_object = (Item as ExpandoObject);
+            
             return dictionary_object!.Keys.ToArray();
         }
         else
@@ -182,33 +182,33 @@
 
     private int ItemValue(TModel Item)
     {
-        if (Item is ExpandoObject)
+        if (Item is IDictionary<string, object?> dictionary_object)
         {
-            IDictionary<string, object> dictionary_object = (Item as ExpandoObject);
-            return (int)dictionary_object["Codigo"];
+            
+            return (int)dictionary_object["Codigo"]!;
         }
         else
         {
             string IdField = GetFieldNames(Item)[0];
-            return (int)Item.GetType()
-            .GetProperty(IdField)
-            .GetValue(Item, null);
+            return (int)Item!.GetType()
+            .GetProperty(IdField)!
+            .GetValue(Item, null)!;
         }
     }
 
     private string ItemText(TModel Item)
     {
-        if (Item is ExpandoObject)
+        if (Item is IDictionary<string, object?> dictionary_object)
         {
-            IDictionary<string, object> dictionary_object = (Item as ExpandoObject);
-            return (string)dictionary_object["Descricao"];
+            
+            return dictionary_object["Descricao"]?.ToString() ?? string.Empty;
         }
         else
         {
             string DescriptionField = GetFieldNames(Item)[1];
 
-            var output = Item?.GetType()?.GetProperty(DescriptionField)
-            .GetValue(Item, null);
+            var output = Item?.GetType()?.GetProperty(DescriptionField)!
+            .GetValue(Item, null)!;
 
             string sRet = output?.ToString() ?? ""; // == null ? "" : output.ToString();
             return sRet;

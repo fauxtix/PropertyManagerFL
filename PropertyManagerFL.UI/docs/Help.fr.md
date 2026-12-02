@@ -10,6 +10,7 @@
 
 ## Sommaire
 
+- [Portée et limites (Portugal)](#ambito-portugal)
 - [1. Premiers pas](#primeiros-passos)
 - [2. Vue d’ensemble et navigation](#navegacao)
 - [3. Tableau de bord](#dashboard)
@@ -27,6 +28,23 @@
 - [15. Dépannage](#resolucao)
 - [16. Questions fréquentes](#faq)
 - [Annexe A — Routes principales](#rotas)
+
+---
+
+## Portée et limites (Portugal) {#ambito-portugal}
+
+> **Cette application est destinée au Portugal.** L’interface et les modèles existent en quatre langues, mais les règles fiscales, registrales et les coefficients sont portugais. Traduire l’interface ou un modèle ne change pas la juridiction.
+
+- **Ce n’est pas un conseil professionnel.** Confirmez les valeurs, délais et obligations avec un comptable, un avocat, l’administration fiscale portugaise, la mairie ou le registre foncier.
+- **Monnaie.** Le symbole suit la langue de l’interface : PT/FR/ES utilisent `€` ; EN utilise `$`. Les séparateurs et l’ordre suivent la culture active.
+- **L’IMI et le VPT sont des estimations.** Le VPT officiel figure sur la Caderneta Predial ; l’IMI dépend du coefficient municipal et peut inclure des exonérations/réductions que l’application n’applique pas. Le coefficient est mis à jour manuellement.
+- **IR et revenus.** Le taux est configurable et ne distingue pas les résidents des non-résidents ; il ne remplace pas les déclarations fiscales. Les seuils minimaux d’IR annuel/revenu mensuel utilisés par l’application sont configurables par l’installation, doivent être révisés chaque année et ne sont pas des valeurs légales permanentes.
+- **Coefficients de loyer et lettres.** Le coefficient annuel est saisi manuellement ; les délais des lettres et les règles de renouvellement/révocation sont configurables mais ne valident pas juridiquement l’acte.
+- **Données portugaises.** Les NIF portugais sont validés ; un identifiant fiscal étranger peut être refusé. Caderneta Predial/Matriz, certificat énergétique, inspection du gaz, licence et assurance sont des registres informatifs — vérifiez leur validité légale.
+- **Ce que l’application ne fait pas.** Elle n’émet pas de factures certifiées/justificatifs électroniques/e-fatura/SAF-T, ne déclare pas les baux à l’administration fiscale, ne soumet pas l’IMI/IR et ne gère pas le recouvrement ou l’expulsion. Les encaissements sont des registres internes.
+- **Données personnelles.** L’application conserve les NIF, pièces d’identité, revenus et documents ; les sauvegardes contiennent des données personnelles. Limitez l’accès, définissez une durée de conservation et notez que l’archivage ne supprime pas.
+
+> Ces limites s’appliquent en particulier aux sections 5 (unités), 6 (locataires), 7 (baux), 12 (modèles de lettres), 13 (calculateurs) et 14.2 (sauvegardes).
 
 ---
 
@@ -386,6 +404,7 @@ La **cloche** dans la barre supérieure ouvre le centre de notifications. Vous p
 - Les alertes comprennent : loyers en retard, lettre de rappel manquante, loyer à échoir prochainement, lettre de révocation sans réponse et bail marqué comme émis sans document généré.
 - Les messages non lus sont mis en évidence.
 - Chaque alerte fonctionne comme une tâche : utilisez **Marquer comme terminé** pour la terminer et **Rouvrir** pour la remettre en attente. Ouvrir l’alerte suit seulement le lien suggéré ; cela ne la termine pas.
+- L'alerte **lettre de révocation sans réponse** se ferme en enregistrant la réponse du locataire : dans la modification du bail, le bouton **Enregistrer la réponse du locataire** enregistre la date de réponse.
 - L’onglet **Toutes** affiche les alertes en attente et terminées ; l’onglet **À traiter** affiche uniquement les alertes en attente. Le compteur de la cloche compte les alertes en attente.
 - Le pied du panneau contient **Tout marquer comme terminé** (avec confirmation) ; l’icône de l’en-tête ouvre la liste complète sur `/notifications`, qui dispose d’un bouton pour la fermer.
 - Les alertes en attente sont générées automatiquement au démarrage de l’API, même sur une base neuve ; ouvrir la cloche ne les duplique pas.

@@ -32,7 +32,7 @@ namespace PropertyManagerFL.Infrastructure.Services.HTTPClientWrapper
 				});
 			}
 
-			return result;
+			return result!;
 		}
 
 		/// <summary>
@@ -43,7 +43,7 @@ namespace PropertyManagerFL.Infrastructure.Services.HTTPClientWrapper
 		/// <returns>A Task with created item</returns>
 		public static async Task<T> PostRequest(string apiUrl, T postObject)
 		{
-			T result = null;
+			T result = null!;
 
 			using (var client = new HttpClient())
 			{
@@ -56,12 +56,12 @@ namespace PropertyManagerFL.Infrastructure.Services.HTTPClientWrapper
 					if (x.IsFaulted)
 						throw x.Exception;
 
-					result = JsonConvert.DeserializeObject<T>(x.Result);
+					result = JsonConvert.DeserializeObject<T>(x.Result)!;
 
 				});
 			}
 
-			return result;
+			return result!;
 		}
 
 		/// <summary>

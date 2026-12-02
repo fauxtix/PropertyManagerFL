@@ -7,7 +7,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 {
     public class AddEditFracaoBase : ComponentBase
     {
-        [Inject] public IFracaoService? UnitsService { get; set; }
+        [Inject] public IFracaoService UnitsService { get; set; } = default!;
         public Fracao FullUnit { get; set; } = new();
 
         public async Task<FracaoVM> GetUnit(int id)

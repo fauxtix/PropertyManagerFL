@@ -16,7 +16,7 @@
     </ChartPrimaryXAxis>
     <ChartPrimaryYAxis Title="@L["TituloDespesas"]" LabelPlacement="LabelPlacement.OnTicks"></ChartPrimaryYAxis>
     <ChartSeriesCollection>
-        @foreach (var monthData in GroupedExpensesData)
+        @foreach (var monthData in GroupedExpensesData!)
         {
             <ChartSeries DataSource="@monthData" 
                          Name="@monthData.Key"
@@ -74,7 +74,7 @@
     private DateTime ParseMonth(string? month)
     {
         // Parse month name to a DateTime object
-        var conv = DateTime.ParseExact(month, "MMMM-yyyy", CultureInfo.InvariantCulture);
+        var conv = DateTime.ParseExact(month!, "MMMM-yyyy", CultureInfo.InvariantCulture);
         return conv;
     }
 }

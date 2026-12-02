@@ -26,7 +26,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             _httpClient = httpClient;
             _mapper = mapper;
 
-            AutomaticRentAdjustment = bool.Parse(_env.GetSection("AppSettings:AutomaticRentAdjustment").Value);
+            AutomaticRentAdjustment = bool.Parse(_env.GetSection("AppSettings:AutomaticRentAdjustment").Value!);
             _httpClientConfigService = httpClientConfigService;
             _httpClientConfigService.ConfigureHttpClient(_httpClient);
 
@@ -184,7 +184,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Recebimentos/GetRecebimento_ById)");
-                return null;
+                return null!;
             }
         }
 
@@ -497,16 +497,16 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 {
                     var data = await response.Content.ReadAsStringAsync();
                     var output = JsonConvert.DeserializeObject<IEnumerable<ProcessamentoRendasDTO>>(data);
-                    return output;
+                    return output!;
                 }
 
-                return null;
+                return null!;
 
             }
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API Recebimentos / GetMonthlyRentsProcessed");
-                return null;
+                return null!;
             }
         }
 
@@ -519,10 +519,10 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 {
                     var data = await response.Content.ReadAsStringAsync();
                     var output = JsonConvert.DeserializeObject<ProcessamentoRendasDTO>(data);
-                    return output;
+                    return output!;
                 }
 
-                return null;
+                return null!;
 
             }
             catch (Exception exc)

@@ -116,7 +116,7 @@ namespace PropertyManagerFL.Application.Formatting
 		}
 
 
-		public static bool IsNumeric(object value)
+		public static bool IsNumeric(object? value)
 		{
 			bool retValue = false;
 
@@ -126,7 +126,7 @@ namespace PropertyManagerFL.Application.Formatting
 			return retValue;
 		}
 
-		public static bool IsNumeric(string value)
+		public static bool IsNumeric(string? value)
 		{
 			bool retValue = false;
 			double result = 0;
@@ -137,7 +137,7 @@ namespace PropertyManagerFL.Application.Formatting
 		}
 
 
-		public static bool IsInteger(object value)
+		public static bool IsInteger(object? value)
 		{
 			bool retValue = false;
 
@@ -147,7 +147,7 @@ namespace PropertyManagerFL.Application.Formatting
 			return retValue;
 		}
 
-		public static bool IsInteger(string value)
+		public static bool IsInteger(string? value)
 		{
 			bool retValue = false;
 			int result = 0;
@@ -157,7 +157,7 @@ namespace PropertyManagerFL.Application.Formatting
 			return retValue;
 		}
 
-		public static bool IsBoolean(string value)
+		public static bool IsBoolean(string? value)
 		{
 			bool retValue = false;
 			bool result = false;
@@ -168,7 +168,7 @@ namespace PropertyManagerFL.Application.Formatting
 		}
 
 
-		public static bool IsBoolean(object value)
+		public static bool IsBoolean(object? value)
 		{
 			bool retValue = false;
 
@@ -178,17 +178,17 @@ namespace PropertyManagerFL.Application.Formatting
 			return retValue;
 		}
 
-		public static string GetString(object value)
+		public static string GetString(object? value)
 		{
 			string retValue = string.Empty;
 			if (value != null)
-				retValue = value.ToString();
+				retValue = value.ToString() ?? string.Empty;
 
 			return retValue;
 		}
 
 
-		public static int GetInteger(object value)
+		public static int GetInteger(object? value)
 		{
 			int retValue = 0;
 
@@ -199,7 +199,7 @@ namespace PropertyManagerFL.Application.Formatting
 		}
 
 
-		public static int GetInteger(string value)
+		public static int GetInteger(string? value)
 		{
 			int retValue = 0;
 
@@ -209,7 +209,7 @@ namespace PropertyManagerFL.Application.Formatting
 			return retValue;
 		}
 
-		public static double GetDouble(object value)
+		public static double GetDouble(object? value)
 		{
 			double retValue = 0;
 
@@ -220,7 +220,7 @@ namespace PropertyManagerFL.Application.Formatting
 		}
 
 
-		public static double GetDouble(string value)
+		public static double GetDouble(string? value)
 		{
 			double retValue = 0;
 
@@ -230,7 +230,7 @@ namespace PropertyManagerFL.Application.Formatting
 			return retValue;
 		}
 
-		public static bool GetBoolean(object value)
+		public static bool GetBoolean(object? value)
 		{
 			bool retValue = false;
 
@@ -241,7 +241,7 @@ namespace PropertyManagerFL.Application.Formatting
 		}
 
 
-		public static bool GetBoolean(string value)
+		public static bool GetBoolean(string? value)
 		{
 			bool retValue = false;
 

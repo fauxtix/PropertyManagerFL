@@ -34,6 +34,19 @@ Application designed to assist landlords in managing their properties and rental
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | *PT · EN TL;DR* — **Which key to choose (version/edition)**, where to set it, how to fix licence warnings |
 | [PRODUCTION.md](docs/PRODUCTION.md) | *PT · EN TL;DR* — GitHub Secrets, IIS runner, app pools, deploy, key rotation |
 
+## Scope, official sources and limitations (Portugal)
+
+- **Target market:** the application is designed for residential letting in Portugal. The UI and templates exist in four languages, but the tax, registry and coefficient rules are Portuguese; translating the UI or a template does not change the jurisdiction.
+- **Not professional advice:** it is a management tool. Always confirm values, deadlines and obligations with an accountant, lawyer, the Portuguese Tax Authority, the municipality or the land registry.
+- **Currency:** the symbol follows the UI language — PT/FR/ES use `€`; EN uses `$` — and separators/order follow the active culture.
+- **IMI and VPT are estimates.** The official VPT is on the Caderneta Predial; IMI depends on the municipal coefficient and on rules the application does not apply automatically (exemptions, reductions or special regimes). The coefficient is maintained in **Admin → Settings → IMI coefficients** and must be reviewed when it changes.
+- **PIT and income:** the application calculates withholding and net amount using the configured rate; it does not distinguish residents from non-residents and does not replace tax returns. The minimum annual PIT (Portuguese IRS) and monthly income thresholds used in validation are configurable in `AppSettings:TenantValidation` (`MinAnnualIRS`/`MinMonthlyIncome`); they are internal rules subject to annual review, not permanent legal values.
+- **Rents and coefficients:** the annual rent-update coefficient is entered manually; the application does not fetch it from the Diário da República. Letter deadlines and renewal/revocation rules are configurable and do not constitute legal validation.
+- **Portuguese data:** Portuguese NIFs (9 digits) are validated; a foreign tax ID may be rejected. Caderneta Predial/Matriz, district/municipality/parish, energy certificate, gas inspection, licence and insurance are informational records: confirm the legal validity of the documents.
+- **What the application does not do:** it does not issue certified invoices, electronic receipts, e-fatura or SAF-T; it does not report leases to the Tax Authority; it does not file IMI/PIT; it does not pursue debts or handle eviction proceedings. Receipts are internal records.
+- **Deposit and insurance:** the deposit is mainly a requirement/checkbox, not a deposit ledger with refunds or deductions; insurance is an informational record.
+- **Personal data:** the application stores NIFs, identification, income, annual PIT and documents. Backups contain personal data: restrict access and define a retention policy. Archiving does not delete records.
+
 ## Key Features
 
 - **Centralized Property and Tenant Information**: PMFL allows landlords to store all property and tenant details in one convenient location. From property specifications to tenant records and contact information, everything is easily accessible whenever you need it.
@@ -44,7 +57,7 @@ Application designed to assist landlords in managing their properties and rental
 
 - **Net amount and withheld PIT**: the PIT (Personal Income Tax, the Portuguese IRS) rate is configurable in **Settings** (percentage; 25% by default). Each monthly processing run records the rate in force and the net amount; the payment and expense dashboards show **Net amount** and **PIT withheld** per period.
 
-- **Notification centre**: a bell and an inbox with operational alerts and a **suggested action** on each alert. Each alert is a task that can be **marked done** or **reopened**; opening it only follows the suggested link. Alerts include overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, and a lease marked as issued without a generated document. Updates arrive via SignalR, with a 60-second polling fallback. On startup the API seeds the pending alerts for every user, even on a brand-new database.
+- **Notification centre**: a bell and an inbox with operational alerts and a **suggested action** on each alert. Each alert is a task that can be **marked done** or **reopened**; opening it only follows the suggested link. Alerts include overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, and a lease marked as issued without a generated document. Updates arrive via SignalR, with a 60-second polling fallback. On startup the API seeds the pending alerts for every user, even on a brand-new database. The tenant's reply to the revocation letter can be registered from the lease edit form (button **Register tenant's reply**), which closes the matching alert.
 
 - **Keeping track of rental property expenses**: as a landlord, you’ll be lost (even with an accountant) if you aren’t tracking your rental property expenses correctly.
   Keeping detailed expense records will not only help you feel more organized but it will also make filing your taxes easier, allow you to see more opportunities for deductions, and understand the return on each of your rental investments.

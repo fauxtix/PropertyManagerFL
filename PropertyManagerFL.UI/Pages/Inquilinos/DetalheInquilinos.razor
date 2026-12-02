@@ -86,7 +86,7 @@
                                     </thead>
                                     <tbody>
                                         @{
-                                            if (TenantDocuments.Any())
+                                            if (TenantDocuments!.Any())
                                             {
                                                 foreach (var linha in TenantDocuments!)
                                                 {
@@ -167,9 +167,9 @@
 </div>
 
 @code {
-    [Inject] protected IInquilinoService? TenantsService { get; set; }
-    [Inject] protected IStringLocalizer<App> L { get; set; }
-    [Inject] protected NavigationManager? nav { get; set; }
+    [Inject] protected IInquilinoService TenantsService { get; set; } = default!;
+    [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] protected NavigationManager nav { get; set; } = default!;
 
     bool IsExpanded = true;
     bool spinnerVisible = false;

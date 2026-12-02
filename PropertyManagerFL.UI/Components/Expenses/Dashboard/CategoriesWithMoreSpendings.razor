@@ -29,7 +29,7 @@
 </div>
 
 @code {
-    [Inject] public IStringLocalizer<App> L { get; set; }
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     [Parameter] public IEnumerable<ExpensesSummaryData>? Categories { get; set; }
     [Parameter] public string? Title{ get; set; }

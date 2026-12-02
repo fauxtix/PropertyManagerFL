@@ -6,8 +6,8 @@ namespace PropertyManagerFL.Application
     public class LogCRUDModel
     {
         public int Id { get; set; }
-        public string TableName { get; set; }
-        public string UserId { get; set; }
-        public OpcaoCRUD Action { get; set; }
+        public string TableName { get; set; } = default!;
+        public string UserId { get; set; } = default!;
+        public OpcaoCRUD Action { get; set; } = default!;
     }
 }

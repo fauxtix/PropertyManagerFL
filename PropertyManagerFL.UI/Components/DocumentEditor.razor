@@ -26,7 +26,7 @@
 @code {
     [Parameter] public string DocumentPath { get; set; } = string.Empty;
 
-    protected SfDocumentEditorContainer container;
+    protected SfDocumentEditorContainer container = default!;
     private bool VisibleProperty { get; set; } = false;
 
 
@@ -50,7 +50,7 @@
                 string json = JsonSerializer.Serialize(document);
                 document.Dispose();
                 //To observe the memory go down, null out the reference of document variable.
-                document = null;
+                document = null!;
 
                 this.VisibleProperty = true;
 
@@ -60,7 +60,7 @@
                 this.VisibleProperty = false;
 
                 //To observe the memory go down, null out the reference of json variable.
-                json = null;
+                json = null!;
             }
 
         }
@@ -81,16 +81,16 @@
         SfDocumentEditor editor = container.DocumentEditor;
         string base64Data = await editor.SaveAsBlobAsync(FormatType.Docx);
         byte[] data = Convert.FromBase64String(base64Data);
-        base64Data = null;
+        base64Data = null!;
         Stream stream = new MemoryStream(data);
-        data = null;
+        data = null!;
         using (var fileStream = new FileStream(DocumentPath, FileMode.Create, FileAccess.Write))
         {
             stream.CopyTo(fileStream);
             fileStream.Close();
         }
         stream.Close();
-        stream = null;
+        stream = null!;
     }
 }
 

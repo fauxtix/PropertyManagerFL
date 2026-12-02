@@ -103,11 +103,11 @@
 @code {
     [Inject]
     public IWebHostEnvironment? _hostingEnvironment { get; set; }
-    [Inject] public IConfiguration? config { get; set; }
-    [Inject] public ILogger<BackupUploads>? logger { get; set; }
-    [Inject] public IStringLocalizer<App>? localizerApp { get; set; }
-    [Inject] public NavigationManager? Navigation { get; set; }
-    [Inject] public IAppSettingsService? appSettingsService { get; set; }
+    [Inject] public IConfiguration config { get; set; } = default!;
+    [Inject] public ILogger<BackupUploads> logger { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> localizerApp { get; set; } = default!;
+    [Inject] public NavigationManager Navigation { get; set; } = default!;
+    [Inject] public IAppSettingsService appSettingsService { get; set; } = default!;
 
     [Parameter]
     public int BackupOption { get; set; }
@@ -152,9 +152,9 @@
     protected override async Task OnInitializedAsync()
     {
         OptionMessage = "";
-        UploadFolder_Properties = Path.Combine(_hostingEnvironment!.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsPropriedades"));
-        UploadFolder_Tenants = Path.Combine(_hostingEnvironment.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsInquilinos"));
-        UploadFolder_Units = Path.Combine(_hostingEnvironment.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsUnits"));
+        UploadFolder_Properties = Path.Combine(_hostingEnvironment!.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsPropriedades")!);
+        UploadFolder_Tenants = Path.Combine(_hostingEnvironment.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsInquilinos")!);
+        UploadFolder_Units = Path.Combine(_hostingEnvironment.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsUnits")!);
 
         uploadFolders = new string[] { UploadFolder_Properties, UploadFolder_Tenants, UploadFolder_Units };
         BackupPath = (await appSettingsService!.GetSettingsAsync()).BackupOutrosFicheiros;
@@ -167,19 +167,19 @@
             new UploadFilesModel()
             {
                  FolderName = UploadFolder_Properties!,
-                 FileName = Path.Combine(BackupPath, "Properties"),
+                 FileName = Path.Combine(BackupPath!, "Properties"),
                  OptionCaption = localizerApp!["TituloMenuImoveis"]
             },
             new UploadFilesModel()
             {
                  FolderName = UploadFolder_Tenants!,
-                 FileName = Path.Combine(BackupPath, "Tenants"),
+                 FileName = Path.Combine(BackupPath!, "Tenants"),
                  OptionCaption = localizerApp["TituloMenuInquilinos"]
             },
             new UploadFilesModel()
             {
                  FolderName = UploadFolder_Units!,
-                 FileName = Path.Combine(BackupPath, "Units"),
+                 FileName = Path.Combine(BackupPath!, "Units"),
                  OptionCaption = localizerApp["TituloMenuFracoes"]
             }
         };

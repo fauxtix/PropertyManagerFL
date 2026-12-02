@@ -26,15 +26,15 @@ using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 public class ArrendamentosBase : ComponentBase, IDisposable
 {
-    [Inject] public IArrendamentoService? arrendamentosService { get; set; }
-    [Inject] public ILogger<ArrendamentosBase>? _logger { get; set; }
-    [Inject] public IContratoService? contratosService { get; set; }
-    [Inject] public IInquilinoService? inquilinosService { get; set; }
-    [Inject] public IRecebimentoService? recebimentosService { get; set; }
-    [Inject] protected IValidationService? validatorService { get; set; }
-    [Inject] protected IStringLocalizer<App>? L { get; set; }
-    [Inject] protected IAppSettingsService? appSettingsService { get; set; }
-    [Inject] public IConfiguration? _config { get; set; }
+    [Inject] public IArrendamentoService arrendamentosService { get; set; } = default!;
+    [Inject] public ILogger<ArrendamentosBase> _logger { get; set; } = default!;
+    [Inject] public IContratoService contratosService { get; set; } = default!;
+    [Inject] public IInquilinoService inquilinosService { get; set; } = default!;
+    [Inject] public IRecebimentoService recebimentosService { get; set; } = default!;
+    [Inject] protected IValidationService validatorService { get; set; } = default!;
+    [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] protected IAppSettingsService appSettingsService { get; set; } = default!;
+    [Inject] public IConfiguration _config { get; set; } = default!;
 
     protected IEnumerable<ArrendamentoVM>? leases { get; set; }
     protected IEnumerable<ArrendamentoVM>? activeLeases { get; set; }
@@ -600,7 +600,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
                 ToastTitle = L["TituloTerminarContrato"];
                 ToastMessage = result.OutstandingDebt > 0
-                    ? L["EndLeaseSuccessWithDebt"] + " " + result.OutstandingDebt.ToString("C", CultureInfo.CreateSpecificCulture("pt-PT"))
+                    ? L["EndLeaseSuccessWithDebt"] + " " + result.OutstandingDebt.ToString("C", CultureInfo.CurrentCulture)
                     : L["EndLeaseSuccess"];
                 ToastCss = result.OutstandingDebt > 0 ? "e-toast-warning" : "e-toast-success";
             }
@@ -640,7 +640,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         HideToolbar_LetterOptions();
 
         IsDirty = false;
-        LeaseId = args.RowData.Id;
+        LeaseId = args!.RowData!.Id;
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
         OriginalLeaseData = DirtyState.Snapshot(SelectedLease);
 
@@ -654,8 +654,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         HideToolbar_LetterOptions();
 
         IsDirty = false;
-        LeaseId = args.RowData.Id;
-        var optionId = args.CommandColumn.ID;
+        LeaseId = args!.RowData!.Id;
+        var optionId = args!.CommandColumn!.ID;
 
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
 
@@ -679,11 +679,11 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     protected async Task OnCoefficientCommandClicked(CommandClickEventArgs<CoeficienteAtualizacaoRendas> args)
     {
-        CoefficientId = args.RowData.Id;
+        CoefficientId = args!.RowData!.Id;
         SelectedRentCoefficient = await arrendamentosService!.GetRentUpdatingCoefficient_ById(args.RowData.Id);
         OriginalRentCoefficientData = DirtyState.Snapshot(SelectedRentCoefficient);
 
-        if (args.CommandColumn.Type == CommandButtonType.Edit)
+        if (args!.CommandColumn!.Type == CommandButtonType.Edit)
         {
             AddEditLeaseVisibility = true;
             EditCaption = L["EditMsg"] + " " + L["TituloMenuCoeficientesRendas"];
@@ -695,7 +695,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected async Task OnCoefficientDoubleClickHandler(RecordDoubleClickEventArgs<CoeficienteAtualizacaoRendas> args)
     {
 
-        CoefficientId = args.RowData.Id;
+        CoefficientId = args!.RowData!.Id;
         SelectedRentCoefficient = await arrendamentosService!.GetRentUpdatingCoefficient_ById(args.RowData.Id);
         OriginalRentCoefficientData = DirtyState.Snapshot(SelectedRentCoefficient);
 
@@ -1201,7 +1201,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             alertTitle = ToastTitle; ;
             WarningMessage = L["Carta já foi enviada... Verifique, p.f."];
 
-            var dateSent = SelectedLease.DataEnvioCartaRevogacao;
+            var dateSent = SelectedLease!.DataEnvioCartaRevogacao;
             var answerDateExpected = dateSent.AddDays(10); // estão a ser assumidos 10 dias para prazo de resposta. Configurar?
 
             // Verificar se carta enviada já foi respondida pelo inquilino
@@ -1352,7 +1352,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             ID_Fracao = 0,
             ID_Inquilino = 0,
             Notas = "",
-            Prazo_Meses = AppSettings.PrazoContratoEmAnos * 12,
+            Prazo_Meses = AppSettings!.PrazoContratoEmAnos * 12,
             Prazo = AppSettings.PrazoContratoEmAnos,
             RenovacaoAutomatica = true,
             Valor_Renda = 0,
@@ -1385,7 +1385,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             else // inquilino não respondeu 
             {
                 // Verifica se data de resposta já foi ultrapassada
-                var dateSent = SelectedLease.DataEnvioCartaRevogacao;
+                var dateSent = SelectedLease!.DataEnvioCartaRevogacao;
                 var answerDateExpected = dateSent.AddDays(10); // estão a ser assumidos 10 dias para prazo de resposta. Configurar?
 
                 if (answerDateExpected < DateTime.Now)
@@ -1455,7 +1455,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     //}
     protected async Task RowSelectHandler(RowSelectEventArgs<ArrendamentoVM> args)
     {
-        LeaseId = args.Data.Id;
+        LeaseId = args!.Data!.Id;
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
 
         ShowToolbar_LetterOptions();
@@ -1766,7 +1766,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             Descricao = L["Contrato de arrendamento"],
             DocumentPath = Path.GetFileName(documentPath).Replace("docx", "pdf"),
             DocumentType = 4,
-            TenantId = leaseCreated.Inquilino.Id,
+            TenantId = leaseCreated!.Inquilino!.Id,
             NomeInquilino = leaseCreated.Inquilino.Nome,
             StorageType = 'S',
             ReferralDate = DateTime.Now,

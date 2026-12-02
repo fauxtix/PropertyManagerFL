@@ -412,7 +412,7 @@
         if (record is ExpandoObject expando)
             UpdateDescricao(expando, description);
         else
-            record.GetType().GetProperty(TextPropertyName)!.SetValue(record, description);
+            record!.GetType().GetProperty(TextPropertyName!)!.SetValue(record, description);
     }
 
     private sealed class LookupRecordState
@@ -427,11 +427,12 @@
         {
             if (SelectedRecord is ExpandoObject)
             {
-                UpdateDescricao(SelectedRecord as ExpandoObject, args.Value.ToString());
+                var expandoRecord = SelectedRecord as ExpandoObject;
+                UpdateDescricao(expandoRecord!, args!.Value?.ToString() ?? string.Empty);
             }
             else
             {
-                SelectedRecord.GetType().GetProperty(TextPropertyName).SetValue(SelectedRecord, args.Value);
+                SelectedRecord!.GetType().GetProperty(TextPropertyName!)!.SetValue(SelectedRecord, args.Value);
             }
         }
         catch
@@ -445,7 +446,7 @@
     {
         try
         {
-            var map = (IDictionary<string, Object>)expando;
+            var map = (IDictionary<string, object?>)expando;
             if (map.ContainsKey("Descricao"))
                 map["Descricao"] = descricao;
         }
@@ -484,17 +485,17 @@
 
     public void OnRowSelected(RowSelectEventArgs<TItem> args)
     {
-        RecordId = ItemValue(args.Data);
-        SelectedRecord = Items.Where(p => ItemValue(p) == RecordId).FirstOrDefault();
+        RecordId = ItemValue(args.Data!);
+        SelectedRecord = Items!.Where(p => ItemValue(p) == RecordId).FirstOrDefault();
     }
     public void OnCommandClicked(CommandClickEventArgs<TItem> args)
     {
         args.Cancel = true;
 
-        RecordId = ItemValue(args.RowData);
+        RecordId = ItemValue(args.RowData!);
 
-        SelectedRecord = Items.Where(p => ItemValue(p) == RecordId).FirstOrDefault();
-        if (args.CommandColumn.Type == CommandButtonType.Edit)
+        SelectedRecord = Items!.Where(p => ItemValue(p) == RecordId).FirstOrDefault();
+        if (args!.CommandColumn!.Type == CommandButtonType.Edit)
         {
             SnapshotCurrentRecord();
             dialogHeight = "300px";
@@ -514,10 +515,10 @@
     /// <returns></returns>
     public async Task DeleteData()
     {
-        bool isValid = ValidateDelete.Invoke(SelectedRecord);
+        bool isValid = ValidateDelete!.Invoke(SelectedRecord!);
         //Check for the condition here and if condition satisfy call delete method. or display a new dialog.
 
-        HandleDelete(SelectedRecord);
+        HandleDelete(SelectedRecord!);
         DeleteConfirmVisibility = false;
 
         ToastTitle = L["DeleteMsg"] + " " + L["Record"];
@@ -525,7 +526,7 @@
         ToastContent = L["RegistoAnuladoSucesso"];
 
         await Task.Delay(200);
-        await ToastObj.ShowAsync();
+        await ToastObj!.ShowAsync();
     }
 
     public async Task SaveData()
@@ -540,7 +541,7 @@
             {
                 if (OnUpdate.HasDelegate)
                 {
-                    HandleUpdate(SelectedRecord);
+                    HandleUpdate(SelectedRecord!);
 
                     ToastTitle = L["btnSalvar"] + " " + L["Record"];
                     ToastCssClass = "e-toast-success";
@@ -561,7 +562,7 @@
             {
                 if (OnInsert.HasDelegate)
                 {
-                    HandleInsert(SelectedRecord);
+                    HandleInsert(SelectedRecord!);
 
                     ToastTitle = L["NewMsg"] + " " + L["Record"];
                     ToastCssClass = "e-toast-success";
@@ -584,7 +585,7 @@
             EditDialogVisibility = false;
 
             await Task.Delay(200);
-            await ToastObj.ShowAsync();
+            await ToastObj!.ShowAsync();
             await gridObj!.Refresh();
         }
         else
@@ -636,37 +637,37 @@
 
     private int ItemValue(TItem Item)
     {
-        if (Item is ExpandoObject)
+        if (Item is IDictionary<string, object?> dictionary_object)
         {
-            IDictionary<string, object>? dictionary_object = (Item as ExpandoObject);
-            return (int)dictionary_object["Codigo"];
+            
+            return (int)dictionary_object["Codigo"]!;
         }
         else
         {
             string IdField = GetFieldNames()[0];
-            return (int)Item.GetType()
-                .GetProperty(IdField)
-                .GetValue(Item, null);
+            return (int)Item!.GetType()
+                .GetProperty(IdField)!
+                .GetValue(Item, null)!;
         }
     }
 
     private string ItemText(TItem Item)
     {
-        if (Item is ExpandoObject)
+        if (Item is IDictionary<string, object?> dictionary_object)
         {
-            IDictionary<string, object> dictionary_object = (Item as ExpandoObject);
-            return (string)dictionary_object["Descricao"];
+            
+            return dictionary_object["Descricao"]?.ToString() ?? string.Empty;
         }
         else
         {
             string DescriptionField = GetFieldNames()[1];
 
-            var output = Item.GetType()
-            .GetProperty(DescriptionField)
-            .GetValue(Item, null);
+            var output = Item!.GetType()
+            .GetProperty(DescriptionField)!
+            .GetValue(Item, null)!;
 
-            string sRet = output == null ? "" : output.ToString();
-            return sRet;
+            string sRet = output == null ? "" : output.ToString()!;
+            return sRet!;
         }
     }
 
@@ -690,8 +691,8 @@
     /// <returns></returns>
     protected string[] GetFieldNamesExpando(TItem tItem)
     {
-        IDictionary<string, object> dictionary_object = (tItem as ExpandoObject);
-        return (string[])dictionary_object.Keys;
+        IDictionary<string, object?>? dictionary_object = tItem as ExpandoObject;
+        return (string[])dictionary_object!.Keys;
     }
 
     public List<PdfHeaderFooterContent> HeaderContent = new List<PdfHeaderFooterContent>

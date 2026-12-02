@@ -97,7 +97,7 @@ else
                                 @{
                                     var currentTransactionRecord = (IsRent as RecebimentoVM);
                                     <span>
-                                        @(currentTransactionRecord.Renda ?
+                                        @(currentTransactionRecord!.Renda ?
                                     L["TituloRenda"] :
                                     currentTransactionRecord.TipoRecebimento)
                                     </span>
@@ -176,7 +176,7 @@ else
                             <Template Context="Registo">
                                 @{
                                     var currentTransaction = (Registo as RecebimentoVM);
-                                    int paidStatus = currentTransaction.Estado;
+                                    int paidStatus = currentTransaction!.Estado;
                                     var amountClass = paidStatus switch
                                     {
                                         1 => "payments-amount payments-amount--ok",
@@ -195,7 +195,7 @@ else
                                     string chipCss = "";
                                     string tranStatus = "";
 
-                                    if (currentTransaction.ValorPrevisto > 0 && currentTransaction.ValorRecebido == currentTransaction.ValorPrevisto)
+                                    if (currentTransaction!.ValorPrevisto > 0 && currentTransaction.ValorRecebido == currentTransaction.ValorPrevisto)
                                     {
                                         chipCss = "e-success";
                                         tranStatus = "Ok";
@@ -324,7 +324,7 @@ else
                                     <GroupFooterTemplate>
                                         @{
                                             var groupTotal = (context as AggregateTemplateContext);
-                                            <p class="my-1">@groupTotal!.Sum.ToString()</p>
+                                            <p class="my-1">@groupTotal!.Sum?.ToString()</p>
                                         }
                                     </GroupFooterTemplate>
                                     <FooterTemplate>
@@ -359,7 +359,7 @@ else
                         }
                         else
                         {
-                            <AddEditRecebimento EditMode="@editRecord" HeaderCaption="@L["Outro recebimento"]" SelectedRecord="SelectedTransation" />
+                            <AddEditRecebimento EditMode="@editRecord" HeaderCaption="@L["Outro Recebimento"]" SelectedRecord="SelectedTransation" />
                         }
                     </Content>
                     <FooterTemplate>
@@ -489,10 +489,10 @@ else
     ;
     private void RowBound(RowDataBoundEventArgs<RecebimentoVM> Args)
     {
-        int paymentStatus = Args.Data.Estado;
+        int paymentStatus = Args!.Data!.Estado;
         if (paymentStatus == 1) // remove button if state = 1 (rent fully paid)
         {
-            Args.Row.AddClass(new string[] { "e-removeCustomcommand" });
+            Args!.Row!.AddClass(new string[] { "e-removeCustomcommand" });
         }
     }
 

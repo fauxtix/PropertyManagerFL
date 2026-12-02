@@ -1,6 +1,9 @@
 @inherits LayoutComponentBase
+@using PropertyManagerFL.Application.Interfaces.Services.Common
 @using PropertyManagerFL.UI.Pages.Notifications
+@using PropertyManagerFL.UI.Services
 @inject IStringLocalizer<App> L
+@inject IAppSettingsService AppSettingsService
 
 <PageTitle>PropertyManagerFL.UI</PageTitle>
 
@@ -64,6 +67,19 @@
 @code {
     private SidebarComponent? sideBarComponent;
     private bool helpVisible;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var settings = await AppSettingsService.GetSettingsAsync();
+            CultureHelper.ApplyCulture(settings.DefaultLanguage);
+        }
+        catch
+        {
+            CultureHelper.ApplyCulture(null);
+        }
+    }
 
     private void OpenHelp() => helpVisible = true;
 

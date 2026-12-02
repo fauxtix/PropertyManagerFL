@@ -74,9 +74,9 @@
 
 
 @code {
-    [Parameter] public string DialogTitle { get; set; }
-    [Parameter] public List<string> ErrorMessages { get; set; }
-    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public string DialogTitle { get; set; } = default!;
+    [Parameter] public List<string> ErrorMessages { get; set; } = default!;
+    [Parameter] public EventCallback OnClose { get; set; } = default!;
     [Parameter] public string DialogWidth { get; set; } = "28%";
     [Parameter] public string DialogHeight { get; set; } = "40%";
     [Parameter] public AppDefinitions.AlertMessageType AlertType { get; set; } = AppDefinitions.AlertMessageType.Error;
@@ -84,8 +84,8 @@
 
     private string TitleColor { get; set; } = "var(--app-info-text)";
 
-    private string cssClass { get; set; }
-    private string cssModalAlertClass { get; set; }
+    private string cssClass { get; set; } = default!;
+    private string cssModalAlertClass { get; set; } = default!;
     private DialogEffect Effects = DialogEffect.Zoom;
 
     private Dictionary<string, object> ErrorTextBox_Rows = new Dictionary<string, object>()

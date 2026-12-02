@@ -115,10 +115,10 @@ else
 
 @code {
 
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] public IInquilinoService? inquilinoService { get; set; }
-    [Inject] public IFiadorService? fiadorService { get; set; }
-    [Inject] public IStringLocalizer<App>? L { get; set; }
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] public IInquilinoService inquilinoService { get; set; } = default!;
+    [Inject] public IFiadorService fiadorService { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     [Parameter] public FiadorVM? Fiador { get; set; }
     [Parameter] public OpcoesRegisto EditMode { get; set; }
@@ -145,7 +145,7 @@ else
     protected void OnChangeEstadoCivil(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, LookupTableVM> args)
     {
         idxMaritalStatus = args.Value;
-        Fiador.ID_EstadoCivil = idxMaritalStatus;
+        Fiador!.ID_EstadoCivil = idxMaritalStatus;
     }
     // protected void onChangeInquilino(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, LookupTableVM> args)
     // {

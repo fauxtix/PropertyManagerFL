@@ -9,9 +9,9 @@ using Syncfusion.Blazor.Notifications;
 namespace PropertyManagerFL.UI.Pages.Admin;
 public partial class AppSettings
 {
-    [Inject] public IStringLocalizer<App>? L { get; set; }
-    [Inject] public ILogger<App>? logger { get; set; }
-    [Inject] public IAppSettingsService? AppSettingsService { get; set; }
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] public ILogger<App> logger { get; set; } = default!;
+    [Inject] public IAppSettingsService AppSettingsService { get; set; } = default!;
 
     private ApplicationSettingsVM? settings;
     private ApplicationSettingsVM? originalSettings;

@@ -72,7 +72,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 string[] extensions = this.allowedExtension;
                 FileManagerDirectoryContent cwd = new FileManagerDirectoryContent();
                 string rootPath = string.IsNullOrEmpty(this.hostPath) ? this.contentRootPath : new DirectoryInfo(this.hostPath).FullName;
-                string parentPath = string.IsNullOrEmpty(this.hostPath) ? directory.Parent.FullName : new DirectoryInfo(this.hostPath + (path != "/" ? path : "")).Parent.FullName;
+                string parentPath = string.IsNullOrEmpty(this.hostPath) ? directory!.Parent!.FullName : new DirectoryInfo(this.hostPath + (path != "/" ? path : "")).Parent!.FullName;
                 cwd.Name = string.IsNullOrEmpty(this.hostPath) ? directory.Name : new DirectoryInfo(this.hostPath + path).Name;
                 cwd.Size = 0;
                 cwd.IsFile = false;
@@ -85,7 +85,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 readResponse.CWD = cwd;
                 if (!hasAccess(directory.FullName) || (cwd.Permission != null && !cwd.Permission.Read))
                 {
-                    readResponse.Files = null;
+                    readResponse.Files = null!;
                     accessMessage = cwd.Permission.Message;
                     throw new UnauthorizedAccessException("'" + cwd.Name + "' is not accessible. You need permission to perform the read action.");
                 }
@@ -145,7 +145,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 }
                 return readFiles.Files;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -230,7 +230,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 }
                 return readDirectory.Files;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -321,7 +321,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                     fileDetails.IsFile = (File.GetAttributes(fullPath) & FileAttributes.Directory) != FileAttributes.Directory;
                     fileDetails.Size = (File.GetAttributes(fullPath) & FileAttributes.Directory) != FileAttributes.Directory ? byteConversion(info.Length).ToString() : byteConversion(GetDirectorySize(new DirectoryInfo(fullPath), 0)).ToString();
                     fileDetails.Created = info.CreationTime;
-                    fileDetails.Location = GetRelativePath(string.IsNullOrEmpty(this.hostName) ? baseDirectory.Parent.FullName : baseDirectory.Parent.FullName + Path.DirectorySeparatorChar, info.FullName).Substring(1);
+                    fileDetails.Location = GetRelativePath(string.IsNullOrEmpty(this.hostName) ? baseDirectory!.Parent!.FullName : baseDirectory!.Parent!.FullName + Path.DirectorySeparatorChar, info.FullName).Substring(1);
                     fileDetails.Modified = info.LastWriteTime;
                     fileDetails.Permission = GetPermission(physicalPath, fileDetails.Name, fileDetails.IsFile);
                     detailFiles = fileDetails;
@@ -335,7 +335,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                     FileDetails fileDetails = new FileDetails();
                     fileDetails.Size = "0";
                     DirectoryInfo baseDirectory = new DirectoryInfo(string.IsNullOrEmpty(this.hostPath) ? this.contentRootPath : this.hostPath);
-                    string parentPath = baseDirectory.Parent.FullName;
+                    string parentPath = baseDirectory!.Parent!.FullName;
                     string baseDirectoryParentPath = string.IsNullOrEmpty(this.hostName) ? parentPath : parentPath + Path.DirectorySeparatorChar;
                     for (int i = 0; i < names.Length; i++)
                     {
@@ -352,7 +352,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                         FileInfo info = new FileInfo(fullPath);
                         fileDetails.Name = previousName == "" ? previousName = data[i].Name : previousName = previousName + ", " + data[i].Name;
                         fileDetails.Size = (long.Parse(fileDetails.Size) + (((File.GetAttributes(fullPath) & FileAttributes.Directory) != FileAttributes.Directory) ? info.Length : GetDirectorySize(new DirectoryInfo(fullPath), 0))).ToString();
-                        relativePath = GetRelativePath(baseDirectoryParentPath, info.Directory.FullName);
+                        relativePath = GetRelativePath(baseDirectoryParentPath, info!.Directory!.FullName);
                         previousPath = previousPath == "" ? relativePath : previousPath;
                         if (previousPath == relativePath && !isVariousFolders)
                         {
@@ -740,7 +740,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 er.Message = e.Message.ToString();
                 er.Code = er.Message.Contains("is not accessible. You need permission") ? "401" : "417";
                 if ((er.Code == "401") && !string.IsNullOrEmpty(accessMessage)) { er.Message = accessMessage; }
-                er.FileExists = copyResponse.Error?.FileExists;
+                er.FileExists = copyResponse.Error?.FileExists ?? Array.Empty<string>();
                 copyResponse.Error = er;
                 return copyResponse;
             }
@@ -952,7 +952,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 {
                     Message = e.Message.ToString(),
                     Code = e.Message.ToString().Contains("is not accessible. You need permission") ? "401" : "417",
-                    FileExists = moveResponse.Error?.FileExists
+                    FileExists = moveResponse.Error?.FileExists ?? Array.Empty<string>()
                 };
                 if ((er.Code == "401") && !string.IsNullOrEmpty(accessMessage)) { er.Message = accessMessage; }
                 moveResponse.Error = er;
@@ -976,7 +976,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 cwd.DateModified = directory.LastWriteTime;
                 cwd.DateCreated = directory.CreationTime;
                 string rootPath = string.IsNullOrEmpty(this.hostPath) ? this.contentRootPath : new DirectoryInfo(this.hostPath).FullName;
-                string parentPath = string.IsNullOrEmpty(this.hostPath) ? directory.Parent.FullName : new DirectoryInfo(this.hostPath + (path != "/" ? path : "")).Parent.FullName;
+                string parentPath = string.IsNullOrEmpty(this.hostPath) ? directory!.Parent!.FullName : new DirectoryInfo(this.hostPath + (path != "/" ? path : "")).Parent!.FullName;
                 cwd.HasChild = CheckChild(directory.FullName);
                 cwd.Type = directory.Extension;
                 cwd.FilterPath = GetRelativePath(rootPath, parentPath + Path.DirectorySeparatorChar);
@@ -1001,7 +1001,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                         Where(item => new Regex(WildcardToRegex(searchString), (caseSensitive ? RegexOptions.None : RegexOptions.IgnoreCase)).IsMatch(item.Name));
                     foreach (FileInfo file in filteredFileList)
                     {
-                        FileManagerDirectoryContent fileDetails = GetFileDetails(Path.Combine(this.contentRootPath, file.DirectoryName, file.Name));
+                        FileManagerDirectoryContent fileDetails = GetFileDetails(Path.Combine(this.contentRootPath, file.DirectoryName!, file.Name));
                         bool hasPermission = parentsHavePermission(fileDetails);
                         if (hasPermission)
                         {
@@ -1026,7 +1026,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                         Where(item => new Regex(WildcardToRegex(searchString), (caseSensitive ? RegexOptions.None : RegexOptions.IgnoreCase)).IsMatch(item.Name) && (item.Attributes & FileAttributes.Hidden) == 0);
                     foreach (FileInfo file in filteredFileList)
                     {
-                        FileManagerDirectoryContent fileDetails = GetFileDetails(Path.Combine(this.contentRootPath, file.DirectoryName, file.Name));
+                        FileManagerDirectoryContent fileDetails = GetFileDetails(Path.Combine(this.contentRootPath, file.DirectoryName!, file.Name));
                         bool hasPermission = parentsHavePermission(fileDetails);
                         if (hasPermission)
                         {
@@ -1072,7 +1072,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 double num = Math.Round(bytes / Math.Pow(1024, loc), 1);
                 return (Math.Sign(fileSize) * num).ToString() + " " + index[loc];
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -1091,7 +1091,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
             {
                 AccessPermission PathPermission = GetFilePermission(path);
                 if (PathPermission != null && !PathPermission.Read)
-                    return null;
+                    return null!;
                 String fullPath = (contentRootPath + path);
                 fullPath = fullPath.Replace("../", "");
 #if EJ2_DNX
@@ -1108,7 +1108,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
             }
             catch (Exception)
             {
-                return null;
+                return null!;
             }
         }
 
@@ -1451,7 +1451,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
             }
             catch (Exception)
             {
-                return null;
+                return null!;
             }
         }
 
@@ -1514,7 +1514,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                             }
                             catch (Exception)
                             {
-                                return null;
+                                return null!;
                             }
                         }
                         else
@@ -1530,7 +1530,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                     }
                     catch (Exception)
                     {
-                        return null;
+                        return null!;
                     }
                 }
                 if (File.Exists(tempPath))
@@ -1541,7 +1541,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
             }
             catch (Exception)
             {
-                return null;
+                return null!;
             }
         }
         protected FileStreamResult DownloadFolder(string path, string[] names, int count)
@@ -1550,7 +1550,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
             {
                 if (!String.IsNullOrEmpty(path))
                 {
-                    path = Path.GetDirectoryName(path);
+                    path = Path.GetDirectoryName(path)!;
                 }
                 FileStreamResult fileStreamResult;
                 // create a temp.Zip file intially 
@@ -1640,7 +1640,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
             }
             catch (Exception)
             {
-                return null;
+                return null!;
             }
         }
 
@@ -1815,7 +1815,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                 bool isFile = ((attr & FileAttributes.Directory) == FileAttributes.Directory) ? false : true;
                 if (!isFile)
                 {
-                    folderLength = detailPath.Directory.GetDirectories().Length;
+                    folderLength = detailPath!.Directory!.GetDirectories().Length;
                 }
                 string filterPath = GetRelativePath(this.contentRootPath, info.DirectoryName + Path.DirectorySeparatorChar);
                 return new FileManagerDirectoryContent
@@ -1831,7 +1831,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
                     Permission = GetPermission(GetPath(filterPath), info.Name, isFile)
                 };
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }
@@ -1841,7 +1841,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
             AccessPermission FilePermission = new AccessPermission();
             if (isFile)
             {
-                if (this.AccessDetails.AccessRules == null) return null;
+                if (this.AccessDetails.AccessRules == null) return null!;
                 string nameExtension = Path.GetExtension(name).ToLower();
                 string fileName = Path.GetFileNameWithoutExtension(name);
                 string currentPath = GetFilePath(location + name);
@@ -1885,7 +1885,7 @@ namespace Syncfusion.EJ2.FileManager.PhysicalFileProvider
             }
             else
             {
-                if (this.AccessDetails.AccessRules == null) { return null; }
+                if (this.AccessDetails.AccessRules == null) { return null!; }
                 foreach (AccessRule folderRule in AccessDetails.AccessRules)
                 {
                     if (folderRule.Path != null && folderRule.IsFile == false && (folderRule.Role == null || folderRule.Role == AccessDetails.Role))

@@ -16,12 +16,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
     public class ProprietariosBase : ComponentBase, IDisposable
     {
         public ProprietarioVM? Owner { get; set; }
-        [Inject] public IProprietarioService? OwnerService { get; set; }
-        [Inject] NavigationManager? nav { get; set; }
-        [Inject] public IStringLocalizer<App>? L { get; set; }
-        [Inject] protected IValidationService? validatorService { get; set; }
+        [Inject] public IProprietarioService OwnerService { get; set; } = default!;
+        [Inject] NavigationManager nav { get; set; } = default!;
+        [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
 
-        [Inject] public ILookupTableService? LookupTablesService { get; set; }
+        [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
 
         protected OpcoesRegisto RecordMode { get; set; }
         protected string? HeaderCaption { get; set; }

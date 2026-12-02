@@ -284,14 +284,14 @@ else
     protected void OnCommandClicked(CommandClickEventArgs<TipoDespesaVM> args)
     {
         var data = args.RowData;
-        tipoDespesaId = data.Id;
+        tipoDespesaId = data!.Id;
         DeleteCaption = data.Descricao;
 
         editRecord = false;
         var output = subCategoriesList?.Where(p => p.Id == tipoDespesaId).FirstOrDefault() ?? new();
         SelectedTipoDespesa = output;
 
-        if (args.CommandColumn.Type == CommandButtonType.Edit)
+        if (args!.CommandColumn!.Type == CommandButtonType.Edit)
         {
             IsDirty = false;
             OriginalTipoDespesaData = DirtyState.Snapshot(SelectedTipoDespesa);
@@ -313,7 +313,7 @@ else
         }
         if (args.Item.Id == "SC_Grid_excelexport")
         {
-            await gridObj.ExportToExcelAsync();
+            await gridObj!.ExportToExcelAsync();
         }
     }
 
@@ -342,7 +342,7 @@ else
 
         if (sErrorMsgs == null)
         {
-            await SpinnerObj.ShowAsync();
+            await SpinnerObj!.ShowAsync();
 
             if (editRecord)
             {
@@ -367,7 +367,7 @@ else
             {
                 var insertedId = await expensesSubCategoriesService.Insert(SelectedTipoDespesa);
 
-                var editTitle = L["newMsg"] + " " + L["TituloSubCategoria"];
+                var editTitle = L["NewMsg"] + " " + L["TituloSubCategoria"];
                 ToastTitle = editTitle;
 
                 if (insertedId > 0)
@@ -391,13 +391,13 @@ else
             StateHasChanged();
 
             await Task.Delay(200);
-            await ToastObj.ShowAsync();
+            await ToastObj!.ShowAsync();
             await SpinnerObj.HideAsync();
 
         }
         else
         {
-            await SpinnerObj.HideAsync();
+            await SpinnerObj!.HideAsync();
             ErrorVisibility = true;
         }
     }
@@ -485,7 +485,7 @@ else
 
 
         await Task.Delay(200);
-        await ToastObj.ShowAsync();
+        await ToastObj!.ShowAsync();
     }
 
 
@@ -593,7 +593,7 @@ else
 
         try
         {
-            await gridObj.ExportToPdfAsync(ExportProperties);
+            await gridObj!.ExportToPdfAsync(ExportProperties);
         }
         catch (Exception ex)
         {

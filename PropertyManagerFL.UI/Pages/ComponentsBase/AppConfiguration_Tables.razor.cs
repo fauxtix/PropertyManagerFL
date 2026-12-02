@@ -20,8 +20,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             foreach (var item in source)
             {
                 T rec = new T();
-                rec.GetType().GetProperty("Codigo").SetValue(rec, item.Id);
-                rec.GetType().GetProperty("Descricao").SetValue(rec, item.Descricao);
+                rec!.GetType().GetProperty("Codigo")!.SetValue(rec, item.Id);
+                rec!.GetType().GetProperty("Descricao")!.SetValue(rec, item.Descricao);
                 lstRecs.Add(rec);
             }
             return lstRecs;

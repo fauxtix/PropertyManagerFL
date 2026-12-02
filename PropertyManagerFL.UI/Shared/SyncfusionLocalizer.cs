@@ -8,7 +8,7 @@ namespace PropertyManagerFL.UI.Shared
     {
         public string GetText(string key)
         {
-            return ResourceManager.GetString(key);
+            return ResourceManager.GetString(key)!;
         }
 
         public ResourceManager ResourceManager

@@ -12,11 +12,11 @@ using Syncfusion.Blazor.Spinner;
 namespace PropertyManagerFL.UI.Pages.Scheduler;
 public partial class Scheduler
 {
-    [Inject] public IAppointmentsService? ApptsService { get; set; }
-    [Inject] protected IStringLocalizer<App>? L { get; set; }
-    [Inject] protected ILogger<App>? logger { get; set; }
-    [Inject] protected IConfiguration? _env { get; set; }
-    [Inject] protected IValidationService? validatorService { get; set; }
+    [Inject] public IAppointmentsService ApptsService { get; set; } = default!;
+    [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] protected ILogger<App> logger { get; set; } = default!;
+    [Inject] protected IConfiguration _env { get; set; } = default!;
+    [Inject] protected IValidationService validatorService { get; set; } = default!;
 
     protected string? _appointmentsUri;
     protected string? _appointmentsUri_Insert;
@@ -282,7 +282,7 @@ public partial class Scheduler
     {
         if (!string.IsNullOrEmpty(SearchValue) && ScheduleRef != null)
         {
-            Query query = new Query().Search(SearchValue, new List<string> { "Subject", "Location", "Description" }, null, true, true);
+            Query query = new Query().Search(SearchValue, new List<string> { "Subject", "Location", "Description" }, null!, true, true);
             List<AppointmentVM> eventCollections = await ScheduleRef.GetEventsAsync(null, null, true);
             object data = await new DataManager() { Json = eventCollections }.ExecuteQuery<AppointmentVM>(query);
             List<AppointmentVM>? resultData = data as List<AppointmentVM>;
@@ -328,7 +328,7 @@ public partial class Scheduler
         if (searchObj.Count > 0)
         {
             Query query = new Query().Where(new WhereFilter() { Condition = "and", IsComplex = true, predicates = searchObj });
-            List<AppointmentVM>? eventCollections = await ScheduleRef.GetEventsAsync(startDate, endDate, true);
+            List<AppointmentVM>? eventCollections = await ScheduleRef!.GetEventsAsync(startDate, endDate, true);
             object data = await new DataManager() { Json = eventCollections }.ExecuteQuery<AppointmentVM>(query);
             List<AppointmentVM>? resultData = data as List<AppointmentVM>;
             gridDataSource = resultData;

@@ -94,7 +94,7 @@
         }
         StateHasChanged();
         await Task.Delay(200);
-        await ToastObj.ShowAsync();
+        await ToastObj!.ShowAsync();
         await Task.Delay(2000);
         dialogVisibility = false;
         navigationManager.NavigateTo("/");
@@ -109,7 +109,7 @@
 
     private async Task HideToast()
     {
-        await ToastObj.HideAsync();
+        await ToastObj!.HideAsync();
     }
     public void Dispose()
     {

@@ -197,8 +197,8 @@ else
 }
 @code {
 
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] public IInquilinoService? inquilinoService { get; set; }
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] public IInquilinoService inquilinoService { get; set; } = default!;
 
     [Parameter] public InquilinoVM? Tenant { get; set; }
     [Parameter] public OpcoesRegisto EditMode { get; set; }
@@ -267,14 +267,14 @@ else
     protected void onInquilinoChange(ChangeArgs<bool> args)
     {
         if (args.Value)
-            Tenant.Titular = true;
+            Tenant!.Titular = true;
         else
-            Tenant.Titular = false;
+            Tenant!.Titular = false;
     }
 
     protected void onTitularChange(ChangeArgs<bool> args)
     {
-        Tenant.Titular = args.Value;
+        Tenant!.Titular = args.Value;
     }
 }
 

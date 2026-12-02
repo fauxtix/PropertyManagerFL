@@ -14,12 +14,12 @@ public partial class ExpensesDashboard
     [Parameter] public bool ShowTitle { get; set; } = true;
     [Parameter] public int Year { get; set; } = DateTime.Today.Year;
 
-    [Inject] public IDistritosConcelhosService? DistritosConcelhosService { get; set; }
-    [Inject] public IAppSettingsService? AppSettingsService { get; set; }
-    [Inject] public IFracaoService? fracoesService { get; set; }
-    [Inject] public IDespesaService? expensesService { get; set; }
-    [Inject] public IStatsService? statsService { get; set; }
-    [Inject] public IStringLocalizer<App> L { get; set; }
+    [Inject] public IDistritosConcelhosService DistritosConcelhosService { get; set; } = default!;
+    [Inject] public IAppSettingsService AppSettingsService { get; set; } = default!;
+    [Inject] public IFracaoService fracoesService { get; set; } = default!;
+    [Inject] public IDespesaService expensesService { get; set; } = default!;
+    [Inject] public IStatsService statsService { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
     protected ExpPieChart? PieChartRef { get; set; } = null;
 
     protected IEnumerable<DespesaVM>? expensesList { get; set; }

@@ -17,6 +17,7 @@ namespace PropertyManagerFL.Api.Controllers
         /// </summary>
         /// <param name="repoPaymentsReporting"></param>
         /// <param name="logger"></param>
+        /// <param name="repoPaymentsByMonthReporting"></param>
         public PaymentsReportingController(IPaymentsReporting repoPaymentsReporting,
                                            ILogger<PaymentsReportingController> logger,
                                            IPaymentsByMonthReporting repoPaymentsByMonthReporting)

@@ -41,7 +41,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             throw new NotImplementedException();
         }
 
-        public IEnumerable<CategoriaDespesa> Query(string where = "")
+        public IEnumerable<CategoriaDespesa> Query(string? where = "")
         {
             throw new NotImplementedException();
         }

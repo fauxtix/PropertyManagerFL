@@ -14,11 +14,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase;
 
 public class AddEditImovelBase : ComponentBase
 {
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] public IDistritosConcelhosService? DistritosConcelhosService { get; set; }
-    [Inject] public IImovelService? imovelService { get; set; }
-    [Inject] public IWebHostEnvironment? HostingEnvironment { get; set; }
-    [Inject] public IStringLocalizer<App>? L { get; set; }
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] public IDistritosConcelhosService DistritosConcelhosService { get; set; } = default!;
+    [Inject] public IImovelService imovelService { get; set; } = default!;
+    [Inject] public IWebHostEnvironment HostingEnvironment { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     [Parameter] public ImovelVM? Property { get; set; }
     [Parameter] public OpcoesRegisto EditMode { get; set; }
@@ -83,7 +83,7 @@ public class AddEditImovelBase : ComponentBase
                 longitude = result.centro![1];
             }
 
-            idxFreguesia = Freguesias.SingleOrDefault(f => f.Descricao == Property.FreguesiaImovel).CodConcelho;
+            idxFreguesia = Freguesias!.SingleOrDefault(f => f.Descricao == Property.FreguesiaImovel)!.CodConcelho;
         }
         CalcDataProxInspecao();
     }

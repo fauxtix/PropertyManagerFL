@@ -21,7 +21,7 @@ namespace PropertyManagerFL.Api.Attributes
 
             var appSettings = context.HttpContext.RequestServices.GetRequiredService<IConfiguration>();
             var apiKey = appSettings.GetValue<string>(APIKEYNAME);
-            if (!apiKey.Equals(extractedApiKey))
+            if (!apiKey!.Equals(extractedApiKey))
             {
                 context.Result = new ContentResult()
                 {

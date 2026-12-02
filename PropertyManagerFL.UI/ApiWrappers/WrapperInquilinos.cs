@@ -56,6 +56,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <param name="svcFracoes"></param>
         /// <param name="mailMergeSvc"></param>
         /// <param name="httpClientConfigService"></param>
+        /// <param name="localizer"></param>
+        /// <param name="appSettingsService"></param>
         public WrapperInquilinos(IConfiguration env,
                                  ILogger<WrapperInquilinos> logger,
                                  HttpClient httpClient,
@@ -285,7 +287,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Inquilinos/GetInquilinosDisponiveis)");
-                return null;
+                return null!;
             }
         }
 
@@ -314,7 +316,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Inquilinos/GetInquilinos)");
-                return null;
+                return null!;
             }
 
         }
@@ -393,12 +395,12 @@ namespace PropertyManagerFL.UI.ApiWrappers
             try
             {
                 var tenant = await _httpClient.GetFromJsonAsync<InquilinoVM>($"{_uri}/GetInquilinoById/{id}");
-                return tenant;
+                return tenant!;
             }
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Inquilinos/GetInquilino_ById)");
-                return null;
+                return null!;
             }
         }
 
@@ -541,12 +543,12 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 try
                 {
                     var fiadores = await _httpClient.GetFromJsonAsync<IEnumerable<FiadorVM>>($"{_uri}/GetFiadorInquilinoById/{idInquilino}");
-                    return fiadores;
+                    return fiadores!;
                 }
                 catch (Exception exc)
                 {
                     _logger.LogError(exc, "Erro ao pesquisar API (Inquilinos/GeFiadorInquilino_ById)");
-                    return null;
+                    return null!;
                 }
             }
         }
@@ -727,16 +729,16 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     {
                         var jsonData = await response.Content.ReadAsStringAsync();
                         var rentUpdates = JsonConvert.DeserializeObject<IEnumerable<HistoricoAtualizacaoRendasVM>>(jsonData);
-                        return rentUpdates;
+                        return rentUpdates!;
                     }
                     else
-                        return null;
+                        return null!;
                 }
             }
             catch (Exception exc)
             {
                 _logger.LogError(exc, $"Erro ao pesquisar API (Inquilinos/RentUpdates) ({exc.Message})");
-                return null;
+                return null!;
             }
         }
 
@@ -847,22 +849,22 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 CartaAtualizacao dadosAtualizacaoRenda = new CartaAtualizacao()
                 {
                     Id = DadosArrendamento.Id,
-                    LocalEmissao = DadosImovel.ConcelhoImovel,
+                    LocalEmissao = DadosImovel.ConcelhoImovel!,
                     DataEmissao = DateTime.Now,
                     AnoAPartirDe = AnoAtualizacao,
                     MesAPartirDe = MesAPartirDe,
                     DiaAPartirDe = DiaAPartirDe,
                     AnoAtualizacao = AnoAtualizacao,
                     Coeficiente = percAumento,
-                    MatrizPredial = DadosFracao.Matriz,
+                    MatrizPredial = DadosFracao.Matriz!,
                     MoradaInquilino = moradaInquilino, // moradaImovel,                   
                     Naturalidade = DadosInquilino.Naturalidade,
                     MoradaFracao = moradaFracao,
-                    Nome = DadosProprietario.Nome,
-                    Morada = DadosProprietario.Morada,
-                    CodigoPostal = DadosProprietario.CodPostal,
-                    Lei = diplomaLegal,
-                    DataPublicacao = coefficientData?.DataPublicacao
+                    Nome = DadosProprietario.Nome!,
+                    Morada = DadosProprietario.Morada!,
+                    CodigoPostal = DadosProprietario.CodPostal!,
+                    Lei = diplomaLegal!,
+                    DataPublicacao = coefficientData?.DataPublicacao ?? string.Empty
 
                 };
 
@@ -872,7 +874,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Operation failed");
-                return null;
+                return null!;
             }
         }
 
@@ -1000,16 +1002,16 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 {
                     var data = await response.Content.ReadAsStringAsync();
                     var output = JsonConvert.DeserializeObject<IEnumerable<RecebimentoVM>>(data);
-                    return output;
+                    return output!;
                 }
 
-                return null;
+                return null!;
 
             }
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API Recebimentos / GetTenantPayments");
-                return null;
+                return null!;
             }
         }
 

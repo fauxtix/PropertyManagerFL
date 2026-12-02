@@ -54,6 +54,7 @@ namespace PropertyManagerFL.Application.Interfaces.Services.AppManager
         Task RegistaCartaAtrasoRendas(int Id, DateTime? referralDate, string tentativa,  string docGerado);
         Task<bool> VerificaSeExisteCartaRevogacao(int id);
         Task<bool> VerificaSeExisteRespostaCartaRevogacao(int id);
+        Task<bool> RegistaRespostaCartaRevogacao(int id, DateTime answerDate);
 
         Task<CartaRendasAtraso> GetDadosCartaRendasAtraso(ArrendamentoVM DadosArrendamento);
         Task<string> EmiteCartaRendasAtraso(CartaRendasAtraso dadosCartaAtraso);

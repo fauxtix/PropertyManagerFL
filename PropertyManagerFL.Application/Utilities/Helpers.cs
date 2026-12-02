@@ -57,7 +57,7 @@ namespace PropertyManagerFLApplication.Utilities
 
 						while (reader.Peek() != -1)
 						{
-							aboutData = aboutData + reader.ReadLine().Trim() + "\n";
+							aboutData = aboutData + (reader!.ReadLine() ?? string.Empty).Trim() + "\n";
 						}
 					}
 				}

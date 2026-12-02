@@ -12,8 +12,8 @@ namespace PropertyManagerFL.UI.Pages.Simuladores;
 public partial class GestaoCoeficientesIMI
 {
 
-    [Inject] public IDistritosConcelhosService? DistritosConcelhosService { get; set; }
-    [Inject] public IStringLocalizer<App> L { get; set; }
+    [Inject] public IDistritosConcelhosService DistritosConcelhosService { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     protected IEnumerable<LookupTableVM>? Distritos { get; set; }
 
@@ -76,9 +76,9 @@ public partial class GestaoCoeficientesIMI
         {
             var concelho = Args.Data;
 
-            if (Args.Action.ToLower() == "edit")
+            if (Args!.Action!.ToLower() == "edit")
             {
-                var updateOk = await DistritosConcelhosService!.UpdateCoeficienteIMI(concelho.CodConcelho, concelho.Coeficiente);
+                var updateOk = await DistritosConcelhosService!.UpdateCoeficienteIMI(concelho!.CodConcelho, concelho.Coeficiente);
                 if (!updateOk)
                 {
                     ToastCss = "e-toast-danger";
@@ -108,7 +108,7 @@ public partial class GestaoCoeficientesIMI
 
     protected async Task OnCommandClicked(CommandClickEventArgs<DistritoConcelho> args)
     {
-        ConcelhoId = args.RowData.Id;
+        ConcelhoId = args!.RowData!.Id;
     }
 
     protected async Task ToolbarClickHandler_Coef(Syncfusion.Blazor.Navigations.ClickEventArgs args)

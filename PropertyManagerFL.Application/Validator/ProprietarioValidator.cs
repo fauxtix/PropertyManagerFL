@@ -63,8 +63,8 @@ namespace PropertyManagerFL.Application.Validator
 
             bool bRet = false;
             string[] s = new string[9];
-            string Ss = null;
-            string C = null;
+            string Ss = null!;
+            string C = null!;
             int i = 0;
             long checkDigit = 0;
 

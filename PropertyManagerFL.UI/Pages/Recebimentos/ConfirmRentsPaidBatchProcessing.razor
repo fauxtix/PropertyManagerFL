@@ -146,7 +146,7 @@
                             <GroupFooterTemplate>
                                 @{
                                     var groupTotal = (context as AggregateTemplateContext);
-                                    <p class="my-1">@groupTotal!.Sum.ToString()</p>
+                                    <p class="my-1">@groupTotal!.Sum?.ToString()</p>
                                 }
                             </GroupFooterTemplate>
                             <FooterTemplate>
@@ -178,9 +178,9 @@
     [Parameter] public IEnumerable<RecebimentoVM>? Transactions { get; set; }
     [Parameter] public EventCallback OnUpdate { get; set; }
 
-    [Inject] protected ILogger<App>? _logger { get; set; }
-    [Inject] protected IStringLocalizer<App>? L { get; set; }
-    [Inject] protected IRecebimentoService paymentsService { get; set; }
+    [Inject] protected ILogger<App> _logger { get; set; } = default!;
+    [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+    [Inject] protected IRecebimentoService paymentsService { get; set; } = default!;
 
     protected SfGrid<RecebimentoVM>? gridObj { get; set; }
 
@@ -244,13 +244,13 @@
 
         // Estado/Payment status => 1 = full paid, 2 = partially paid, 3 = not paid (0), else = no change (pending)
 
-        var unitId = args.RowData.ID_Propriedade;
-        rentValue = (decimal)args.PreviousValue;
+        var unitId = args!.RowData!.ID_Propriedade;
+        rentValue = (decimal)args.PreviousValue!;
 
         var index = await gridObj!.GetRowIndexByPrimaryKeyAsync(args.RowData.Id);
         if (args.ColumnName == "ValorRecebido") // rent amount  paid
         {
-            var inputAmount = args.Data.ValorRecebido;
+            var inputAmount = args!.Data!.ValorRecebido;
             if (inputAmount > rentValue)
             {
                 args.Data.ValorRecebido = rentValue;
@@ -296,7 +296,7 @@
     {
         try
         {
-            var changedRecords = args.BatchChanges.ChangedRecords;
+            var changedRecords = args!.BatchChanges!.ChangedRecords;
 
             if (changedRecords.Any())
             {

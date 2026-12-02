@@ -129,7 +129,7 @@ else
                                             <Template>
                                                 @{
                                                     var ctx = (context as HistoricoAtualizacaoRendasVM);
-                                                    var rentIncrese = ctx.UpdatedValue - ctx.PriorValue;
+                                                    var rentIncrese = ctx!.UpdatedValue - ctx.PriorValue;
                                                     <div>@rentIncrese.ToString("C2")</div>
                                                 }
                                             </Template>
@@ -139,7 +139,7 @@ else
                                             <Template>
                                                 @{
                                                     var ctx = (context as HistoricoAtualizacaoRendasVM);
-                                                    var rateIncrease = Math.Round(((float)(ctx.UpdatedValue * 100) / (float)ctx.PriorValue) - 100, 2);
+                                                    var rateIncrease = Math.Round(((float)(ctx!.UpdatedValue * 100) / (float)ctx.PriorValue) - 100, 2);
                                                     <div>@rateIncrease</div>
                                                 }
                                             </Template>
@@ -256,10 +256,10 @@ else
     [Parameter] public bool ShowTitle { get; set; } = true;
     [Parameter] public int Year { get; set; } = DateTime.Today.Year;
 
-    [Inject] public IRecebimentoService? paymentsService { get; set; }
-    [Inject] public IInquilinoService? tenantsService { get; set; }
-    [Inject] public IStatsService? statsService { get; set; }
-    [Inject] public IStringLocalizer<App> L { get; set; }
+    [Inject] public IRecebimentoService paymentsService { get; set; } = default!;
+    [Inject] public IInquilinoService tenantsService { get; set; } = default!;
+    [Inject] public IStatsService statsService { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     protected IEnumerable<RecebimentoVM>? paymentsList { get; set; }
     protected IEnumerable<RecebimentoVM>? paymentsThisYear { get; set; }
@@ -348,7 +348,7 @@ else
         rentsIncreased = (await tenantsService!.GetAllRentUpdates())
             .Where(r => r.DateProcessed.Year == Year)
             .ToList();
-        rentsAdjustments = (await tenantsService.GetRentAdjustments())
+        rentsAdjustments = (await tenantsService.GetRentAdjustments())!
             .Where(r => r.DataMovimento.Year == Year)
             .OrderBy(o => o.TransactionId).ThenBy(o => o.Id)
             .ToList();

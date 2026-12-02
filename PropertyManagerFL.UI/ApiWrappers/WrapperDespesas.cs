@@ -100,12 +100,12 @@ namespace PropertyManagerFL.UI.ApiWrappers
             try
             {
                 var expense = await _httpClient.GetFromJsonAsync<DespesaVM>($"{_uri}/GetExpenseById/{id}");
-                return expense;
+                return expense!;
             }
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Despesas/GetDespesa_ById)");
-                return null;
+                return null!;
             }
         }
 
@@ -150,7 +150,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     expenses = expenses.OrderBy(e => e.Descricao);
                     return expenses!.ToList();
                 }
-                return null;
+                return null!;
             }
             catch (Exception exc)
             {

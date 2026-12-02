@@ -47,7 +47,7 @@
     [Parameter] public bool ErrorVisibility { get; set; } = false;
     [Parameter] public DialogEffect Effects { get; set; } = DialogEffect.FadeZoom;
 
-    [Inject] public IStringLocalizer<App> L { get; set; }
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
     public void closeValidationErrorBox()
     {
         ErrorVisibility = false;

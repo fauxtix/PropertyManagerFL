@@ -5,7 +5,7 @@ namespace PropertyManagerFL.UI.Pages.GoogleMaps
     public partial class GMap
     {
         [Parameter]
-        public string Width { get; set; }
+        public string Width { get; set; } = default!;
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
@@ -19,7 +19,7 @@ namespace PropertyManagerFL.UI.Pages.GoogleMaps
             base.OnAfterRender(firstRender);
         }
 
-        public MarkerOptions MeMarkerOptions;
+        public MarkerOptions MeMarkerOptions = default!;
         public async Task<Marker> AddMeMarker()
         {
             return meMarker = await AddMarker(MeMarkerOptions);
@@ -49,7 +49,7 @@ namespace PropertyManagerFL.UI.Pages.GoogleMaps
             await MeDragEnd.InvokeAsync(e);
         }
 
-        private Marker meMarker;
+        private Marker meMarker = default!;
         /// <summary>
         /// Where I am
         /// </summary>
@@ -58,11 +58,11 @@ namespace PropertyManagerFL.UI.Pages.GoogleMaps
         /// <summary>
         /// Where I want to go.
         /// </summary>
-        public Marker DestMarker;
+        public Marker DestMarker = default!;
         /// <summary>
         /// Where the truck is.
         /// </summary>
-        public Marker TruckMarker;
+        public Marker TruckMarker = default!;
 
         public GMap()
         {
@@ -101,7 +101,7 @@ namespace PropertyManagerFL.UI.Pages.GoogleMaps
         /// Let me know when the drag of the Me Marker is done.
         /// </summary>
         [Parameter]
-        public EventCallback<MouseEvent> MeDragEnd { get; set; }
+        public EventCallback<MouseEvent> MeDragEnd { get; set; } = default!;
 
         /// <summary>
         /// Change the center of the map.
@@ -110,7 +110,7 @@ namespace PropertyManagerFL.UI.Pages.GoogleMaps
         /// <returns>A Task to wait on.</returns>
         public async Task CenterMap(LatLngLiteral TheCenter)
         {
-            Options.Center = TheCenter;
+            Options!.Center = TheCenter;
             if (InteropObject != null)
                 await InteropObject.SetCenter(TheCenter);
         }

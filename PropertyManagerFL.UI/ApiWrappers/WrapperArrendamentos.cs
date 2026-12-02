@@ -60,6 +60,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <param name="svcRecebimentos"></param>
         /// <param name="environment"></param>
         /// <param name="httpClientConfigService"></param>
+        /// <param name="appSettingsService"></param>
         public WrapperArrendamentos(IConfiguration env,
                                     ILogger<WrapperArrendamentos> logger,
                                     HttpClient httpClient,
@@ -506,7 +507,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 CartaAtualizacao dadosAtualizacaoRenda = new CartaAtualizacao()
                 {
                     Id = _arrendamento.Id,
-                    LocalEmissao = DadosImovel.ConcelhoImovel,
+                    LocalEmissao = DadosImovel.ConcelhoImovel!,
                     DataEmissao = DateTime.Now,
                     AnoAPartirDe = AnoAtualizacao,
                     MesAPartirDe = MesAPartirDe,
@@ -515,14 +516,14 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     NovoValorRenda = NovoValorRenda,
                     AnoAtualizacao = AnoAtualizacao,
                     Coeficiente = ValorCoeficiente.ToString("0.#####", letterCulture),
-                    MatrizPredial = DadosFracao.Matriz,
+                    MatrizPredial = DadosFracao.Matriz!,
                     NomeInquilino = DadosInquilino.Nome,
                     MoradaInquilino = moradaImovel,
                     MoradaFracao = moradaFracao,
-                    Nome = DadosProprietario.Nome,
-                    Morada = DadosProprietario.Morada,
-                    Lei = LeiVigente,
-                    DataPublicacao = DataPublicacao,
+                    Nome = DadosProprietario.Nome!,
+                    Morada = DadosProprietario.Morada!,
+                    Lei = LeiVigente!,
+                    DataPublicacao = DataPublicacao!,
 
                 };
 
@@ -532,7 +533,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Operation failed");
-                return null;
+                return null!;
             }
         }
 
@@ -615,8 +616,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     DataEmissao = DateTime.Now,
                     NomeInquilino = DadosInquilino.Nome,
                     MoradaInquilino = DadosInquilino.Morada,
-                    Nome = DadosProprietario.Nome,
-                    Morada = DadosProprietario.Morada,
+                    Nome = DadosProprietario.Nome!,
+                    Morada = DadosProprietario.Morada!,
                     InicioContrato = _arrendamento.Data_Inicio,
                     FimContrato = _arrendamento.Data_Saida
                 };
@@ -627,7 +628,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Operation failed");
-                return null;
+                return null!;
             }
         }
 
@@ -645,13 +646,13 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
             string[] aDados = new string[]
             {
-                DadosCartaOposicao.LocalEmissao,
+                DadosCartaOposicao.LocalEmissao!,
                 DadosCartaOposicao.DataEmissao.ToString("D", letterCulture).ToTitleCase(letterCulture),
                 DadosCartaOposicao.Nome,
                 DadosCartaOposicao.Morada,
-                DadosCartaOposicao.NomeInquilino,
-                DadosCartaOposicao.MoradaInquilino,
-                DadosCartaOposicao.MoradaFracao,
+                DadosCartaOposicao.NomeInquilino!,
+                DadosCartaOposicao.MoradaInquilino!,
+                DadosCartaOposicao.MoradaFracao!,
                 DadosCartaOposicao.InicioContrato.ToString("d", letterCulture),
                 DadosCartaOposicao.FimContrato.ToString("d", letterCulture),
             };
@@ -736,12 +737,12 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 CartaRendasAtraso dadosCartaRendasAtraso = new CartaRendasAtraso()
                 {
                     Id = _arrendamento.Id,
-                    LocalEmissao = DadosImovel.ConcelhoImovel,
+                    LocalEmissao = DadosImovel.ConcelhoImovel!,
                     DataEmissao = DateTime.Now,
                     NomeInquilino = DadosInquilino.Nome,
                     MoradaInquilino = moradaFracao,
-                    Nome = DadosProprietario.Nome,
-                    Morada = DadosProprietario.Morada,
+                    Nome = DadosProprietario.Nome!,
+                    Morada = DadosProprietario.Morada!,
                     PrazoEmDias = "10", // TODO - adaptar pazo em dias para resolver situação de atraso no pagto. renda (appsettings?)
                     RendasEmAtraso = dueRentsAsString,
                     MontanteRendasAtraso = DadosFracao.ValorRenda * monthsDued
@@ -753,7 +754,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Operation failed");
-                return null;
+                return null!;
             }
         }
 
@@ -1036,6 +1037,23 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Arrendamentos/VerificaSeExisteRespostaCartaRevogacao)");
+                return false;
+            }
+        }
+
+        public async Task<bool> RegistaRespostaCartaRevogacao(int id, DateTime answerDate)
+        {
+            try
+            {
+                var endpoint = $"{_uri}/RegistaRespostaCartaRevogacao/{id}?answerDate={answerDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}";
+                using (HttpResponseMessage result = await _httpClient.GetAsync(endpoint))
+                {
+                    return result.IsSuccessStatusCode;
+                }
+            }
+            catch (Exception exc)
+            {
+                _logger.LogError(exc, "Erro ao registar resposta da carta de revogação (Arrendamentos/RegistaRespostaCartaRevogacao)");
                 return false;
             }
         }

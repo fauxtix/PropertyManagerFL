@@ -35,9 +35,9 @@ namespace HouseRentalSoft.Reports.BusinessObjects
                 foreach (var item in listImoveis)
                 {
 
-                    sEstadoCons = item.EstadoConservacao;
+                    sEstadoCons = item.EstadoConservacao!;
                     m_Imoveis.Add(
-                        new BO_Imoveis(item.Id, item.Descricao, item.Numero, item.AnoConstrucao, sEstadoCons)
+                        new BO_Imoveis(item.Id, item.Descricao!, item.Numero!, item.AnoConstrucao!, sEstadoCons)
                         );
                 }
             }

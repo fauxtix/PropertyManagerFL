@@ -33,6 +33,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <param name="httpClient"></param>
         /// <param name="mapper"></param>
         /// <param name="httpClientConfigService"></param>
+        /// <param name="localizer"></param>
         public WrapperImoveis(IConfiguration env,
                               ILogger<WrapperInquilinos> logger,
                               HttpClient httpClient,
@@ -138,7 +139,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API de imóveis/GetAll");
-                return null;
+                return null!;
             }
         }
 

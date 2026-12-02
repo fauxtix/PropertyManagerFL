@@ -19,7 +19,7 @@ namespace PropertyManagerFL.Application.Exceptions
 		public DataAccessException()
 		{
 		}
-		private DataAccessStatus _dataAccessStatus { get; set; }
+		private DataAccessStatus _dataAccessStatus { get; set; } = default!;
 
 
 		public DataAccessStatus DataAccessStatusInfo

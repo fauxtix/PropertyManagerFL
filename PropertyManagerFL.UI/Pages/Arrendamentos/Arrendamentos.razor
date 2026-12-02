@@ -139,7 +139,7 @@ else
                     <GridColumn Field=@nameof(ArrendamentoVM.Data_Fim) HeaderText="@L["TituloFim"]" Width="110" Format="d">
                         <Template>
                             @{
-                                var leaseEnd = (context as ArrendamentoVM).Data_Fim;
+                                var leaseEnd = ((ArrendamentoVM)context!).Data_Fim;
                                 var chipCss = leaseEnd.Date < DateTime.Now.Date ? "e-warning" : "e-outline";
                                 <SfChip>
                                     <ChipItems>
@@ -153,7 +153,7 @@ else
                                 HeaderText="@L["TituloUltimoPagamento"]" Width="120" Format="d">
                         <Template>
                             @{
-                                var lastPayment = (context as ArrendamentoVM).Data_Pagamento;
+                                var lastPayment = ((ArrendamentoVM)context!).Data_Pagamento;
                                 var paidMonth = lastPayment.Month;
                                 var paidYear = lastPayment.Year;
                                 var currentMonth = DateTime.Now.Month;
@@ -180,7 +180,7 @@ else
                                     HeaderText="@L["TituloDataAtualizacao"]" Width="150" Format="d">
                             <Template>
                                 @{
-                                    var leaseDate = (context as ArrendamentoVM).Data_Inicio;
+                                    var leaseDate = ((ArrendamentoVM)context!).Data_Inicio;
                                     var leaseDateMonth = leaseDate.Month;
                                     var currentMonth = DateTime.Now.Month;
 
@@ -216,7 +216,7 @@ else
                             @{
                                 var currentLease = (context as ArrendamentoVM);
                                 string textToDisplay = "";
-                                var monthsUntilNow = GetMonthDifference(currentLease.Data_Inicio, DateTime.Now);
+                                var monthsUntilNow = GetMonthDifference(currentLease!.Data_Inicio, DateTime.Now);
                                 if (monthsUntilNow == 0) // contrato ainda não iniciou...
                                     textToDisplay = "N/A";
                                 else
@@ -234,7 +234,7 @@ else
                         <Template>
                             @{
                                 var currentLease = (context as ArrendamentoVM);
-                                var monthsUntilNow = GetMonthDifference(currentLease.Data_Inicio, DateTime.Now);
+                                var monthsUntilNow = GetMonthDifference(currentLease!.Data_Inicio, DateTime.Now);
                                 var monthsToEnd = GetMonthDifference(DateTime.Now, currentLease.Data_Fim);
 
                                 var textToDisplay = monthsToEnd > 0 ?
@@ -251,15 +251,7 @@ else
                             }
                         </Template>
                     </GridColumn>
-                    <GridColumn Field=@nameof(ArrendamentoVM.Valor_Renda) HeaderText="@L["TituloRenda"]" Width="80" Format="C2">
-                        <Template>
-                            @{
-                                var currentLease = (context as ArrendamentoVM);
-                                <span>@currentLease!.Valor_Renda.ToString("C", CultureInfo.CreateSpecificCulture("pt-PT"))</span>
-                            }
-                        </Template>
-
-                    </GridColumn>
+                    <GridColumn Field=@nameof(ArrendamentoVM.Valor_Renda) HeaderText="@L["TituloRenda"]" Width="110" Format="C2" TextAlign="TextAlign.Right"></GridColumn>
                     @if (AppSettings?.CartasAumentoAutomaticas == false)
                     {
                         <GridColumn Field=@nameof(ArrendamentoVM.EnvioCartaAtualizacaoRenda) DisplayAsCheckBox=true

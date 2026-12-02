@@ -11,23 +11,23 @@ namespace Syncfusion.EJ2.FileManager.Base
 {
     public class FileManagerParams
     {
-        public string Name { get; set; }
+        public string Name { get; set; } = default!;
 
-        public string[] Names { get; set; }
+        public string[] Names { get; set; } = default!;
 
-        public string Path { get; set; }
+        public string Path { get; set; } = default!;
 
-        public string TargetPath { get; set; }
+        public string TargetPath { get; set; } = default!;
 
-        public string NewName { get; set; }
+        public string NewName { get; set; } = default!;
 
-        public object Date { get; set; }
+        public object Date { get; set; } = default!;
 #if EJ2_DNX
-        public IEnumerable<System.Web.HttpPostedFileBase> FileUpload { get; set; }
+        public IEnumerable<System.Web.HttpPostedFileBase> FileUpload { get; set; } = default!;
 #else
-        public IEnumerable<IFormFile> FileUpload { get; set; }
+        public IEnumerable<IFormFile> FileUpload { get; set; } = default!;
 
 #endif
-        public string[] ReplacedItemNames { get; set; }
+        public string[] ReplacedItemNames { get; set; } = default!;
     }
 }

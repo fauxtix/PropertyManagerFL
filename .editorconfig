@@ -76,3 +76,21 @@ dotnet_style_null_propagation = true:suggestion
 dotnet_style_prefer_is_null_check_over_reference_equality_method = true:suggestion
 dotnet_style_prefer_auto_properties = true:silent
 dotnet_style_object_initializer = true:suggestion
+
+# ScheduleData.cs is a committed Syncfusion Scheduler sample (generated-style); do not hand-edit it.
+# Suppress the non-nullable-initialization diagnostics that originate only from this generated file.
+[PropertyManagerFL.UI/Data/Scheduler/ScheduleData.cs]
+dotnet_diagnostic.CS8618.severity = none
+
+# Syncfusion UploadFiles.Stream is obsolete in favour of File.OpenReadStream, but that requires
+# an explicit max upload size; keep current behaviour until the upload limit is reviewed.
+[PropertyManagerFL.UI/Components/FileUploadComponent.razor]
+dotnet_diagnostic.CS0618.severity = none
+[PropertyManagerFL.UI/Pages/ComponentsBase/AddEditImovelBase.cs]
+dotnet_diagnostic.CS0618.severity = none
+[PropertyManagerFL.UI/Pages/Fracoes/AddEditFracao.razor]
+dotnet_diagnostic.CS0618.severity = none
+
+# AppSettings_old is a legacy file kept for reference; its SfButton reference is never assigned.
+[PropertyManagerFL.UI/Pages/Admin/AppSettings_old.razor.cs]
+dotnet_diagnostic.CS0649.severity = none

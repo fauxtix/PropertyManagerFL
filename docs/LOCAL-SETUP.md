@@ -86,6 +86,8 @@ dotnet user-secrets set --project PropertyManagerFL.UI "SyncfusionLicenseKey" "<
 ```
 
 > O valor base de construção usado na calculadora VPT (`AppSettings:VPT:PrecoConstrucaoMetroQuadrado`) está no `appsettings.json` e pode ser atualizado sem alterar código quando a portaria mudar; por omissão é `603.00`.
+>
+> Os limites mínimos de IRS anual e vencimento usados na validação de inquilinos/fiadores estão em `AppSettings:TenantValidation:MinAnnualIRS` e `AppSettings:TenantValidation:MinMonthlyIncome` (por omissão, `15000.00` e `750.00`). São regras internas: revê-los anualmente e manter os mesmos valores na API e na UI.
 
 Em Development a UI usa um `IEmailSender` que não abre SMTP: a mensagem fica no log e a confirmação usa o link da página. As chaves `EmailConfiguration:*` só são necessárias para envio real (Production, via `PM_EMAIL_*`).
 
@@ -125,7 +127,7 @@ curl.exe -k -H "ApiKey: <api-key-local>" https://localhost:5001/api/Templates/Ge
 curl.exe -k -I https://localhost:7181/
 ```
 
-Esperado: API `200` (com `true` no primeiro endpoint), `200`/`200` nos endpoints de notificações com `X-User-Id` e UI `302` para `Identity/Account/Login`. Sem `X-User-Id`, o contador e a caixa de entrada devolvem `400` — o `ApiKey` não basta. O `Id` vem de `SELECT Id, Email FROM dbo.AspNetUsers;` na BD de teste. O endpoint de modelos deve devolver nomes de ficheiros `.dotx`; uma lista vazia significa que a API não encontrou `Reports\Docs` no content root. Depois de autenticar, o sino de notificações aparece no layout e a caixa de entrada em `/notifications`: cada aviso pode incluir uma sugestão de ação e os alertas cobrem rendas em atraso, cartas em falta, rendas a vencer, cartas sem resposta e contratos sem documento.
+Esperado: API `200` (com `true` no primeiro endpoint), `200`/`200` nos endpoints de notificações com `X-User-Id` e UI `302` para `Identity/Account/Login`. Sem `X-User-Id`, o contador e a caixa de entrada devolvem `400` — o `ApiKey` não basta. O `Id` vem de `SELECT Id, Email FROM dbo.AspNetUsers;` na BD de teste. O endpoint de modelos deve devolver nomes de ficheiros `.dotx`; uma lista vazia significa que a API não encontrou `Reports\Docs` no content root. Depois de autenticar, o sino de notificações aparece no layout e a caixa de entrada em `/notifications`: cada aviso pode incluir uma sugestão de ação e os alertas cobrem rendas em atraso, cartas em falta, rendas a vencer, cartas sem resposta e contratos sem documento. A resposta do inquilino à carta de revogação pode ser registada na edição do contrato e fecha o alerta de cartas sem resposta.
 
 Se a base de dados foi criada antes desta alteração, aplicar primeiro o pequeno `ALTER` da coluna `SuggestedAction` indicado em [DATABASE.md](DATABASE.md).
 

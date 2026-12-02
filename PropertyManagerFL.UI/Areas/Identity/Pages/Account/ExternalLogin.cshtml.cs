@@ -37,20 +37,20 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
         }
 
         [BindProperty]
-        public InputModel? Input { get; set; }
+        public InputModel? Input { get; set; } = default!;
 
         public string ProviderDisplayName { get; set; } = string.Empty;
 
-        public string ReturnUrl { get; set; }
+        public string ReturnUrl { get; set; } = default!;
 
         [TempData]
-        public string ErrorMessage { get; set; }
+        public string ErrorMessage { get; set; } = default!;
 
         public class InputModel
         {
             [Required]
             [EmailAddress]
-            public string? Email { get; set; }
+            public string? Email { get; set; } = default!;
         }
 
         public IActionResult OnGetAsync()
@@ -96,7 +96,7 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
             {
                 // If the user does not have an account, then ask the user to create an account.
                 ReturnUrl = returnUrl;
-                ProviderDisplayName = info.ProviderDisplayName;
+                ProviderDisplayName = info.ProviderDisplayName!;
                 if (info.Principal.HasClaim(c => c.Type == ClaimTypes.Email))
                 {
                     Input = new InputModel
@@ -121,7 +121,7 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
 
             if (ModelState.IsValid)
             {
-                var user = new IdentityUser { UserName = Input.Email, Email = Input.Email };
+                var user = new IdentityUser { UserName = Input!.Email, Email = Input.Email };
 
                 var result = await _userManager.CreateAsync(user);
                 if (result.Succeeded)
@@ -140,8 +140,8 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
                             values: new { area = "Identity", userId = userId, code = code },
                             protocol: Request.Scheme);
 
-                        await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                            $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                        await _emailSender.SendEmailAsync(Input.Email!, "Confirm your email",
+                            $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl!)}'>clicking here</a>.");
 
                         // If account confirmation is required, we need to show the link if we don't have a real email sender
                         if (_userManager.Options.SignIn.RequireConfirmedAccount)
@@ -160,7 +160,7 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
                 }
             }
 
-            ProviderDisplayName = info.ProviderDisplayName;
+            ProviderDisplayName = info.ProviderDisplayName!;
             ReturnUrl = returnUrl;
             return Page();
         }

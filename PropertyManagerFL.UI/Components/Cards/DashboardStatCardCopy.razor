@@ -15,8 +15,8 @@
 
 @code {
     [Parameter]
-    public string Titulo { get; set; }
-    [Parameter] public string Resultado { get; set; }
+    public string Titulo { get; set; } = default!;
+    [Parameter] public string Resultado { get; set; } = default!;
     [Parameter] public string IconCard { get; set; } = "fa fa-code-fork";
     [Parameter] public string ColorCard { get; set; } = "info";
     [Parameter] public int Colunas { get; set; } = 3;

@@ -10,7 +10,7 @@ public partial class MergeFieldPanel : ComponentBase
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public bool ShowCloseButton { get; set; }
 
-    [Inject] public IStringLocalizer<App>? L { get; set; }
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     private string searchText = string.Empty;
 

@@ -182,7 +182,7 @@ curl.exe -k -s -H "ApiKey: <local-api-key>" -H "X-User-Id: <user-id>" "https://l
 
 To get the id from your test database: `SELECT Id, Email FROM dbo.AspNetUsers;`. Expected: `200` on both endpoints; without `X-User-Id` they return `400`.
 
-After logging in, do a non-destructive smoke test: bell and inbox, create a fictional property/unit/tenant, record a rent payment, generate a letter/PDF and upload a file. To test **End lease** and **Archive**, create disposable records: an active lease blocks archiving and debt does not block lease termination (it only raises an alert). On startup the API creates the pending alerts for all users — there is no need to populate notifications by hand.
+After logging in, do a non-destructive smoke test: bell and inbox, create a fictional property/unit/tenant, record a rent payment, generate a letter/PDF and upload a file. To test **End lease** and **Archive**, create disposable records: an active lease blocks archiving and debt does not block lease termination (it only raises an alert). On startup the API creates the pending alerts for all users — there is no need to populate notifications by hand. On an issued revocation letter, use **Register tenant's reply** in the lease edit form and confirm that the "revocation letter with no reply" alert disappears.
 
 Also include in the smoke test: generate a letter/contract and confirm that the text and values (currency, decimals, month/date) come out in the language set in **Admin → Settings**; create an update coefficient and check that, on error, the toast shows the reason and a correlation ID that also appears in `dbo.PMLogs`.
 

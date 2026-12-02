@@ -10,6 +10,7 @@
 
 ## Índice
 
+- [Âmbito e limites (Portugal)](#ambito-portugal)
 - [1. Primeiros passos](#primeiros-passos)
 - [2. Visão geral e navegação](#navegacao)
 - [3. Dashboard](#dashboard)
@@ -27,6 +28,23 @@
 - [15. Resolução de problemas](#resolucao)
 - [16. Perguntas frequentes](#faq)
 - [Apêndice A — Rotas principais](#rotas)
+
+---
+
+## Âmbito e limites (Portugal) {#ambito-portugal}
+
+> **A aplicação é para Portugal.** A interface e os modelos estão em quatro idiomas, mas as regras fiscais, registrais e os coeficientes são portugueses. Traduzir a interface ou um modelo não altera a jurisdição.
+
+- **Não substitui aconselhamento profissional.** Confirme valores, prazos e obrigações com contabilista, advogado, Autoridade Tributária, câmara municipal ou Conservatória do Registo Predial.
+- **Moeda.** O símbolo segue o idioma da interface: PT/FR/ES usam `€`; EN usa `$`. Os separadores e a ordem acompanham a cultura ativa.
+- **IMI e VPT são estimativas.** O VPT oficial está na Caderneta Predial; o IMI depende do coeficiente municipal e pode ter isenções/reduções que a aplicação não aplica. O coeficiente é atualizado manualmente.
+- **IRS e rendimentos.** A taxa é configurável e não distingue residente/não residente; não substitui declarações. Os limites mínimos de IRS anual/vencimento usados pela aplicação são configuráveis pela instalação, devem ser revistos anualmente e não são valores legais permanentes.
+- **Coeficientes de renda e cartas.** O coeficiente anual é introduzido manualmente; prazos de cartas e regras de renovação/revogação são configuráveis, mas não validam juridicamente o ato.
+- **Dados portugueses.** O NIF português é validado; um NIF estrangeiro pode ser rejeitado. Caderneta Predial/Matriz, certificado energético, inspeção de gás, licença e seguro são registos informativos — confirme a validade legal.
+- **A aplicação não faz tudo.** Não emite faturas certificadas/recibos eletrónicos/e-fatura/SAF-T, não comunica contratos à Autoridade Tributária, não submete IMI/IRS e não conduz cobrança coerciva ou despejo. Os recebimentos são registos internos.
+- **Dados pessoais.** A aplicação guarda NIF, identificação, rendimentos e documentos; os backups contêm dados pessoais. Restrinja o acesso, defina retenção e lembre-se de que arquivar não apaga.
+
+> Estas limitações aplicam-se em especial às secções 5 (frações), 6 (inquilinos), 7 (arrendamentos), 12 (modelos de cartas), 13 (calculadoras) e 14.2 (backups).
 
 ---
 
@@ -386,6 +404,7 @@ O **sino** na barra superior abre o centro de notificações. Também pode abrir
 - Os alertas incluem: rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta e contrato emitido sem documento gerado.
 - As mensagens por ler aparecem assinaladas.
 - Cada aviso funciona como uma tarefa: use o botão **Concluir** para o marcar como concluído e **Reabrir** para o devolver a pendente. Abrir o aviso apenas navega para a página sugerida — não o conclui.
+- O alerta **carta de revogação sem resposta** fecha-se ao registar a resposta do inquilino: na edição do contrato, o botão **Registar resposta do inquilino** grava a data da resposta.
 - A aba **Todas** mostra pendentes e concluídos; a aba **Por tratar** mostra apenas os pendentes. O contador do sino conta os pendentes.
 - O rodapé do painel tem **Marcar todas como concluídas** (pede confirmação); o ícone no cabeçalho abre a lista completa em `/notifications`, que tem um botão para fechar.
 - Os alertas pendentes são gerados automaticamente ao arranque da API, incluindo numa base nova; abrir o sino não os duplica.

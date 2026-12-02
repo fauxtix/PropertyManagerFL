@@ -25,6 +25,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <param name="env"></param>
         /// <param name="logger"></param>
         /// <param name="httpClient"></param>
+        /// <param name="httpClientConfigService"></param>
         public WrapperImagens(IConfiguration env, ILogger<WrapperImagens> logger, HttpClient httpClient, HttpClientConfigurationService httpClientConfigService)
         {
             _env = env;

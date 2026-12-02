@@ -124,7 +124,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Operation failed");
-                return null;
+                return null!;
             }
         }
 
@@ -144,7 +144,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Operation failed");
-                return null;
+                return null!;
             }
         }
     }

@@ -40,7 +40,7 @@ namespace PropertyManagerFL.Api.Controllers
                 var result = CreatedAtAction(nameof(GetTipoDespesaById), new { Id = createdId }, createdExpenseType);
                 return createdId;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return -1; // InternalError($"{location}: {ex.Message} - {ex.InnerException}");
             }

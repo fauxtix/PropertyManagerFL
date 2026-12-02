@@ -24,9 +24,9 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
         }
 
         [BindProperty]
-        public InputModel Input { get; set; }
+        public InputModel Input { get; set; } = default!;
 
-        public string ReturnUrl { get; set; }
+        public string ReturnUrl { get; set; } = default!;
 
         public class InputModel
         {
@@ -34,7 +34,7 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
             [Required]
             [DataType(DataType.Text)]
             [Display(Name = "Recovery Code")]
-            public string RecoveryCode { get; set; }
+            public string RecoveryCode { get; set; } = default!;
         }
 
         public async Task<IActionResult> OnGetAsync(string? returnUrl = null)
@@ -46,7 +46,7 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
                 throw new InvalidOperationException($"Unable to load two-factor authentication user.");
             }
 
-            ReturnUrl = returnUrl;
+            ReturnUrl = returnUrl!;
 
             return Page();
         }

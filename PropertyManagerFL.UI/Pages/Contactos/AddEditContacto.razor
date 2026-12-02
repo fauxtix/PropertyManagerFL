@@ -82,10 +82,10 @@
 
 @code {
 
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] public IContactosService? contactsService { get; set; }
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] public IContactosService contactsService { get; set; } = default!;
 
-    [Inject] public IStringLocalizer<App> L{ get; set; }
+    [Inject] public IStringLocalizer<App> L{ get; set; } = default!;
 
     [Parameter] public ContactoVM? Contact { get; set; }
     [Parameter] public OpcoesRegisto EditMode { get; set; }

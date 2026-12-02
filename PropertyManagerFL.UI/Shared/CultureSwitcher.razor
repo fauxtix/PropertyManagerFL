@@ -4,8 +4,8 @@
 
 @using PropertyManagerFL.Application.Interfaces.Services.Common
 @using PropertyManagerFL.Application.ViewModels.AppSettings
+@using PropertyManagerFL.UI.Services
 @using Syncfusion.Blazor.DropDowns
-@using System.Globalization
 
 
 <div class="navbar-nav ml-auto my-2 my-lg-0 mr-2">
@@ -15,13 +15,13 @@
             <ItemTemplate>
                 <div>
                     <img class="empImage" src="images/@((context as CountryModel).Pic).png" alt="@Loc["país"]" />
-                    <div class="ename"> @Loc[((context as CountryModel).Text)] </div>
+                    <div class="ename"> @Loc[((context as CountryModel)?.Text ?? string.Empty)] </div>
                 </div>
             </ItemTemplate>
             <ValueTemplate>
                 <div class="dropdown-width" style="width:100%;height:100%;">
                     <img class="value" src="images/@((context as CountryModel).Pic).png" height="26" width="26" alt="@Loc["país"]">
-                    <div class="name"> @Loc[((context as CountryModel).Text)] </div>
+                    <div class="name"> @Loc[((context as CountryModel)?.Text ?? string.Empty)] </div>
                 </div>
             </ValueTemplate>
         </DropDownListTemplates>
@@ -32,11 +32,10 @@
 
 
 @code {
-    [Inject] public IAppSettingsService? appSettingsService { get; set; }
+    [Inject] public IAppSettingsService appSettingsService { get; set; } = default!;
 
-    private string? storedCulture;
     private string? culture;
-    private string? selectedCulture = System.Threading.Thread.CurrentThread.CurrentCulture.Name;
+    private string? selectedCulture = CultureHelper.ResolveCulture(System.Threading.Thread.CurrentThread.CurrentCulture.Name).Name;
 
     private string? portugues;
     private ApplicationSettingsVM? appSettings;
@@ -59,29 +58,15 @@
 
     protected override async Task OnInitializedAsync()
     {
-        CultureInfo culture;
         portugues = Loc["TituloIdiomaPortugues"]; // TODO set languages
 
         appSettings = await GetSettings();
-        selectedCulture = appSettings.DefaultLanguage;
-        if (!string.IsNullOrEmpty(selectedCulture))
-        {
-             culture = new CultureInfo(selectedCulture);
-        }
-        else
-        {
-            culture = new CultureInfo("pt-PT");
-
-        }
-
-        CultureInfo.DefaultThreadCurrentCulture = culture;
-        CultureInfo.DefaultThreadCurrentUICulture = culture;
-
-
+        selectedCulture = CultureHelper.ResolveCulture(appSettings.DefaultLanguage).Name;
+        CultureHelper.ApplyCulture(selectedCulture);
     }
     private async void OnSelected(Syncfusion.Blazor.DropDowns.ChangeEventArgs<string, CountryModel> e)
     {
-        if (e.Value == null)
+        if (e.Value == null || string.Equals(e.Value, selectedCulture, StringComparison.OrdinalIgnoreCase))
             return;
 
         culture = e.Value.ToString();

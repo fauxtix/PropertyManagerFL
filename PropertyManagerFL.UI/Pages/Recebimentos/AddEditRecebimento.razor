@@ -19,7 +19,7 @@
                 <SfDatePicker Enabled="@(!EditMode)" Placeholder="@L["TituloMovimento"]" Width="160px"
                               CssClass="e-align-middle e-corner" Max="DateTime.Now"
                               FloatLabelType="FloatLabelType.Always"
-                              @bind-Value="@SelectedRecord.DataMovimento">
+                              @bind-Value="@SelectedRecord!.DataMovimento">
                     <DatePickerEvents TValue="DateTime" ValueChange="OnDateChange"></DatePickerEvents>
                 </SfDatePicker>
             </div>

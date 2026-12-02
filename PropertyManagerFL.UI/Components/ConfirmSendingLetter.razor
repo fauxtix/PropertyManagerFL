@@ -95,7 +95,6 @@
     private string? TitleColor { get; set; } = "var(--app-info-text)";
     private string? OkButtonColor { get; set; } = "e-danger e-round-corner";
 
-    private string? cssClass;
     private DialogEffect Effects = DialogEffect.FadeZoom;
     private string? AlertMessage { get; set; }
     private Dictionary<string, object> ErrorTextBox_Rows = new Dictionary<string, object>()
@@ -105,7 +104,6 @@
 
     protected override void OnInitialized()
     {
-        cssClass = "notify-info";
         TitleColor = "var(--app-info-text)";
     }
 
@@ -117,21 +115,17 @@
         switch (AlertMessageType)
         {
             case AppDefinitions.AlertMessageType.Error:
-                cssClass = "notify-error";
                 TitleColor = "var(--app-danger-text)";
                 break;
             case AppDefinitions.AlertMessageType.Warning:
-                cssClass = "notify-warning";
                 TitleColor = "var(--app-danger-text)";
                 OkButtonColor = "e-warning e-round-corner";
                 break;
             case AppDefinitions.AlertMessageType.Info:
-                cssClass = "notify-info";
                 TitleColor = "var(--app-info-text)";
                 OkButtonColor = "e-info e-round-corner";
                 break;
             default:
-                cssClass = "notify-warning";
                 TitleColor = "var(--app-danger-text)";
                 break;
         }

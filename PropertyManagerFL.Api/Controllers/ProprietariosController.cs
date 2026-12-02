@@ -31,7 +31,7 @@ namespace PropertyManagerFL.Api.Controllers
                 if (landlord is not null)
                     return Ok(landlord);
                 else
-                    return null;
+                    return null!;
             }
             catch (Exception e)
             {

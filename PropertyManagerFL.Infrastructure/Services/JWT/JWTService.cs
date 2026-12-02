@@ -20,12 +20,12 @@ public class JwtService : IJwtService
     public string GerarToken(Utilizador utilizador)
     {
         var tokenHandler = new JwtSecurityTokenHandler();
-        var chave = Encoding.ASCII.GetBytes(configuration.GetSection("JWT:Secret").Value);
+        var chave = Encoding.ASCII.GetBytes(configuration.GetSection("JWT:Secret").Value!);
         var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Name, utilizador.Login)
+                new Claim(ClaimTypes.Name, utilizador.Login!)
             };
-        claims.AddRange(utilizador.Funcoes.Select(p => new Claim(ClaimTypes.Role, p.Descricao)));
+        claims.AddRange(utilizador.Funcoes.Select(p => new Claim(ClaimTypes.Role, p.Descricao!)));
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(claims),

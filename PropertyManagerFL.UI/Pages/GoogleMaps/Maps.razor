@@ -67,19 +67,19 @@
 
     private async Task SyncBounds()
     {
-        var bounds = await map1.GetBounds();
-        await map2.FitBounds(bounds);
+        var bounds = await map1!.GetBounds();
+        await map2!.FitBounds(bounds);
     }
 
     private async Task SyncMapCenter()
     {
-        var latLng = await map1.GetCenter();
-        await map2.SetCenter(latLng);
+        var latLng = await map1!.GetCenter();
+        await map2!.SetCenter(latLng);
     }
 
     private async Task SetMapHeading()
     {
-        await map2.SetHeading(await map2.GetHeading() + 90);
+        await map2!.SetHeading(await map2.GetHeading() + 90);
         var heading = await map2.GetHeading();
 
         Console.WriteLine($"Map2 heading is {heading}");
@@ -87,7 +87,7 @@
 
     private async Task ToggleTilt()
     {
-        var tilt = await map2.GetTilt();
+        var tilt = await map2!.GetTilt();
 
         Console.WriteLine($"Map2 tilt is {tilt}");
 
@@ -103,13 +103,13 @@
 
     private async Task ZoomIn()
     {
-        var zoom = await map1.GetZoom();
+        var zoom = await map1!.GetZoom();
         await map1.SetZoom(zoom + 1.0);
     }
 
     private async Task ToggleMapType()
     {
-        var mapTypeId = await map1.GetMapTypeId();
+        var mapTypeId = await map1!.GetMapTypeId();
 
         Console.WriteLine($"Map type is {mapTypeId}");
 

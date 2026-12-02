@@ -168,7 +168,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Fracoes/GetUnit_ById)");
-                return null;
+                return null!;
             }
         }
 
@@ -320,7 +320,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Fracoes/GetFracoes_Disponiveis)");
-                return null;
+                return null!;
             }
 
         }
@@ -335,7 +335,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Fracoes/GetImages_ByUnitId)");
-                return null;
+                return null!;
             }
         }
 
@@ -401,7 +401,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             catch (Exception exc)
             {
                 _logger.LogError(exc, "Erro ao pesquisar API (Fracoes/GetImage_ByUnitId)");
-                return null;
+                return null!;
             }
         }
 

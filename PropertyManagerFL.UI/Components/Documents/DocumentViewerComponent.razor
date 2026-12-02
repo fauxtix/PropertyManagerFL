@@ -105,8 +105,8 @@
     protected string? ErrorMessage = "";
 
 
-    [Inject] public NavigationManager? NavigationManager { get; set; }
-    [Inject] public IStringLocalizer<App>? L { get; set; }
+    [Inject] public NavigationManager NavigationManager { get; set; } = default!;
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     protected override void OnInitialized()
     {

@@ -72,19 +72,19 @@ var ToolbarOptions = (new List<object>() {
 @code {
 
     [Parameter]
-    public string? WorkTableName { get; set; }
+    public string? WorkTableName { get; set; } = default!;
     [Parameter]
-    public EventCallback<string> OnSelect { get; set; }
+    public EventCallback<string> OnSelect { get; set; } = default!;
     [Parameter]
-    public string? PageTitle { get; set; }
+    public string? PageTitle { get; set; } = default!;
     [Parameter]
     public bool ShowAlertColumn { get; set; } = true;
 
-    protected SfGrid<LookupTableVM> gridObj;
+    protected SfGrid<LookupTableVM> gridObj = default!;
 
     protected bool DialogVisibility = true;
 
-    public IEnumerable<LookupTableVM>? ItemsList { get; set; }
+    public IEnumerable<LookupTableVM>? ItemsList { get; set; } = default!;
     protected List<LookupTableVM>? SelectedRecords;
 
     protected override void OnInitialized()

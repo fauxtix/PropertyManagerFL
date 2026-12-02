@@ -13,7 +13,7 @@
 
     [Parameter] public EventCallback<List<NovaImagemFracao>> OnImagesAdded { get; set; }
 
-    [Inject] public IWebHostEnvironment? HostingEnvironment { get; set; }
+    [Inject] public IWebHostEnvironment HostingEnvironment { get; set; } = default!;
     protected List<NovaImagemFracao>? unitImages { get; set; }
 
     protected SfUploader? sfUploader;

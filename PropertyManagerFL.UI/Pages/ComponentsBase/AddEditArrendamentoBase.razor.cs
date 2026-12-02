@@ -16,14 +16,14 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 {
     public class AddEditArrendamentoBase : ComponentBase, IDisposable
     {
-        [Inject] public IConfiguration config { get; set; }
-        [Inject] public ILookupTableService? LookupTablesService { get; set; }
-        [Inject] public IArrendamentoService? arrendamentosService { get; set; }
-        [Inject] public IInquilinoService? inquilinosService { get; set; }
-        [Inject] public IFiadorService? fiadoresService { get; set; }
-        [Inject] public IImovelService? imoveisService { get; set; }
-        [Inject] public IFracaoService? fracoesService { get; set; }
-        [Inject] public IStringLocalizer<App>? L { get; set; }
+        [Inject] public IConfiguration config { get; set; } = default!;
+        [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+        [Inject] public IArrendamentoService arrendamentosService { get; set; } = default!;
+        [Inject] public IInquilinoService inquilinosService { get; set; } = default!;
+        [Inject] public IFiadorService fiadoresService { get; set; } = default!;
+        [Inject] public IImovelService imoveisService { get; set; } = default!;
+        [Inject] public IFracaoService fracoesService { get; set; } = default!;
+        [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
         [Parameter] public ArrendamentoVM? SelectedLease { get; set; }
         [Parameter] public OpcoesRegisto EditMode { get; set; }
@@ -230,13 +230,28 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             StateHasChanged();
         }
 
+        protected async Task RegisterTenantReplyToRevocationLetter()
+        {
+            if (SelectedLease is null || SelectedLease.Id <= 0)
+                return;
+
+            var replyDate = DateTime.Today;
+            var ok = await arrendamentosService.RegistaRespostaCartaRevogacao(SelectedLease.Id, replyDate);
+            if (ok)
+            {
+                SelectedLease.RespostaCartaRevogacao = true;
+                SelectedLease.DataRespostaCartaRevogacao = replyDate;
+                StateHasChanged();
+            }
+        }
+
         // existentes
 
 
         protected void TimeInYearChangeHandler(ChangeEventArgs<int, LeaseYear> args)
         {
             LeaseInYears = args.Value;
-            int yearLeaseEnd = SelectedLease.Data_Inicio.Year + LeaseInYears;
+            int yearLeaseEnd = SelectedLease!.Data_Inicio.Year + LeaseInYears;
             if (yearLeaseEnd < DateTime.Now.Year)
             {
                 do
@@ -290,7 +305,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             int MesesUltPag = Utilitarios.GetMonthsBetweenDates(SelectedLease!.Data_Inicio, dCalcular);
             MesesDesdeInicio = MesesUltPag.ToString();
             decimal decTotRendasUltPag = Valor_Renda * MesesUltPag;
-            TotalPrevistoUltPag = decTotRendasUltPag.ToString("C", new CultureInfo("pt-PT"));
+            TotalPrevistoUltPag = decTotRendasUltPag.ToString("C", CultureInfo.CurrentCulture);
 
             dCalcular = new DateTime(DateTime.Now.Year, DateTime.Today.Month, 1);
             int MesesCorrente = Utilitarios.GetMonthsBetweenDates(SelectedLease!.Data_Inicio, dCalcular);
@@ -300,7 +315,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             decimal decTotRendasAPagar = Valor_Renda * mesesAPagar;
 
-            SaldoPrevistoCorrente = decTotRendasSemAtrasos.ToString("C", new CultureInfo("pt-PT"));
+            SaldoPrevistoCorrente = decTotRendasSemAtrasos.ToString("C", CultureInfo.CurrentCulture);
 
             // new 02/04/2023
             SaldoCorrente = TotalPrevistoUltPag; //ToString "0";
@@ -316,11 +331,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
             else
             {
-                DiferencaSaldos = decTotRendasAPagar.ToString("C", new CultureInfo("pt-PT"));
+                DiferencaSaldos = decTotRendasAPagar.ToString("C", CultureInfo.CurrentCulture);
                 DiferencaSaldos += L[" ({0} meses * ", MesesCorrente - MesesUltPag];
-                DiferencaSaldos += Valor_Renda.ToString("C", new CultureInfo("pt-PT")) + ")";
+                DiferencaSaldos += Valor_Renda.ToString("C", CultureInfo.CurrentCulture) + ")";
 
-                //SaldoCorrente = ((decTotRendasSemAtrasos - decTotRendasUltPag)).ToString("C", new CultureInfo("pt-PT"));
+                //SaldoCorrente = ((decTotRendasSemAtrasos - decTotRendasUltPag)).ToString("C", CultureInfo.CurrentCulture);
                 blnPagamentosEmDia = false;
             }
 
@@ -337,7 +352,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected void onChangeApplicableLaw(ChangeEventArgs<int, LookupTableVM> args)
         {
-            SelectedLease!.LeiVigente = args.ItemData.Descricao;
+            SelectedLease!.LeiVigente = args.ItemData.Descricao!;
         }
 
         protected void onChangePaymentType(ChangeEventArgs<int, LookupTableVM> args)
@@ -415,9 +430,9 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             //            decSaldoCorrente =  CalculateInitialBalance();
             //SelectedLease.SaldoInicial = decSaldoCorrente;
-            //SaldoCorrente = decSaldoCorrente.ToString("C", new CultureInfo("pt-PT"));
+            //SaldoCorrente = decSaldoCorrente.ToString("C", CultureInfo.CurrentCulture);
 
-            SaldoCorrente = SelectedLease.SaldoInicial.ToString("C", new CultureInfo("pt-PT"));
+            SaldoCorrente = SelectedLease.SaldoInicial.ToString("C", CultureInfo.CurrentCulture);
 
             var fiadorInquilino = await fiadoresService.GetFiador_Inquilino(idxTenant);
             if (fiadorInquilino is not null)
@@ -437,7 +452,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected void DtInicioChanged(ChangedEventArgs<DateTime> args)
         {
-            LeaseInYears = SelectedLease.Prazo;
+            LeaseInYears = SelectedLease!.Prazo;
             DateTime dtInicio = args.Value;
             int yearLeaseEnd = dtInicio.Year  + LeaseInYears;
             if (yearLeaseEnd < DateTime.Now.Year)
@@ -593,14 +608,18 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             if (args.Checked)
             {
-                TxtSaldoInicial.Readonly = true;
+                #pragma warning disable BL0005 // Readonly toggled imperatively; declarative binding is a larger refactor.
+                TxtSaldoInicial!.Readonly = true;
+                #pragma warning restore BL0005
                 ShowSaldoInicial = false;
-                SelectedLease.SaldoInicial = 0;
+                SelectedLease!.SaldoInicial = 0;
                 SelectedLease.Data_Pagamento = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
             }
             else
             {
-                TxtSaldoInicial.Readonly = false;
+                #pragma warning disable BL0005
+                TxtSaldoInicial!.Readonly = false;
+                #pragma warning restore BL0005
                 ShowSaldoInicial = true;
             }
         }

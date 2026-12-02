@@ -95,7 +95,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             try
             {
                 var appLog = await _httpClient.GetFromJsonAsync<AppLogDto>($"{_appLogUri}/{id}");
-                return appLog;
+                return appLog!;
             }
             catch (Exception exc)
             {

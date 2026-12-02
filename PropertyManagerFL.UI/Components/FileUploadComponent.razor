@@ -35,7 +35,8 @@
 </div>
 
 @code {
-    [Inject] public HttpClient? Http { get; set; }
+#pragma warning disable CS0618 // Syncfusion UploadFiles.Stream is obsolete; File.OpenReadStream requires an explicit max size (deferred).
+    [Inject] public HttpClient Http { get; set; } = default!;
     public MultipartFormDataContent? content;
     public string? responseStr;
     public HttpResponseMessage? filepath { get; set; }

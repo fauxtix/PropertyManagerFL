@@ -17,14 +17,14 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 {
     public class RecebimentosBase : ComponentBase, IDisposable
     {
-        [Inject] protected NavigationManager? navigation { get; set; }
-        [Inject] protected ILogger<App>? _logger { get; set; }
-        [Inject] protected IStringLocalizer<App>? L { get; set; }
-        [Inject] protected IRecebimentoService? transactionsService { get; set; }
-        [Inject] protected IFracaoService? unitsService { get; set; }
-        [Inject] protected IArrendamentoService? leasesService { get; set; }
-        [Inject] protected ILookupTableService? lookupsService { get; set; }
-        [Inject] protected IValidationService? validatorService { get; set; }
+        [Inject] protected NavigationManager navigation { get; set; } = default!;
+        [Inject] protected ILogger<App> _logger { get; set; } = default!;
+        [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+        [Inject] protected IRecebimentoService transactionsService { get; set; } = default!;
+        [Inject] protected IFracaoService unitsService { get; set; } = default!;
+        [Inject] protected IArrendamentoService leasesService { get; set; } = default!;
+        [Inject] protected ILookupTableService lookupsService { get; set; } = default!;
+        [Inject] protected IValidationService validatorService { get; set; } = default!;
 
 
         protected IEnumerable<RecebimentoVM>? Transactions { get; set; }
@@ -113,7 +113,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
 
             await GetTransactions();
-            TransactionsCount = Transactions?.Count() == 6 ? 12 : Transactions.Count();
+            TransactionsCount = Transactions?.Count() == 6 ? 12 : Transactions!.Count();
 
         }
 
@@ -171,7 +171,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 GeradoPeloPrograma = false,
                 Notas = ""
             };
-            OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation);
+            OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation)!;
 
             EditTransationDialogVisibility = true;
         }
@@ -275,10 +275,10 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     // Se fôr pagamento de renda, verifica se data de entrada é anterior à data do último pagamento
                     if (SelectedTransation.Renda)
                     {
-                        var rentsPaid = Transactions.Where(r => r.Renda && r.ID_Inquilino == SelectedTransation.ID_Inquilino).ToList();
+                        var rentsPaid = Transactions!.Where(r => r.Renda && r.ID_Inquilino == SelectedTransation.ID_Inquilino).ToList();
                         if (rentsPaid.Count > 0)
                         {
-                            var lastPayment = rentsPaid.OrderByDescending(r => r.DataMovimento).FirstOrDefault().DataMovimento;
+                            var lastPayment = rentsPaid!.OrderByDescending(r => r.DataMovimento).FirstOrDefault()!.DataMovimento;
                             if (SelectedTransation.DataMovimento < lastPayment)
                             {
                                 ValidationsMessages = new List<string>
@@ -394,7 +394,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                         break;
                     case "thismonth":
-                        var thisMonthQry = Transactions
+                        var thisMonthQry = Transactions!
                         .Where(p => p.DataMovimento.Year == DateTime.Today.Year &&
                         p.DataMovimento.Date.Month == DateTime.Today.Month);
                         pageBadgeCaption = L["TituloDespesasEsteMes"];
@@ -403,7 +403,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                         break;
                     case "lastmonth":
-                        var lastMonthQry = Transactions
+                        var lastMonthQry = Transactions!
                         .Where(p => p.DataMovimento.Year == DateTime.Today.Year && p.DataMovimento.Date.Month == DateTime.Today.Month - 1);
                         pageBadgeCaption = L["TituloMesAnterior"];
 
@@ -411,7 +411,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                         break;
                     case "rentsonly":
-                        var rentsQry = Transactions
+                        var rentsQry = Transactions!
                             .Where(p => p.Renda == true && p.Estado == 1);
 
                         pageBadgeCaption = L["TituloRenda"] + "s";
@@ -419,7 +419,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         Transactions = rentsQry;
                         break;
                     case "partlypaidrents":
-                        var partlyPaidRentsQry = Transactions
+                        var partlyPaidRentsQry = Transactions!
                             .Where(p => p.Renda && p.Estado == 2);
 
                         pageBadgeCaption = L["TituloEmFalta"];
@@ -427,7 +427,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         Transactions = partlyPaidRentsQry;
                         break;
                     case "duerentspayments":
-                        var dueRentPaymentsQry = Transactions
+                        var dueRentPaymentsQry = Transactions!
                             .Where(p => p.Renda && p.Estado == 3);
 
                         pageBadgeCaption = L["TituloValorDivida"];
@@ -435,7 +435,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         Transactions = dueRentPaymentsQry;
                         break;
                     case "otherpayments":
-                        var notRentsQry = Transactions
+                        var notRentsQry = Transactions!
                             .Where(p => p.Renda == false);
 
                         pageBadgeCaption = L["TituloPagamentosOutrosPagamentos"];
@@ -458,7 +458,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             if (args.Item.Id == "Payments_Grid_excelexport")
             {
 
-                var canContinue = Transactions.Count() > 0;
+                var canContinue = Transactions!.Count() > 0;
                 if (canContinue == false)
                 {
                     AlertVisibility = true;
@@ -494,11 +494,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected async Task PaymentDoubleClickHandler(RecordDoubleClickEventArgs<RecebimentoVM> args)
         {
             IsDirty = false;
-            transactionId = args.RowData.Id;
+            transactionId = args!.RowData!.Id;
             modulo = Modules.Recebimentos;
 
             SelectedTransation = await transactionsService.GetRecebimento_ById(transactionId);
-            OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation);
+            OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation)!;
             EditTransationDialogVisibility = true;
             EditCaption = L["Editar dados de pagamento"];
             RecordMode = OpcoesRegisto.Gravar;
@@ -508,15 +508,15 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         public async Task OnTransactionCommandClicked(CommandClickEventArgs<RecebimentoVM> args)
         {
             IsDirty = false;
-            transactionId = args.RowData.Id;
+            transactionId = args!.RowData!.Id;
             modulo = Modules.Recebimentos;
             DeleteCaption = "";
 
             SelectedTransation = await transactionsService.GetRecebimento_ById(transactionId);
-            OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation);
+            OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation)!;
             DeleteCaption = $"{SelectedTransation.DataMovimento.ToString("MMMM-yyyy").ToTitleCase()} - {SelectedTransation.Inquilino}";
 
-            if (args.CommandColumn.Type == CommandButtonType.Edit)
+            if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 EditTransationDialogVisibility = true;
                 EditCaption = L["Editar dados de pagamento"];

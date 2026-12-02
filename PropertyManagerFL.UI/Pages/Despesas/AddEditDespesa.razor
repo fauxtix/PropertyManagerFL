@@ -81,9 +81,9 @@
 
 @code {
 
-    [Inject] public ILookupTableService? LookupTablesService { get; set; }
-    [Inject] IDespesaService? DespesasService { get; set; }
-    [Inject] IStringLocalizer<App>? L { get; set; }
+    [Inject] public ILookupTableService LookupTablesService { get; set; } = default!;
+    [Inject] IDespesaService DespesasService { get; set; } = default!;
+    [Inject] IStringLocalizer<App> L { get; set; } = default!;
 
     public IEnumerable<LookupTableVM>? CategoriasDespesa { get; set; }
     public IEnumerable<LookupTableVM>? ModosPagamento { get; set; }

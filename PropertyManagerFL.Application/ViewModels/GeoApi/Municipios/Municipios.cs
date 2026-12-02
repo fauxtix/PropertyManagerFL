@@ -5,25 +5,25 @@
 
     public class ListaMunicipios
     {
-        public string codigo { get; set; }
-        public string nif { get; set; }
-        public string rua { get; set; }
-        public string localidade { get; set; }
-        public string codigopostal { get; set; }
-        public string descrpostal { get; set; }
-        public string email { get; set; }
-        public string telefone { get; set; }
-        public string fax { get; set; }
-        public string sitio { get; set; }
-        public string areaha { get; set; }
-        public string populacao { get; set; }
-        public string eleitores { get; set; }
-        public string codigoine { get; set; }
-        public string nome { get; set; }
-        public string distrito { get; set; }
-        public Censos2011 censos2011 { get; set; }
-        public Censos2021 censos2021 { get; set; }
-        public Geojsons geojsons { get; set; }
+        public string codigo { get; set; } = default!;
+        public string nif { get; set; } = default!;
+        public string rua { get; set; } = default!;
+        public string localidade { get; set; } = default!;
+        public string codigopostal { get; set; } = default!;
+        public string descrpostal { get; set; } = default!;
+        public string email { get; set; } = default!;
+        public string telefone { get; set; } = default!;
+        public string fax { get; set; } = default!;
+        public string sitio { get; set; } = default!;
+        public string areaha { get; set; } = default!;
+        public string populacao { get; set; } = default!;
+        public string eleitores { get; set; } = default!;
+        public string codigoine { get; set; } = default!;
+        public string nome { get; set; } = default!;
+        public string distrito { get; set; } = default!;
+        public Censos2011 censos2011 { get; set; } = default!;
+        public Censos2021 censos2021 { get; set; } = default!;
+        public Geojsons geojsons { get; set; } = default!;
     }
 
     public class Censos2011
@@ -161,52 +161,52 @@
 
     public class Centros
     {
-        public List<double> centro { get; set; }
-        public List<double> centroide { get; set; }
-        public List<double> centroDeMassa { get; set; }
-        public List<double> centroMedio { get; set; }
-        public List<double> centroMediano { get; set; }
+        public List<double> centro { get; set; } = default!;
+        public List<double> centroide { get; set; } = default!;
+        public List<double> centroDeMassa { get; set; } = default!;
+        public List<double> centroMedio { get; set; } = default!;
+        public List<double> centroMediano { get; set; } = default!;
     }
 
     public class Freguesia
     {
-        public string type { get; set; }
-        public Properties properties { get; set; }
-        public Geometry geometry { get; set; }
-        public List<double> bbox { get; set; }
+        public string type { get; set; } = default!;
+        public Properties properties { get; set; } = default!;
+        public Geometry geometry { get; set; } = default!;
+        public List<double> bbox { get; set; } = default!;
     }
 
     public class Geojsons
     {
-        public List<Freguesia> freguesias { get; set; }
-        public Municipio municipio { get; set; }
+        public List<Freguesia> freguesias { get; set; } = default!;
+        public Municipio municipio { get; set; } = default!;
     }
 
     public class Geometry
     {
-        public string type { get; set; }
-        public List<List<List<double>>> coordinates { get; set; }
+        public string type { get; set; } = default!;
+        public List<List<List<double>>> coordinates { get; set; } = default!;
     }
 
     public class Municipio
     {
-        public string type { get; set; }
-        public Properties properties { get; set; }
-        public Geometry geometry { get; set; }
-        public List<double> bbox { get; set; }
+        public string type { get; set; } = default!;
+        public Properties properties { get; set; } = default!;
+        public Geometry geometry { get; set; } = default!;
+        public List<double> bbox { get; set; } = default!;
     }
 
     public class Properties
     {
-        public string Dicofre { get; set; }
-        public string Freguesia { get; set; }
-        public string Concelho { get; set; }
-        public string Distrito { get; set; }
-        public string TAA { get; set; }
+        public string Dicofre { get; set; } = default!;
+        public string Freguesia { get; set; } = default!;
+        public string Concelho { get; set; } = default!;
+        public string Distrito { get; set; } = default!;
+        public string TAA { get; set; } = default!;
         public double Area_T_ha { get; set; }
         public double Area_EA_ha { get; set; }
-        public string Des_Simpli { get; set; }
-        public Centros centros { get; set; }
+        public string Des_Simpli { get; set; } = default!;
+        public Centros centros { get; set; } = default!;
     }
 
 

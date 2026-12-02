@@ -85,12 +85,12 @@
     };
     public class ColorData
     {
-        public string ColorMode { get; set; }
-        public string ColorClass { get; set; }
-        public AppBarColor AppBarColorMode { get; set; }
-        public string InputFocus { get; set; }
+        public string ColorMode { get; set; } = default!;
+        public string ColorClass { get; set; } = default!;
+        public AppBarColor AppBarColorMode { get; set; } = default!;
+        public string InputFocus { get; set; } = default!;
         public bool IsPrimary { get; set; }
-        public string LoginClass { get; set; }
+        public string LoginClass { get; set; } = default!;
     }
 }
 <style>

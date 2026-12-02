@@ -67,7 +67,7 @@
         {
         }
 
-        public T Data { get; set; }
+        public T Data { get; set; } = default!;
 
         public new static Result<T> Fail()
         {

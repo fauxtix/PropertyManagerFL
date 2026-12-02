@@ -1,14 +1,22 @@
 ﻿using FluentValidation;
+using Microsoft.Extensions.Configuration;
 using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Core.Entities;
 using PropertyManagerFL.Application.ViewModels.Inquilinos;
+using System.Globalization;
 
 namespace PropertyManagerFL.Application.Validator
 {
     public class InquilinoValidator : AbstractValidator<InquilinoVMEx>
     {
-        public InquilinoValidator()
+        private readonly decimal _minAnnualIRS;
+        private readonly decimal _minMonthlyIncome;
+
+        public InquilinoValidator(IConfiguration configuration)
         {
+            _minAnnualIRS = TenantValidationSettings.GetMinAnnualIRS(configuration);
+            _minMonthlyIncome = TenantValidationSettings.GetMinMonthlyIncome(configuration);
+
             RuleFor(p => p.Nome)
                 .NotNull()
                 .NotEmpty().WithMessage("Preencha Nome, p.f.")
@@ -40,13 +48,15 @@ namespace PropertyManagerFL.Application.Validator
             RuleFor(p => p.IRSAnual)
                 .NotNull()
                 .NotEmpty().WithMessage("Preencha Valor do IRS anual, p.f.")
-                .GreaterThan(15000).WithMessage("Valor do IRS anual deverá ser superior a 15.000€")
+                .GreaterThan(_minAnnualIRS)
+                .WithMessage(string.Format(CultureInfo.GetCultureInfo("pt-PT"), "Valor do IRS anual deverá ser superior a {0:N0}€", _minAnnualIRS))
                  .When(p => p.Settings.ComprovativoIRS);
            
             RuleFor(p => p.Vencimento)
                 .NotNull()
                 .NotEmpty().WithMessage("Preencha Valor do vencimento mensal, p.f.")
-                .GreaterThan(750).WithMessage("Valor do vencimento mensal deverá ser superior a 750€")
+                .GreaterThan(_minMonthlyIncome)
+                .WithMessage(string.Format(CultureInfo.GetCultureInfo("pt-PT"), "Valor do vencimento mensal deverá ser superior a {0:N0}€", _minMonthlyIncome))
                 .When(p => p.Settings.ComprovativoReciboVencimento);
 
             RuleFor(p => p.DataNascimento)
@@ -75,8 +85,8 @@ namespace PropertyManagerFL.Application.Validator
 
             bool bRet = false;
             string[] s = new string[9];
-            string Ss = null;
-            string C = null;
+            string Ss = null!;
+            string C = null!;
             int i = 0;
             long checkDigit = 0;
 
