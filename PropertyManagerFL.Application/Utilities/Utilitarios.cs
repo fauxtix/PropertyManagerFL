@@ -691,7 +691,7 @@ namespace PropertyManagerFLApplication.Utilities
 				string url = (string)subKey.GetValue(sValName) !;
 				if (url is null)
 				{
-					break; // TODO: might not be correct. Was : Exit While
+					break;
 				}
 				urlList.Add(url);
 				counter += 1;

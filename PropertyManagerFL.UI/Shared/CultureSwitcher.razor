@@ -58,7 +58,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        portugues = Loc["TituloIdiomaPortugues"]; // TODO set languages
+        portugues = Loc["TituloIdiomaPortugues"];
 
         appSettings = await GetSettings();
         selectedCulture = CultureHelper.ResolveCulture(appSettings.DefaultLanguage).Name;

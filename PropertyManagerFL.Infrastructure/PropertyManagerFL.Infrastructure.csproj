@@ -14,7 +14,6 @@
 
   <ItemGroup>
     <Compile Remove="Services\CommonServices\MailMergeService.cs" />
-    <Compile Remove="Services\ContractServices\ContratoService.cs" />
     <Compile Remove="Services\SecurityServices\LogService.cs" />
   </ItemGroup>
 
@@ -42,7 +41,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Services\ContractServices\" />
     <Folder Include="Services\StatsService\" />
   </ItemGroup>
 

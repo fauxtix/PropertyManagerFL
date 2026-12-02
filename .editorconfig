@@ -91,6 +91,3 @@ dotnet_diagnostic.CS0618.severity = none
 [PropertyManagerFL.UI/Pages/Fracoes/AddEditFracao.razor]
 dotnet_diagnostic.CS0618.severity = none
 
-# AppSettings_old is a legacy file kept for reference; its SfButton reference is never assigned.
-[PropertyManagerFL.UI/Pages/Admin/AppSettings_old.razor.cs]
-dotnet_diagnostic.CS0649.severity = none
