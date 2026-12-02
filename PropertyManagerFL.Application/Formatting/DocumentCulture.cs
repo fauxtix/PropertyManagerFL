@@ -21,25 +21,18 @@ namespace PropertyManagerFL.Application.Formatting
 
         public static CultureInfo GetCultureInfo(string? cultureName)
         {
-            if (string.IsNullOrWhiteSpace(cultureName))
-                return CultureInfo.GetCultureInfo(DefaultCultureName);
+            var name = cultureName?.Trim() ?? string.Empty;
 
-            var name = cultureName.Trim();
-
+            // Só existem modelos de cartas nos quatro idiomas suportados (ver GetTemplateSuffix), por isso
+            // tudo o resto tem de cair no português. Não basta apanhar CultureNotFoundException: no Linux/ICU
+            // um nome bem formado mas desconhecido (ex.: "cuda-ext") cria uma cultura em vez de lançar
+            // exceção, e o comportamento divergia entre Windows (PT) e o CI (cultura inventada).
             // A UI usa culturas neutras ("fr", "es"); sem região, .NET apresenta "¤" em vez de "€".
-            if (name.Equals("fr", StringComparison.OrdinalIgnoreCase)) name = "fr-FR";
-            else if (name.Equals("es", StringComparison.OrdinalIgnoreCase)) name = "es-ES";
-            else if (name.Equals("pt", StringComparison.OrdinalIgnoreCase)) name = "pt-PT";
-            else if (name.Equals("en", StringComparison.OrdinalIgnoreCase)) name = "en-US";
+            if (name.StartsWith("en", StringComparison.OrdinalIgnoreCase)) return CultureInfo.GetCultureInfo("en-US");
+            if (name.StartsWith("fr", StringComparison.OrdinalIgnoreCase)) return CultureInfo.GetCultureInfo("fr-FR");
+            if (name.StartsWith("es", StringComparison.OrdinalIgnoreCase)) return CultureInfo.GetCultureInfo("es-ES");
 
-            try
-            {
-                return CultureInfo.GetCultureInfo(name);
-            }
-            catch (CultureNotFoundException)
-            {
-                return CultureInfo.GetCultureInfo(DefaultCultureName);
-            }
+            return CultureInfo.GetCultureInfo(DefaultCultureName);
         }
 
         /// <summary>
