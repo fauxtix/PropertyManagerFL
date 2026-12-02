@@ -85,6 +85,8 @@ dotnet user-secrets set --project PropertyManagerFL.UI "ApiKey" "<mesma-api-key-
 dotnet user-secrets set --project PropertyManagerFL.UI "SyncfusionLicenseKey" "<chave-syncfusion-da-ui>"
 ```
 
+> O valor base de construção usado na calculadora VPT (`AppSettings:VPT:PrecoConstrucaoMetroQuadrado`) está no `appsettings.json` e pode ser atualizado sem alterar código quando a portaria mudar; por omissão é `603.00`.
+
 Em Development a UI usa um `IEmailSender` que não abre SMTP: a mensagem fica no log e a confirmação usa o link da página. As chaves `EmailConfiguration:*` só são necessárias para envio real (Production, via `PM_EMAIL_*`).
 
 > O Serilog está configurado em **código** para gravar na tabela `dbo.PMLogs` da **`PropertyManagerDB`**, usando `ConnectionStrings:PMConnection` (tanto na API como na UI). As secções `Serilog` dos `appsettings`/user-secrets são ignoradas; a tabela é criada automaticamente (`AutoCreateSqlTable = true`). A conta que executa a aplicação precisa de permissões de escrita na BD.

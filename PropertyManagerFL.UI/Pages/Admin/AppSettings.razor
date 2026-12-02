@@ -69,95 +69,102 @@ else
                             @switch (SelectedNode)
                             {
                                 case "geral":
-                                    <div class="row" id="msg-custom-section">
-                                        <div class="col-md-6 my-2">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoContratoEmAnos" Placeholder="@L["TituloPrazoContratoAnos"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoEnvioCartaAtraso" Placeholder="@L["TituloPrazoEnvioCartaAtraso"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoEnvioCartaAumento" Placeholder="@L["TituloPrazoEnvioCartaAumento"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoEnvioCartaRevogacao" Placeholder="@L["TituloPrazoEnvioCartaRevogacao"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoRespostaCartaAtraso" Placeholder="@L["TituloPrazoRespostaCartaAtraso"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoRespostaCartaAumento" Placeholder="@L["TituloPrazoRespostaCartaAumento"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoRespostaCartaRevogacao" Placeholder="@L["TituloPrazoRespostaCartaRevogacao"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                </div>
-                                            </div>
-                                            <div class="row mt-3">
-                                                <div class="col-md-6">
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoInspecaoGas" Placeholder="@L["TituloPrazoInspecaoGas"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.PercentagemMultaPorAtrasoPagamento" Placeholder="@L["TituloPercentagemMultaPorAtrasoPagamento"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                </div>
-                                            </div>
-                                            <div class="row mt-3">
-                                                <div class="col-md-6">
-                                                    <SfNumericTextBox class="form-control" @bind-Value="settings.TaxaIRS" Placeholder="@L["TituloTaxaIRS"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
-                                                </div>
-                                            </div>
-                                        </div>
+                                    <SfTab CssClass="settings-general-tabs">
+                                        <TabItems>
+                                            <TabItem>
+                                                <HeaderTemplate>@L["TituloPrazosValores"]</HeaderTemplate>
+                                                <ContentTemplate>
+                                                    <div class="row" id="settings-general-values">
+                                                        <div class="col-12 col-lg-6 my-2">
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoContratoEmAnos" Placeholder="@L["TituloPrazoContratoAnos"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                        </div>
+                                                        <div class="col-12 col-lg-6 my-2">
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoInspecaoGas" Placeholder="@L["TituloPrazoInspecaoGas"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12 col-lg-6 my-2">
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoEnvioCartaAtraso" Placeholder="@L["TituloPrazoEnvioCartaAtraso"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoEnvioCartaAumento" Placeholder="@L["TituloPrazoEnvioCartaAumento"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoEnvioCartaRevogacao" Placeholder="@L["TituloPrazoEnvioCartaRevogacao"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                        </div>
+                                                        <div class="col-12 col-lg-6 my-2">
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoRespostaCartaAtraso" Placeholder="@L["TituloPrazoRespostaCartaAtraso"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoRespostaCartaAumento" Placeholder="@L["TituloPrazoRespostaCartaAumento"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PrazoRespostaCartaRevogacao" Placeholder="@L["TituloPrazoRespostaCartaRevogacao"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-12 col-lg-6">
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.PercentagemMultaPorAtrasoPagamento" Placeholder="@L["TituloPercentagemMultaPorAtrasoPagamento"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                        </div>
+                                                        <div class="col-12 col-lg-6">
+                                                            <SfNumericTextBox class="form-control" @bind-Value="settings.TaxaIRS" Placeholder="@L["TituloTaxaIRS"]" FloatLabelType="FloatLabelType.Always"></SfNumericTextBox>
+                                                        </div>
+                                                    </div>
+                                                </ContentTemplate>
+                                            </TabItem>
+                                            <TabItem>
+                                                <HeaderTemplate>@L["TituloOpcoesIntegracoes"]</HeaderTemplate>
+                                                <ContentTemplate>
+                                                    <div id="settings-general-options">
+                                                        <div class="row">
+                                                            <div class="col-md-9 my-2">
+                                                                <div class="mt-2">@L["TituloCartasAumentoAutomaticas"]</div>
+                                                                <div class="mt-2">@L["TituloRenovaçãoAutomáticaContrato"]</div>
+                                                                <div class="mt-2">@L["TituloComprovativoIRS"]</div>
+                                                                <div class="mt-2">@L["TituloComprovativoReciboVencimento"]</div>
+                                                                <div class="mt-2">@L["TituloCaucaoRequerida"]</div>
+                                                            </div>
+                                                            <div class="col-md-3 my-2">
+                                                                <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.CartasAumentoAutomaticas" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
+                                                                <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.RenovacaoAutomatica" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
+                                                                <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.ComprovativoIRS" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
+                                                                <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.ComprovativoReciboVencimento" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
+                                                                <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.CaucaoRequerida" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
+                                                            </div>
+                                                        </div>
 
-                                        <div class="col-md-6 my-2">
-                                            <div class="row">
-                                                <div class="col-md-9 my-2">
-                                                    <div class="mt-2">@L["TituloCartasAumentoAutomaticas"]</div>
-                                                    <div class="mt-2">@L["TituloRenovaçãoAutomáticaContrato"]</div>
-                                                    <div class="mt-2">@L["TituloComprovativoIRS"]</div>
-                                                    <div class="mt-2">@L["TituloComprovativoReciboVencimento"]</div>
-                                                    <div class="mt-2">@L["TituloCaucaoRequerida"]</div>
-                                                </div>
-                                                <div class="col-md-3 my-2">
-                                                    <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.CartasAumentoAutomaticas" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
-                                                    <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.RenovacaoAutomatica" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
-                                                    <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.ComprovativoIRS" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
-                                                    <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.ComprovativoReciboVencimento" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
-                                                    <div><SfSwitch CssClass="mt-1 p-2" @bind-Checked="settings.CaucaoRequerida" OnLabel="@L["On"]" OffLabel="@L["Off"]"></SfSwitch></div>
-                                                </div>
-                                            </div>
+                                                        <SfTextBox class="form-control" @bind-Value="settings.BackupBaseDados" Placeholder="@L["TituloBackupBD"]" FloatLabelType="FloatLabelType.Always"></SfTextBox>
+                                                        <SfTextBox class="form-control" @bind-Value="settings.BackupOutrosFicheiros" Placeholder="@L["TituloBackupOutrosFicheiros"]" FloatLabelType="FloatLabelType.Always"></SfTextBox>
 
-                                            <SfTextBox class="form-control" @bind-Value="settings.BackupBaseDados" Placeholder="@L["TituloBackupBD"]" FloatLabelType="FloatLabelType.Always"></SfTextBox>
-                                            <SfTextBox class="form-control" @bind-Value="settings.BackupOutrosFicheiros" Placeholder="@L["TituloBackupOutrosFicheiros"]" FloatLabelType="FloatLabelType.Always"></SfTextBox>
-
-                                            <div class="row mt-2">
-                                                <div class="col-md-6">
-                                                    <SfMessage CssClass="rounded settings-message" Variant="MessageVariant.Filled" ContentAlignment="HorizontalAlign.Center"
-                                                               Severity="MessageSeverity.Info" ShowCloseIcon=false ShowIcon=false>@L["TituloDefaultLanguage"]</SfMessage>
-                                                    <SfDropDownList TValue="string" CssClass="template"
-                                                                    TItem="CountryModel"
-                                                                    Placeholder="@L["lblEscolhaLinguagem"]"
-                                                                    DataSource="@CountryData" Value="@selectedCulture">
-                                                        <DropDownListTemplates TItem="CountryModel">
-                                                            <ItemTemplate Context="langCtx">
-                                                                <div>
-                                                                    <img class="empImage" src="/images/@((langCtx as CountryModel).Pic).png" alt="@L["país"]" />
-                                                                    <div class="ename">@L[((langCtx as CountryModel).Text!)]</div>
-                                                                </div>
-                                                            </ItemTemplate>
-                                                            <ValueTemplate Context="ctx">
-                                                                <div class="dropdown-width" style="width:100%;height:100%;">
-                                                                    <img class="value" src="/images/@((ctx as CountryModel).Pic).png" height="26" width="26" alt="@L["país"]">
-                                                                    <div class="name">@L[((ctx as CountryModel).Text!)]</div>
-                                                                </div>
-                                                            </ValueTemplate>
-                                                        </DropDownListTemplates>
-                                                        <DropDownListFieldSettings Value="ID" Text="Text"></DropDownListFieldSettings>
-                                                        <DropDownListEvents TItem="CountryModel" TValue="string" ValueChange="OnSelected"></DropDownListEvents>
-                                                    </SfDropDownList>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <SfMessage CssClass="rounded settings-message" Variant="MessageVariant.Filled" ContentAlignment="HorizontalAlign.Center"
-                                                               Severity="MessageSeverity.Info" ShowCloseIcon=false ShowIcon=false>@L["TituloChaveApi"]</SfMessage>
-                                                    <SfTextBox @bind-Value="settings.ApiKey" Placeholder="@L["TituloChaveApi"]"></SfTextBox>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                                        <div class="row mt-2">
+                                                            <div class="col-md-6">
+                                                                <SfMessage CssClass="rounded settings-message" Variant="MessageVariant.Filled" ContentAlignment="HorizontalAlign.Center"
+                                                                           Severity="MessageSeverity.Info" ShowCloseIcon=false ShowIcon=false>@L["TituloDefaultLanguage"]</SfMessage>
+                                                                <SfDropDownList TValue="string" CssClass="template"
+                                                                                TItem="CountryModel"
+                                                                                Placeholder="@L["lblEscolhaLinguagem"]"
+                                                                                DataSource="@CountryData" Value="@selectedCulture">
+                                                                    <DropDownListTemplates TItem="CountryModel">
+                                                                        <ItemTemplate Context="langCtx">
+                                                                            <div>
+                                                                                <img class="empImage" src="/images/@((langCtx as CountryModel).Pic).png" alt="@L["país"]" />
+                                                                                <div class="ename">@L[((langCtx as CountryModel).Text!)]</div>
+                                                                            </div>
+                                                                        </ItemTemplate>
+                                                                        <ValueTemplate Context="ctx">
+                                                                            <div class="dropdown-width" style="width:100%;height:100%;">
+                                                                                <img class="value" src="/images/@((ctx as CountryModel).Pic).png" height="26" width="26" alt="@L["país"]">
+                                                                                <div class="name">@L[((ctx as CountryModel).Text!)]</div>
+                                                                            </div>
+                                                                        </ValueTemplate>
+                                                                    </DropDownListTemplates>
+                                                                    <DropDownListFieldSettings Value="ID" Text="Text"></DropDownListFieldSettings>
+                                                                    <DropDownListEvents TItem="CountryModel" TValue="string" ValueChange="OnSelected"></DropDownListEvents>
+                                                                </SfDropDownList>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <SfMessage CssClass="rounded settings-message" Variant="MessageVariant.Filled" ContentAlignment="HorizontalAlign.Center"
+                                                                           Severity="MessageSeverity.Info" ShowCloseIcon=false ShowIcon=false>@L["TituloChaveApi"]</SfMessage>
+                                                                <SfTextBox @bind-Value="settings.ApiKey" Placeholder="@L["TituloChaveApi"]"></SfTextBox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </ContentTemplate>
+                                            </TabItem>
+                                        </TabItems>
+                                    </SfTab>
                                     break;
 
                                 case "proprietario":

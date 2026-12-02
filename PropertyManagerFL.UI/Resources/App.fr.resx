@@ -881,7 +881,7 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Jeudi</value>
   </data>
   <data name="TituloRetencao" xml:space="preserve">
-    <value>Retenue d'impôt IRS?</value>
+    <value>Retenue d'impôt (IR)?</value>
   </data>
   <data name="TituloSegunda" xml:space="preserve">
     <value>Lundi</value>
@@ -2082,7 +2082,7 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Le garant</value>
   </data>
   <data name="TituloIrsAnual" xml:space="preserve">
-    <value>Impôt sur le revenu annuel</value>
+    <value>Revenu annuel (IR)</value>
   </data>
   <data name="TituloMovimento" xml:space="preserve">
     <value>Mouvement</value>
@@ -2280,13 +2280,13 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Type de loyer</value>
   </data>
   <data name="TituloUltimaAvaliacao" xml:space="preserve">
-    <value>Dernier classement</value>
+    <value>Année d'évaluation</value>
   </data>
   <data name="TituloUltrapassado" xml:space="preserve">
     <value>Dépassé</value>
   </data>
   <data name="TituloValorAvaliacao" xml:space="preserve">
-    <value>Valeur d'évaluation</value>
+    <value>Valeur VPT</value>
   </data>
   <data name="TituloValoresEmDivida" xml:space="preserve">
     <value>Montants dus</value>
@@ -2301,7 +2301,7 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Balcon</value>
   </data>
   <data name="TituloComprovativoIRS" xml:space="preserve">
-    <value>Preuve de l'IRS</value>
+    <value>Justificatif d'IR</value>
   </data>
   <data name="TituloContratoNovo" xml:space="preserve">
     <value>Nouveau contrat</value>
@@ -2604,7 +2604,7 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Finances</value>
   </data>
   <data name="TituloIMI" xml:space="preserve">
-    <value>Impôt foncier communal</value>
+    <value>Taxe foncière (IMI)</value>
   </data>
   <data name="TituloPessoais" xml:space="preserve">
     <value>Personnel</value>
@@ -2633,8 +2633,17 @@ Vérifiez les erreurs, s'il vous plaît</value>
   <data name="TituloCalculadoras" xml:space="preserve">
     <value>Calculatrices</value>
   </data>
+  <data name="TituloCalculadoraIMI" xml:space="preserve">
+    <value>Calculateur de taxe foncière (IMI)</value>
+  </data>
+  <data name="TituloPrazosValores" xml:space="preserve">
+    <value>Délais et valeurs</value>
+  </data>
+  <data name="TituloOpcoesIntegracoes" xml:space="preserve">
+    <value>Options et intégrations</value>
+  </data>
   <data name="TituloValorPatrimonial" xml:space="preserve">
-    <value>Valeur patrimoniale</value>
+    <value>Valeur patrimoniale imposable (VPT)</value>
   </data>
   <data name="TituloTodosRegistos" xml:space="preserve">
     <value>Tous les enregistrements</value>
@@ -2647,7 +2656,7 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <comment>T</comment>
   </data>
   <data name="TituloIRS" xml:space="preserve">
-    <value>IRPP</value>
+    <value>IR</value>
   </data>
   <data name="TituloPremio" xml:space="preserve">
     <value>Prime</value>
@@ -3508,7 +3517,7 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Comparaison : {0} / {1}</value>
   </data>
   <data name="home-historical-estimate" xml:space="preserve">
-    <value>Les valeurs IMI, IRS et Assurance ci-dessous sont une estimation basée sur les données actuelles.</value>
+    <value>Les valeurs de taxe foncière (IMI), IR et Assurance ci-dessous sont une estimation basée sur les données actuelles.</value>
   </data>
   <data name="Meses/início" xml:space="preserve">
     <value>Mois/début</value>
@@ -3613,7 +3622,7 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Il y a des dépenses de ce type. Veuillez confirmer.</value>
   </data>
   <data name="Valor patrimonial tributável" xml:space="preserve">
-    <value>Valeur patrimoniale imposable</value>
+    <value>Valeur patrimoniale imposable (VPT)</value>
   </data>
   <data name="Distrito" xml:space="preserve">
     <value>District</value>
@@ -3628,19 +3637,48 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Nombre d’enfants</value>
   </data>
   <data name="Calcular VPT" xml:space="preserve">
-    <value>Calculer la valeur patrimoniale imposable</value>
+    <value>Calculer la valeur patrimoniale imposable (VPT)</value>
+  </data>
+  <data name="TituloVPT" xml:space="preserve">
+    <value>Valeur fiscale (VPT)</value>
+  </data>
+  <data name="TituloCalculadoraVPT" xml:space="preserve">
+    <value>Calculateur de valeur patrimoniale imposable (VPT)</value>
+  </data>
+  <data name="VPTNota" xml:space="preserve">
+    <value>Le VPT est la valeur fiscale utilisée comme base de l'IMI. Elle est généralement inférieure à la valeur de marché et ce calculateur ne produit qu'une estimation ; la valeur officielle figure sur la Caderneta Predial (document fiscal portugais).</value>
+  </data>
+  <data name="VPTNotaCurta" xml:space="preserve">
+    <value>Saisissez le VPT, pas le prix d'achat.</value>
+  </data>
+  <data name="VPTCamposAjudaTitulo" xml:space="preserve">
+    <value>Comment le VPT est-il calculé ?</value>
+  </data>
+  <data name="VPTCamposAjuda" xml:space="preserve">
+    <value>Vt = Vc × A × Ca × Cl × Cq × Cv
+
+Vt : VPT (valeur patrimoniale imposable)
+Vc : valeur de base des bâtiments (prix de construction au m²)
+A : surface brute de construction
+Ca : coefficient d'affectation (usage du bien)
+Cl : coefficient de localisation (zone environnante)
+Cq : coefficient de qualité et confort
+Cv : coefficient de vétusté (âge du bien)</value>
+  </data>
+  <data name="VPTCampoAutomatico" xml:space="preserve">
+    <value>Rempli automatiquement à partir de la fraction/du bien.</value>
   </data>
   <data name="Preço Construção m2" xml:space="preserve">
-    <value>Prix de construction au m²</value>
+    <value>Valeur de base (Vc) €/m²</value>
   </data>
   <data name="Área bruta de construção" xml:space="preserve">
-    <value>Surface brute de construction</value>
+    <value>Surface brute (A) m²</value>
   </data>
   <data name="Coeficiente Afetação" xml:space="preserve">
-    <value>Coefficient d’affectation</value>
+    <value>Coef. affectation (Ca)</value>
   </data>
   <data name="Coeficientes IMI" xml:space="preserve">
-    <value>Coefficients IMI</value>
+    <value>Coefficients de taxe foncière (IMI)</value>
   </data>
   <data name="Outros" xml:space="preserve">
     <value>Autres</value>
@@ -3724,13 +3762,13 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Champ à saisir</value>
   </data>
   <data name="Calcular IMI" xml:space="preserve">
-    <value>Calculer l’IMI</value>
+    <value>Calculer la taxe foncière (IMI)</value>
   </data>
   <data name="Resultado da simulação" xml:space="preserve">
     <value>Résultat de la simulation</value>
   </data>
   <data name="Montante de IMI a pagar" xml:space="preserve">
-    <value>Montant de la taxe foncière à payer</value>
+    <value>Montant de la taxe foncière (IMI) à payer</value>
   </data>
   <data name="Coeficiente" xml:space="preserve">
     <value>Coefficient</value>
@@ -3742,22 +3780,22 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Résultat pour {0} ({1})</value>
   </data>
   <data name="Valor Patrimonial" xml:space="preserve">
-    <value>Valeur patrimoniale</value>
+    <value>Valeur patrimoniale imposable (VPT)</value>
   </data>
   <data name="Coeficiente Localização" xml:space="preserve">
-    <value>Coefficient de localisation</value>
+    <value>Coef. localisation (Cl)</value>
   </data>
   <data name="Coeficiente Qualidade Conforto" xml:space="preserve">
-    <value>Coefficient Qualité Confort</value>
+    <value>Qualité/confort (Cq)</value>
   </data>
   <data name="Coeficiente Vetustez" xml:space="preserve">
-    <value>Coefficient de vétusté</value>
+    <value>Coef. vétusté (Cv)</value>
   </data>
   <data name="Valor Calculado" xml:space="preserve">
     <value>Valeur calculée</value>
   </data>
   <data name="Valor existente ({0})" xml:space="preserve">
-    <value>Valeur existante ({0})</value>
+    <value>VPT existant dans la fiche de la fraction ({0})</value>
   </data>
   <data name="Imagem_{0}" xml:space="preserve">
     <value>Image_{0}</value>
@@ -3829,7 +3867,7 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Coefficients de mise à jour des loyers</value>
   </data>
   <data name="Coeficientes de IMI" xml:space="preserve">
-    <value>Coefficients IMI</value>
+    <value>Coefficients de taxe foncière (IMI)</value>
   </data>
   <data name="Integrações" xml:space="preserve">
     <value>Intégrations</value>
@@ -4215,6 +4253,9 @@ Vérifiez les erreurs, s'il vous plaît</value>
   <data name="CalculadoraDadosInsuficientes" xml:space="preserve">
     <value>Saisissez la valeur patrimoniale et confirmez le coefficient avant de calculer.</value>
   </data>
+  <data name="CalculadoraVPTDadosInsuficientes" xml:space="preserve">
+    <value>Confirmez les données de la fraction et les coefficients avant de calculer.</value>
+  </data>
   <data name="ArrendamentoPrerequisitosEmFalta" xml:space="preserve">
     <value>Impossible de créer un bail tant que le propriétaire, le bien, la fraction, le locataire et le garant ne sont pas enregistrés.</value>
   </data>
@@ -4414,12 +4455,12 @@ Vérifiez les erreurs, s'il vous plaît</value>
     <value>Impossible d'archiver l'enregistrement. Consultez le journal, s'il vous plaît.</value>
   </data>
   <data name="TituloTaxaIRS" xml:space="preserve">
-    <value>Taux d'IRS (%)</value>
+    <value>Taux d'IR (%)</value>
   </data>
   <data name="TituloValorLiquido" xml:space="preserve">
     <value>Montant net</value>
   </data>
   <data name="TituloIRSRetido" xml:space="preserve">
-    <value>IRS retenu</value>
+    <value>IR retenu</value>
   </data>
 </root>

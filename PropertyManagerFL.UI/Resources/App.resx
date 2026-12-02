@@ -1036,6 +1036,9 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   <data name="TituloRenda" xml:space="preserve">
     <value>Renda</value>
   </data>
+  <data name="TituloRetencao" xml:space="preserve">
+    <value>Retenção na fonte?</value>
+  </data>
   <data name="TituloSituacao" xml:space="preserve">
     <value>Situação</value>
   </data>
@@ -1256,7 +1259,7 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
     <value>Tipo fração</value>
   </data>
   <data name="TituloUltimaAvaliacao" xml:space="preserve">
-    <value>Última avaliação</value>
+    <value>Ano de avaliação</value>
   </data>
   <data name="TituloUltimoPagamento" xml:space="preserve">
     <value>Último pagamento</value>
@@ -1265,7 +1268,7 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
     <value>Ultrapassado</value>
   </data>
   <data name="TituloValorAvaliacao" xml:space="preserve">
-    <value>Valor avaliação</value>
+    <value>Valor VPT</value>
   </data>
   <data name="TituloValoresEmDivida" xml:space="preserve">
     <value>Valores em dívida</value>
@@ -1618,8 +1621,17 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   <data name="TituloCalculadoras" xml:space="preserve">
     <value>Calculadoras</value>
   </data>
+  <data name="TituloCalculadoraIMI" xml:space="preserve">
+    <value>Calculadora IMI</value>
+  </data>
+  <data name="TituloPrazosValores" xml:space="preserve">
+    <value>Prazos e valores</value>
+  </data>
+  <data name="TituloOpcoesIntegracoes" xml:space="preserve">
+    <value>Opções e integrações</value>
+  </data>
   <data name="TituloValorPatrimonial" xml:space="preserve">
-    <value>Valor patrimonial</value>
+    <value>VPT</value>
   </data>
   <data name="TituloTodosRegistos" xml:space="preserve">
     <value>Todos os registos</value>
@@ -2598,7 +2610,7 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
     <value>Existem despesas com esse Tipo. Confirme, p.f.</value>
   </data>
   <data name="Valor patrimonial tributável" xml:space="preserve">
-    <value>Valor patrimonial tributável</value>
+    <value>Valor Patrimonial Tributário (VPT)</value>
   </data>
   <data name="Distrito" xml:space="preserve">
     <value>Distrito</value>
@@ -2615,14 +2627,43 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   <data name="Calcular VPT" xml:space="preserve">
     <value>Calcular VPT</value>
   </data>
+  <data name="TituloVPT" xml:space="preserve">
+    <value>VPT</value>
+  </data>
+  <data name="TituloCalculadoraVPT" xml:space="preserve">
+    <value>Calculadora VPT</value>
+  </data>
+  <data name="VPTNota" xml:space="preserve">
+    <value>O VPT é o valor fiscal usado como base do IMI. Costuma ser inferior ao valor de mercado e esta calculadora produz apenas uma estimativa; o valor oficial consta na Caderneta Predial.</value>
+  </data>
+  <data name="VPTNotaCurta" xml:space="preserve">
+    <value>Introduza o VPT, não o preço de compra.</value>
+  </data>
+  <data name="VPTCamposAjudaTitulo" xml:space="preserve">
+    <value>Como é calculado o VPT?</value>
+  </data>
+  <data name="VPTCamposAjuda" xml:space="preserve">
+    <value>Vt = Vc × A × Ca × Cl × Cq × Cv
+
+Vt: VPT (valor patrimonial tributário)
+Vc: valor base dos prédios edificados (preço de construção por m²)
+A: área bruta de construção
+Ca: coeficiente de afetação (fim a que se destina)
+Cl: coeficiente de localização (zona envolvente)
+Cq: coeficiente de qualidade e conforto
+Cv: coeficiente de vetustez (idade do imóvel)</value>
+  </data>
+  <data name="VPTCampoAutomatico" xml:space="preserve">
+    <value>Preenchido automaticamente a partir da fração/imóvel.</value>
+  </data>
   <data name="Preço Construção m2" xml:space="preserve">
-    <value>Preço Construção m2</value>
+    <value>Preço base (Vc) €/m²</value>
   </data>
   <data name="Área bruta de construção" xml:space="preserve">
-    <value>Área bruta de construção</value>
+    <value>Área bruta (A) m²</value>
   </data>
   <data name="Coeficiente Afetação" xml:space="preserve">
-    <value>Coeficiente Afetação</value>
+    <value>Coef. afetação (Ca)</value>
   </data>
   <data name="Coeficientes IMI" xml:space="preserve">
     <value>Coeficientes IMI</value>
@@ -2727,22 +2768,22 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
     <value>Resultado para {0} ({1})</value>
   </data>
   <data name="Valor Patrimonial" xml:space="preserve">
-    <value>Valor Patrimonial</value>
+    <value>VPT</value>
   </data>
   <data name="Coeficiente Localização" xml:space="preserve">
-    <value>Coeficiente Localização</value>
+    <value>Coef. localização (Cl)</value>
   </data>
   <data name="Coeficiente Qualidade Conforto" xml:space="preserve">
-    <value>Coeficiente Qualidade Conforto</value>
+    <value>Coef. qualidade/conforto (Cq)</value>
   </data>
   <data name="Coeficiente Vetustez" xml:space="preserve">
-    <value>Coeficiente Vetustez</value>
+    <value>Coef. vetustez (Cv)</value>
   </data>
   <data name="Valor Calculado" xml:space="preserve">
     <value>Valor Calculado</value>
   </data>
   <data name="Valor existente ({0})" xml:space="preserve">
-    <value>Valor existente ({0})</value>
+    <value>VPT existente na ficha da fração ({0})</value>
   </data>
   <data name="Imagem_{0}" xml:space="preserve">
     <value>Imagem_{0}</value>
@@ -3199,6 +3240,9 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   </data>
   <data name="CalculadoraDadosInsuficientes" xml:space="preserve">
     <value>Introduza o valor patrimonial e confirme o coeficiente antes de calcular.</value>
+  </data>
+  <data name="CalculadoraVPTDadosInsuficientes" xml:space="preserve">
+    <value>Confirme os dados da fração e os coeficientes antes de calcular.</value>
   </data>
   <data name="ArrendamentoPrerequisitosEmFalta" xml:space="preserve">
     <value>Não é possível criar um arrendamento enquanto não existirem proprietário, imóvel, fração, inquilino e fiador registados.</value>

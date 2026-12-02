@@ -20,8 +20,8 @@ Cq: Coeficiente de qualidade e conforto (funcionalidade, comodidade de utilizaç
 Cv: Coeficiente de vetustez (idade do imóvel)
  *@
 
-<PageTitle>"@(L["TituloCalculadoras"] + " (VPT)")"</PageTitle>
-<PageTitleComponent PageTitle="@(L["TituloCalculadoras"] + " (VPT)")"></PageTitleComponent>
+<PageTitle>@L["TituloCalculadoraVPT"]</PageTitle>
+<PageTitleComponent PageTitle="@L["TituloCalculadoraVPT"]"></PageTitleComponent>
 
 <div class="container-fluid" >
     <SfDialog CssClass="responsive-dialog-30" IsModal="true">
@@ -55,6 +55,11 @@ Cv: Coeficiente de vetustez (idade do imóvel)
                         </SfDropDownList>
                     </div>
                 </div>
+                <div class="row mx-1 mt-2">
+                    <div class="col-12">
+                        <SfMessage Severity="MessageSeverity.Info" Variant="MessageVariant.Outlined">@L["VPTNota"]</SfMessage>
+                    </div>
+                </div>
                 @if (!string.IsNullOrEmpty(CalculateRequirementMessage))
                 {
                     <div class="row mx-1 mt-2">
@@ -80,6 +85,7 @@ Cv: Coeficiente de vetustez (idade do imóvel)
                                           @bind-Value="@AreaBrutaConstrucao"
                                           FloatLabelType="FloatLabelType.Auto"
                                           Placeholder="@L["Área bruta de construção"]" />
+                        <div class="small text-muted mt-1">@L["VPTCampoAutomatico"]</div>
                     </div>
                 </div>
                 <div class="row mx-1">
@@ -116,6 +122,15 @@ Cv: Coeficiente de vetustez (idade do imóvel)
                                           @bind-Value="@CoeficienteVetustez"
                                           FloatLabelType="FloatLabelType.Auto"
                                           Placeholder="@L["Coeficiente Vetustez"]" />
+                        <div class="small text-muted mt-1">@L["VPTCampoAutomatico"]</div>
+                    </div>
+                </div>
+                <div class="row mx-1 mt-2">
+                    <div class="col-12">
+                        <details>
+                            <summary style="cursor:pointer; font-weight:600;">@L["VPTCamposAjudaTitulo"]</summary>
+                            <div class="small text-muted mt-2" style="white-space: pre-line;">@L["VPTCamposAjuda"]</div>
+                        </details>
                     </div>
                 </div>
 

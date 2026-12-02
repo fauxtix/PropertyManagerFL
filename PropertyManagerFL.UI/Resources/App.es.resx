@@ -881,7 +881,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Quinta</value>
   </data>
   <data name="TituloRetencao" xml:space="preserve">
-    <value>Retenção na fonte?</value>
+    <value>¿Retención en la fuente?</value>
   </data>
   <data name="TituloSegunda" xml:space="preserve">
     <value>Segunda</value>
@@ -2069,7 +2069,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Garante del contrato</value>
   </data>
   <data name="TituloIrsAnual" xml:space="preserve">
-    <value>IRPF anual</value>
+    <value>Renta anual (IRPF)</value>
   </data>
   <data name="TituloMovimento" xml:space="preserve">
     <value>Fecha</value>
@@ -2267,13 +2267,13 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Tipo de fracción</value>
   </data>
   <data name="TituloUltimaAvaliacao" xml:space="preserve">
-    <value>Última calificación</value>
+    <value>Año de valoración</value>
   </data>
   <data name="TituloUltrapassado" xml:space="preserve">
     <value>superado</value>
   </data>
   <data name="TituloValorAvaliacao" xml:space="preserve">
-    <value>Valor de evaluación</value>
+    <value>Valor VPT</value>
   </data>
   <data name="TituloValoresEmDivida" xml:space="preserve">
     <value>Importes debidos</value>
@@ -2288,7 +2288,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Balcón</value>
   </data>
   <data name="TituloComprovativoIRS" xml:space="preserve">
-    <value>Prueba del IRS</value>
+    <value>Justificante del IRPF</value>
   </data>
   <data name="TituloContratoNovo" xml:space="preserve">
     <value>Nuevo contrato</value>
@@ -2588,7 +2588,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Finanzas</value>
   </data>
   <data name="TituloIMI" xml:space="preserve">
-    <value>Impuesto sobre Bienes Inmuebles</value>
+    <value>IBI (IMI)</value>
   </data>
   <data name="TituloPessoais" xml:space="preserve">
     <value>Personal</value>
@@ -2617,8 +2617,17 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="TituloCalculadoras" xml:space="preserve">
     <value>Calculadoras</value>
   </data>
+  <data name="TituloCalculadoraIMI" xml:space="preserve">
+    <value>Calculadora de IBI (IMI)</value>
+  </data>
+  <data name="TituloPrazosValores" xml:space="preserve">
+    <value>Plazos y valores</value>
+  </data>
+  <data name="TituloOpcoesIntegracoes" xml:space="preserve">
+    <value>Opciones e integraciones</value>
+  </data>
   <data name="TituloValorPatrimonial" xml:space="preserve">
-    <value>Valor patrimonial</value>
+    <value>Valor catastral (VPT)</value>
   </data>
   <data name="TituloTodosRegistos" xml:space="preserve">
     <value>Todos los registros</value>
@@ -3492,7 +3501,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Comparación: {0} / {1}</value>
   </data>
   <data name="home-historical-estimate" xml:space="preserve">
-    <value>Los valores de IMI, IRS y Seguros a continuación son una estimación basada en datos actuales.</value>
+    <value>Los valores de IBI (IMI), IRPF y Seguros a continuación son una estimación basada en datos actuales.</value>
   </data>
   <data name="Meses/início" xml:space="preserve">
     <value>Meses/inicio</value>
@@ -3597,7 +3606,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Hay gastos de este tipo. Confírmelos, por favor.</value>
   </data>
   <data name="Valor patrimonial tributável" xml:space="preserve">
-    <value>Valor patrimonial imponible</value>
+    <value>Valor catastral (VPT)</value>
   </data>
   <data name="Distrito" xml:space="preserve">
     <value>Provincia</value>
@@ -3612,19 +3621,48 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>N ° de hijos</value>
   </data>
   <data name="Calcular VPT" xml:space="preserve">
-    <value>Calcular el valor patrimonial imponible</value>
+    <value>Calcular el valor catastral (VPT)</value>
+  </data>
+  <data name="TituloVPT" xml:space="preserve">
+    <value>Valor catastral (VPT)</value>
+  </data>
+  <data name="TituloCalculadoraVPT" xml:space="preserve">
+    <value>Calculadora de valor catastral (VPT)</value>
+  </data>
+  <data name="VPTNota" xml:space="preserve">
+    <value>El VPT es el valor fiscal usado como base del IMI. No es el valor catastral español; suele ser inferior al valor de mercado y esta calculadora solo produce una estimación. El valor oficial figura en la Caderneta Predial (documento fiscal portugués).</value>
+  </data>
+  <data name="VPTNotaCurta" xml:space="preserve">
+    <value>Introduzca el VPT, no el precio de compra.</value>
+  </data>
+  <data name="VPTCamposAjudaTitulo" xml:space="preserve">
+    <value>¿Cómo se calcula el VPT?</value>
+  </data>
+  <data name="VPTCamposAjuda" xml:space="preserve">
+    <value>Vt = Vc × A × Ca × Cl × Cq × Cv
+
+Vt: VPT (valor catastral portugués)
+Vc: valor base de los edificios (precio de construcción por m²)
+A: superficie bruta de construcción
+Ca: coeficiente de asignación (uso del inmueble)
+Cl: coeficiente de ubicación (zona circundante)
+Cq: coeficiente de calidad y confort
+Cv: coeficiente de antigüedad (edad del inmueble)</value>
+  </data>
+  <data name="VPTCampoAutomatico" xml:space="preserve">
+    <value>Se rellena automáticamente a partir de la unidad/inmueble.</value>
   </data>
   <data name="Preço Construção m2" xml:space="preserve">
-    <value>Precio de construcción por m²</value>
+    <value>Valor base (Vc) €/m²</value>
   </data>
   <data name="Área bruta de construção" xml:space="preserve">
-    <value>Superficie bruta construida</value>
+    <value>Superficie bruta (A) m²</value>
   </data>
   <data name="Coeficiente Afetação" xml:space="preserve">
-    <value>Coeficiente de asignación</value>
+    <value>Coef. asignación (Ca)</value>
   </data>
   <data name="Coeficientes IMI" xml:space="preserve">
-    <value>Coeficientes del IMI</value>
+    <value>Coeficientes del IBI (IMI)</value>
   </data>
   <data name="Outros" xml:space="preserve">
     <value>Otros</value>
@@ -3708,13 +3746,13 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Campo que se debe rellenar</value>
   </data>
   <data name="Calcular IMI" xml:space="preserve">
-    <value>Calcular el IMI</value>
+    <value>Calcular el IBI (IMI)</value>
   </data>
   <data name="Resultado da simulação" xml:space="preserve">
     <value>Resultado de la simulación</value>
   </data>
   <data name="Montante de IMI a pagar" xml:space="preserve">
-    <value>Importe del IMI a pagar</value>
+    <value>Importe del IBI (IMI) a pagar</value>
   </data>
   <data name="Coeficiente" xml:space="preserve">
     <value>Coeficiente</value>
@@ -3726,22 +3764,22 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Resultado para {0} ({1})</value>
   </data>
   <data name="Valor Patrimonial" xml:space="preserve">
-    <value>Valor patrimonial</value>
+    <value>Valor catastral (VPT)</value>
   </data>
   <data name="Coeficiente Localização" xml:space="preserve">
-    <value>Coeficiente de ubicación</value>
+    <value>Coef. ubicación (Cl)</value>
   </data>
   <data name="Coeficiente Qualidade Conforto" xml:space="preserve">
-    <value>Coeficiente de calidad y confort</value>
+    <value>Calidad/confort (Cq)</value>
   </data>
   <data name="Coeficiente Vetustez" xml:space="preserve">
-    <value>Coeficiente de antigüedad</value>
+    <value>Coef. antigüedad (Cv)</value>
   </data>
   <data name="Valor Calculado" xml:space="preserve">
     <value>Valor calculado</value>
   </data>
   <data name="Valor existente ({0})" xml:space="preserve">
-    <value>Valor existente ({0})</value>
+    <value>VPT existente en la ficha de la unidad ({0})</value>
   </data>
   <data name="Imagem_{0}" xml:space="preserve">
     <value>Imagen_{0}</value>
@@ -3813,7 +3851,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Coeficientes de actualización de alquileres</value>
   </data>
   <data name="Coeficientes de IMI" xml:space="preserve">
-    <value>Coeficientes de IMI</value>
+    <value>Coeficientes del IBI (IMI)</value>
   </data>
   <data name="Integrações" xml:space="preserve">
     <value>Integraciones</value>
@@ -4199,6 +4237,9 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="CalculadoraDadosInsuficientes" xml:space="preserve">
     <value>Introduzca el valor patrimonial y confirme el coeficiente antes de calcular.</value>
   </data>
+  <data name="CalculadoraVPTDadosInsuficientes" xml:space="preserve">
+    <value>Confirme los datos de la unidad y los coeficientes antes de calcular.</value>
+  </data>
   <data name="ArrendamentoPrerequisitosEmFalta" xml:space="preserve">
     <value>No se puede crear un arrendamiento hasta que existan registrados propietario, inmueble, fracción, inquilino y fiador.</value>
   </data>
@@ -4398,12 +4439,12 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>No se pudo archivar el registro. Consulte el log, por favor.</value>
   </data>
   <data name="TituloTaxaIRS" xml:space="preserve">
-    <value>Tasa de IRS (%)</value>
+    <value>Tasa del IRPF (%)</value>
   </data>
   <data name="TituloValorLiquido" xml:space="preserve">
     <value>Importe neto</value>
   </data>
   <data name="TituloIRSRetido" xml:space="preserve">
-    <value>IRS retenido</value>
+    <value>IRPF retenido</value>
   </data>
 </root>

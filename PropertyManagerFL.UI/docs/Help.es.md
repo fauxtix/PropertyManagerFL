@@ -178,7 +178,7 @@ Una **unidad** es una división dentro del inmueble, por ejemplo un apartamento,
 
 - Identificación y descripción.
 - **Tipo de unidad** y **situación** (por ejemplo, disponible o arrendada).
-- **Renta** y valor de **IMI** (impuesto municipal sobre inmuebles).
+- **Renta** y valor del **IBI (IMI)** (impuesto municipal portugués sobre inmuebles).
 - **Seguro** asociado.
 - **Activa / inactiva**.
 
@@ -332,7 +332,7 @@ El panel (`/payments/dashboard`) resume los pagos por período y permite seguir 
 
 Si no hay pagos registrados, el panel muestra **No hay datos para mostrar** en lugar de tarjetas a cero y rejillas vacías.
 
-El panel muestra también **Importe neto** e **IRS retenido** para el año actual y el anterior. La tasa vigente al procesar cada mes queda guardada en ese procesamiento; los procesamientos anteriores a la migración usan `25 %` como valor de backfill.
+El panel muestra también **Importe neto** e **IRPF retenido** (Impuesto sobre la Renta de las Personas Físicas) para el año actual y el anterior. La tasa vigente al procesar cada mes queda guardada en ese procesamiento; los procesamientos anteriores a la migración usan `25 %` como valor de backfill.
 
 ---
 
@@ -355,7 +355,7 @@ En **Tipos de gasto** puede crear, editar y organizar las categorías usadas al 
 
 El panel muestra gráficos de gastos por tipo y a lo largo del tiempo (líneas y sectores). Pase el cursor sobre un punto para ver el valor exacto.
 
-> ℹ️ El cálculo del IRS usa la **tasa de IRS (%)** definida en Ajustes (25 % por defecto). Las bases antiguas que guardaban la tasa como fracción (`0,25`) se convierten automáticamente a `25`.
+> ℹ️ El cálculo del IRPF usa la **tasa del IRPF (%)** definida en Ajustes (25 % por defecto). Las bases antiguas que guardaban la tasa como fracción (`0,25`) se convierten automáticamente a `25`.
 
 ---
 
@@ -430,11 +430,13 @@ Las plantillas contienen **campos de combinación** (por ejemplo `«NomeInquilin
 
 El menú **Calculadoras** incluye:
 
-- **IMI** (`/CalculadoraIMI`) — cálculo del impuesto municipal sobre inmuebles.
-- **VPT** (`/CalculadoraVPT`) — cálculo del valor patrimonial tributario.
-- **Gestión de coeficientes IMI** (`/ManutencaoCoeficientesIMI`).
+- **IBI (IMI)** (`/CalculadoraIMI`) — cálculo del impuesto municipal portugués sobre inmuebles.
+- **Valor catastral (VPT)** (`/CalculadoraVPT`) — calculadora de valor catastral (VPT).
+  El VPT es el valor fiscal usado como base del IMI. No es el valor catastral español; suele ser inferior al valor de mercado y la calculadora solo produce una estimación. El valor oficial figura en la Caderneta Predial (documento fiscal portugués).
+  La fórmula es `Vt = Vc × A × Ca × Cl × Cq × Cv`; los campos `A` y `Cv` se rellenan automáticamente a partir de la unidad y del inmueble.
+- **Gestión de coeficientes del IBI (IMI)** (`/ManutencaoCoeficientesIMI`).
 
-> ℹ️ Las calculadoras IMI y VPT necesitan inmuebles y unidades registradas. Sin datos, los selector quedan desactivados, se muestra un aviso y el botón **Calcular** queda desactivado. Seleccione un inmueble y una unidad y confirme el valor patrimonial y los coeficientes para activar el cálculo.
+> ℹ️ Las calculadoras de IBI (IMI) y VPT necesitan inmuebles y unidades registradas. Sin datos, los selector quedan desactivados, se muestra un aviso y el botón **Calcular** queda desactivado. En IBI, confirme el VPT y el coeficiente; en VPT, confirme los datos de la unidad y los coeficientes.
 
 ### 13.2 Mapas
 
@@ -448,7 +450,7 @@ Las páginas `/maps` y `/gmap` muestran la ubicación de los inmuebles en un map
 
 Página: **Ajustes** (`/admin/appsettings`). Permite configurar parámetros generales como el idioma predeterminado y el ajuste automático de rentas.
 
-Incluye también la **tasa de IRS (%)** (un porcentaje; 25 por defecto), usada para el importe neto de las rentas procesadas y en los paneles. Cambiar el idioma predeterminado aquí cambia también el idioma de las plantillas y de los valores de las cartas/contratos generados.
+Incluye también la **tasa del IRPF (%)** (un porcentaje; 25 por defecto), usada para el importe neto de las rentas procesadas y en los paneles. Cambiar el idioma predeterminado aquí cambia también el idioma de las plantillas y de los valores de las cartas/contratos generados.
 
 ### 14.2 Copias de seguridad
 

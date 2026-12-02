@@ -431,10 +431,12 @@ Os modelos contêm **campos de mesclagem** (por exemplo `«NomeInquilino»`) que
 No menu **Calculadoras** estão disponíveis:
 
 - **IMI** (`/CalculadoraIMI`) — cálculo do Imposto Municipal sobre Imóveis.
-- **VPT** (`/CalculadoraVPT`) — cálculo do valor patrimonial tributário.
+- **VPT** (`/CalculadoraVPT`) — cálculo do Valor Patrimonial Tributário (VPT).
+  O VPT é o valor fiscal usado como base do IMI. Costuma ser inferior ao valor de mercado e a calculadora produz apenas uma estimativa; o valor oficial consta na Caderneta Predial.
+  A fórmula é `Vt = Vc × A × Ca × Cl × Cq × Cv`; os campos `A` e `Cv` são preenchidos automaticamente a partir da fração e do imóvel.
 - **Gestão de coeficientes IMI** (`/ManutencaoCoeficientesIMI`).
 
-> ℹ️ As calculadoras IMI e VPT precisam de imóveis e frações registados. Sem dados, as combos ficam desactivadas, é apresentado um aviso e o botão **Calcular** fica desactivado. Selecione um imóvel e uma fração e confirme o valor patrimonial e os coeficientes para activar o cálculo.
+> ℹ️ As calculadoras IMI e VPT precisam de imóveis e frações registados. Sem dados, as combos ficam desactivadas, é apresentado um aviso e o botão **Calcular** fica desactivado. No IMI, confirme o VPT e o coeficiente; no VPT, confirme os dados da fração e os coeficientes.
 
 ### 13.2 Mapas
 

@@ -178,7 +178,7 @@ Une **unité** est une division à l’intérieur de l’immeuble, par exemple u
 
 - Identification et description.
 - **Type d’unité** et **situation** (par exemple disponible ou louée).
-- **Loyer** et valeur **IMI** (impôt foncier municipal).
+- **Loyer** et valeur de la **taxe foncière (IMI)**.
 - **Assurance** associée.
 - **Active / inactive**.
 
@@ -332,7 +332,7 @@ Le tableau de bord (`/payments/dashboard`) résume les paiements par période et
 
 Si aucun paiement n’est enregistré, le tableau de bord affiche **Aucune donnée à afficher** au lieu de cartes à zéro et de grilles vides.
 
-Le tableau de bord affiche aussi **Montant net** et **IRS retenu** pour l’année en cours et l’année précédente. Le taux en vigueur lors du traitement de chaque mois est enregistré avec ce traitement ; les traitements antérieurs à la migration utilisent `25 %` comme valeur de rattrapage.
+Le tableau de bord affiche aussi **Montant net** et **IR retenu** (impôt sur le revenu) pour l’année en cours et l’année précédente. Le taux en vigueur lors du traitement de chaque mois est enregistré avec ce traitement ; les traitements antérieurs à la migration utilisent `25 %` comme valeur de rattrapage.
 
 ---
 
@@ -355,7 +355,7 @@ Dans **Types de dépense**, vous pouvez créer, modifier et organiser les catég
 
 Le tableau de bord affiche les dépenses par type et au fil du temps (graphiques en courbes et en secteurs). Survolez un point pour voir la valeur exacte.
 
-> ℹ️ Le calcul de l’IRS utilise le **taux d’IRS (%)** défini dans les paramètres (25 % par défaut). Les anciennes bases qui enregistraient le taux comme une fraction (`0,25`) sont automatiquement converties en `25`.
+> ℹ️ Le calcul de l’IR utilise le **taux d’IR (%)** défini dans les paramètres (25 % par défaut). Les anciennes bases qui enregistraient le taux comme une fraction (`0,25`) sont automatiquement converties en `25`.
 
 ---
 
@@ -430,11 +430,13 @@ Les modèles contiennent des **champs de fusion** (par exemple `«NomeInquilino�
 
 Le menu **Calculateurs** comprend :
 
-- **IMI** (`/CalculadoraIMI`) — calcul de l’impôt municipal sur les immeubles.
-- **VPT** (`/CalculadoraVPT`) — calcul de la valeur patrimoniale fiscale.
-- **Gestion des coefficients IMI** (`/ManutencaoCoeficientesIMI`).
+- **Taxe foncière (IMI)** (`/CalculadoraIMI`) — calcul de la taxe foncière municipale portugaise.
+- **Valeur fiscale (VPT)** (`/CalculadoraVPT`) — calculateur de valeur patrimoniale imposable (VPT).
+  Le VPT est la valeur fiscale utilisée comme base de l'IMI. Elle est généralement inférieure à la valeur de marché et le calculateur ne produit qu'une estimation ; la valeur officielle figure sur la Caderneta Predial (document fiscal portugais).
+  La formule est `Vt = Vc × A × Ca × Cl × Cq × Cv` ; les champs `A` et `Cv` sont remplis automatiquement à partir de la fraction et du bien.
+- **Gestion des coefficients de la taxe foncière (IMI)** (`/ManutencaoCoeficientesIMI`).
 
-> ℹ️ Les calculateurs IMI et VPT nécessitent des biens et des unités enregistrés. Sans données, les listes déroulantes sont désactivées, un avertissement est affiché et le bouton **Calculer** est désactivé. Sélectionnez un bien et une unité, puis confirmez la valeur patrimoniale et les coefficients pour activer le calcul.
+> ℹ️ Les calculateurs de taxe foncière (IMI) et VPT nécessitent des biens et des unités enregistrés. Sans données, les listes déroulantes sont désactivées, un avertissement est affiché et le bouton **Calculer** est désactivé. Pour l'IMI, confirmez le VPT et le coefficient ; pour le VPT, confirmez les données de la fraction et les coefficients.
 
 ### 13.2 Cartes
 
@@ -448,7 +450,7 @@ Les pages `/maps` et `/gmap` affichent la localisation des immeubles sur une car
 
 Page : **Paramètres** (`/admin/appsettings`). Permet de configurer les paramètres généraux, comme la langue par défaut et l’ajustement automatique des loyers.
 
-Elle contient aussi le **taux d’IRS (%)** (un pourcentage, 25 par défaut), utilisé pour le montant net des loyers traités et dans les tableaux de bord. Modifier la langue par défaut ici change également la langue des modèles et des valeurs des lettres/contrats générés.
+Elle contient aussi le **taux d’IR (%)** (un pourcentage, 25 par défaut), utilisé pour le montant net des loyers traités et dans les tableaux de bord. Modifier la langue par défaut ici change également la langue des modèles et des valeurs des lettres/contrats générés.
 
 ### 14.2 Sauvegardes
 

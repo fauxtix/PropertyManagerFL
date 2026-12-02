@@ -5,8 +5,8 @@
 @using PropertyManagerFL.Application.ViewModels.LookupTables
 @using PropertyManagerFL.Core.Entities
 
-<PageTitle>"@(L["TituloCalculadoras"] + " (IMI)")"</PageTitle>
-<PageTitleComponent PageTitle="@(L["TituloCalculadoras"] + " (IMI)")"></PageTitleComponent>
+<PageTitle>@L["TituloCalculadoraIMI"]</PageTitle>
+<PageTitleComponent PageTitle="@L["TituloCalculadoraIMI"]"></PageTitleComponent>
 
 @if (Distritos is null || Concelhos is null || PropertiesLookup is null || UnitsLookup is null)
 {
@@ -75,6 +75,11 @@ else
                                                   FloatLabelType="FloatLabelType.Auto"
                                                   Placeholder="@L["Valor patrimonial tributável"]" />
                             }
+                        </div>
+                    </div>
+                    <div class="row mx-1">
+                        <div class="col-12">
+                            <div class="small text-muted mt-1">@L["VPTNotaCurta"]</div>
                         </div>
                     </div>
                     <div class="row mx-1">

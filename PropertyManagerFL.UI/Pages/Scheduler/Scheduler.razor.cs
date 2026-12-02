@@ -120,7 +120,7 @@ public partial class Scheduler
     {
         return new List<ResourceData>
     {
-        new ResourceData{ Text = "IRS", Id= 1, Color = "#df5286", Image ="icons/people.svg" },
+        new ResourceData{ Text = L["TituloIRS"], Id= 1, Color = "#df5286", Image ="icons/people.svg" },
         new ResourceData{ Text = L["TituloIMI"], Id= 2, Color = "#7fa900", Image ="images/payment.svg"  }, // events related to council tax
         new ResourceData{ Text = L["TituloRecibos"], Id= 3, Color = "#ea7a57", Image ="images/calendar.png"  }, // events related to rental receipts
         new ResourceData{ Text = L["TituloFinancas"], Id= 4, Color = "#4682B4", Image ="images/balance.png"  }, // events related to the tax office

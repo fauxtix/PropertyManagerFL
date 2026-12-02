@@ -178,7 +178,7 @@ A **unit** is a division inside a property — for example an apartment, a shop 
 
 - Identification and description.
 - **Unit type** and **status** (for example available or rented).
-- **Rent** and **IMI** (property tax) value.
+- **Rent** and **property tax (IMI)** value.
 - Associated **insurance**.
 - **Active / inactive**.
 
@@ -332,7 +332,7 @@ The dashboard (`/payments/dashboard`) summarises payments by period and helps yo
 
 If no payments are registered, the dashboard shows **No data to display** instead of zero-value cards and empty grids.
 
-The dashboard also shows **Net amount** and **IRS withheld** for the current and previous year. The rate in force when each month was processed is stored with that processing run; runs created before the migration use `25%` as the backfilled rate.
+The dashboard also shows **Net amount** and **PIT withheld** (Personal Income Tax, the Portuguese IRS) for the current and previous year. The rate in force when each month was processed is stored with that processing run; runs created before the migration use `25%` as the backfilled rate.
 
 ---
 
@@ -355,7 +355,7 @@ In **Expense types** you can create, edit and organise the categories used when 
 
 The dashboard shows expenses by type and over time (line and pie charts). Hover over a point to see the exact value.
 
-> ℹ️ The IRS calculation uses the **IRS rate (%)** set in Settings (25% by default). Older databases that stored the rate as a fraction (`0.25`) are automatically converted to `25`.
+> ℹ️ The PIT calculation uses the **PIT rate (%)** set in Settings (25% by default). Older databases that stored the rate as a fraction (`0.25`) are automatically converted to `25`.
 
 ---
 
@@ -430,11 +430,13 @@ Templates contain **merge fields** (for example `«NomeInquilino»`) that are fi
 
 The **Calculators** menu includes:
 
-- **IMI** (`/CalculadoraIMI`) — municipal property tax calculation.
-- **VPT** (`/CalculadoraVPT`) — taxable property value calculation.
-- **IMI coefficient management** (`/ManutencaoCoeficientesIMI`).
+- **Property tax (IMI)** (`/CalculadoraIMI`) — Portuguese municipal property tax calculation.
+- **Taxable value (VPT)** (`/CalculadoraVPT`) — VPT calculator (taxable property value).
+  VPT is the fiscal value used as the basis for IMI. It is usually lower than market value, and the calculator produces only an estimate; the official value is on the Caderneta Predial (property tax document).
+  The formula is `Vt = Vc × A × Ca × Cl × Cq × Cv`; fields `A` and `Cv` are filled automatically from the unit and property.
+- **Property tax (IMI) coefficient management** (`/ManutencaoCoeficientesIMI`).
 
-> ℹ️ The IMI and VPT calculators need registered properties and units. With no data, the dropdowns are disabled, a warning is shown and the **Calculate** button is disabled. Select a property and a unit and confirm the taxable value and coefficients to enable calculation.
+> ℹ️ The property tax (IMI) and VPT calculators need registered properties and units. With no data, the dropdowns are disabled, a warning is shown and the **Calculate** button is disabled. For IMI, confirm the VPT and coefficient; for VPT, confirm the unit data and coefficients.
 
 ### 13.2 Maps
 
@@ -448,7 +450,7 @@ The pages `/maps` and `/gmap` show the location of properties on a map.
 
 Page: **Settings** (`/admin/appsettings`). Configures general parameters such as the default language and automatic rent adjustment.
 
-It also includes **IRS rate (%)** (a percentage; 25 by default), used for the net amount of processed rents and in the dashboards. Changing the default language here also changes the language of the templates and values in generated letters/contracts.
+It also includes **PIT rate (%)** (a percentage; 25 by default), used for the net amount of processed rents and in the dashboards. Changing the default language here also changes the language of the templates and values in generated letters/contracts.
 
 ### 14.2 Backups
 

@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
+using System.Globalization;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.ViewModels.Fracoes;
 using PropertyManagerFL.Application.ViewModels.LookupTables;
@@ -13,6 +15,7 @@ public partial class CalculadoraVPT
     [Inject] public IImovelService? ImoveisService { get; set; }
     [Inject] public IFracaoService? FracoesService { get; set; }
     [Inject] public IStringLocalizer<App> L { get; set; }
+    [Inject] public IConfiguration Configuration { get; set; } = default!;
     [Inject] public NavigationManager? navigation { get; set; }
 
 
@@ -25,8 +28,10 @@ public partial class CalculadoraVPT
     int IdadePredio = 0;
 
 
+    private const double DefaultPrecoConstrucaoMetroQuadrado = 603.00;
+
     double ValorPatrimonialTributario = 0;
-    double PrecoConstrucaoMetroQuadrado = 603.00;
+    double PrecoConstrucaoMetroQuadrado = DefaultPrecoConstrucaoMetroQuadrado;
     double AreaBrutaConstrucao = 0.00;
     double CoeficienteAfetacao = 1.00;
     double CoeficienteLocalizacao = 1.20;
@@ -46,7 +51,7 @@ public partial class CalculadoraVPT
         : UnitsLookup?.Any() != true ? L["CalculadoraSemFracoes"]
         : idxUnit == 0 ? L["CalculadoraSelecioneImovelEFracao"]
         : ValorPatrimonio <= 0 || AreaBrutaConstrucao <= 0 || CoeficienteVetustez <= 0 || PrecoConstrucaoMetroQuadrado <= 0
-            ? L["CalculadoraDadosInsuficientes"]
+            ? L["CalculadoraVPTDadosInsuficientes"]
         : string.Empty;
 
     protected bool ShowCalculateButton => CanCalculate;
@@ -54,6 +59,12 @@ public partial class CalculadoraVPT
     protected SfDropDownList<int, LookupTableVM>? ddlUnits;
     protected override async Task OnInitializedAsync()
     {
+        var configuredPreco = Configuration["AppSettings:VPT:PrecoConstrucaoMetroQuadrado"];
+        if (double.TryParse(configuredPreco, NumberStyles.Number, CultureInfo.InvariantCulture, out var preco) && preco > 0)
+        {
+            PrecoConstrucaoMetroQuadrado = preco;
+        }
+
         PropertiesLookup = await ImoveisService!.GetPropertiesAsLookupTables() ?? Enumerable.Empty<LookupTableVM>();
         ValorPatrimonialTributario = 0;
     }
@@ -63,7 +74,7 @@ public partial class CalculadoraVPT
 
         ValorPatrimonialTributario = Math.Round(PrecoConstrucaoMetroQuadrado * AreaBrutaConstrucao *
         CoeficienteAfetacao * CoeficienteLocalizacao * CoeficienteQualidadeConforto * CoeficienteVetustez);
-        ValorPatrimonialTributario = (10 - ValorPatrimonialTributario % 10) + ValorPatrimonialTributario;
+        ValorPatrimonialTributario = Math.Ceiling(ValorPatrimonialTributario / 10d) * 10d;
 
         HideResults = false;
     }

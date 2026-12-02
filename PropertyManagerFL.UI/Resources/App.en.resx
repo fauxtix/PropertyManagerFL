@@ -2071,7 +2071,7 @@
     <value>Guarantor</value>
   </data>
   <data name="TituloIrsAnual" xml:space="preserve">
-    <value>Annual IRS</value>
+    <value>Annual income (PIT)</value>
   </data>
   <data name="TituloMovimento" xml:space="preserve">
     <value>Payment date</value>
@@ -2278,10 +2278,10 @@
     <value>Unit type</value>
   </data>
   <data name="TituloUltimaAvaliacao" xml:space="preserve">
-    <value>Last review</value>
+    <value>Assessment year</value>
   </data>
   <data name="TituloValorAvaliacao" xml:space="preserve">
-    <value>Valuation value</value>
+    <value>VPT value</value>
   </data>
   <data name="TituloValorRenda" xml:space="preserve">
     <value>Rent value</value>
@@ -2290,7 +2290,7 @@
     <value>Balcony</value>
   </data>
   <data name="TituloComprovativoIRS" xml:space="preserve">
-    <value>IRS proof</value>
+    <value>PIT statement</value>
   </data>
   <data name="TituloContratoNovo" xml:space="preserve">
     <value>New lease</value>
@@ -2596,7 +2596,7 @@
     <value>Finances</value>
   </data>
   <data name="TituloIMI" xml:space="preserve">
-    <value>Municipal Property Tax</value>
+    <value>Property Tax (IMI)</value>
   </data>
   <data name="TituloPessoais" xml:space="preserve">
     <value>Personal</value>
@@ -2625,8 +2625,17 @@
   <data name="TituloCalculadoras" xml:space="preserve">
     <value>Calculators</value>
   </data>
+  <data name="TituloCalculadoraIMI" xml:space="preserve">
+    <value>Property tax calculator (IMI)</value>
+  </data>
+  <data name="TituloPrazosValores" xml:space="preserve">
+    <value>Deadlines and values</value>
+  </data>
+  <data name="TituloOpcoesIntegracoes" xml:space="preserve">
+    <value>Options and integrations</value>
+  </data>
   <data name="TituloValorPatrimonial" xml:space="preserve">
-    <value>Patrimonial value</value>
+    <value>Taxable property value (VPT)</value>
   </data>
   <data name="TituloTodosRegistos" xml:space="preserve">
     <value>All records</value>
@@ -3500,7 +3509,7 @@
     <value>Comparison: {0} / {1}</value>
   </data>
   <data name="home-historical-estimate" xml:space="preserve">
-    <value>The IMI, IRS and Insurance values below are an estimate based on current data.</value>
+    <value>The property tax (IMI), PIT and Insurance values below are an estimate based on current data.</value>
   </data>
   <data name="Meses/início" xml:space="preserve">
     <value>Months/start</value>
@@ -3605,7 +3614,7 @@
     <value>There are expenses of this Type. Please confirm.</value>
   </data>
   <data name="Valor patrimonial tributável" xml:space="preserve">
-    <value>Taxable property value</value>
+    <value>Taxable property value (VPT)</value>
   </data>
   <data name="Distrito" xml:space="preserve">
     <value>District</value>
@@ -3620,19 +3629,48 @@
     <value>No. of children</value>
   </data>
   <data name="Calcular VPT" xml:space="preserve">
-    <value>Calculate taxable property value</value>
+    <value>Calculate taxable property value (VPT)</value>
+  </data>
+  <data name="TituloVPT" xml:space="preserve">
+    <value>Taxable value (VPT)</value>
+  </data>
+  <data name="TituloCalculadoraVPT" xml:space="preserve">
+    <value>VPT calculator (taxable property value)</value>
+  </data>
+  <data name="VPTNota" xml:space="preserve">
+    <value>VPT is the fiscal value used as the basis for IMI. It is usually lower than market value, and this calculator produces only an estimate; the official value is on the Caderneta Predial (property tax document).</value>
+  </data>
+  <data name="VPTNotaCurta" xml:space="preserve">
+    <value>Enter the VPT, not the purchase price.</value>
+  </data>
+  <data name="VPTCamposAjudaTitulo" xml:space="preserve">
+    <value>How is VPT calculated?</value>
+  </data>
+  <data name="VPTCamposAjuda" xml:space="preserve">
+    <value>Vt = Vc × A × Ca × Cl × Cq × Cv
+
+Vt: VPT (taxable property value)
+Vc: base value of buildings (construction price per m²)
+A: gross building area
+Ca: use coefficient (purpose of the property)
+Cl: location coefficient (surrounding area)
+Cq: quality and comfort coefficient
+Cv: age coefficient (property age)</value>
+  </data>
+  <data name="VPTCampoAutomatico" xml:space="preserve">
+    <value>Filled automatically from the unit/property.</value>
   </data>
   <data name="Preço Construção m2" xml:space="preserve">
-    <value>Construction Price per m2</value>
+    <value>Base value (Vc) €/m²</value>
   </data>
   <data name="Área bruta de construção" xml:space="preserve">
-    <value>Gross building area</value>
+    <value>Gross area (A) m²</value>
   </data>
   <data name="Coeficiente Afetação" xml:space="preserve">
-    <value>Allocation Coefficient</value>
+    <value>Use coef. (Ca)</value>
   </data>
   <data name="Coeficientes IMI" xml:space="preserve">
-    <value>IMI Coefficients</value>
+    <value>Property tax coefficients (IMI)</value>
   </data>
   <data name="Outros" xml:space="preserve">
     <value>Other</value>
@@ -3716,13 +3754,13 @@
     <value>Field to be entered</value>
   </data>
   <data name="Calcular IMI" xml:space="preserve">
-    <value>Calculate IMI (Municipal Property Tax)</value>
+    <value>Calculate property tax (IMI)</value>
   </data>
   <data name="Resultado da simulação" xml:space="preserve">
     <value>Simulation Results</value>
   </data>
   <data name="Montante de IMI a pagar" xml:space="preserve">
-    <value>Amount of IMI (Municipal Property Tax) payable</value>
+    <value>Property tax (IMI) payable</value>
   </data>
   <data name="Coeficiente" xml:space="preserve">
     <value>Coefficient</value>
@@ -3734,22 +3772,22 @@
     <value>Result for {0} ({1})</value>
   </data>
   <data name="Valor Patrimonial" xml:space="preserve">
-    <value>Property value</value>
+    <value>Taxable property value (VPT)</value>
   </data>
   <data name="Coeficiente Localização" xml:space="preserve">
-    <value>Location Coefficient</value>
+    <value>Location coef. (Cl)</value>
   </data>
   <data name="Coeficiente Qualidade Conforto" xml:space="preserve">
-    <value>Quality-Comfort Coefficient</value>
+    <value>Quality/comfort (Cq)</value>
   </data>
   <data name="Coeficiente Vetustez" xml:space="preserve">
-    <value>Depreciation Coefficient</value>
+    <value>Age coef. (Cv)</value>
   </data>
   <data name="Valor Calculado" xml:space="preserve">
     <value>Calculated value</value>
   </data>
   <data name="Valor existente ({0})" xml:space="preserve">
-    <value>Existing value ({0})</value>
+    <value>Existing VPT in the unit record ({0})</value>
   </data>
   <data name="Imagem_{0}" xml:space="preserve">
     <value>Image_{0}</value>
@@ -3821,7 +3859,7 @@
     <value>Rent update coefficients</value>
   </data>
   <data name="Coeficientes de IMI" xml:space="preserve">
-    <value>IMI coefficients</value>
+    <value>Property tax coefficients (IMI)</value>
   </data>
   <data name="Integrações" xml:space="preserve">
     <value>Integrations</value>
@@ -4207,6 +4245,9 @@
   <data name="CalculadoraDadosInsuficientes" xml:space="preserve">
     <value>Enter the taxable value and confirm the coefficient before calculating.</value>
   </data>
+  <data name="CalculadoraVPTDadosInsuficientes" xml:space="preserve">
+    <value>Confirm the unit data and coefficients before calculating.</value>
+  </data>
   <data name="ArrendamentoPrerequisitosEmFalta" xml:space="preserve">
     <value>You cannot create a lease until a landlord, property, unit, tenant and guarantor have been registered.</value>
   </data>
@@ -4406,12 +4447,12 @@
     <value>Could not archive the record. Please check the log.</value>
   </data>
   <data name="TituloTaxaIRS" xml:space="preserve">
-    <value>IRS rate (%)</value>
+    <value>PIT rate (%)</value>
   </data>
   <data name="TituloValorLiquido" xml:space="preserve">
     <value>Net amount</value>
   </data>
   <data name="TituloIRSRetido" xml:space="preserve">
-    <value>IRS withheld</value>
+    <value>PIT withheld</value>
   </data>
 </root>

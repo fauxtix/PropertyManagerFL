@@ -200,8 +200,8 @@ public partial class ExpensesDashboard
             var titOutrasDespesas = L["TituloOutrasPatologias"] + " " + L["TituloDespesas"];
             var titSeguros = L["TituloSeguros"];
             totExpensesList = new() {
-                new ExpenseResults { Description = "IRS", Value = totIRS, TaxPercent = totIRSPercent },
-                new ExpenseResults { Description = "IMI", Value = totIMI, TaxPercent = totIMIPercent },
+                new ExpenseResults { Description = L["TituloIRS"], Value = totIRS, TaxPercent = totIRSPercent },
+                new ExpenseResults { Description = L["TituloIMI"], Value = totIMI, TaxPercent = totIMIPercent },
                 new ExpenseResults { Description = titSeguros, Value = totInsurance, TaxPercent = totInsurancePercent },
                 new ExpenseResults { Description = titOutrasDespesas, Value = ExpensesThisYear , TaxPercent = totOthersPercent},
                 new ExpenseResults {

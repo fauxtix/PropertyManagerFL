@@ -38,12 +38,13 @@ public partial class GestaoCoeficientesIMI
     protected SfGrid<DistritoConcelho>? coefsGridObj { get; set; }
 
 
-    protected List<PdfHeaderFooterContent> HeaderContent = new List<PdfHeaderFooterContent>
-{
-        new PdfHeaderFooterContent() { Type = ContentType.Text, Value = "Coeficientes IMI", Position = new PdfPosition() { X = 0, Y = 50 }, Style = new PdfContentStyle() { TextBrushColor = "#000000", FontSize = 13 } }
-    };
+    protected List<PdfHeaderFooterContent> HeaderContent = new();
     protected override async Task OnInitializedAsync()
     {
+        HeaderContent = new List<PdfHeaderFooterContent>
+        {
+            new PdfHeaderFooterContent() { Type = ContentType.Text, Value = L["Coeficientes IMI"], Position = new PdfPosition() { X = 0, Y = 50 }, Style = new PdfContentStyle() { TextBrushColor = "#000000", FontSize = 13 } }
+        };
         ToastTitle = "";
         ToastMessage = "";
         ToastCss = "";
@@ -62,14 +63,14 @@ public partial class GestaoCoeficientesIMI
         idxDistrito = args.Value;
         distritoSelected = true;
 
-        // ao escolher distrito, devolve concelhos pertencentes a este; permite visualização da respetiva combo (distritoSelected = true)
+        // ao escolher distrito, devolve concelhos pertencentes a este; permite visualizaÃ§Ã£o da respetiva combo (distritoSelected = true)
         Concelhos = (await DistritosConcelhosService!.GetConcelhosByDistrito(idxDistrito)).ToList();
         StateHasChanged();
     }
 
     protected async Task CoefficientActionBeginHandler(ActionEventArgs<DistritoConcelho> Args)
     {
-        ToastTitle = "Coeficientes IMI"; // L["TituloMenuCoeficientesRendas"];
+        ToastTitle = L["Coeficientes IMI"];
 
         if (Args.RequestType == Syncfusion.Blazor.Grids.Action.Save)
         {
@@ -128,7 +129,7 @@ public partial class GestaoCoeficientesIMI
             if (coefsGridObj?.DataSource is not null)
             {
                 await coefsGridObj!.ExportToPdfAsync(pdfExportProperties);
-                ToastTitle = $"Exportação para Pdf ({pdfExportProperties.FileName})";
+                ToastTitle = $"ExportaÃ§Ã£o para Pdf ({pdfExportProperties.FileName})";
                 ToastCss = "e-toast-success";
                 ToastMessage = L["TituloOperacaoOk"];
                 ToastIcon = "fas fa-check";
@@ -146,7 +147,7 @@ public partial class GestaoCoeficientesIMI
             header.HeaderRows = 2;
             List<ExcelCell> cell = new List<ExcelCell>
                 {
-                    new ExcelCell() {  Value= "Coeficientes IMI", Style = new ExcelStyle() { Bold = true, FontSize = 13, Italic= true }  }
+                    new ExcelCell() {  Value= L["Coeficientes IMI"], Style = new ExcelStyle() { Bold = true, FontSize = 13, Italic= true }  }
                 };
 
             List<ExcelRow> HeaderContent = new List<ExcelRow>
@@ -159,7 +160,7 @@ public partial class GestaoCoeficientesIMI
             if (coefsGridObj?.DataSource is not null)
             {
                 await coefsGridObj!.ExportToExcelAsync(ExportProperties);
-                ToastTitle = $"Exportação para Excel ({ExportProperties.FileName})";
+                ToastTitle = $"ExportaÃ§Ã£o para Excel ({ExportProperties.FileName})";
                 ToastCss = "e-toast-success";
                 ToastMessage = L["TituloOperacaoOk"];
                 ToastIcon = "fas fa-check";

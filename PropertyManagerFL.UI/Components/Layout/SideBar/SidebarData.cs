@@ -38,8 +38,8 @@ public sealed class SidebarData
             }),
             new(title: T("TituloCalculadoras"), icon: "fas fa-calculator", childMenuItems: new List<MenuItem>
             {
-                new(href: "/CalculadoraIMI", title: "IMI", icon: "fas fa-calculator"),
-                new(href: "/CalculadoraVPT", title: "VPT", icon: "fas fa-calculator")
+                new(href: "/CalculadoraIMI", title: T("TituloIMI"), icon: "fas fa-calculator"),
+                new(href: "/CalculadoraVPT", title: T("TituloVPT"), icon: "fas fa-calculator")
             }),
             new(href: "Contactos", title: T("Site_Menu_Contactos"), icon: "fa fa-users"),
             new(href: "documentos", title: T("TituloDocumentacao"), icon: "fas fa-file-pdf"),
