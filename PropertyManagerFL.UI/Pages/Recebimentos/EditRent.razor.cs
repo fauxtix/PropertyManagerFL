@@ -102,7 +102,7 @@ public partial class EditRent
         }
         else
         {
-            SelectedRecord.Estado = 3; // pago na totalidade
+            SelectedRecord.Estado = 1; // pago
             SelectedRecord!.ValorEmFalta = 0;
             SelectedRecord!.ValorRecebido = inputAmount;
         }
