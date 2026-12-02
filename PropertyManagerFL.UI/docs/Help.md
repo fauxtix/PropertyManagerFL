@@ -354,6 +354,13 @@ Se não houver recebimentos registados, o painel apresenta **Sem dados para most
 
 O painel apresenta também **Valor líquido** e **IRS retido** para o ano corrente e para o ano anterior. A taxa IRS em vigor no momento do processamento fica gravada em cada mês processado; os processamentos anteriores à migração usam `25%` como valor de backfill.
 
+### 8.4 Acertar e pagamentos parciais
+
+Na grelha de **Pagamentos → Manutenção**, cada recebimento tem duas ações:
+
+- **Acertar** (✓) — liquida de uma só vez o **valor total em falta**.
+- **Editar** (✏️) — permite registar um **valor pago parcial**. O "Em falta" passa a mostrar o que resta e o registo fica como **pago parcialmente**. Para "paga como pode", edite o recebimento e indique o **total pago até à data** (soma das prestações); ao atingir o valor previsto, o registo fica **Pago**.
+
 ---
 
 ## 9. Despesas {#despesas}
@@ -472,6 +479,8 @@ As páginas `/maps` e `/gmap` mostram a localização dos imóveis num mapa.
 Página: **Definições** (`/admin/appsettings`). Permite configurar parâmetros gerais da aplicação, como o idioma predefinido e a atualização automática de rendas.
 
 Inclui também **Taxa de IRS (%)** (percentagem; por omissão `25`), usada no valor líquido dos processamentos de rendas e nos dashboards. Alterar o idioma predefinido aqui altera igualmente o idioma dos modelos e dos valores das cartas/contratos gerados.
+
+O **Perfil de mercado** (PT/ES/FR/EN) define o mercado da aplicação: fora de `PT`, as calculadoras **IMI/VPT** — específicas de Portugal — ficam ocultas no menu.
 
 ### 14.2 Backups
 

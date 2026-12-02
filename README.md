@@ -55,6 +55,8 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 
 - **Valor líquido e IRS retido**: a taxa de IRS é configurável em **Definições** (percentagem; por omissão 25%). Cada processamento mensal guarda a taxa em vigor e o valor líquido; os dashboards de pagamentos e despesas apresentam **Valor líquido** e **IRS retido** por período.
 
+- **Perfil de mercado** (PT/ES/FR/EN): fora de Portugal, as calculadoras **IMI/VPT** — específicas do mercado português — ficam ocultas no menu; configurável em **Definições**.
+
 - **Centro de notificações**: sino e caixa de entrada com alertas operacionais e uma **sugestão de ação** em cada aviso. Cada alerta é uma tarefa: pode ser **concluído** ou **reaberto**; abrir o aviso apenas segue o link sugerido. Os alertas incluem rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta e contrato emitido sem documento gerado. As atualizações chegam por SignalR, com polling de 60 segundos como alternativa. Ao arrancar, a API gera automaticamente os alertas pendentes de todos os utilizadores, mesmo numa base nova. A resposta do inquilino à carta de revogação pode ser registada na edição do contrato (botão **Registar resposta do inquilino**), o que fecha o alerta correspondente.
 
 - **Acompanhamento das despesas do imóvel alugado**: como proprietário, ficará perdido (mesmo com um contabilista) se não acompanhar corretamente as despesas do imóvel alugado.

@@ -354,6 +354,13 @@ Si no hay pagos registrados, el panel muestra **No hay datos para mostrar** en l
 
 El panel muestra también **Importe neto** e **IRPF retenido** (Impuesto sobre la Renta de las Personas Físicas) para el año actual y el anterior. La tasa vigente al procesar cada mes queda guardada en ese procesamiento; los procesamientos anteriores a la migración usan `25 %` como valor de backfill.
 
+### 8.4 Liquidar pagos y pagos parciales
+
+En la rejilla de **Pagos → Mantenimiento**, cada pago tiene dos acciones:
+
+- **Liquidar** (✓) — liquida de una sola vez el **importe total pendiente**.
+- **Editar** (✏️) — permite registrar un **importe pagado parcial**. "Pendiente" pasa a mostrar lo que queda y el registro queda como **pagado parcialmente**. Para "pagar como se pueda", edite el pago e indique el **total pagado hasta la fecha** (suma de las cuotas); al alcanzar el importe previsto, el registro queda **Pagado**.
+
 ---
 
 ## 9. Gastos {#despesas}
@@ -472,6 +479,8 @@ Las páginas `/maps` y `/gmap` muestran la ubicación de los inmuebles en un map
 Página: **Ajustes** (`/admin/appsettings`). Permite configurar parámetros generales como el idioma predeterminado y el ajuste automático de rentas.
 
 Incluye también la **tasa del IRPF (%)** (un porcentaje; 25 por defecto), usada para el importe neto de las rentas procesadas y en los paneles. Cambiar el idioma predeterminado aquí cambia también el idioma de las plantillas y de los valores de las cartas/contratos generados.
+
+El **Perfil de mercado** (PT/ES/FR/EN) define el mercado de la aplicación: fuera de `PT`, las calculadoras **IMI/VPT** — específicas de Portugal — se ocultan del menú.
 
 ### 14.2 Copias de seguridad
 

@@ -354,6 +354,13 @@ If no payments are registered, the dashboard shows **No data to display** instea
 
 The dashboard also shows **Net amount** and **PIT withheld** (Personal Income Tax, the Portuguese IRS) for the current and previous year. The rate in force when each month was processed is stored with that processing run; runs created before the migration use `25%` as the backfilled rate.
 
+### 8.4 Settling payments and partial payments
+
+In the **Payments → Maintenance** grid, each payment has two actions:
+
+- **Settle** (✓) — settles the **full outstanding amount** in one go.
+- **Edit** (✏️) — records a **partial amount paid**. "Outstanding" shows what remains and the record is marked **partially paid**. For "pay as you can", edit the payment and enter the **total paid so far** (sum of the instalments); once it reaches the expected amount, the record becomes **Paid**.
+
 ---
 
 ## 9. Expenses {#despesas}
@@ -472,6 +479,8 @@ The pages `/maps` and `/gmap` show the location of properties on a map.
 Page: **Settings** (`/admin/appsettings`). Configures general parameters such as the default language and automatic rent adjustment.
 
 It also includes **PIT rate (%)** (a percentage; 25 by default), used for the net amount of processed rents and in the dashboards. Changing the default language here also changes the language of the templates and values in generated letters/contracts.
+
+The **Market profile** (PT/ES/FR/EN) sets the app's market: outside `PT`, the **IMI/VPT** calculators — Portugal-specific — are hidden from the menu.
 
 ### 14.2 Backups
 

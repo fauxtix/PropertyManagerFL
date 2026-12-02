@@ -354,6 +354,13 @@ Si aucun paiement n’est enregistré, le tableau de bord affiche **Aucune donn�
 
 Le tableau de bord affiche aussi **Montant net** et **IR retenu** (impôt sur le revenu) pour l’année en cours et l’année précédente. Le taux en vigueur lors du traitement de chaque mois est enregistré avec ce traitement ; les traitements antérieurs à la migration utilisent `25 %` comme valeur de rattrapage.
 
+### 8.4 Régler les paiements et paiements partiels
+
+Dans la grille **Paiements → Maintenance**, chaque paiement propose deux actions :
+
+- **Régler** (✓) — règle en une seule fois le **montant total restant dû**.
+- **Modifier** (✏️) — permet d'enregistrer un **montant payé partiel**. « Restant dû » affiche ce qu'il reste et l'enregistrement passe à **payé partiellement**. Pour « payer comme on peut », modifiez le paiement et indiquez le **total payé à ce jour** (somme des échéances) ; lorsque le montant prévu est atteint, l'enregistrement devient **Payé**.
+
 ---
 
 ## 9. Dépenses {#despesas}
@@ -472,6 +479,8 @@ Les pages `/maps` et `/gmap` affichent la localisation des immeubles sur une car
 Page : **Paramètres** (`/admin/appsettings`). Permet de configurer les paramètres généraux, comme la langue par défaut et l’ajustement automatique des loyers.
 
 Elle contient aussi le **taux d’IR (%)** (un pourcentage, 25 par défaut), utilisé pour le montant net des loyers traités et dans les tableaux de bord. Modifier la langue par défaut ici change également la langue des modèles et des valeurs des lettres/contrats générés.
+
+Le **Profil de marché** (PT/ES/FR/EN) définit le marché de l'application : hors de `PT`, les calculatrices **IMI/VPT** — spécifiques au Portugal — sont masquées du menu.
 
 ### 14.2 Sauvegardes
 

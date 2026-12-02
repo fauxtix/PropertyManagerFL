@@ -57,6 +57,8 @@ Application designed to assist landlords in managing their properties and rental
 
 - **Net amount and withheld PIT**: the PIT (Personal Income Tax, the Portuguese IRS) rate is configurable in **Settings** (percentage; 25% by default). Each monthly processing run records the rate in force and the net amount; the payment and expense dashboards show **Net amount** and **PIT withheld** per period.
 
+- **Market profile** (PT/ES/FR/EN): outside Portugal, the **IMI/VPT** calculators — Portugal-specific — are hidden from the menu; configurable in **Settings**.
+
 - **Notification centre**: a bell and an inbox with operational alerts and a **suggested action** on each alert. Each alert is a task that can be **marked done** or **reopened**; opening it only follows the suggested link. Alerts include overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, and a lease marked as issued without a generated document. Updates arrive via SignalR, with a 60-second polling fallback. On startup the API seeds the pending alerts for every user, even on a brand-new database. The tenant's reply to the revocation letter can be registered from the lease edit form (button **Register tenant's reply**), which closes the matching alert.
 
 - **Keeping track of rental property expenses**: as a landlord, you’ll be lost (even with an accountant) if you aren’t tracking your rental property expenses correctly.
