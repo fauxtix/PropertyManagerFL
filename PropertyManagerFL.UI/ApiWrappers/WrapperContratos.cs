@@ -197,6 +197,10 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
             string quartos = tipologia.Substring(1); // T1, T2, ...
 
+            var settings = await _appSettingsService.GetSettingsAsync();
+            var mesesCaucao = settings.MesesCaucao > 0 ? settings.MesesCaucao : (byte)1;
+            var validadeCertificadoAnos = settings.ValidadeCertificadoEnergeticoEmAnos > 0 ? settings.ValidadeCertificadoEnergeticoEmAnos : (byte)10;
+
             Contrato contrato = new Contrato()
             {
                 Proprietario = new DadosOutorgante()
@@ -242,7 +246,9 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 CamaraEmissoraLicencaHabitacao = DadosImovel.ConcelhoImovel,
                 EmissorCertificadoEnergetico = DadosImovel.ConcelhoImovel,
                 CertificadoEnergetico = DadosFracao.CertificadoEnergetico, 
-                ValidadeEmissaoCertificadoEnergetico = DateTime.UtcNow.ToString("d", letterCulture),  // TODO - não existe esta informação, adaptar bd e front-end
+                ValidadeEmissaoCertificadoEnergetico = (DadosFracao.DataEmissaoCertificadoEnergetico == default
+                    ? DateTime.UtcNow
+                    : DadosFracao.DataEmissaoCertificadoEnergetico.AddYears(validadeCertificadoAnos)).ToString("d", letterCulture),
                 Artigo = DadosFracao.Matriz, // TODO alterar bd, criar entrada para recolha desta informação                
                 MatrizPredial = DadosFracao.Matriz,
                 Quartos = quartos,
@@ -254,8 +260,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 ContratoEmitido = DadosArrendamento.ContratoEmitido,
                 Valor_Renda = DadosArrendamento.Valor_Renda,
                 Valor_Renda_Extenso = Utilitarios.ValorPorExtenso(DadosArrendamento.Valor_Renda),
-                Valor_Caucao = DadosArrendamento.Valor_Renda, // Igual TODO rever?
-                NIB = "1234567890123456789 10"  // TODO incluir na base de dados?
+                Valor_Caucao = DadosArrendamento.Valor_Renda * mesesCaucao,
+                IBAN = DadosProprietario.IBAN
             };
 
             return contrato;

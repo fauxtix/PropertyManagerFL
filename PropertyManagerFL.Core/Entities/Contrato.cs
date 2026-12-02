@@ -30,7 +30,7 @@
         public string? Valor_Renda_Extenso { get; set; }
         public decimal Valor_Caucao { get; set; }
         public string? Valor_Caucao_Extenso { get; set; }
-        public string? NIB { get; set; }
+        public string? IBAN { get; set; }
         public bool ContratoEmitido { get; set; }
     }
 }

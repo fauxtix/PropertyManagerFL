@@ -43,6 +43,8 @@ public class ApplicationSettings
 
     public byte PrazoInspecaoGas { get; set; }
     public byte PercentagemMultaPorAtrasoPagamento { get; set; }
+    public byte MesesCaucao { get; set; } = 1;
+    public byte ValidadeCertificadoEnergeticoEmAnos { get; set; } = 10;
     public string? BackupBaseDados { get; set; }
     public string? BackupOutrosFicheiros { get; set; }
     public decimal TaxaIRS { get; set; }

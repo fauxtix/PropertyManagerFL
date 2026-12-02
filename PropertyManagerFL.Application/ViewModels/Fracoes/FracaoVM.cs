@@ -39,6 +39,7 @@
         public string? TipologiaFracao { get; set; }
         public int ID_CertificadoEnergetico { get; set; }
         public string? CertificadoEnergetico { get; set; }
+        public DateTime DataEmissaoCertificadoEnergetico { get; set; }
 
 
         // Navigation property (unit images)

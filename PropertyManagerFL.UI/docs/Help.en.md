@@ -252,6 +252,8 @@ The tenant context menu can generate directly:
 
 > ⚠️ Before generating a letter, check that the lease and tenant details are correct — the letter uses the stored values.
 
+> ℹ️ The generated lease uses the landlord's **IBAN**, the **deposit** set in Settings (rent × months) and the **energy certificate validity** (unit issue date + configured years).
+
 > ℹ️ The document language follows **Admin → Settings → default language**: the app picks the template with the `_Portugues`, `_Ingles`, `_Frances` or `_Espanhol` suffix and formats the values (currency, decimals, month and date) in that same language.
 
 ### 6.5 Archiving a tenant or guarantor

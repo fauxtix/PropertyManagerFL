@@ -252,6 +252,8 @@ O menu de contexto do inquilino permite gerar diretamente:
 
 > ⚠️ Antes de gerar uma carta, confirme que os dados do contrato e do inquilino estão corretos — a carta usa os valores guardados.
 
+> ℹ️ O contrato gerado usa o **IBAN** do proprietário, a **caução** definida em Definições (renda × meses) e a **validade do certificado energético** (data de emissão da fração + anos configurados).
+
 > ℹ️ O idioma do documento segue **Admin → Definições → idioma predefinido**: a aplicação escolhe o modelo com sufixo `_Portugues`, `_Ingles`, `_Frances` ou `_Espanhol` e formata os valores (moeda, decimais, mês e data) no mesmo idioma.
 
 ### 6.5 Arquivar inquilino ou fiador

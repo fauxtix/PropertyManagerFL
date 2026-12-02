@@ -1068,6 +1068,15 @@
   <data name="TituloCaucaoRequerida" xml:space="preserve">
     <value>Caution exigée</value>
   </data>
+  <data name="TituloMesesCaucao" xml:space="preserve">
+    <value>Mois de caution</value>
+  </data>
+  <data name="TituloValidadeCertificadoAnos" xml:space="preserve">
+    <value>Validité du certificat (années)</value>
+  </data>
+  <data name="TituloCertificadoEnergeticoEmissao" xml:space="preserve">
+    <value>Certificat énergétique - date d'émission</value>
+  </data>
   <data name="TituloChaveApi" xml:space="preserve">
     <value>Clé d'api</value>
   </data>

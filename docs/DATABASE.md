@@ -4,7 +4,7 @@
 
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
-> **TL;DR (EN):** Install **SQL Server Developer** (dev/test) or **Community** (free, with limits), plus SSMS or `sqlcmd`. **Create an empty `PropertyManagerDB` first** — none of the scripts contains `CREATE DATABASE` or `DROP DATABASE`. Then choose **one** fresh-install path: run the individual scripts in the order below, or run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql`. The full script was regenerated on 2026-11-28 and is in sync with the modular scripts; it creates the `[Identity]` schema itself and contains **no operational/sample data**. Never run both paths. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
+> **TL;DR (EN):** Install **SQL Server Developer** (dev/test) or **Community** (free, with limits), plus SSMS or `sqlcmd`. **Create an empty `PropertyManagerDB` first** — none of the scripts contains `CREATE DATABASE` or `DROP DATABASE`. Then choose **one** fresh-install path: run the individual scripts in the order below, or run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql`. The full script was regenerated on 2026-11-28 and is in sync with the modular scripts; it creates the `[Identity]` schema itself and contains **no operational/sample data**. Never run both paths. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
 ## 1. Pré-requisitos
 
@@ -47,6 +47,7 @@ Nos dois caminhos de instalação fresca a BD **já tem de existir**: os ficheir
 | `Login_Api.sql` | Login `IIS APPPOOL\PropertyManagerAPI` (executado em `master`) |
 | `EndLeaseAndArchiving.sql` | **Migração idempotente** para bases de dados Dev/test já existentes: arquivamento de inquilino/fiador, `ID_Arrendamento` nos movimentos de renda, `HistoricoArrendamentos`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` |
 | `TaxaIRSAndNetValues.sql` | **Migração idempotente**: `TaxaIRS` em `ApplicationSettings` (percentagem, default 25) e em `ProcessamentoRendas` (com `ValorLiquido`), backfill dos meses processados e atualização das procedures de configuração, processamento de rendas, IRS e resumo de frações |
+| `MarketFields.sql` | **Migração idempotente**: `Proprietarios.IBAN`, `Fracoes.DataEmissaoCertificadoEnergetico`, `ApplicationSettings.MesesCaucao` (default 1) e `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default 10) — usados na geração do contrato |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 
 ### `SqlData_Script/PropertyManagerDB.sql`
@@ -168,6 +169,23 @@ O script:
 - recria `usp_AppOtherSettings_Update`, `usp_Recebimentos_ProcessamentoRendas_Insert`, `usp_Recebimentos_MonthlyRentsProcessed`, `usp_Despesas_CalculateIRS` e `usp_Fracoes_Resumo`.
 
 `DevelopmentInitializeLoggingFix.sql` é **opcional e só para Dev/test**: substitui `usp_Development_initializeRentPaymentTables` para que o reset dos dados de pagamentos deixe de apagar `dbo.PMLogs`. Sem esta correção, os IDs de correlação usados no diagnóstico de erros desaparecem ao reinicializar as tabelas. Instalações frescas já incluem a versão corrigida no snapshot; em Produção não executar nenhum destes scripts sem autorização e backup.
+
+### Atualizar uma base de dados Dev/test já criada (campos do contrato)
+
+Para que o contrato gerado deixe de usar dados fixos (`NIB`, caução = renda, validade do certificado = hoje), aplicar a migração idempotente (após backup), **antes** de arrancar a aplicação com o código novo:
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB `
+  -i PropertyManagerFL.Infrastructure\Database\MarketFields.sql -b
+```
+
+O script:
+- adiciona `Proprietarios.IBAN` (o contrato passa a usar o IBAN real do senhorio, em vez do NIB fixo);
+- adiciona `Fracoes.DataEmissaoCertificadoEnergetico` (a validade no contrato passa a ser emissão + anos configurados);
+- adiciona `ApplicationSettings.MesesCaucao` (default `1`; a caução no contrato passa a ser `renda × meses`);
+- adiciona `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default `10`).
+
+Os novos campos são editáveis em **Proprietários** (IBAN), **Fração** (data do certificado) e **Definições** (meses de caução e validade do certificado). O CD não aplica este script: em Produção, só com autorização e backup prévio.
 
 ## 5. Verificação
 

@@ -73,6 +73,11 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                             commandType: CommandType.StoredProcedure,
                             transaction: tran);
 
+                        await connection.ExecuteAsync(
+                            "UPDATE Fracoes SET DataEmissaoCertificadoEnergetico = @DataEmissaoCertificadoEnergetico WHERE Id = @Id",
+                            new { DataEmissaoCertificadoEnergetico = fracao.DataEmissaoCertificadoEnergetico, Id = idFracaoCriada },
+                            transaction: tran);
+
                         if (fracaoHasPhotos)
                         {
                             foreach (var imagem in imagensFracao!)
@@ -163,6 +168,11 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                             var fracaoAlterada = await connection.QueryAsync("usp_Fracoes_Update",
                                     param: parameters, commandType: CommandType.StoredProcedure,
                                     transaction: tran);
+
+                            await connection.ExecuteAsync(
+                                "UPDATE Fracoes SET DataEmissaoCertificadoEnergetico = @DataEmissaoCertificadoEnergetico WHERE Id = @Id",
+                                new { DataEmissaoCertificadoEnergetico = fracao.DataEmissaoCertificadoEnergetico, Id = fracao.Id },
+                                transaction: tran);
 
                             if (fracaoHasPhotos)
                             {
@@ -367,6 +377,12 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     var unit = await connection.QueryFirstOrDefaultAsync<FracaoVM>("usp_Fracoes_GetById",
                         param: new { Id = id },
                         commandType: CommandType.StoredProcedure);
+
+                    if (unit is null)
+                        return null!;
+
+                    unit.DataEmissaoCertificadoEnergetico = await connection.QueryFirstOrDefaultAsync<DateTime>(
+                        "SELECT DataEmissaoCertificadoEnergetico FROM Fracoes WHERE Id = @Id", new { Id = id });
 
                     var unitImages = await GetImages_ByUnitId(id);
                     if (unitImages.Count() > 0)

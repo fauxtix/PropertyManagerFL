@@ -242,6 +242,13 @@ else
                                               @bind-Value="@PropertyUnit.DataEmissaoLicencaHabitacao">
                                 </SfDatePicker>
                             </div>
+                            <div class="group-box">
+                                <SfDatePicker Enabled="true" Placeholder="@L["TituloCertificadoEnergeticoEmissao"]" Width="240px"
+                                              CssClass="e-align-middle"
+                                              FloatLabelType="FloatLabelType.Always"
+                                              @bind-Value="@PropertyUnit.DataEmissaoCertificadoEnergetico">
+                                </SfDatePicker>
+                            </div>
                             @* Insurance *@
                             <AddEditInsurance SelectedRecord=PropertyUnit.Apolice />
                         </div>

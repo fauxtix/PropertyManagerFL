@@ -252,6 +252,8 @@ El menú contextual del inquilino permite generar directamente:
 
 > ⚠️ Antes de generar una carta, compruebe que los datos del contrato y del inquilino son correctos: la carta usa los valores guardados.
 
+> ℹ️ El contrato generado usa el **IBAN** del propietario, la **fianza** definida en Ajustes (renta × meses) y la **validez del certificado energético** (fecha de emisión de la unidad + años configurados).
+
 > ℹ️ El idioma del documento sigue **Administración → Ajustes → idioma predeterminado**: la aplicación elige la plantilla con el sufijo `_Portugues`, `_Ingles`, `_Frances` o `_Espanhol` y formatea los valores (moneda, decimales, mes y fecha) en ese mismo idioma.
 
 ### 6.5 Archivar inquilino o garante

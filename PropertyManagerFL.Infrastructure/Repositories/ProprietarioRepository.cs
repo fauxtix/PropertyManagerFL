@@ -24,10 +24,19 @@ namespace PropertyManagerFL.Infrastructure.Repositories
         {
             try
             {
+                var parameters = BuildParameters(entity);
+
                 using (var connection = _context.CreateConnection())
                 {
                     int insertedId = await connection.QueryFirstAsync<int>("usp_Proprietarios_Insert",
-                         param: entity, commandType: CommandType.StoredProcedure);
+                         param: parameters, commandType: CommandType.StoredProcedure);
+
+                    if (insertedId > 0)
+                    {
+                        await connection.ExecuteAsync(
+                            "UPDATE Proprietarios SET IBAN = @IBAN WHERE Id = @Id",
+                            new { IBAN = entity.IBAN, Id = insertedId });
+                    }
 
                     return insertedId;
                 }
@@ -44,10 +53,17 @@ namespace PropertyManagerFL.Infrastructure.Repositories
         {
             try
             {
+                var parameters = BuildParameters(entity);
+                parameters.Add("@Id", entity.Id);
+
                 using (var connection = _context.CreateConnection())
                 {
                     var updateOk = await connection.ExecuteAsync("usp_Proprietarios_Update",
-                         param: entity, commandType: CommandType.StoredProcedure);
+                         param: parameters, commandType: CommandType.StoredProcedure);
+
+                    await connection.ExecuteAsync(
+                        "UPDATE Proprietarios SET IBAN = @IBAN WHERE Id = @Id",
+                        new { IBAN = entity.IBAN, Id = entity.Id });
 
                     return updateOk > 0;
                 }
@@ -58,6 +74,24 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                 _logger.LogError(ex, "Operation failed");
                 return false;
             }
+        }
+
+        private static DynamicParameters BuildParameters(NovoProprietario entity)
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Nome", entity.Nome);
+            parameters.Add("@Morada", entity.Morada);
+            parameters.Add("@CodPostal", entity.CodPostal);
+            parameters.Add("@Naturalidade", entity.Naturalidade);
+            parameters.Add("@ID_EstadoCivil", entity.ID_EstadoCivil);
+            parameters.Add("@DataNascimento", entity.DataNascimento);
+            parameters.Add("@Identificacao", entity.Identificacao);
+            parameters.Add("@ValidadeCC", entity.ValidadeCC);
+            parameters.Add("@NIF", entity.NIF);
+            parameters.Add("@Contacto", entity.Contacto);
+            parameters.Add("@eMail", entity.eMail);
+            parameters.Add("@Notas", entity.Notas);
+            return parameters;
         }
 
         public async Task Delete(int id)
@@ -148,7 +182,14 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                 {
                     var output = await connection.QueryFirstOrDefaultAsync<ProprietarioVM>("usp_Proprietarios_GetById",
                         param: new { Id = id }, commandType: CommandType.StoredProcedure);
-                    return output;
+
+                    if (output is not null)
+                    {
+                        output.IBAN = await connection.QueryFirstOrDefaultAsync<string>(
+                            "SELECT IBAN FROM Proprietarios WHERE Id = @Id", new { Id = id });
+                    }
+
+                    return output!;
                 }
 
             }

@@ -1072,6 +1072,15 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   <data name="TituloCaucaoRequerida" xml:space="preserve">
     <value>Caução requerida</value>
   </data>
+  <data name="TituloMesesCaucao" xml:space="preserve">
+    <value>Meses de caução</value>
+  </data>
+  <data name="TituloValidadeCertificadoAnos" xml:space="preserve">
+    <value>Validade do certificado (anos)</value>
+  </data>
+  <data name="TituloCertificadoEnergeticoEmissao" xml:space="preserve">
+    <value>Certificado energético - data de emissão</value>
+  </data>
   <data name="TituloChaveApi" xml:space="preserve">
     <value>Chave Api</value>
   </data>

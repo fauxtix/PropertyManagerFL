@@ -1068,6 +1068,15 @@
   <data name="TituloCaucaoRequerida" xml:space="preserve">
     <value>Security deposit for the rent</value>
   </data>
+  <data name="TituloMesesCaucao" xml:space="preserve">
+    <value>Deposit (months)</value>
+  </data>
+  <data name="TituloValidadeCertificadoAnos" xml:space="preserve">
+    <value>Certificate validity (years)</value>
+  </data>
+  <data name="TituloCertificadoEnergeticoEmissao" xml:space="preserve">
+    <value>Energy certificate - issue date</value>
+  </data>
   <data name="TituloChaveApi" xml:space="preserve">
     <value>Api key</value>
   </data>

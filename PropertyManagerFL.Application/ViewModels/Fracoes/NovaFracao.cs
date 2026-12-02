@@ -20,6 +20,7 @@
         public string? LicencaHabitacao { get; set; }
         public DateTime DataEmissaoLicencaHabitacao { get; set; }
         public int ID_CertificadoEnergetico { get; set; }
+        public DateTime DataEmissaoCertificadoEnergetico { get; set; }
         public string? Matriz { get; set; }
         public string? Andar { get; set; }
         public string? Lado { get; set; }

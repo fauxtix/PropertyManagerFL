@@ -15,5 +15,6 @@ namespace PropertyManagerFL.Core.Entities
         public DateTime ValidadeCC { get; set; }
         public string? eMail { get; set; }
         public string? Notas { get; set; }
+        public string? IBAN { get; set; }
     }
 }

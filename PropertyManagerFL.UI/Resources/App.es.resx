@@ -1069,6 +1069,15 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="TituloCaucaoRequerida" xml:space="preserve">
     <value>Garantía del alquiler exigido</value>
   </data>
+  <data name="TituloMesesCaucao" xml:space="preserve">
+    <value>Meses de fianza</value>
+  </data>
+  <data name="TituloValidadeCertificadoAnos" xml:space="preserve">
+    <value>Validez del certificado (años)</value>
+  </data>
+  <data name="TituloCertificadoEnergeticoEmissao" xml:space="preserve">
+    <value>Certificado energético - fecha de emisión</value>
+  </data>
   <data name="TituloChaveApi" xml:space="preserve">
     <value>Clave Api</value>
   </data>

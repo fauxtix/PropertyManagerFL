@@ -15,6 +15,7 @@
         public DateTime ValidadeCC { get; set; }
         public string? eMail { get; set; }
         public string? Notas { get; set; }
+        public string? IBAN { get; set; }
         public string? EstadoCivil { get; set; }
     }
 }

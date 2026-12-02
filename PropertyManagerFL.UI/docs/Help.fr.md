@@ -252,6 +252,8 @@ Le menu contextuel du locataire permet de générer directement :
 
 > ⚠️ Avant de générer une lettre, vérifiez que les données du bail et du locataire sont correctes : la lettre utilise les valeurs enregistrées.
 
+> ℹ️ Le bail généré utilise l'**IBAN** du propriétaire, la **caution** définie dans les Paramètres (loyer × mois) et la **validité du certificat énergétique** (date d'émission de l'unité + années configurées).
+
 > ℹ️ La langue du document suit **Administration → Paramètres → langue par défaut** : l’application choisit le modèle avec le suffixe `_Portugues`, `_Ingles`, `_Frances` ou `_Espanhol` et formate les valeurs (devise, décimales, mois et date) dans cette même langue.
 
 ### 6.5 Archiver un locataire ou un garant
