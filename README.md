@@ -31,6 +31,17 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 | [LOCAL-SETUP.md](docs/LOCAL-SETUP.md) | Portas, user-secrets por projeto, arranque, temas/idiomas, resolução de problemas |
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | **Qual chave escolher (versão/edição)**, onde configurá-la e como resolver avisos de licença |
 | [PRODUCTION.md](docs/PRODUCTION.md) | GitHub Secrets, runner IIS, pools, deploy, rotação de chaves |
+| [screenshots.md](docs/screenshots.md) · [EN](docs/screenshots.en.md) | Galeria de capturas de ecrã da aplicação, organizada por área funcional |
+
+## Capturas de ecrã
+
+Galeria comentada da interface, organizada por área: operação diária, rendas e IRS, documentos, configuração, administração e diagramas de arquitetura.
+
+[**Ver todas as capturas (PT)**](docs/screenshots.md) · [English](docs/screenshots.en.md)
+
+<a href="docs/screenshots.md"><img src="PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_3.png" width="260" alt="Início"></a>
+<a href="docs/screenshots.md"><img src="PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_13.png" width="260" alt="Notificações"></a>
+<a href="docs/screenshots.md"><img src="PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_35.png" width="260" alt="Dashboard executivo"></a>
 
 ## Âmbito, fontes oficiais e limites (Portugal)
 

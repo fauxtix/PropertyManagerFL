@@ -33,6 +33,17 @@ Application designed to assist landlords in managing their properties and rental
 | [LOCAL-SETUP.md](docs/LOCAL-SETUP.md) | *PT · EN TL;DR* — Ports, per-project user-secrets, running the apps, themes/languages, troubleshooting |
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | *PT · EN TL;DR* — **Which key to choose (version/edition)**, where to set it, how to fix licence warnings |
 | [PRODUCTION.md](docs/PRODUCTION.md) | *PT · EN TL;DR* — GitHub Secrets, IIS runner, app pools, deploy, key rotation |
+| [screenshots.en.md](docs/screenshots.en.md) · [PT](docs/screenshots.md) | Commented screenshot gallery of the application, grouped by functional area |
+
+## Screenshots
+
+A commented tour of the interface, grouped by area: daily operation, rents and IRS, documents, settings, administration and the architecture diagrams.
+
+[**See all screenshots (EN)**](docs/screenshots.en.md) · [Português](docs/screenshots.md)
+
+<a href="docs/screenshots.en.md"><img src="PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_3.png" width="260" alt="Home"></a>
+<a href="docs/screenshots.en.md"><img src="PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_13.png" width="260" alt="Notifications"></a>
+<a href="docs/screenshots.en.md"><img src="PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_35.png" width="260" alt="Executive dashboard"></a>
 
 ## Scope, official sources and limitations (Portugal)
 
