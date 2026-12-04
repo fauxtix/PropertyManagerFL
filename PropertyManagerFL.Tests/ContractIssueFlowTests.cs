@@ -23,7 +23,10 @@ namespace PropertyManagerFL.Tests;
 public class ContractIssueFlowTests
 {
     private const int LeaseId = 10;
-    private const string GeneratedDoc = @"C:\Docs\ContratoArrendamento_10.docx";
+
+    // Path.Combine em vez de "C:\Docs\..." para o teste correr igual em Windows e Linux:
+    // no Linux a barra invertida não é separador e Path.GetFileName devolveria o caminho todo.
+    private static readonly string GeneratedDoc = Path.Combine("Docs", "ContratoArrendamento_10.docx");
 
     [Fact]
     public async Task Success_MarksContract_RegistersTenantDocument_AndShowsSuccessDialog()
