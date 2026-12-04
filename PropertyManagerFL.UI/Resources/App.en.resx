@@ -2799,6 +2799,15 @@ Cv: age coefficient (property age)</value>
   <data name="NotificationsConfirmMarkAllComplete" xml:space="preserve">
     <value>Are you sure you want to mark all pending notifications as done?</value>
   </data>
+  <data name="NotificationLeaseEndedWithDebtTitle" xml:space="preserve">
+    <value>Lease terminated with outstanding rent</value>
+  </data>
+  <data name="NotificationLeaseEndedWithDebtBody" xml:space="preserve">
+    <value>Lease {0} was terminated on {1}, but outstanding rent totalling {2} € remains.</value>
+  </data>
+  <data name="NotificationLeaseEndedWithDebtSuggested" xml:space="preserve">
+    <value>Settle the debt before considering the tenant definitively archived.</value>
+  </data>
   <data name="EndLeaseSuccess" xml:space="preserve">
     <value>Lease ended and unit released successfully.</value>
   </data>

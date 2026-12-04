@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\PropertyManagerFL.Infrastructure\PropertyManagerFL.Infrastructure.csproj" />
     <ProjectReference Include="..\PropertyManagerFL.Api\PropertyManagerFL.Api.csproj" />
+    <ProjectReference Include="..\PropertyManagerFL.UI\PropertyManagerFL.UI.csproj" />
   </ItemGroup>
 
 </Project>

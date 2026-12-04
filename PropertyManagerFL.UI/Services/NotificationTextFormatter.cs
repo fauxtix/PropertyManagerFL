@@ -57,6 +57,10 @@ public class NotificationTextFormatter : INotificationTextFormatter
                 new TextRule("Atualize a data-termo do contrato (1, 3 ou mais anos) ou confirme a renovação.", "NotificationLeaseEndingAutoRenewalSuggested"),
                 new TextRule("Renovar data-fim, ou enviar carta de revogação.", "NotificationLeaseEndingSuggested")
             ]),
+        new("LeaseEndedWithDebt",
+            [new TextRule("Contrato terminado com rendas em dívida", "NotificationLeaseEndedWithDebtTitle")],
+            [new TextRule("O contrato {0} foi terminado em {1}, mas existem rendas em dívida no valor de {2} €.", "NotificationLeaseEndedWithDebtBody")],
+            [new TextRule("Regularizar a dívida antes de considerar o inquilino definitivamente arquivado.", "NotificationLeaseEndedWithDebtSuggested")]),
         new("RentDueSoon",
             [new TextRule("Renda a vencer — {0} ({1})", "NotificationRentDueSoonTitle")],
             [new TextRule("Data de pagamento: {0}.", "NotificationRentDueSoonBody")],
@@ -148,7 +152,9 @@ public class NotificationTextFormatter : INotificationTextFormatter
     private static Regex BuildRegex(string template)
     {
         var escaped = Regex.Escape(template);
-        var pattern = Regex.Replace(escaped, @"\\\{(\d+)\\\}", m => $"(?<a{m.Groups[1].Value}>.*?)");
+        // Regex.Escape escapes the opening brace but not the closing one on current .NET
+        // versions, so accept both "\{0}" and "\{0\}" when turning placeholders into groups.
+        var pattern = Regex.Replace(escaped, @"\\\{(\d+)\\?\}", m => $"(?<a{m.Groups[1].Value}>.*?)");
         return new Regex($"^{pattern}$", RegexOptions.CultureInvariant | RegexOptions.Singleline);
     }
 }

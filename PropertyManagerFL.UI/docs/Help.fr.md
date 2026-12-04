@@ -410,7 +410,7 @@ La **cloche** dans la barre supérieure ouvre le centre de notifications. Vous p
 
 - Les notifications comprennent les alertes opérationnelles (rendez-vous, loyers, lettres, contrats).
 - Chaque alerte peut inclure une **action suggérée** — par exemple ouvrir la fiche du locataire, enregistrer un paiement ou générer la lettre correspondante.
-- Les alertes comprennent : loyers en retard, lettre de rappel manquante, loyer à échoir prochainement, lettre de révocation sans réponse et bail marqué comme émis sans document généré.
+- Les alertes comprennent : loyers en retard, lettre de rappel manquante, loyer à échoir prochainement, lettre de révocation sans réponse, bail marqué comme émis sans document généré et bail terminé avec des loyers impayés. Les messages des alertes sont affichés dans la langue de l’interface.
 - Les messages non lus sont mis en évidence.
 - Chaque alerte fonctionne comme une tâche : utilisez **Marquer comme terminé** pour la terminer et **Rouvrir** pour la remettre en attente. Ouvrir l’alerte suit seulement le lien suggéré ; cela ne la termine pas.
 - L'alerte **lettre de révocation sans réponse** se ferme en enregistrant la réponse du locataire : dans la modification du bail, le bouton **Enregistrer la réponse du locataire** enregistre la date de réponse.

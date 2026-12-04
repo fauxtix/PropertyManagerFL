@@ -2803,6 +2803,15 @@ Cv: coeficiente de vetustez (idade do imóvel)</value>
   <data name="NotificationsConfirmMarkAllComplete" xml:space="preserve">
     <value>Tem a certeza de que pretende marcar todas as notificações pendentes como concluídas?</value>
   </data>
+  <data name="NotificationLeaseEndedWithDebtTitle" xml:space="preserve">
+    <value>Contrato terminado com rendas em dívida</value>
+  </data>
+  <data name="NotificationLeaseEndedWithDebtBody" xml:space="preserve">
+    <value>O contrato {0} foi terminado em {1}, mas existem rendas em dívida no valor de {2} €.</value>
+  </data>
+  <data name="NotificationLeaseEndedWithDebtSuggested" xml:space="preserve">
+    <value>Regularizar a dívida antes de considerar o inquilino definitivamente arquivado.</value>
+  </data>
   <data name="EndLeaseSuccess" xml:space="preserve">
     <value>Contrato terminado e fração libertada com sucesso.</value>
   </data>

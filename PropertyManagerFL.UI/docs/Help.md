@@ -410,7 +410,7 @@ O **sino** na barra superior abre o centro de notificações. Também pode abrir
 
 - As notificações incluem avisos operacionais (consultas, rendas, cartas, contratos).
 - Cada aviso pode trazer uma **sugestão de ação** — por exemplo, abrir a ficha do inquilino, registar um pagamento ou gerar a carta correspondente.
-- Os alertas incluem: rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta e contrato emitido sem documento gerado.
+- Os alertas incluem: rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta, contrato emitido sem documento gerado e contrato terminado com rendas em dívida. As mensagens dos alertas são apresentadas no idioma da interface.
 - As mensagens por ler aparecem assinaladas.
 - Cada aviso funciona como uma tarefa: use o botão **Concluir** para o marcar como concluído e **Reabrir** para o devolver a pendente. Abrir o aviso apenas navega para a página sugerida — não o conclui.
 - O alerta **carta de revogação sem resposta** fecha-se ao registar a resposta do inquilino: na edição do contrato, o botão **Registar resposta do inquilino** grava a data da resposta.

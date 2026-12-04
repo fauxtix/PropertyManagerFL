@@ -225,9 +225,10 @@ O sino e a página `/notifications` mostram, além do texto do aviso, uma **suge
 - **falta de carta de aviso** para rendas em atraso;
 - **renda a vencer** nos próximos dias;
 - **carta de revogação sem resposta** após o prazo configurado;
-- **contrato marcado como emitido sem documento gerado**.
+- **contrato marcado como emitido sem documento gerado**;
+- **contrato terminado com rendas em dívida**.
 
-Estas regras são calculadas no servidor; não é preciso configurar nada para as ver.
+Estas regras são calculadas no servidor; não é preciso configurar nada para as ver. Os textos dos alertas são apresentados no idioma da interface.
 
 ### Alertas como tarefas e povoamento inicial
 

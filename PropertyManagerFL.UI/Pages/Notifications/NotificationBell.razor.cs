@@ -164,7 +164,7 @@ public partial class NotificationBell : ComponentBase, IAsyncDisposable
     {
         "Appointment" => "fa-calendar",
         "RentLetter" or "RentUpdate" or "RentLetters" => "fa-file-lines",
-        "LeaseEnding" => "fa-triangle-exclamation",
+        "LeaseEnding" or "LeaseEndedWithDebt" => "fa-triangle-exclamation",
         "PaymentOverdue" => "fa-credit-card",
         "RentDueSoon" => "fa-clock",
         "LateLetterMissing" or "LetterResponseOverdue" => "fa-envelope",

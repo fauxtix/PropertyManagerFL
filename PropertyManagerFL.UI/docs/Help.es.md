@@ -410,7 +410,7 @@ La **campana** de la barra superior abre el centro de notificaciones. También p
 
 - Las notificaciones incluyen avisos operativos (citas, rentas, cartas, contratos).
 - Cada aviso puede incluir una **acción sugerida** — por ejemplo, abrir la ficha del inquilino, registrar un pago o generar la carta correspondiente.
-- Los avisos incluyen: rentas atrasadas, falta de carta de aviso, rentas próximas a vencer, carta de revocación sin respuesta y contrato marcado como emitido sin documento generado.
+- Los avisos incluyen: rentas atrasadas, falta de carta de aviso, rentas próximas a vencer, carta de revocación sin respuesta, contrato marcado como emitido sin documento generado y contrato finalizado con rentas pendientes. Los mensajes de los avisos se muestran en el idioma de la interfaz.
 - Los mensajes sin leer aparecen destacados.
 - Cada aviso funciona como una tarea: use **Marcar como hecho** para concluirlo y **Reabrir** para devolverlo a pendiente. Abrir el aviso solo navega a la página sugerida; no lo concluye.
 - La alerta **carta de revocación sin respuesta** se cierra al registrar la respuesta del inquilino: en la edición del contrato, el botón **Registrar respuesta del inquilino** guarda la fecha de respuesta.

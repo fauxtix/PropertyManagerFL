@@ -410,7 +410,7 @@ The **bell** in the top bar opens the notification centre. You can also open the
 
 - Notifications include operational alerts (appointments, rents, letters, contracts).
 - Each alert can include a **suggested action** — for example, open the tenant record, record a payment or generate the corresponding letter.
-- Alerts include: overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, and a lease marked as issued without a generated document.
+- Alerts include: overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, a lease marked as issued without a generated document, and a lease terminated with outstanding rent. Alert messages are shown in the UI language.
 - Unread messages are highlighted.
 - Each alert behaves like a task: use **Mark done** to complete it and **Reopen** to make it pending again. Opening an alert only follows its suggested link — it does not complete it.
 - The **revocation letter with no reply** alert is closed by registering the tenant's reply: in the lease edit form, the **Register tenant's reply** button records the response date.

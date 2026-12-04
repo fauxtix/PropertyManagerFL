@@ -2799,6 +2799,15 @@ Cv : coefficient de vétusté (âge du bien)</value>
   <data name="NotificationsConfirmMarkAllComplete" xml:space="preserve">
     <value>Voulez-vous vraiment marquer toutes les notifications en attente comme terminées ?</value>
   </data>
+  <data name="NotificationLeaseEndedWithDebtTitle" xml:space="preserve">
+    <value>Bail terminé avec des loyers impayés</value>
+  </data>
+  <data name="NotificationLeaseEndedWithDebtBody" xml:space="preserve">
+    <value>Le bail {0} a été terminé le {1}, mais des loyers restent impayés pour un montant de {2} €.</value>
+  </data>
+  <data name="NotificationLeaseEndedWithDebtSuggested" xml:space="preserve">
+    <value>Réglez la dette avant de considérer le locataire comme définitivement archivé.</value>
+  </data>
   <data name="EndLeaseSuccess" xml:space="preserve">
     <value>Contrat terminé et unité libérée avec succès.</value>
   </data>

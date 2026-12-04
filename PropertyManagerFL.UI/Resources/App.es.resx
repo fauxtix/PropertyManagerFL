@@ -2797,6 +2797,15 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
   <data name="NotificationsConfirmMarkAllComplete" xml:space="preserve">
     <value>¿Está seguro de que desea marcar todas las notificaciones pendientes como hechas?</value>
   </data>
+  <data name="NotificationLeaseEndedWithDebtTitle" xml:space="preserve">
+    <value>Contrato finalizado con rentas pendientes</value>
+  </data>
+  <data name="NotificationLeaseEndedWithDebtBody" xml:space="preserve">
+    <value>El contrato {0} se finalizó el {1}, pero existen rentas pendientes por un importe de {2} €.</value>
+  </data>
+  <data name="NotificationLeaseEndedWithDebtSuggested" xml:space="preserve">
+    <value>Regularice la deuda antes de considerar al inquilino definitivamente archivado.</value>
+  </data>
   <data name="EndLeaseSuccess" xml:space="preserve">
     <value>Contrato finalizado y unidad liberada correctamente.</value>
   </data>
