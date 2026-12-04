@@ -1096,6 +1096,12 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   <data name="MsgSelecioneContrato" xml:space="preserve">
     <value>Selecione um contrato na grelha antes de emitir.</value>
   </data>
+  <data name="MsgGerandoContrato" xml:space="preserve">
+    <value>A gerar o documento do contrato...</value>
+  </data>
+  <data name="MsgRegistandoContrato" xml:space="preserve">
+    <value>A registar o contrato...</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>Visualizar contrato</value>
   </data>

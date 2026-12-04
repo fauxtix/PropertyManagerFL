@@ -277,12 +277,33 @@ A lease links a **tenant** to a **unit**, with a start date, term and rent amoun
 
 ### 7.2 Creating a contract
 
+There are two buttons, depending on whether the contract already exists:
+
+| Button | When to use | What the application does on save |
+|---|---|---|
+| **New** | A contract starting now with no history in the application. | Creates the lease and automatically generates the first rent and the deposit. The tenant's current balance is updated with the initial payments. Term, automatic renewal, supporting documents and deposit follow **Admin → Settings**. |
+| **Existing** | A contract already signed or in progress whose history is not registered in the application. | Does not generate the initial rent or deposit. Asks for the **last payment date**, calculates the amount already due and lets you tick **Up-to-date payments** or enter the amount **Due value**; that amount is recorded in the tenant's current account as the balance at that date. |
+
+**New**
+
 1. Click **New**.
 2. Select the **unit** and the **tenant**.
 3. Enter the **start date**, **term** and **rent amount**.
 4. Save.
 
-> ⚠️ To create or save a lease, a landlord, property, unit and tenant must be registered. Until then, the **New**, **Existing contract** and **Save** buttons are disabled and a warning is shown.
+**Existing**
+
+1. Click **Existing**.
+2. Select the **unit** and the **tenant** and enter the contract's real **start date**.
+3. Enter the **last payment date** (it must be recent: from the first day of the month two months ago).
+4. If payments are up to date, tick **Up-to-date payments**; otherwise confirm the amount **Due value**.
+5. Save.
+
+> ℹ️ At the end, in both cases, the application asks whether to **Issue contract**. With **Existing** this records the already-signed document; the lease is registered even if you do not issue it.
+
+> ⚠️ The unit cannot have another active lease registered. **Existing** does not replace **New** for new contracts: it does not create the initial rent or deposit.
+
+> ⚠️ To create or save a lease, a landlord, property, unit and tenant must be registered. Until then, the **New**, **Existing** and **Save** buttons are disabled and a warning is shown.
 
 ### 7.3 Grid actions
 
@@ -292,6 +313,8 @@ The toolbar and context menu allow you to:
 - **View the contract** (`View contract`).
 
 > ℹ️ Issuing requires a valid landlord, unit and tenant. If the lease has a guarantor, the guarantor data must also be valid; if any required data is missing, the application shows an error and leaves the lease unchanged. If the lease has no guarantor, the third-party block is omitted from the generated document; when present, the guarantor's tax number is filled in.
+
+> ℹ️ While the contract is being generated, the application blocks actions and shows the current step. When it finishes it always shows the result: contract issued or error. On error, the message includes a reference (Ref.) to locate the entry in **Administration → Logs**.
 - **Extend the contract term**.
 - **Update the rent amount** (changes the unit's rent, used by monthly rent processing).
 - **Update rents** and generate the corresponding letter.

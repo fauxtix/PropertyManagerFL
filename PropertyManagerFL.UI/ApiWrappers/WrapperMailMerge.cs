@@ -30,16 +30,29 @@ namespace PropertyManagerFL.UI.ApiWrappers
         {
             try
             {
-                var response = await _httpClient.PostAsJsonAsync($"{_uri}/MailMergeDocument", model);
+                using var response = await _httpClient.PostAsJsonAsync($"{_uri}/MailMergeDocument", model);
                 var resultString = await response.Content.ReadAsStringAsync();
-                resultString = resultString.Replace("\"", "").Replace("\\\\", "\\");
-                return resultString;
 
+                // Um 4xx/5xx devolve o texto da API ("Algo de errado ocorreu..."), não o caminho do
+                // documento. Sem esta verificação o chamador tratava-o como documento gerado e
+                // registava o contrato como emitido com um caminho inválido.
+                if (!response.IsSuccessStatusCode)
+                {
+                    _logger.LogError(
+                        "MailMerge falhou. Template={Template}; Contrato={Contrato}; Status={Status}; Resposta={Response}",
+                        model.WordDocument, model.CodContrato, (int)response.StatusCode,
+                        resultString.Length > 500 ? resultString[..500] : resultString);
+                    return string.Empty;
+                }
+
+                resultString = resultString.Replace("\"", "").Replace("\\\\", "\\");
+                return resultString.Trim();
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Operation failed");
-                return "";
+                _logger.LogError(ex, "MailMerge falhou. Template={Template}; Contrato={Contrato}",
+                    model.WordDocument, model.CodContrato);
+                return string.Empty;
             }
         }
     }

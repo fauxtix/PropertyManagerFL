@@ -161,7 +161,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
                     var result = await _MailMergeSvc.MailMergeLetter(mergeModel); // returns the full path of the generated file (docx)
 
-                    return result; ;
+                    return result;
                 }
                 else
                 {
@@ -170,8 +170,11 @@ namespace PropertyManagerFL.UI.ApiWrappers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Operation failed");
-                return "Error";
+                // Devolver "" (e não "Error") para que Emite_Contrato trate isto como falha
+                // e não marque o contrato como emitido com um caminho inválido.
+                _logger.LogError(ex, "Falha ao emitir o contrato. Contrato={Contrato}; Inquilino={Inquilino}",
+                    _arrendamento?.Id, _arrendamento?.NomeInquilino);
+                return string.Empty;
             }
         }
 

@@ -89,7 +89,9 @@ public class AcronymLocalizationTests
             "MsgContratoEmitidoSucesso",
             "TituloErroEmissaoContrato",
             "MsgErroEmissaoContrato",
-            "MsgSelecioneContrato"
+            "MsgSelecioneContrato",
+            "MsgGerandoContrato",
+            "MsgRegistandoContrato"
         };
 
         foreach (var file in files)

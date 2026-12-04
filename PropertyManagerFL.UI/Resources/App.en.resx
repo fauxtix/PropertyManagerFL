@@ -1092,6 +1092,12 @@
   <data name="MsgSelecioneContrato" xml:space="preserve">
     <value>Select a lease in the grid before issuing.</value>
   </data>
+  <data name="MsgGerandoContrato" xml:space="preserve">
+    <value>Generating the contract document...</value>
+  </data>
+  <data name="MsgRegistandoContrato" xml:space="preserve">
+    <value>Registering the lease...</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>View lease agreement</value>
   </data>

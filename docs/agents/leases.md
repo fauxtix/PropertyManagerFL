@@ -13,6 +13,13 @@ termination. Monthly payments are in [rents.md](rents.md); contracts in [contrac
   (`usp_CC_Inquilinos_Insert`, note "Saldo à data (negativo)") and recalculates
   `usp_Inquilinos_UpdateSaldoCorrente`. Tenants with a guarantor also account for the guarantor
   security. Keep the transaction atomic.
+- **Novo vs Existente** (`ArrendamentoNovo`, persisted on the lease): both insert through
+  `usp_arrendamentos_Insert`. `true` generates the first rent receipt plus the deposit receipt and the
+  "Pagamentos iniciais" current-account entry (tenant balance = paid total); `false` skips those and
+  posts `SaldoInicial` as "Saldo à data (negativo)". "Existente" asks for the last payment date
+  (the form only accepts the last ~3 months) to compute `SaldoInicial`. Keep both flows coherent:
+  `Data_Fim`, `Data_Saida`, `Prazo` and `Prazo_Meses` derive from `PrazoContratoEmAnos` (the existing
+  flow used to mix a 3-year end date with a 1-year term).
 - **Ending a lease** must use `POST api/Arrendamentos/EndLease/{id}` with leave date, reason and
   notes. It frees the unit, archives tenant/guarantor, writes history and, when rent is outstanding,
   raises the `LeaseEndedWithDebt` notification. Do not use `DeleteArrendamento` to terminate.

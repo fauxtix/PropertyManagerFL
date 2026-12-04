@@ -278,12 +278,33 @@ O arrendamento liga um **inquilino** a uma **fração**, com data de início, pr
 
 ### 7.2 Criar um contrato
 
+Há dois botões, consoante o contrato já exista ou não:
+
+| Botão | Quando usar | O que a aplicação faz ao gravar |
+|---|---|---|
+| **Novo** | Contrato que começa agora e ainda não tem histórico na aplicação. | Cria o arrendamento e gera automaticamente a primeira renda e a caução. O saldo corrente do inquilino é atualizado com os pagamentos iniciais. Prazo, renovação automática, comprovativos e caução seguem **Admin → Definições**. |
+| **Existente** | Contrato já assinado ou em curso cujo histórico não está registado na aplicação. | Não gera a renda nem a caução iniciais. Pede a **data do último pagamento**, calcula o valor já devido e permite marcar **Pagamentos em dia** ou indicar o valor **Em dívida**; esse valor fica registado na conta corrente do inquilino como saldo à data. |
+
+**Novo**
+
 1. Clique em **Novo**.
 2. Selecione a **fração** e o **inquilino**.
 3. Indique **data de início**, **prazo** e **valor da renda**.
 4. Guarde.
 
-> ⚠️ Para criar ou gravar um arrendamento é necessário ter registados proprietário, imóvel, fração e inquilino. Enquanto não existirem, os botões **Novo**, **Contrato existente** e **Gravar** ficam desactivados e é apresentado um aviso.
+**Existente**
+
+1. Clique em **Existente**.
+2. Selecione a **fração** e o **inquilino** e indique a **data de início** real do contrato.
+3. Indique a **data do último pagamento** (tem de ser recente: a partir do 1.º dia do mês de há dois meses).
+4. Se os pagamentos estiverem em dia, marque **Pagamentos em dia**; caso contrário, confirme o valor **Em dívida**.
+5. Guarde.
+
+> ℹ️ No fim, em ambos os casos, a aplicação pergunta se quer **Emitir contrato**. No fluxo **Existente** serve para registar o documento já assinado; o contrato fica registado mesmo que não emita.
+
+> ⚠️ A fração não pode ter outro arrendamento ativo registado. **Existente** não substitui **Novo** para contratos novos: não cria a renda nem a caução iniciais.
+
+> ⚠️ Para criar ou gravar um arrendamento é necessário ter registados proprietário, imóvel, fração e inquilino. Enquanto não existirem, os botões **Novo**, **Existente** e **Gravar** ficam desactivados e é apresentado um aviso.
 
 ### 7.3 Ações na grelha
 
@@ -293,6 +314,8 @@ A barra de ferramentas e o menu de contexto permitem:
 - **Ver o contrato** (`Visualizar contrato`).
 
 > ℹ️ A emissão exige que o contrato tenha proprietário, fração e inquilino válidos. Se o contrato tiver fiador, os dados do fiador também têm de ser válidos; se faltar algum dado obrigatório, a aplicação mostra um erro e mantém o contrato como está. Se o contrato não tiver fiador, o bloco do terceiro outorgante é omitido no documento gerado; quando existe, o NIF do fiador é preenchido.
+
+> ℹ️ Enquanto o contrato é gerado, a aplicação bloqueia as ações e indica a fase em curso. No fim mostra sempre o resultado: contrato emitido ou erro. Em caso de erro, a mensagem inclui uma referência (Ref.) para localizar a ocorrência em **Administração → Logs**.
 - **Estender o prazo do contrato**.
 - **Atualizar o valor da renda** (altera a renda da fração, usada no processamento de rendas).
 - **Atualizar rendas** e gerar a carta correspondente.

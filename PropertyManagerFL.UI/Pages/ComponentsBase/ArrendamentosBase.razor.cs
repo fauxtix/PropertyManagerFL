@@ -125,6 +125,12 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     protected bool ErrorVisibility { get; set; } = false;
     protected bool IssueRentalContractVisibility { get; set; } = false;
+
+    /// <summary>
+    /// Emissão de contrato em curso: impede reentrada e desativa as ações da página
+    /// até o processo terminar (o spinner cobre o ecrã, isto cobre o teclado).
+    /// </summary>
+    protected bool IsIssuingContract { get; private set; }
     private int issueContractLeaseId;
     private ArrendamentoVM? selectedRowData;
     public bool LeaseTermVisibility { get; set; } = false;
@@ -164,6 +170,9 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     protected DateTime? DataAtualizacaoRenda { get; set; }
     protected bool SpinnerVisibility { get; set; } = false;
+
+    /// <summary>Texto do spinner: é atualizado a cada fase do processamento, para o utilizador saber o que está a decorrer.</summary>
+    protected string SpinnerLabel { get; private set; } = string.Empty;
     private List<string> messages = new List<string>();
     protected ApplicationSettingsVM? AppSettings { get; set; } = new();
     protected ArrendamentoVM? Lease { get; set; } = new();
@@ -173,6 +182,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         ToastTitle = "";
         ToastMessage = "";
         ToastCss = "e-toast-success";
+        SpinnerLabel = L["MSG_PreparandoDados"].Value;
 
         ShowPdfVisibility = false;
         PdfFilePath = "";
@@ -1006,8 +1016,23 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     }
 
 
+    /// <summary>
+    /// Detalhe do erro mostrado ao utilizador: mantém a explicação existente e acrescenta
+    /// a referência do log, para que "verifique o log" seja acionável.
+    /// </summary>
+    private string ContractErrorDetail(string correlationId, string? reason = null)
+    {
+        var detail = string.IsNullOrWhiteSpace(reason) ? L["ErroGeracaoContrato"].Value : reason;
+        return $"{detail} {L["TituloVerificarLog"].Value} (Ref. {correlationId})";
+    }
+
     protected async Task Emite_Contrato()
     {
+        // Reentrada: o overlay do spinner bloqueia o rato, mas um segundo clique/Enter
+        // podia gerar dois documentos para o mesmo contrato.
+        if (IsIssuingContract)
+            return;
+
         // A linha selecionada na grelha é a fonte de verdade. O issueContractLeaseId
         // fica fixado quando o diálogo é aberto (grelha ou fluxo pós-criação).
         var selected = await GetSelectedLeaseFromGridAsync();
@@ -1061,10 +1086,16 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             return;
         }
 
+        var correlationId = Guid.NewGuid().ToString("N")[..8];
+        IsIssuingContract = true;
+
+        // O diálogo de confirmação tem z-index superior ao overlay do spinner; fechá-lo
+        // antes evita que fique por cima durante a animação de fecho.
+        IssueRentalContractVisibility = false;
+
         try
         {
-            await ShowSpinner();
-            IssueRentalContractVisibility = false;
+            await ShowSpinner(L["MsgGerandoContrato"].Value);
 
             // Emite contrato
             Contrato contrato = await contratosService!.GetDadosContrato(lease);
@@ -1083,18 +1114,24 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             if (string.IsNullOrEmpty(docGerado))
             {
                 await HideSpinner();
+                _logger.LogWarning(
+                    "Emissão de contrato sem documento gerado. Ref={CorrelationId}; LeaseId={LeaseId}; Tenant={Tenant}; Unit={Unit}",
+                    correlationId, lease.Id, lease.NomeInquilino, lease.Fracao);
+
                 ShowContractResult(
                     L["TituloErroEmissaoContrato"],
                     L["MsgErroEmissaoContrato",
                         lease.Id,
                         lease.NomeInquilino ?? string.Empty,
                         lease.Fracao ?? string.Empty,
-                        L["Fração não está livre para arrendamento..."].Value].Value,
+                        ContractErrorDetail(correlationId, L["Fração não está livre para arrendamento..."].Value)].Value,
                     AlertMessageType.Error,
                     OpcoesRegisto.Error);
             }
             else
             {
+                await SetSpinnerLabelAsync(L["MsgRegistandoContrato"].Value);
+
                 // Marca contrato de arrendamento como emitido
                 await AtualizaSituacaoContrato(lease.Id, docGerado);
 
@@ -1103,6 +1140,10 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
                 if (creationOk)
                 {
+                    _logger.LogInformation(
+                        "Contrato emitido. Ref={CorrelationId}; LeaseId={LeaseId}; Tenant={Tenant}; Unit={Unit}; Document={Document}",
+                        correlationId, lease.Id, lease.NomeInquilino, lease.Fracao, docGerado);
+
                     ShowContractResult(
                         L["TituloContratoEmitidoSucesso"],
                         L["MsgContratoEmitidoSucesso",
@@ -1114,38 +1155,50 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                 }
                 else
                 {
+                    _logger.LogError(
+                        "Contrato emitido mas documento não registado na ficha do inquilino. Ref={CorrelationId}; LeaseId={LeaseId}; Tenant={Tenant}; Document={Document}",
+                        correlationId, lease.Id, lease.NomeInquilino, docGerado);
+
                     ShowContractResult(
                         L["TituloErroEmissaoContrato"],
                         L["MsgErroEmissaoContrato",
                             lease.Id,
                             lease.NomeInquilino ?? string.Empty,
                             lease.Fracao ?? string.Empty,
-                            L["FalhaCriacaoRegisto"].Value].Value,
+                            ContractErrorDetail(correlationId, L["FalhaCriacaoRegisto"].Value)].Value,
                         AlertMessageType.Error,
                         OpcoesRegisto.Error);
                 }
-
-                issueContractLeaseId = 0;
-                await ClearLeaseSelectionAsync();
-                return;
             }
         }
         catch (Exception ex)
         {
             await HideSpinner();
-            _logger.LogError(ex, "Operation failed");
+            _logger.LogError(ex,
+                "Falha ao emitir contrato. Ref={CorrelationId}; LeaseId={LeaseId}; Tenant={Tenant}; Unit={Unit}",
+                correlationId, lease.Id, lease.NomeInquilino, lease.Fracao);
+
             ShowContractResult(
                 L["TituloErroEmissaoContrato"],
                 L["MsgErroEmissaoContrato",
                     lease.Id,
                     lease.NomeInquilino ?? string.Empty,
                     lease.Fracao ?? string.Empty,
-                    L["ErroGeracaoContrato"].Value].Value,
+                    ContractErrorDetail(correlationId)].Value,
                 AlertMessageType.Error,
                 OpcoesRegisto.Error);
         }
+        finally
+        {
+            IsIssuingContract = false;
+            if (SpinnerVisibility)
+            {
+                await HideSpinner();
+            }
 
-        issueContractLeaseId = 0;
+            issueContractLeaseId = 0;
+        }
+
         await ClearLeaseSelectionAsync();
     }
 
@@ -1477,15 +1530,19 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         IsDirty = false;
         NewCaption = L["NewMsg"] + " " + L["TituloArrendamento"] + " - " + L["TituloContratoExistente"];
 
+        // O prazo do contrato existente tem de usar a mesma fonte que o fluxo "Novo":
+        // Data_Fim/Data_Saida e Prazo/Prazo_Meses têm de contar a mesma história.
+        int leaseTermInYears = Math.Max(1, (int)(AppSettings?.PrazoContratoEmAnos ?? DefaultLeaseTermInYears));
+
         SelectedLease = new ArrendamentoVM()
         {
             ArrendamentoNovo = false,
             Ativo = true,
             ContratoEmitido = false,
             Data_Inicio = FirstDayOfNextMonth(DateTime.Now),
-            Data_Fim = FirstDayOfNextMonth(DateTime.Now.AddYears(3)),
+            Data_Fim = FirstDayOfNextMonth(DateTime.Now.AddYears(leaseTermInYears)),
             Data_Pagamento = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1),
-            Data_Saida = DateTime.Now.AddYears(3),
+            Data_Saida = DateTime.Now.AddYears(leaseTermInYears),
             DocumentoGerado = "",
             Doc_IRS = true,
             Doc_Vencimento = true,
@@ -1497,8 +1554,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             ID_Fracao = 0,
             ID_Inquilino = 0,
             Notas = "",
-            Prazo_Meses = AppSettings!.PrazoContratoEmAnos * 12,
-            Prazo = AppSettings.PrazoContratoEmAnos,
+            Prazo_Meses = leaseTermInYears * 12,
+            Prazo = leaseTermInYears,
             RenovacaoAutomatica = true,
             Valor_Renda = 0,
             SaldoInicial = 0
@@ -1692,7 +1749,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         if (leasesGridObj is not null)
             await leasesGridObj.Refresh();
 
-        StateHasChanged();
+        NotifyStateChanged();
     }
 
     // Após confirmação de emissão de carta pelo utilizador
@@ -1928,9 +1985,10 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             int documentId = await inquilinosService.CriaDocumentoInquilino(tenantDocument);
             return true;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            _logger?.LogError(alertTitle);
+            _logger?.LogError(ex, "Falha ao registar o documento do contrato na ficha do inquilino. TenantId={TenantId}; Document={Document}",
+                tenantDocument.TenantId, tenantDocument.DocumentPath);
             return false;
         }
 
@@ -1979,18 +2037,36 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         ShowToolbarEndLease = isActive;
     }
 
-    private async Task ShowSpinner()
+    /// <summary>
+    /// Notificação de render. É virtual para permitir exercitar o fluxo em testes
+    /// sem um renderer ativo (StateHasChanged lança fora de um renderer).
+    /// </summary>
+    protected virtual void NotifyStateChanged() => StateHasChanged();
+
+    private async Task ShowSpinner(string? label = null)
     {
+        SpinnerLabel = string.IsNullOrWhiteSpace(label) ? L["MSG_PreparandoDados"].Value : label;
         await Task.Delay(100);
         SpinnerVisibility = true;
-        StateHasChanged();
-
+        NotifyStateChanged();
     }
+
+    /// <summary>Atualiza o texto do spinner e dá tempo ao Blazor Server de o enviar ao browser.</summary>
+    private async Task SetSpinnerLabelAsync(string label)
+    {
+        SpinnerLabel = label;
+        NotifyStateChanged();
+        await Task.Delay(60);
+    }
+
     private async Task HideSpinner()
     {
+        if (!SpinnerVisibility)
+            return;
+
         await Task.Delay(100);
         SpinnerVisibility = false;
-        StateHasChanged();
+        NotifyStateChanged();
     }
 
     public void Dispose()

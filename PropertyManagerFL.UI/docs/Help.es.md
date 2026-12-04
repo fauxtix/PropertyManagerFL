@@ -277,12 +277,33 @@ Un arrendamiento vincula un **inquilino** a una **unidad**, con fecha de inicio,
 
 ### 7.2 Crear un contrato
 
+Hay dos botones, según si el contrato ya existe o no:
+
+| Botón | Cuándo usar | Qué hace la aplicación al guardar |
+|---|---|---|
+| **Nuevo** | Contrato que empieza ahora y aún no tiene historial en la aplicación. | Crea el arrendamiento y genera automáticamente la primera renta y la fianza. El saldo corriente del inquilino se actualiza con los pagos iniciales. El plazo, la renovación automática, los comprobantes y la fianza siguen **Administración → Ajustes**. |
+| **Existente** | Contrato ya firmado o en curso cuyo historial no está registrado en la aplicación. | No genera la renta ni la fianza iniciales. Pide la **fecha del último pago**, calcula el importe ya debido y permite marcar **Pagos al día** o indicar el importe **En falta**; ese importe queda registrado en la cuenta corriente del inquilino como saldo a la fecha. |
+
+**Nuevo**
+
 1. Haga clic en **Nuevo**.
 2. Seleccione la **unidad** y el **inquilino**.
 3. Introduzca la **fecha de inicio**, el **plazo** y el **importe de la renta**.
 4. Guarde.
 
-> ⚠️ Para crear o guardar un arrendamiento es necesario registrar propietario, inmueble, unidad e inquilino. Mientras no existan, los botones **Nuevo**, **Contrato existente** y **Guardar** permanecen desactivados y se muestra un aviso.
+**Existente**
+
+1. Haga clic en **Existente**.
+2. Seleccione la **unidad** y el **inquilino** e introduzca la **fecha de inicio** real del contrato.
+3. Introduzca la **fecha del último pago** (debe ser reciente: desde el día 1 del mes de hace dos meses).
+4. Si los pagos están al día, marque **Pagos al día**; en caso contrario, confirme el importe **En falta**.
+5. Guarde.
+
+> ℹ️ Al final, en ambos casos, la aplicación pregunta si desea **Emitir contrato**. En el flujo **Existente** sirve para registrar el documento ya firmado; el contrato queda registrado aunque no lo emita.
+
+> ⚠️ La unidad no puede tener otro arrendamiento activo registrado. **Existente** no sustituye a **Nuevo** para contratos nuevos: no crea la renta ni la fianza iniciales.
+
+> ⚠️ Para crear o guardar un arrendamiento es necesario registrar propietario, inmueble, unidad e inquilino. Mientras no existan, los botones **Nuevo**, **Existente** y **Guardar** permanecen desactivados y se muestra un aviso.
 
 ### 7.3 Acciones en la rejilla
 
@@ -292,6 +313,8 @@ La barra de herramientas y el menú contextual permiten:
 - **Ver el contrato** (`Ver contrato`).
 
 > ℹ️ La emisión exige un propietario, una unidad y un inquilino válidos. Si el contrato tiene fiador, los datos del fiador también deben ser válidos; si falta algún dato obligatorio, la aplicación muestra un error y deja el contrato como está. Si el contrato no tiene fiador, el bloque del tercero queda omitido en el documento generado; cuando existe, se rellena el NIF del fiador.
+
+> ℹ️ Mientras se genera el contrato, la aplicación bloquea las acciones e indica la fase en curso. Al terminar muestra siempre el resultado: contrato emitido o error. En caso de error, el mensaje incluye una referencia (Ref.) para localizar el registro en **Administración → Logs**.
 - **Ampliar el plazo del contrato**.
 - **Actualizar el importe de la renta** (cambia la renta de la unidad, usada en el procesamiento mensual).
 - **Actualizar rentas** y generar la carta correspondiente.

@@ -8,9 +8,18 @@ templates or the contract PDF viewer.
 - `Arrendamentos → Emitir contrato` must resolve the **row actually selected in the grid**. Use the
   selected record and the `issueContractLeaseId` fixed when the dialog opens; never trust a stale
   `SelectedLease`/`LeaseId` (the original bug generated a contract for another tenant).
-- The confirmation must show `#<lease id> — <tenant> (<unit>)`. After the process, success and
-  failure both open a localized result dialog; see `TituloContratoEmitidoSucesso`,
-  `MsgContratoEmitidoSucesso`, `TituloErroEmissaoContrato`, `MsgErroEmissaoContrato`.
+- The confirmation must show `#<lease id> — <tenant> (<unit>)`. While it runs, `SfSpinner` blocks the
+  whole page (page-scoped CSS: `position:fixed`, `z-index:1500`; the theme default is `absolute`/1000
+  and the sidebar is 1050) and the label advances through `MsgGerandoContrato` and
+  `MsgRegistandoContrato`. `IsIssuingContract` also disables the toolbar/buttons and blocks re-entry.
+  When done, success and failure both open a localized result dialog; see
+  `TituloContratoEmitidoSucesso`, `MsgContratoEmitidoSucesso`, `TituloErroEmissaoContrato`,
+  `MsgErroEmissaoContrato`.
+- Failure messages carry a short correlation id (`Ref. XXXXXXXX`) logged with lease/tenant/unit, so
+  "check the log" is actionable (`Administração → Logs`). `WrapperMailMerge` must reject non-2xx
+  responses and `WrapperContratos.EmiteContrato` must return `string.Empty` (never `"Error"`) so a
+  failure can never be treated as a generated document. Do not notify via the bell: this is a
+  synchronous flow, the result dialog is the notification.
 - `ContractDocumentProcessor` handles the optional guarantor and unresolved placeholders; do not
   create a second template or edit the `.dotx` for this.
 

@@ -40,19 +40,22 @@ else
                 </div>
             }
             <SfButton CssClass="e-success e-round-corner" IconCss="fa fa-plus" Content="@L["btnNovo"]"
-                      Disabled="@(!CanAddLease)" @onclick="@onAddLease" IsPrimary="true">
+                      Disabled="@(!CanAddLease || IsIssuingContract)" @onclick="@onAddLease" IsPrimary="true">
             </SfButton>
             <SfButton CssClass="e-primary mx-3 e-round-corner" IconCss="fa fa-check" Content="@L["TituloContratoExistente"]"
-                      Disabled="@(!CanAddLease)" @onclick="@onAddExistentLease" IsPrimary="false">
+                      Disabled="@(!CanAddLease || IsIssuingContract)" @onclick="@onAddExistentLease" IsPrimary="false">
             </SfButton>
         </div>
 
         <div class="mb-2">
             <SfButton CssClass="@(LeaseFilter == "Active" ? "e-primary e-round-corner" : "e-outline e-round-corner")"
+                      Disabled="@IsIssuingContract"
                       Content="@L["LeaseFilterActive"]" @onclick="@(() => ChangeLeaseFilter("Active"))" />
             <SfButton CssClass="@(LeaseFilter == "History" ? "e-primary e-round-corner ms-2" : "e-outline e-round-corner ms-2")"
+                      Disabled="@IsIssuingContract"
                       Content="@L["LeaseFilterHistory"]" @onclick="@(() => ChangeLeaseFilter("History"))" />
             <SfButton CssClass="@(LeaseFilter == "All" ? "e-primary e-round-corner ms-2" : "e-outline e-round-corner ms-2")"
+                      Disabled="@IsIssuingContract"
                       Content="@L["LeaseFilterAll"]" @onclick="@(() => ChangeLeaseFilter("All"))" />
         </div>
 
@@ -63,36 +66,42 @@ else
             <SfToolbar CssClass="mb-2">
                 <ToolbarEvents Clicked="ToolbarClickHandler" />
                 <ToolbarItems>
-                    <ToolbarItem Id="IssueLeaseContract" Visible="@ShowToolbarIssueContract" PrefixIcon="fa fa-file-contract"
+                    <ToolbarItem Id="IssueLeaseContract" Visible="@ShowToolbarIssueContract" Disabled="@IsIssuingContract"
+                                 PrefixIcon="fa fa-file-contract"
                                  Text="@L["TituloEmitirContrato"]"
                                  CssClass="e-btn e-primary e-outline e-round-corner my-1"
                                  ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
                                  ShowAlwaysInPopup="true" />
-                    <ToolbarItem Id="ViewLeaseContract" Visible="@ShowToolbarViewContract" PrefixIcon="fa fa-file"
+                    <ToolbarItem Id="ViewLeaseContract" Visible="@ShowToolbarViewContract" Disabled="@IsIssuingContract"
+                                 PrefixIcon="fa fa-file"
                                  Text="@L["TituloVisualizarContrato"]"
                                  CssClass="e-btn e-primary e-outline e-round-corner my-1"
                                  ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
                                  ShowAlwaysInPopup="true" />
                     <ToolbarItem Type="ItemType.Separator" Visible="@ShowContextSeparator1" />
-                    <ToolbarItem Id="RisingRentsIncreaseLetter" Visible="@ShowToolbarDueRentLetter" PrefixIcon="fa fa-file"
+                    <ToolbarItem Id="RisingRentsIncreaseLetter" Visible="@ShowToolbarDueRentLetter" Disabled="@IsIssuingContract"
+                                 PrefixIcon="fa fa-file"
                                  Text="@L["TituloMenuAtualizacaoRendas"]"
                                  CssClass="e-btn e-outline e-warning e-round-corner"
                                  ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
                                  ShowAlwaysInPopup="true" />
                     <ToolbarItem Type="ItemType.Separator" Visible="@ShowContextSeparator2" />
-                    <ToolbarItem Id="ContractLeaseTerm" Visible="@ShowToolbarContractLeaseTerm" PrefixIcon="fa fa-file"
+                    <ToolbarItem Id="ContractLeaseTerm" Visible="@ShowToolbarContractLeaseTerm" Disabled="@IsIssuingContract"
+                                 PrefixIcon="fa fa-file"
                                  Text="@L["TituloEstenderPrazoContrato"]"
                                  CssClass="e-btn e-primary e-outline e-round-corner"
                                  ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
                                  ShowAlwaysInPopup="true" />
                     <ToolbarItem Type="ItemType.Separator" Visible="@ShowContextSeparator3" />
-                    <ToolbarItem Id="UpdateRentValue" Visible="@ShowToolbarUpdateRentValue" PrefixIcon="fa fa-eur"
+                    <ToolbarItem Id="UpdateRentValue" Visible="@ShowToolbarUpdateRentValue" Disabled="@IsIssuingContract"
+                                 PrefixIcon="fa fa-eur"
                                  Text="@L["TituloAtualizarValorRenda"]"
                                  CssClass="e-btn e-primary e-outline e-round-corner"
                                  ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
                                  ShowAlwaysInPopup="true" />
                     <ToolbarItem Type="ItemType.Separator" Visible="@ShowContextSeparator4" />
-                    <ToolbarItem Id="EndLease" Visible="@ShowToolbarEndLease" PrefixIcon="fa fa-stop"
+                    <ToolbarItem Id="EndLease" Visible="@ShowToolbarEndLease" Disabled="@IsIssuingContract"
+                                 PrefixIcon="fa fa-stop"
                                  Text="@L["TituloTerminarContrato"]"
                                  CssClass="e-btn e-danger e-outline e-round-corner"
                                  ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
@@ -288,7 +297,7 @@ else
 
     <SfSpinner @ref="SpinnerObj"
                @bind-Visible="@SpinnerVisibility"
-               Label="@L["MSG_PreparandoDados"]" Size="50"
+               Label="@SpinnerLabel" Size="50"
                Type="SpinnerType.Bootstrap4"
                CssClass="e-spin-overlay" />
 }
@@ -528,5 +537,17 @@ else
 
     .e-round-corner {
         border-radius: 10px;
+    }
+
+    /* O overlay do tema é absolute/z-index 1000 e a sidebar está acima (1050):
+       durante a emissão do contrato tem de cobrir o ecrã inteiro, menu incluído,
+       para não se navegar a meio do processo e deixar o contrato inconsistente. */
+    .e-spinner-pane.e-spin-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1500;
     }
 </style>

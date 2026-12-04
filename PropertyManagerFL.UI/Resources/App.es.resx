@@ -1093,6 +1093,12 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="MsgSelecioneContrato" xml:space="preserve">
     <value>Seleccione un contrato en la rejilla antes de emitir.</value>
   </data>
+  <data name="MsgGerandoContrato" xml:space="preserve">
+    <value>Generando el documento del contrato...</value>
+  </data>
+  <data name="MsgRegistandoContrato" xml:space="preserve">
+    <value>Registrando el contrato...</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>Ver contrato de alquiler</value>
   </data>

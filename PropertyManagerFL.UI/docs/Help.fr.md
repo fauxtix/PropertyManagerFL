@@ -277,12 +277,33 @@ Un bail relie un **locataire** à une **unité**, avec une date de début, une d
 
 ### 7.2 Créer un contrat
 
+Deux boutons sont disponibles selon que le contrat existe déjà ou non :
+
+| Bouton | Quand l’utiliser | Ce que l’application fait à l’enregistrement |
+|---|---|---|
+| **Nouveau** | Contrat qui commence maintenant et n’a pas encore d’historique dans l’application. | Crée le bail et génère automatiquement le premier loyer et la caution. Le solde courant du locataire est mis à jour avec les paiements initiaux. La durée, le renouvellement automatique, les justificatifs et la caution suivent **Administration → Paramètres**. |
+| **Existant** | Contrat déjà signé ou en cours dont l’historique n’est pas enregistré dans l’application. | Ne génère pas le loyer ni la caution initiaux. Demande la **date du dernier paiement**, calcule le montant déjà dû et permet de cocher **Paiements à jour** ou d’indiquer le montant **Manquant** ; ce montant est enregistré dans le compte courant du locataire comme solde à la date. |
+
+**Nouveau**
+
 1. Cliquez sur **Nouveau**.
 2. Sélectionnez l’**unité** et le **locataire**.
 3. Saisissez la **date de début**, la **durée** et le **montant du loyer**.
 4. Enregistrez.
 
-> ⚠️ Pour créer ou enregistrer un bail, un propriétaire, un bien, une unité et un locataire doivent être enregistrés. Tant qu’ils manquent, les boutons **Nouveau**, **Contrat existant** et **Enregistrer** sont désactivés et un avertissement est affiché.
+**Existant**
+
+1. Cliquez sur **Existant**.
+2. Sélectionnez l’**unité** et le **locataire** et indiquez la **date de début** réelle du contrat.
+3. Indiquez la **date du dernier paiement** (elle doit être récente : à partir du 1er jour du mois d’il y a deux mois).
+4. Si les paiements sont à jour, cochez **Paiements à jour** ; sinon, confirmez le montant **Manquant**.
+5. Enregistrez.
+
+> ℹ️ À la fin, dans les deux cas, l’application demande si vous voulez **Émettre le contrat**. Avec **Existant**, cela sert à enregistrer le document déjà signé ; le bail est enregistré même si vous ne l’émettez pas.
+
+> ⚠️ L’unité ne peut pas avoir un autre bail actif enregistré. **Existant** ne remplace pas **Nouveau** pour les contrats nouveaux : il ne crée pas le loyer ni la caution initiaux.
+
+> ⚠️ Pour créer ou enregistrer un bail, un propriétaire, un bien, une unité et un locataire doivent être enregistrés. Tant qu’ils manquent, les boutons **Nouveau**, **Existant** et **Enregistrer** sont désactivés et un avertissement est affiché.
 
 ### 7.3 Actions dans la grille
 
@@ -292,6 +313,8 @@ La barre d’outils et le menu contextuel permettent de :
 - **Voir le contrat** (`Voir le contrat`).
 
 > ℹ️ L’émission exige un propriétaire, une unité et un locataire valides. Si le bail a un garant, les données du garant doivent également être valides ; si une donnée obligatoire manque, l’application affiche une erreur et laisse le bail inchangé. Si le bail n’a pas de garant, le bloc du tiers est omis dans le document généré ; lorsqu’il existe, le NIF du garant est renseigné.
+
+> ℹ️ Pendant la génération du contrat, l’application bloque les actions et indique l’étape en cours. À la fin, elle affiche toujours le résultat : contrat émis ou erreur. En cas d’erreur, le message inclut une référence (Ref.) pour retrouver l’entrée dans **Administration → Logs**.
 - **Prolonger la durée du contrat**.
 - **Mettre à jour le montant du loyer** (modifie le loyer de l’unité, utilisé par le traitement mensuel).
 - **Mettre à jour les loyers** et générer la lettre correspondante.

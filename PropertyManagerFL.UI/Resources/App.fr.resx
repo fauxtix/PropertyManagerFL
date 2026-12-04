@@ -1092,6 +1092,12 @@
   <data name="MsgSelecioneContrato" xml:space="preserve">
     <value>Sélectionnez un bail dans la grille avant l’émission.</value>
   </data>
+  <data name="MsgGerandoContrato" xml:space="preserve">
+    <value>Génération du document du contrat...</value>
+  </data>
+  <data name="MsgRegistandoContrato" xml:space="preserve">
+    <value>Enregistrement du contrat...</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>Voir le contrat de bail</value>
   </data>

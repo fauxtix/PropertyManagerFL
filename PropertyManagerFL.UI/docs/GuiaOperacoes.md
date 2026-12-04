@@ -191,6 +191,27 @@ Na grelha **Pagamentos → Manutenção**, cada renda em dívida ou paga parcial
 
 ## 3. Contratos: renovação, termo e dívida {#contratos}
 
+### 3.1 Registar um contrato: Novo ou Existente
+
+Em **Arrendamentos** há dois botões:
+
+- **Novo** — contrato que começa agora. A aplicação cria o arrendamento e gera os movimentos
+  iniciais de renda e caução; o saldo corrente do inquilino é atualizado com esses pagamentos.
+- **Existente** — contrato já assinado ou em curso que ainda não está na aplicação. Não cria a renda
+  nem a caução iniciais: regista o contrato e o saldo à data do último pagamento. Indique a data do
+  último pagamento (a partir do 1.º dia do mês de há dois meses) e marque **Pagamentos em dia** ou
+  confirme o valor **Em dívida**.
+
+> ⚠️ **Existente** não serve para contratos novos: se usar este fluxo, a renda e a caução iniciais não
+> são criadas e o valor em dívida fica apenas registado na conta corrente do inquilino, sem os
+> movimentos iniciais.
+>
+> ⚠️ Nos dois casos a fração não pode ter outro arrendamento ativo registado. No fim, a aplicação
+> pergunta se quer **Emitir contrato**; no fluxo **Existente** isso serve para anexar o documento já
+> assinado.
+
+### 3.2 Renovação, termo e dívida
+
 - A **renovação automática** é apenas um aviso para confirmar o termo. Para alterar a data-fim, use
   **Estender o prazo do contrato**.
 - **Fiador opcional:** se o contrato não tiver fiador, o bloco do terceiro outorgante (título,
