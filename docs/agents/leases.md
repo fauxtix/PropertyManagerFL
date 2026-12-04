@@ -1,0 +1,49 @@
+# Lease lifecycle — agent playbook
+
+Read this before changing lease creation/editing, rent updates, coefficients, renewal or
+termination. Monthly payments are in [rents.md](rents.md); contracts in [contracts.md](contracts.md).
+
+## Lifecycle
+
+- `Arrendamento` links one `Fracao`, one `Inquilino` and an optional `ID_Fiador`. It carries
+  `Data_Inicio`/`Data_Fim`, `Prazo` (years), `Prazo_Meses`, `Valor_Renda`, `Ativo`,
+  `RenovacaoAutomatica`, `LeiVigente`, `FormaPagamento`, `SaldoInicial`, the contract flags
+  (`ContratoEmitido`, `DocumentoGerado`) and the letter flags.
+- Creating/updating a lease posts the initial balance to the tenant current account
+  (`usp_CC_Inquilinos_Insert`, note "Saldo à data (negativo)") and recalculates
+  `usp_Inquilinos_UpdateSaldoCorrente`. Tenants with a guarantor also account for the guarantor
+  security. Keep the transaction atomic.
+- **Ending a lease** must use `POST api/Arrendamentos/EndLease/{id}` with leave date, reason and
+  notes. It frees the unit, archives tenant/guarantor, writes history and, when rent is outstanding,
+  raises the `LeaseEndedWithDebt` notification. Do not use `DeleteArrendamento` to terminate.
+- Automatic renewal is exposed by `RenovacaoAutomatica` (`usp_Arrendamentos_AutoRenewed`). Lease
+  extension uses `ExtendLeaseTerm` (`GET api/Arrendamentos/ExtendLeaseTerm/{id}`), which extends
+  active leases whose `Data_Fim` falls in the previous month. Verify the month arithmetic before
+  changing it: `DateTime.Now.Month - 1` yields `0` in January.
+- The first rent month is eligible because leases start on day 1; see [rents.md](rents.md).
+
+## Rent updates and coefficients
+
+- `CoeficienteAtualizacaoRendas` stores the yearly coefficient, legal diploma and publication date;
+  `/updatecoefficients` manages it.
+- `/updaterentvalue/{id}` applies the current-year coefficient. Without a coefficient for the current
+  year it shows a warning, returns `-1` and disables save — do not silently fall back to last year.
+- `/updaterentsletter` issues the annual update letters, marks
+  `EnvioCartaAtualizacaoRenda`/`DocumentoAtualizacaoGerado`, and registers the yearly processing so
+  it is not repeated.
+- `/saldocorrenteinquilino` compares the expected rent total with the last payment date; keep it
+  read-only.
+
+## Key files
+
+- `PropertyManagerFL.Core/Entities/{Arrendamento,CoeficienteAtualizacaoRendas,CartaAtualizacao}.cs`
+- `PropertyManagerFL.Infrastructure/Repositories/ArrendamentoRepository.cs`
+- `PropertyManagerFL.Api/Controllers/ArrendamentosController.cs`
+- `PropertyManagerFL.UI/Pages/Arrendamentos/*`, `Pages/Inquilinos/UpdateRentValue.razor`
+- `PropertyManagerFL.UI/Pages/ComponentsBase/ArrendamentosBase.razor.cs`
+
+## Verify
+
+Build + tests, then create a lease, apply the current-year coefficient, issue an update letter and
+end a lease. Confirm the unit is freed, the tenant is archived, the history row exists and the
+current balance is correct.

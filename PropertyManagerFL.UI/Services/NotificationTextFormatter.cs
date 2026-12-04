@@ -80,7 +80,10 @@ public class NotificationTextFormatter : INotificationTextFormatter
         new("ContractDocumentMissing",
             [new TextRule("Contrato emitido sem documento — {0} ({1})", "NotificationContractDocumentMissingTitle")],
             [new TextRule("O contrato está assinalado como emitido mas não tem ficheiro gerado registado.", "NotificationContractDocumentMissingBody")],
-            [new TextRule("Gerar novamente o contrato ou corrigir a indicação de emissão.", "NotificationContractDocumentMissingSuggested")])
+            [
+                new TextRule("Gerar novamente o contrato ou corrigir a indicação de emissão.", "NotificationContractDocumentMissingSuggested"),
+                new TextRule("Gerar novamente o contrato.", "NotificationContractDocumentMissingSuggested")
+            ])
     ];
 
     private readonly IStringLocalizer<App> _localizer;

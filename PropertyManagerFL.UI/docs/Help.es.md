@@ -5,6 +5,8 @@
 > Destinado a usuarios finales y administradores. No se necesitan conocimientos de programación.
 >
 > 💡 Este manual está disponible **dentro de la aplicación**: haga clic en el botón `?` de la **barra superior** para abrirlo en un diálogo sin abandonar la página en la que se encuentra.
+>
+> 💡 El botón con el **icono de libro**, junto a `?`, abre la **Guía de operaciones**: un complemento más corto, centrado en rentas impagadas o parciales y en el funcionamiento de los avisos.
 
 ---
 
@@ -38,10 +40,10 @@
 - **No sustituye el asesoramiento profesional.** Confirme valores, plazos y obligaciones con un contable, abogado, la Autoridad Tributaria portuguesa, el ayuntamiento o el registro de la propiedad.
 - **Moneda.** El símbolo sigue el idioma de la interfaz: PT/FR/ES usan `€`; EN usa `$`. Los separadores y el orden siguen la cultura activa.
 - **IMI y VPT son estimaciones.** El VPT oficial figura en la Caderneta Predial; el IMI depende del coeficiente municipal y puede incluir exenciones/reducciones que la aplicación no aplica. El coeficiente se actualiza manualmente.
-- **IRPF e ingresos.** El tipo es configurable y no distingue residentes de no residentes; no sustituye las declaraciones fiscales. Los límites mínimos de IRPF anual/ingreso mensual usados por la aplicación son configurables por la instalación, deben revisarse anualmente y no son valores legales permanentes.
+- **IRS e ingresos.** El tipo es configurable y no distingue residentes de no residentes; no sustituye las declaraciones fiscales. Los límites mínimos de ingresos anuales y mensuales a efectos del IRS (impuesto portugués sobre la renta de las personas físicas) usados por la aplicación son configurables por la instalación, deben revisarse anualmente y no son valores legales permanentes.
 - **Coeficientes de renta y cartas.** El coeficiente anual se introduce manualmente; los plazos de las cartas y las reglas de renovación/revocación son configurables pero no validan jurídicamente el acto.
 - **Datos portugueses.** Se validan los NIF portugueses; un identificador fiscal extranjero puede rechazarse. Caderneta Predial/Matriz, certificado energético, inspección de gas, licencia y seguro son registros informativos: confirme su validez legal.
-- **Lo que la aplicación no hace.** No emite facturas certificadas/recibos electrónicos/e-fatura/SAF-T, no comunica contratos a la Autoridad Tributaria, no presenta IMI/IRPF y no gestiona cobros coercitivos ni desahucios. Los cobros son registros internos.
+- **Lo que la aplicación no hace.** No emite facturas certificadas/recibos electrónicos/e-fatura/SAF-T, no comunica contratos a la Autoridad Tributaria, no presenta IMI/IRS y no gestiona cobros coercitivos ni desahucios. Los cobros son registros internos.
 - **Datos personales.** La aplicación guarda NIF, identificación, ingresos y documentos; las copias de seguridad contienen datos personales. Restrinja el acceso, defina retención y recuerde que archivar no elimina.
 
 > Estas limitaciones se aplican en especial a las secciones 5 (unidades), 6 (inquilinos), 7 (arrendamientos), 12 (plantillas de cartas), 13 (calculadoras) y 14.2 (copias de seguridad).
@@ -121,6 +123,7 @@ Contiene:
 - El botón para **abrir/cerrar el menú lateral**.
 - El nombre de la aplicación.
 - El botón de **ayuda** (`?`) — abre este manual sin salir de la página.
+- El botón con **icono de libro** — abre la **Guía de operaciones** (rentas impagadas, pagos parciales y avisos).
 - La **campana de notificaciones**.
 - El **selector de idioma**.
 - El **nombre de usuario** (enlace para gestionar la cuenta).
@@ -196,7 +199,7 @@ Una **unidad** es una división dentro del inmueble, por ejemplo un apartamento,
 
 - Identificación y descripción.
 - **Tipo de unidad** y **situación** (por ejemplo, disponible o arrendada).
-- **Renta** y valor del **IBI (IMI)** (impuesto municipal portugués sobre inmuebles).
+- **Renta** y valor del **impuesto municipal sobre inmuebles (IMI)**.
 - **Seguro** asociado.
 - **Activa / inactiva**.
 
@@ -279,17 +282,20 @@ Un arrendamiento vincula un **inquilino** a una **unidad**, con fecha de inicio,
 3. Introduzca la **fecha de inicio**, el **plazo** y el **importe de la renta**.
 4. Guarde.
 
-> ⚠️ Para crear o guardar un arrendamiento es necesario registrar propietario, inmueble, unidad, inquilino y fiador. Mientras no existan, los botones **Nuevo**, **Contrato existente** y **Guardar** permanecen desactivados y se muestra un aviso.
+> ⚠️ Para crear o guardar un arrendamiento es necesario registrar propietario, inmueble, unidad e inquilino. Mientras no existan, los botones **Nuevo**, **Contrato existente** y **Guardar** permanecen desactivados y se muestra un aviso.
 
 ### 7.3 Acciones en la rejilla
 
 La barra de herramientas y el menú contextual permiten:
 
+- **Emitir contrato** — en contratos activos, genera el contrato y registra el documento; también permite regenerarlo cuando el contrato está marcado como emitido pero no tiene documento registrado.
 - **Ver el contrato** (`Ver contrato`).
+
+> ℹ️ La emisión exige un propietario, una unidad y un inquilino válidos. Si el contrato tiene fiador, los datos del fiador también deben ser válidos; si falta algún dato obligatorio, la aplicación muestra un error y deja el contrato como está. Si el contrato no tiene fiador, el bloque del tercero queda omitido en el documento generado; cuando existe, se rellena el NIF del fiador.
 - **Ampliar el plazo del contrato**.
 - **Actualizar el importe de la renta** (cambia la renta de la unidad, usada en el procesamiento mensual).
 - **Actualizar rentas** y generar la carta correspondiente.
-- Consultar el **saldo corriente del inquilino** (`/saldocorrenteinquilino`).
+- Consultar el **saldo corriente del inquilino** en la ficha del inquilino.
 
 > En **Histórico** solo está disponible **Ver el contrato**, y solo si el contrato fue emitido; las acciones que modifican el contrato requieren un contrato activo.
 
@@ -338,9 +344,19 @@ La rejilla permite buscar, ordenar y exportar a Excel.
 3. Revise la vista previa de las rentas que se van a procesar.
 4. Confirme el procesamiento.
 
+> ⚠️ El lote se crea con **todas las rentas marcadas como pagadas** (`ValorRecebido` = renta,
+> `ValorEmFalta` = 0). Use la pantalla de confirmación para corregir quién no pagó o pagó solo una
+> parte: indique el importe recibido (0 para «no pagó», un valor intermedio para pago parcial).
+
 > ⚠️ El procesamiento por lotes crea varios registros a la vez. Revise siempre la lista antes de confirmar.
+>
+> 💡 El paso a paso de «pagó todo / pagó parte / no pagó / pagó después» está en la **Guía de
+> operaciones** (botón con icono de libro, junto a `?`).
 
 > ⚠️ Solo los contratos **activos** y dentro del plazo generan rentas. Los contratos terminados permanecen en el historial y no producen nuevos movimientos.
+
+> ℹ️ Los contratos empiezan el **día 1 del mes**; el mes de inicio entra en el procesamiento de ese
+> mes, siempre que el contrato esté activo y la renta de la unidad esté rellenada.
 
 > ℹ️ Si no hay arrendamientos o unidades registradas, el botón **Nuevo** queda desactivado y se muestra el motivo. La página ya no se queda en "Preparando datos".
 
@@ -352,14 +368,24 @@ El panel (`/payments/dashboard`) resume los pagos por período y permite seguir 
 
 Si no hay pagos registrados, el panel muestra **No hay datos para mostrar** en lugar de tarjetas a cero y rejillas vacías.
 
-El panel muestra también **Importe neto** e **IRPF retenido** (Impuesto sobre la Renta de las Personas Físicas) para el año actual y el anterior. La tasa vigente al procesar cada mes queda guardada en ese procesamiento; los procesamientos anteriores a la migración usan `25 %` como valor de backfill.
+El panel muestra también **Importe neto** e **IRS retenido** (impuesto portugués sobre la renta) para el año actual y el anterior. La tasa vigente al procesar cada mes queda guardada en ese procesamiento; los procesamientos anteriores a la migración usan `25 %` como valor de backfill.
 
 ### 8.4 Liquidar pagos y pagos parciales
 
 En la rejilla de **Pagos → Mantenimiento**, cada pago tiene dos acciones:
 
-- **Liquidar** (✓) — liquida de una sola vez el **importe total pendiente**.
+- **Liquidar** (✓) — liquida de una sola vez el **importe total pendiente**. Solo está disponible
+  para rentas **atrasadas** o **pagadas parcialmente**; una renta ya pagada no tiene nada que
+  liquidar.
 - **Editar** (✏️) — permite registrar un **importe pagado parcial**. "Pendiente" pasa a mostrar lo que queda y el registro queda como **pagado parcialmente**. Para "pagar como se pueda", edite el pago e indique el **total pagado hasta la fecha** (suma de las cuotas); al alcanzar el importe previsto, el registro queda **Pagado**.
+
+En una **renta**, el **icono de la papelera** no borra el historial: abre **«Marcar renta como no
+pagada»**. La fila se mantiene, con `ValorRecebido = 0` y `ValorEmFalta` igual al importe previsto,
+y la deuda se registra en la cuenta corriente del inquilino. Úselo cuando el inquilino no pagó; use
+**Liquidar** cuando reciba después el importe que falta.
+
+> 💡 La **Guía de operaciones** (icono de libro en la barra superior) describe los cuatro escenarios
+> del mes de rentas y las limitaciones del procesamiento.
 
 ---
 
@@ -382,7 +408,7 @@ En **Tipos de gasto** puede crear, editar y organizar las categorías usadas al 
 
 El panel muestra gráficos de gastos por tipo y a lo largo del tiempo (líneas y sectores). Pase el cursor sobre un punto para ver el valor exacto.
 
-> ℹ️ El cálculo del IRPF usa la **tasa del IRPF (%)** definida en Ajustes (25 % por defecto). Las bases antiguas que guardaban la tasa como fracción (`0,25`) se convierten automáticamente a `25`.
+> ℹ️ El cálculo del IRS usa la **tasa del IRS (%)** definida en Ajustes (25 % por defecto). Las bases antiguas que guardaban la tasa como fracción (`0,25`) se convierten automáticamente a `25`.
 
 ---
 
@@ -409,14 +435,19 @@ Página: **Documentos** (`/documentos`). Permite registrar y cargar documentos g
 La **campana** de la barra superior abre el centro de notificaciones. También puede abrir la página completa en `/notifications`.
 
 - Las notificaciones incluyen avisos operativos (citas, rentas, cartas, contratos).
-- Cada aviso puede incluir una **acción sugerida** — por ejemplo, abrir la ficha del inquilino, registrar un pago o generar la carta correspondiente.
+- Cada aviso puede incluir una **acción sugerida** — por ejemplo, abrir la ficha del inquilino, registrar un pago o generar la carta correspondiente. La sugerencia es una indicación del próximo paso, no una explicación completa.
 - Los avisos incluyen: rentas atrasadas, falta de carta de aviso, rentas próximas a vencer, carta de revocación sin respuesta, contrato marcado como emitido sin documento generado y contrato finalizado con rentas pendientes. Los mensajes de los avisos se muestran en el idioma de la interfaz.
 - Los mensajes sin leer aparecen destacados.
 - Cada aviso funciona como una tarea: use **Marcar como hecho** para concluirlo y **Reabrir** para devolverlo a pendiente. Abrir el aviso solo navega a la página sugerida; no lo concluye.
+- **Marcar como hecho no resuelve el problema**: solo archiva el aviso para el usuario actual. Corregir la deuda o emitir la carta **no cierra el aviso automáticamente**; después de resolverlo, haga clic en **Marcar como hecho**. Si lo concluyó por error, use **Reabrir**.
+- Las notificaciones son **por usuario**: cada cuenta tiene su propia bandeja y concluir en una cuenta no lo concluye en las demás.
 - La alerta **carta de revocación sin respuesta** se cierra al registrar la respuesta del inquilino: en la edición del contrato, el botón **Registrar respuesta del inquilino** guarda la fecha de respuesta.
 - La pestaña **Todas** muestra pendientes y hechos; la pestaña **Pendientes** muestra solo los pendientes. El contador de la campana cuenta los pendientes.
 - El pie del panel tiene **Marcar todas como hechas** (pide confirmación); el icono del encabezado abre la lista completa en `/notifications`, que tiene un botón para cerrarla.
 - Los avisos pendientes se generan automáticamente al arrancar la API, incluso en una base nueva; abrir la campana no los duplica.
+
+> 💡 La tabla «aviso → cuándo aparece → qué hacer → cómo se cierra» está en la **Guía de
+> operaciones** (icono de libro en la barra superior).
 
 ### 11.2 Mensajes
 
@@ -458,13 +489,13 @@ Las plantillas contienen **campos de combinación** (por ejemplo `«NomeInquilin
 
 El menú **Calculadoras** incluye:
 
-- **IBI (IMI)** (`/CalculadoraIMI`) — cálculo del impuesto municipal portugués sobre inmuebles.
-- **Valor catastral (VPT)** (`/CalculadoraVPT`) — calculadora de valor catastral (VPT).
-  El VPT es el valor fiscal usado como base del IMI. No es el valor catastral español; suele ser inferior al valor de mercado y la calculadora solo produce una estimación. El valor oficial figura en la Caderneta Predial (documento fiscal portugués).
+- **Impuesto municipal sobre inmuebles (IMI)** (`/CalculadoraIMI`) — cálculo del impuesto municipal portugués sobre inmuebles.
+- **Valor patrimonial tributario (VPT)** (`/CalculadoraVPT`) — calculadora del valor patrimonial tributario (VPT).
+  El VPT es el valor patrimonial tributario usado como base del IMI. No es el valor catastral español; suele ser inferior al valor de mercado y la calculadora solo produce una estimación. El valor oficial figura en la Caderneta Predial (documento fiscal portugués).
   La fórmula es `Vt = Vc × A × Ca × Cl × Cq × Cv`; los campos `A` y `Cv` se rellenan automáticamente a partir de la unidad y del inmueble.
-- **Gestión de coeficientes del IBI (IMI)** (`/ManutencaoCoeficientesIMI`).
+- **Gestión de coeficientes del impuesto municipal (IMI)** (`/ManutencaoCoeficientesIMI`).
 
-> ℹ️ Las calculadoras de IBI (IMI) y VPT necesitan inmuebles y unidades registradas. Sin datos, los selector quedan desactivados, se muestra un aviso y el botón **Calcular** queda desactivado. En IBI, confirme el VPT y el coeficiente; en VPT, confirme los datos de la unidad y los coeficientes.
+> ℹ️ Las calculadoras del impuesto municipal (IMI) y VPT necesitan inmuebles y unidades registradas. Sin datos, los selector quedan desactivados, se muestra un aviso y el botón **Calcular** queda desactivado. En IMI, confirme el VPT y el coeficiente; en VPT, confirme los datos de la unidad y los coeficientes.
 
 ### 13.2 Mapas
 
@@ -478,7 +509,7 @@ Las páginas `/maps` y `/gmap` muestran la ubicación de los inmuebles en un map
 
 Página: **Ajustes** (`/admin/appsettings`). Permite configurar parámetros generales como el idioma predeterminado y el ajuste automático de rentas.
 
-Incluye también la **tasa del IRPF (%)** (un porcentaje; 25 por defecto), usada para el importe neto de las rentas procesadas y en los paneles. Cambiar el idioma predeterminado aquí cambia también el idioma de las plantillas y de los valores de las cartas/contratos generados.
+Incluye también la **tasa del IRS (%)** (un porcentaje; 25 por defecto), usada para el importe neto de las rentas procesadas y en los paneles. Cambiar el idioma predeterminado aquí cambia también el idioma de las plantillas y de los valores de las cartas/contratos generados.
 
 El **Perfil de mercado** (PT/ES/FR/EN) define el mercado de la aplicación: fuera de `PT`, las calculadoras **IMI/VPT** — específicas de Portugal — se ocultan del menú.
 
@@ -525,10 +556,17 @@ Sí. Portugués, inglés, español y francés. Elija el idioma en el selector de
 No. Solo cambia la interfaz.
 
 **¿Qué ocurre si elimino un inquilino con contratos?**
-La aplicación avisa o impide la eliminación, según las reglas configuradas. Resuelva primero los contratos asociados.
+Los inquilinos no se eliminan: se **archivan**. El botón de archivo marca `Ativo=0` y conserva el
+historial. No es posible archivar un inquilino con un contrato activo; termine primero el contrato.
 
 **¿Cómo sé si una renta está pagada?**
-Consulte el **saldo corriente del inquilino** y el **panel de pagos**.
+Abra **Pagos → Mantenimiento** y consulte **Importe recibido**, **Pendiente** y **Estado** (filtre
+por inquilino si es necesario). El **panel de pagos** ofrece la visión agregada. La página antigua
+de saldo corriente no es fiable en esta versión.
+
+**¿Qué hago si el inquilino no pagó o pagó solo una parte?**
+Indique el importe recibido en la confirmación del lote (0 para «no pagó») o edite la fila en
+**Pagos → Mantenimiento**. El paso a paso está en la **Guía de operaciones** (icono de libro).
 
 **¿El manual se actualiza sin reiniciar la aplicación?**
 Sí. El archivo se lee del disco cada vez que abre el diálogo.
@@ -544,7 +582,7 @@ Sí. El archivo se lee del disco cada vez que abre el diálogo.
 | Unidades | `/fracoes/viewunits`, `/fracoes/imagesmanager` |
 | Inquilinos | `/inquilinos`, `/Inquilinos/Detalhe` |
 | Arrendamientos | `/arrendamentos`, `/updaterentsletter`, `/updatecoefficients` |
-| Rentas | `/monthlyrentprocessing`, `/saldocorrenteinquilino` |
+| Rentas | `/monthlyrentprocessing` |
 | Pagos | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Gastos | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |
 | Contactos | `/contactos` |

@@ -35,6 +35,8 @@ Application designed to assist landlords in managing their properties and rental
 | [PRODUCTION.md](docs/PRODUCTION.md) | *PT · EN TL;DR* — GitHub Secrets, IIS runner, app pools, deploy, key rotation |
 | [screenshots.en.md](docs/screenshots.en.md) · [PT](docs/screenshots.md) | Commented screenshot gallery of the application, grouped by functional area |
 
+> Inside the application, `?` in the top bar opens the full manual and the book icon opens the **Operations guide** (unpaid/partial rents and alerts).
+
 ## Screenshots
 
 A commented tour of the interface, grouped by area: daily operation, rents and IRS, documents, settings, administration and the architecture diagrams.
@@ -51,22 +53,22 @@ A commented tour of the interface, grouped by area: daily operation, rents and I
 - **Not professional advice:** it is a management tool. Always confirm values, deadlines and obligations with an accountant, lawyer, the Portuguese Tax Authority, the municipality or the land registry.
 - **Currency:** the symbol follows the UI language — PT/FR/ES use `€`; EN uses `$` — and separators/order follow the active culture.
 - **IMI and VPT are estimates.** The official VPT is on the Caderneta Predial; IMI depends on the municipal coefficient and on rules the application does not apply automatically (exemptions, reductions or special regimes). The coefficient is maintained in **Admin → Settings → IMI coefficients** and must be reviewed when it changes.
-- **PIT and income:** the application calculates withholding and net amount using the configured rate; it does not distinguish residents from non-residents and does not replace tax returns. The minimum annual PIT (Portuguese IRS) and monthly income thresholds used in validation are configurable in `AppSettings:TenantValidation` (`MinAnnualIRS`/`MinMonthlyIncome`); they are internal rules subject to annual review, not permanent legal values.
+- **IRS and income:** the application calculates withholding and net amount using the configured rate; it does not distinguish residents from non-residents and does not replace tax returns. The minimum annual and monthly income thresholds for IRS (Portuguese personal income tax) used in validation are configurable in `AppSettings:TenantValidation` (`MinAnnualIRS`/`MinMonthlyIncome`); they are internal rules subject to annual review, not permanent legal values.
 - **Rents and coefficients:** the annual rent-update coefficient is entered manually; the application does not fetch it from the Diário da República. Letter deadlines and renewal/revocation rules are configurable and do not constitute legal validation.
 - **Portuguese data:** Portuguese NIFs (9 digits) are validated; a foreign tax ID may be rejected. Caderneta Predial/Matriz, district/municipality/parish, energy certificate, gas inspection, licence and insurance are informational records: confirm the legal validity of the documents.
-- **What the application does not do:** it does not issue certified invoices, electronic receipts, e-fatura or SAF-T; it does not report leases to the Tax Authority; it does not file IMI/PIT; it does not pursue debts or handle eviction proceedings. Receipts are internal records.
+- **What the application does not do:** it does not issue certified invoices, electronic receipts, e-fatura or SAF-T; it does not report leases to the Tax Authority; it does not file IMI/IRS; it does not pursue debts or handle eviction proceedings. Receipts are internal records.
 - **Deposit and insurance:** the deposit is mainly a requirement/checkbox, not a deposit ledger with refunds or deductions; insurance is an informational record.
-- **Personal data:** the application stores NIFs, identification, income, annual PIT and documents. Backups contain personal data: restrict access and define a retention policy. Archiving does not delete records.
+- **Personal data:** the application stores NIFs, identification, income, annual IRS and documents. Backups contain personal data: restrict access and define a retention policy. Archiving does not delete records.
 
 ## Key Features
 
 - **Centralized Property and Tenant Information**: PMFL allows landlords to store all property and tenant details in one convenient location. From property specifications to tenant records and contact information, everything is easily accessible whenever you need it.
 
-- **Rent Lease Creation**: PMFL simplifies the process of creating rent leases; new and existing ones. The generated lease uses the landlord's **IBAN**, the **deposit** (rent × configured months) and the **energy certificate validity** (issue date + configured years).
+- **Rent Lease Creation**: PMFL simplifies the process of creating rent leases; new and existing ones. The generated lease uses the landlord's **IBAN**, the **deposit** (rent × configured months) and the **energy certificate validity** (issue date + configured years). The guarantor is optional: without a guarantor, the generated document omits the third-party block; with a guarantor, the tax number is filled in.
 
 - **Rent Payment Tracking**: PMFL provides a comprehensive system for tracking rent payments, helping landlords stay updated on transactions and promptly address any overdue payments.
 
-- **Net amount and withheld PIT**: the PIT (Personal Income Tax, the Portuguese IRS) rate is configurable in **Settings** (percentage; 25% by default). Each monthly processing run records the rate in force and the net amount; the payment and expense dashboards show **Net amount** and **PIT withheld** per period.
+- **Net amount and withheld IRS**: the IRS (Portuguese personal income tax) rate is configurable in **Settings** (percentage; 25% by default). Each monthly processing run records the rate in force and the net amount; the payment and expense dashboards show **Net amount** and **IRS withheld** per period.
 
 - **Market profile** (PT/ES/FR/EN): outside Portugal, the **IMI/VPT** calculators — Portugal-specific — are hidden from the menu; configurable in **Settings**.
 
@@ -89,7 +91,7 @@ A commented tour of the interface, grouped by area: daily operation, rents and I
 
   >Pay or Quit Letter - warning about unpaid rent. It demands payment of current and back rent by a certain date or eviction proceedings will begin
 
-  >Rent increases - process is automatic for the following year, from the start date of the contract, or through a manual procedure for each tenant.
+  >Rent increases - the application prepares the update (annual coefficient and letter), but the increase is confirmed by the user; rents are not changed automatically.
     Each of these situations presupposes a letter alerting them to the change
 
 - The rent increase letter uses the manual rent increase recorded for the tenant in the current year and the coefficient for that year. It should only be sent between `Data_Fim - PrazoEnvioCartaAumento` and `Data_Fim` itself (inclusive); outside that window the application shows a **non-blocking** warning. A deadline of `0` disables the check.
@@ -126,7 +128,7 @@ More details in [LOCAL-SETUP.md](docs/LOCAL-SETUP.md).
 
 ## Database
 
-The structure (tables, stored procedures, functions, views) is in the [database scripts folder](https://github.com/fauxtix/PropertyManagerFL/tree/master/PropertyManagerFL.Infrastructure/Database) and in the full script `SqlData_Script/PropertyManagerDB.sql`, regenerated on 2026-11-28 from the cleaned snapshot plus the end-lease/archiving, PIT/net-value (`TaxaIRSAndNetValues.sql`) and development-logging migrations. The notification centre and its procedures are part of those scripts — there is no separate script; the suggested-action column is already included. The full script contains only reference/configuration data (`ApiKey` and backup paths are placeholders); it has **no properties, tenants or other sample data** — each user creates their own with fictional names. EF migrations are disabled: create the empty database first, because no script contains `CREATE DATABASE`. **Never use these scripts to create or update the Production database** — CD only publishes the application; the database is managed by whoever administers SQL Server (for a local deploy, that is you). The execution order and the upgrade path for older databases are in [DATABASE.md](docs/DATABASE.md).
+The structure (tables, stored procedures, functions, views) is in the [database scripts folder](https://github.com/fauxtix/PropertyManagerFL/tree/master/PropertyManagerFL.Infrastructure/Database) and in the full script `SqlData_Script/PropertyManagerDB.sql`, regenerated on 2026-11-28 from the cleaned snapshot plus the end-lease/archiving, IRS/net-value (`TaxaIRSAndNetValues.sql`) and development-logging migrations. The notification centre and its procedures are part of those scripts — there is no separate script; the suggested-action column is already included. The full script contains only reference/configuration data (`ApiKey` and backup paths are placeholders); it has **no properties, tenants or other sample data** — each user creates their own with fictional names. EF migrations are disabled: create the empty database first, because no script contains `CREATE DATABASE`. **Never use these scripts to create or update the Production database** — CD only publishes the application; the database is managed by whoever administers SQL Server (for a local deploy, that is you). The execution order and the upgrade path for older databases are in [DATABASE.md](docs/DATABASE.md).
 
 ## Tests and deployment
 

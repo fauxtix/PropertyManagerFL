@@ -16,7 +16,8 @@ public class NotificationTextFormatterTests
         ["NotificationLeaseEndedWithDebtSuggested"] = "Settle the debt before considering the tenant definitively archived.",
         ["NotificationRentDueSoonTitle"] = "Rent due soon - {0} ({1})",
         ["NotificationRentDueSoonBody"] = "Payment date: {0}.",
-        ["NotificationRentDueSoonSuggested"] = "Confirm the payment date and prepare the rent entry."
+        ["NotificationRentDueSoonSuggested"] = "Confirm the payment date and prepare the rent entry.",
+        ["NotificationContractDocumentMissingSuggested"] = "Generate the contract again."
     };
 
     [Fact]
@@ -57,6 +58,21 @@ public class NotificationTextFormatterTests
         Assert.Equal(
             "Confirm the payment date and prepare the rent entry.",
             formatter.SuggestedAction(notification));
+    }
+
+    [Theory]
+    [InlineData("Gerar novamente o contrato.")]
+    [InlineData("Gerar novamente o contrato ou corrigir a indicação de emissão.")]
+    public void ContractDocumentMissing_OldAndNewSuggestions_AreTranslated(string storedSuggestion)
+    {
+        var formatter = new NotificationTextFormatter(new FakeLocalizer(EnglishResources));
+        var notification = new NotificationVM
+        {
+            Kind = "ContractDocumentMissing",
+            SuggestedAction = storedSuggestion
+        };
+
+        Assert.Equal("Generate the contract again.", formatter.SuggestedAction(notification));
     }
 
     [Theory]

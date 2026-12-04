@@ -4,7 +4,7 @@
 
 > Para preparar um servidor/PC novo do zero, ver o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §7. Este ficheiro é a referência detalhada de segredos, IIS e verificação.
 
-> **TL;DR (EN):** Production uses GitHub Secrets (never committed). Deploy with `gh workflow run cd.yml --repo fauxtix/PropertyManagerFL --ref master`; it needs a self-hosted runner registered in **this repo** with label `iis-propertymanager`. The script injects secrets into the published `web.config` as environment variables (Production does not load user-secrets), except the connection string, which comes from `appsettings.Production.json`. Two Syncfusion secrets are required: `PM_SYNCFUSION_LICENSE` (UI) and `PM_SYNCFUSION_LICENSE_API` (API). Pools `PropertyManagerApi` and `PropertyManagerFL` already have SQL logins/`db_owner`. **The CD publishes the apps only: it never creates, drops or migrates a database.**
+> **TL;DR (EN):** Production uses GitHub Secrets (never committed). Deploy with `gh workflow run cd.yml --repo fauxtix/PropertyManagerFL --ref master`; it needs a self-hosted runner registered in **this repo** with label `iis-propertymanager`. The script injects secrets into the published `web.config` as environment variables (Production does not load user-secrets), except the connection string, which comes from `appsettings.Production.json`. Two Syncfusion secrets (`PM_SYNCFUSION_LICENSE` for UI, `PM_SYNCFUSION_LICENSE_API` for API) and `PM_GOOGLE_MAPS_KEY` (UI maps) are required. Pools `PropertyManagerApi` and `PropertyManagerFL` already have SQL logins/`db_owner`. **The CD publishes the apps only: it never creates, drops or migrates a database.**
 
 > **Aviso:** a base de dados de Produção **nunca** é criada nem atualizada automaticamente pelos scripts ou pelo CD. “Responsável da infraestrutura/DBA” significa apenas quem administra o SQL Server desse ambiente — se fizer deploy no seu PC, é você. Com autorização e backup prévio, aplicar em `PropertyManagerDB_Production` apenas a migração idempotente `PropertyManagerFL.Infrastructure/Database/EndLeaseAndArchiving.sql`; nunca os scripts completos nem o snapshot. A ordem correta é: **BD criada/atualizada → CD → verificação**.
 
@@ -63,6 +63,7 @@ Os segredos não são visíveis após serem criados e **não são copiados por u
 | `PM_PMCONNECTION` | Usado **apenas pelo script de deploy** para ler os caminhos de backup em `ApplicationSettings` e conceder ACLs. **Não** é injetado nas aplicações: `appsettings.Production.json` já aponta para `PropertyManagerDB_Production`. |
 | `PM_JWT_SECRET`, `PM_JWT_ISSUER`, `PM_JWT_AUDIENCE`, `PM_JWT_EXPIRA_EM_MINUTOS` | API — o `JWT:Secret` é validado no arranque (32+ caracteres) |
 | `PM_EMAIL_USERNAME`, `PM_EMAIL_SMTPSERVER`, `PM_EMAIL_PORT`, `PM_EMAIL_PASSWORD`, `PM_EMAIL_FROM` | UI — a secção `EmailConfiguration` é obrigatória no arranque |
+| `PM_GOOGLE_MAPS_KEY` | UI — chave Google Maps; injetada como `GoogleMaps:ApiKey`. Sem ela os mapas (`/maps`, `/gmap`) não carregam |
 | `PM_UI_CERT_THUMBPRINT` | Opcional: thumbprint de certificado existente em `LocalMachine\My` para a binding HTTPS 4310 |
 
 Se os dois segredos Syncfusion puderem ser o mesmo valor (chave Enterprise/Community que cobre todas as edições), ver [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md). Neste servidor os dois segredos passaram a conter a mesma chave 35.2.x em 2026-11-24; mantêm-se dois segredos separados apenas para permitir chaves diferentes no futuro.
@@ -86,6 +87,7 @@ Em Production os user-secrets não são carregados. O `deploy-iis.ps1` escreve c
 ```powershell
 gh secret set PM_SYNCFUSION_LICENSE --repo fauxtix/PropertyManagerFL --body "<nova-chave-ui>"
 gh secret set PM_SYNCFUSION_LICENSE_API --repo fauxtix/PropertyManagerFL --body "<nova-chave-api>"
+gh secret set PM_GOOGLE_MAPS_KEY --repo fauxtix/PropertyManagerFL --body "<nova-chave-google-maps>"
 gh workflow run cd.yml --repo fauxtix/PropertyManagerFL --ref master
 ```
 

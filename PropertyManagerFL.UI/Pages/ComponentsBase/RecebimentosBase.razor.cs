@@ -542,6 +542,19 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             // TODO - ao regularizar, texto da 'Nota' deveria passar a 'regularizado'
             if (args.CommandColumn.Type == CommandButtonType.None) // Acertar pagamento
             {
+                // "Acertar" liquida o valor em falta. Numa renda já paga (Estado=1 e
+                // ValorEmFalta=0) a operação não faz sentido e chegava a zerar o
+                // ValorRecebido na base de dados.
+                if (SelectedTransation.Estado != 2 && SelectedTransation.Estado != 3 ||
+                    SelectedTransation.ValorEmFalta <= 0)
+                {
+                    alertTitle = L["TituloAcertarPagamento"];
+                    WarningMessage = L["TituloAcertarSoEmDivida"];
+                    AlertVisibility = true;
+                    StateHasChanged();
+                    return;
+                }
+
                 WarningMessage = L["Transação: {0} / {1} ", SelectedTransation.DataMovimento.ToShortDateString(), SelectedTransation.ValorEmFalta];
                 StateHasChanged();
                 SettlePaymentConfirmVisibility = true;
@@ -598,6 +611,14 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             try
             {
                 SettlePaymentConfirmVisibility = false;
+
+                // Proteção adicional: nunca "acertar" uma renda já paga ou sem dívida.
+                if (SelectedTransation.Estado != 2 && SelectedTransation.Estado != 3 ||
+                    SelectedTransation.ValorEmFalta <= 0)
+                {
+                    return;
+                }
+
                 var paymentState = SelectedTransation.Estado;
                 if (paymentState == 3) // renda em atraso
                 {

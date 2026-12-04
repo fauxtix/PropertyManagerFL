@@ -5,6 +5,8 @@
 > Destiné aux utilisateurs finaux et aux administrateurs. Aucune connaissance en programmation n’est nécessaire.
 >
 > 💡 Ce manuel est disponible **dans l’application** : cliquez sur le bouton `?` dans la **barre supérieure** pour l’ouvrir dans une boîte de dialogue, sans quitter la page en cours.
+>
+> 💡 Le bouton avec l’**icône de livre**, à côté de `?`, ouvre le **Guide des opérations** — un complément plus court, centré sur les loyers impayés ou partiels et le fonctionnement des alertes.
 
 ---
 
@@ -38,10 +40,10 @@
 - **Ce n’est pas un conseil professionnel.** Confirmez les valeurs, délais et obligations avec un comptable, un avocat, l’administration fiscale portugaise, la mairie ou le registre foncier.
 - **Monnaie.** Le symbole suit la langue de l’interface : PT/FR/ES utilisent `€` ; EN utilise `$`. Les séparateurs et l’ordre suivent la culture active.
 - **L’IMI et le VPT sont des estimations.** Le VPT officiel figure sur la Caderneta Predial ; l’IMI dépend du coefficient municipal et peut inclure des exonérations/réductions que l’application n’applique pas. Le coefficient est mis à jour manuellement.
-- **IR et revenus.** Le taux est configurable et ne distingue pas les résidents des non-résidents ; il ne remplace pas les déclarations fiscales. Les seuils minimaux d’IR annuel/revenu mensuel utilisés par l’application sont configurables par l’installation, doivent être révisés chaque année et ne sont pas des valeurs légales permanentes.
+- **IRS et revenus.** Le taux est configurable et ne distingue pas les résidents des non-résidents ; il ne remplace pas les déclarations fiscales. Les seuils minimaux de revenu annuel et mensuel au titre de l’IRS (impôt portugais sur le revenu des personnes physiques) utilisés par l’application sont configurables par l’installation, doivent être révisés chaque année et ne sont pas des valeurs légales permanentes.
 - **Coefficients de loyer et lettres.** Le coefficient annuel est saisi manuellement ; les délais des lettres et les règles de renouvellement/révocation sont configurables mais ne valident pas juridiquement l’acte.
 - **Données portugaises.** Les NIF portugais sont validés ; un identifiant fiscal étranger peut être refusé. Caderneta Predial/Matriz, certificat énergétique, inspection du gaz, licence et assurance sont des registres informatifs — vérifiez leur validité légale.
-- **Ce que l’application ne fait pas.** Elle n’émet pas de factures certifiées/justificatifs électroniques/e-fatura/SAF-T, ne déclare pas les baux à l’administration fiscale, ne soumet pas l’IMI/IR et ne gère pas le recouvrement ou l’expulsion. Les encaissements sont des registres internes.
+- **Ce que l’application ne fait pas.** Elle n’émet pas de factures certifiées/justificatifs électroniques/e-fatura/SAF-T, ne déclare pas les baux à l’administration fiscale, ne soumet pas l’IMI/IRS et ne gère pas le recouvrement ou l’expulsion. Les encaissements sont des registres internes.
 - **Données personnelles.** L’application conserve les NIF, pièces d’identité, revenus et documents ; les sauvegardes contiennent des données personnelles. Limitez l’accès, définissez une durée de conservation et notez que l’archivage ne supprime pas.
 
 > Ces limites s’appliquent en particulier aux sections 5 (unités), 6 (locataires), 7 (baux), 12 (modèles de lettres), 13 (calculateurs) et 14.2 (sauvegardes).
@@ -121,6 +123,7 @@ Elle contient :
 - Le bouton d’**ouverture/fermeture du menu latéral**.
 - Le nom de l’application.
 - Le bouton d’**aide** (`?`) — ouvre ce manuel sans quitter la page.
+- Le bouton avec l’**icône de livre** — ouvre le **Guide des opérations** (loyers impayés, paiements partiels et alertes).
 - La **cloche de notifications**.
 - Le **sélecteur de langue**.
 - Le **nom d’utilisateur** (lien vers la gestion du compte).
@@ -196,7 +199,7 @@ Une **unité** est une division à l’intérieur de l’immeuble, par exemple u
 
 - Identification et description.
 - **Type d’unité** et **situation** (par exemple disponible ou louée).
-- **Loyer** et valeur de la **taxe foncière (IMI)**.
+- **Loyer** et valeur de l’**impôt municipal sur les biens immobiliers (IMI)**.
 - **Assurance** associée.
 - **Active / inactive**.
 
@@ -279,17 +282,20 @@ Un bail relie un **locataire** à une **unité**, avec une date de début, une d
 3. Saisissez la **date de début**, la **durée** et le **montant du loyer**.
 4. Enregistrez.
 
-> ⚠️ Pour créer ou enregistrer un bail, un propriétaire, un bien, une unité, un locataire et un garant doivent être enregistrés. Tant qu’ils manquent, les boutons **Nouveau**, **Contrat existant** et **Enregistrer** sont désactivés et un avertissement est affiché.
+> ⚠️ Pour créer ou enregistrer un bail, un propriétaire, un bien, une unité et un locataire doivent être enregistrés. Tant qu’ils manquent, les boutons **Nouveau**, **Contrat existant** et **Enregistrer** sont désactivés et un avertissement est affiché.
 
 ### 7.3 Actions dans la grille
 
 La barre d’outils et le menu contextuel permettent de :
 
+- **Émettre le contrat** — pour les baux actifs, génère le contrat et enregistre le document ; permet aussi de le régénérer lorsque le contrat est marqué comme émis mais qu’aucun document n’est enregistré.
 - **Voir le contrat** (`Voir le contrat`).
+
+> ℹ️ L’émission exige un propriétaire, une unité et un locataire valides. Si le bail a un garant, les données du garant doivent également être valides ; si une donnée obligatoire manque, l’application affiche une erreur et laisse le bail inchangé. Si le bail n’a pas de garant, le bloc du tiers est omis dans le document généré ; lorsqu’il existe, le NIF du garant est renseigné.
 - **Prolonger la durée du contrat**.
 - **Mettre à jour le montant du loyer** (modifie le loyer de l’unité, utilisé par le traitement mensuel).
 - **Mettre à jour les loyers** et générer la lettre correspondante.
-- Consulter le **solde courant du locataire** (`/saldocorrenteinquilino`).
+- Consulter le **solde courant du locataire** dans la fiche du locataire.
 
 > Dans **Historique**, seul **Voir le contrat** est disponible, et uniquement si le contrat a été émis ; les actions qui modifient le bail nécessitent un bail actif.
 
@@ -338,9 +344,20 @@ La grille permet de rechercher, trier et exporter au format Excel.
 3. Vérifiez l’aperçu des loyers à traiter.
 4. Confirmez le traitement.
 
+> ⚠️ Le lot est créé avec **tous les loyers marqués comme payés** (`ValorRecebido` = loyer,
+> `ValorEmFalta` = 0). Utilisez l’écran de confirmation pour corriger ceux qui n’ont pas payé ou
+> n’ont payé qu’une partie : indiquez le montant reçu (0 pour « n’a pas payé », une valeur
+> intermédiaire pour un paiement partiel).
+
 > ⚠️ Le traitement par lot crée plusieurs enregistrements à la fois. Vérifiez toujours la liste avant de confirmer.
+>
+> 💡 Le pas à pas « a tout payé / a payé une partie / n’a pas payé / a payé plus tard » se trouve
+> dans le **Guide des opérations** (icône de livre, à côté de `?`).
 
 > ⚠️ Seuls les baux **actifs** et dans leur durée génèrent des loyers. Les baux terminés restent dans l’historique et ne produisent aucun nouveau mouvement.
+
+> ℹ️ Les baux commencent le **1er jour du mois** ; le mois de début est inclus dans le traitement de
+> ce mois, à condition que le bail soit actif et que le loyer de l’unité soit renseigné.
 
 > ℹ️ Si aucun bail ni aucune unité n’est enregistré, le bouton **Nouveau** est désactivé et le motif est affiché. La page ne reste plus bloquée sur « Préparation des données ».
 
@@ -352,14 +369,23 @@ Le tableau de bord (`/payments/dashboard`) résume les paiements par période et
 
 Si aucun paiement n’est enregistré, le tableau de bord affiche **Aucune donnée à afficher** au lieu de cartes à zéro et de grilles vides.
 
-Le tableau de bord affiche aussi **Montant net** et **IR retenu** (impôt sur le revenu) pour l’année en cours et l’année précédente. Le taux en vigueur lors du traitement de chaque mois est enregistré avec ce traitement ; les traitements antérieurs à la migration utilisent `25 %` comme valeur de rattrapage.
+Le tableau de bord affiche aussi **Montant net** et **IRS retenu** (impôt portugais sur le revenu) pour l’année en cours et l’année précédente. Le taux en vigueur lors du traitement de chaque mois est enregistré avec ce traitement ; les traitements antérieurs à la migration utilisent `25 %` comme valeur de rattrapage.
 
 ### 8.4 Régler les paiements et paiements partiels
 
 Dans la grille **Paiements → Maintenance**, chaque paiement propose deux actions :
 
-- **Régler** (✓) — règle en une seule fois le **montant total restant dû**.
+- **Régler** (✓) — règle en une seule fois le **montant total restant dû**. Disponible uniquement
+  pour les loyers **en retard** ou **partiellement payés** ; un loyer déjà payé n’a rien à régler.
 - **Modifier** (✏️) — permet d'enregistrer un **montant payé partiel**. « Restant dû » affiche ce qu'il reste et l'enregistrement passe à **payé partiellement**. Pour « payer comme on peut », modifiez le paiement et indiquez le **total payé à ce jour** (somme des échéances) ; lorsque le montant prévu est atteint, l'enregistrement devient **Payé**.
+
+Pour un **loyer**, l’**icône de corbeille** ne supprime pas l’historique : elle ouvre **« Marquer le
+loyer comme non payé »**. La ligne reste, avec `ValorRecebido = 0` et `ValorEmFalta` égal au montant
+prévu, et la dette est inscrite dans le compte courant du locataire. Utilisez-la lorsque le locataire
+n’a pas payé ; utilisez **Régler** lorsqu’il paie ensuite le montant restant.
+
+> 💡 Le **Guide des opérations** (icône de livre dans la barre supérieure) décrit les quatre
+> scénarios du mois de loyers et les limites du traitement.
 
 ---
 
@@ -382,7 +408,7 @@ Dans **Types de dépense**, vous pouvez créer, modifier et organiser les catég
 
 Le tableau de bord affiche les dépenses par type et au fil du temps (graphiques en courbes et en secteurs). Survolez un point pour voir la valeur exacte.
 
-> ℹ️ Le calcul de l’IR utilise le **taux d’IR (%)** défini dans les paramètres (25 % par défaut). Les anciennes bases qui enregistraient le taux comme une fraction (`0,25`) sont automatiquement converties en `25`.
+> ℹ️ Le calcul de l’IRS utilise le **taux d’IRS (%)** défini dans les paramètres (25 % par défaut). Les anciennes bases qui enregistraient le taux comme une fraction (`0,25`) sont automatiquement converties en `25`.
 
 ---
 
@@ -409,14 +435,19 @@ Page : **Documents** (`/documentos`). Permet d’enregistrer et de téléverser 
 La **cloche** dans la barre supérieure ouvre le centre de notifications. Vous pouvez aussi ouvrir la page complète sur `/notifications`.
 
 - Les notifications comprennent les alertes opérationnelles (rendez-vous, loyers, lettres, contrats).
-- Chaque alerte peut inclure une **action suggérée** — par exemple ouvrir la fiche du locataire, enregistrer un paiement ou générer la lettre correspondante.
+- Chaque alerte peut inclure une **action suggérée** — par exemple ouvrir la fiche du locataire, enregistrer un paiement ou générer la lettre correspondante. La suggestion est une indication de la prochaine étape, pas une explication complète.
 - Les alertes comprennent : loyers en retard, lettre de rappel manquante, loyer à échoir prochainement, lettre de révocation sans réponse, bail marqué comme émis sans document généré et bail terminé avec des loyers impayés. Les messages des alertes sont affichés dans la langue de l’interface.
 - Les messages non lus sont mis en évidence.
 - Chaque alerte fonctionne comme une tâche : utilisez **Marquer comme terminé** pour la terminer et **Rouvrir** pour la remettre en attente. Ouvrir l’alerte suit seulement le lien suggéré ; cela ne la termine pas.
+- **Marquer comme terminé ne résout pas le problème** : cela archive seulement l’alerte pour l’utilisateur actuel. Corriger la dette ou émettre la lettre **ne ferme pas l’alerte automatiquement** ; après résolution, cliquez sur **Marquer comme terminé**. Si vous l’avez terminée par erreur, utilisez **Rouvrir**.
+- Les notifications sont **par utilisateur** : chaque compte a sa propre boîte et terminer une alerte dans un compte ne la termine pas dans les autres.
 - L'alerte **lettre de révocation sans réponse** se ferme en enregistrant la réponse du locataire : dans la modification du bail, le bouton **Enregistrer la réponse du locataire** enregistre la date de réponse.
 - L’onglet **Toutes** affiche les alertes en attente et terminées ; l’onglet **À traiter** affiche uniquement les alertes en attente. Le compteur de la cloche compte les alertes en attente.
 - Le pied du panneau contient **Tout marquer comme terminé** (avec confirmation) ; l’icône de l’en-tête ouvre la liste complète sur `/notifications`, qui dispose d’un bouton pour la fermer.
 - Les alertes en attente sont générées automatiquement au démarrage de l’API, même sur une base neuve ; ouvrir la cloche ne les duplique pas.
+
+> 💡 Le tableau « alerte → quand elle apparaît → que faire → comment elle se ferme » se trouve dans
+> le **Guide des opérations** (icône de livre dans la barre supérieure).
 
 ### 11.2 Messages
 
@@ -458,13 +489,13 @@ Les modèles contiennent des **champs de fusion** (par exemple `«NomeInquilino�
 
 Le menu **Calculateurs** comprend :
 
-- **Taxe foncière (IMI)** (`/CalculadoraIMI`) — calcul de la taxe foncière municipale portugaise.
-- **Valeur fiscale (VPT)** (`/CalculadoraVPT`) — calculateur de valeur patrimoniale imposable (VPT).
-  Le VPT est la valeur fiscale utilisée comme base de l'IMI. Elle est généralement inférieure à la valeur de marché et le calculateur ne produit qu'une estimation ; la valeur officielle figure sur la Caderneta Predial (document fiscal portugais).
+- **Impôt municipal sur les biens immobiliers (IMI)** (`/CalculadoraIMI`) — calcul de l’impôt municipal portugais sur les biens immobiliers.
+- **Valeur patrimoniale imposable (VPT)** (`/CalculadoraVPT`) — calculateur de valeur patrimoniale imposable (VPT).
+  Le VPT est la valeur patrimoniale imposable utilisée comme base de l'IMI. Elle est généralement inférieure à la valeur de marché et le calculateur ne produit qu'une estimation ; la valeur officielle figure sur la Caderneta Predial (document fiscal portugais).
   La formule est `Vt = Vc × A × Ca × Cl × Cq × Cv` ; les champs `A` et `Cv` sont remplis automatiquement à partir de la fraction et du bien.
-- **Gestion des coefficients de la taxe foncière (IMI)** (`/ManutencaoCoeficientesIMI`).
+- **Gestion des coefficients de l’impôt municipal (IMI)** (`/ManutencaoCoeficientesIMI`).
 
-> ℹ️ Les calculateurs de taxe foncière (IMI) et VPT nécessitent des biens et des unités enregistrés. Sans données, les listes déroulantes sont désactivées, un avertissement est affiché et le bouton **Calculer** est désactivé. Pour l'IMI, confirmez le VPT et le coefficient ; pour le VPT, confirmez les données de la fraction et les coefficients.
+> ℹ️ Les calculateurs de l’impôt municipal (IMI) et du VPT nécessitent des biens et des unités enregistrés. Sans données, les listes déroulantes sont désactivées, un avertissement est affiché et le bouton **Calculer** est désactivé. Pour l’IMI, confirmez le VPT et le coefficient ; pour le VPT, confirmez les données de la fraction et les coefficients.
 
 ### 13.2 Cartes
 
@@ -478,7 +509,7 @@ Les pages `/maps` et `/gmap` affichent la localisation des immeubles sur une car
 
 Page : **Paramètres** (`/admin/appsettings`). Permet de configurer les paramètres généraux, comme la langue par défaut et l’ajustement automatique des loyers.
 
-Elle contient aussi le **taux d’IR (%)** (un pourcentage, 25 par défaut), utilisé pour le montant net des loyers traités et dans les tableaux de bord. Modifier la langue par défaut ici change également la langue des modèles et des valeurs des lettres/contrats générés.
+Elle contient aussi le **taux d’IRS (%)** (un pourcentage, 25 par défaut), utilisé pour le montant net des loyers traités et dans les tableaux de bord. Modifier la langue par défaut ici change également la langue des modèles et des valeurs des lettres/contrats générés.
 
 Le **Profil de marché** (PT/ES/FR/EN) définit le marché de l'application : hors de `PT`, les calculatrices **IMI/VPT** — spécifiques au Portugal — sont masquées du menu.
 
@@ -525,10 +556,19 @@ Oui. Portugais, anglais, espagnol et français. Utilisez le sélecteur de langue
 Non. Seule l’interface change.
 
 **Que se passe-t-il si je supprime un locataire avec des contrats ?**
-L’application avertit ou empêche la suppression, selon les règles configurées. Résolvez d’abord les contrats associés.
+Les locataires ne sont pas supprimés : ils sont **archivés**. Le bouton d’archivage met `Ativo=0` et
+conserve l’historique. Il n’est pas possible d’archiver un locataire avec un bail actif ; terminez
+d’abord le bail.
 
 **Comment savoir si un loyer a été payé ?**
-Consultez le **solde courant du locataire** et le **tableau de bord des paiements**.
+Ouvrez **Paiements → Maintenance** et consultez **Montant reçu**, **Restant dû** et **État**
+(filtrez par locataire si nécessaire). Le **tableau de bord des paiements** donne la vue agrégée.
+L’ancienne page de solde courant n’est pas fiable dans cette version.
+
+**Que faire si le locataire n’a pas payé ou n’a payé qu’une partie ?**
+Indiquez le montant reçu dans la confirmation du lot (0 pour « n’a pas payé ») ou modifiez la ligne
+dans **Paiements → Maintenance**. Le pas à pas se trouve dans le **Guide des opérations** (icône de
+livre).
 
 **Le manuel est-il mis à jour sans redémarrer l’application ?**
 Oui. Le fichier est relu du disque à chaque ouverture de la boîte de dialogue.
@@ -544,7 +584,7 @@ Oui. Le fichier est relu du disque à chaque ouverture de la boîte de dialogue.
 | Unités | `/fracoes/viewunits`, `/fracoes/imagesmanager` |
 | Locataires | `/inquilinos`, `/Inquilinos/Detalhe` |
 | Baux | `/arrendamentos`, `/updaterentsletter`, `/updatecoefficients` |
-| Loyers | `/monthlyrentprocessing`, `/saldocorrenteinquilino` |
+| Loyers | `/monthlyrentprocessing` |
 | Paiements | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Dépenses | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |
 | Contacts | `/contactos` |

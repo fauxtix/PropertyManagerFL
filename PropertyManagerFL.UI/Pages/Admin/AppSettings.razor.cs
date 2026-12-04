@@ -12,6 +12,7 @@ public partial class AppSettings
     [Inject] public IStringLocalizer<App> L { get; set; } = default!;
     [Inject] public ILogger<App> logger { get; set; } = default!;
     [Inject] public IAppSettingsService AppSettingsService { get; set; } = default!;
+    [Inject] public NavigationManager NavigationManager { get; set; } = default!;
 
     private ApplicationSettingsVM? settings;
     private ApplicationSettingsVM? originalSettings;
@@ -173,12 +174,24 @@ public partial class AppSettings
         ToastTitle = L["TituloDefinicoes"];
         try
         {
+            var previousLanguage = originalSettings?.DefaultLanguage;
+
             await AppSettingsService.UpdateOtherSettingsAsync(settings!);
             originalSettings = DirtyState.Snapshot(settings);
             ToastCss = "e-toast-success";
             ToastMessage = $"{L["SuccessUpdate"]}";
             ToastIcon = "fas fa-check";
             await ShowToastMessage();
+
+            // O idioma guardado é a fonte de verdade; recarrega para o aplicar já
+            // (o cookie é reescrito pelo CultureController e pela BD no arranque).
+            if (!string.Equals(previousLanguage, settings!.DefaultLanguage, StringComparison.OrdinalIgnoreCase))
+            {
+                var redirectUri = "/" + NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+                NavigationManager.NavigateTo(
+                    $"/Culture/SetCulture?culture={Uri.EscapeDataString(settings.DefaultLanguage ?? string.Empty)}&redirectUri={Uri.EscapeDataString(redirectUri)}",
+                    forceLoad: true);
+            }
         }
         catch (Exception ex)
         {

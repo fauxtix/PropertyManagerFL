@@ -5,6 +5,8 @@
 > Written for end users and administrators. No programming knowledge is required.
 >
 > 💡 This manual is available **inside the application**: click the `?` button in the **top bar** to open it in a dialog without leaving the page you are on.
+>
+> 💡 The **book icon** button, next to `?`, opens the **Operations guide** — a shorter companion focused on unpaid/partial rents and how alerts work.
 
 ---
 
@@ -38,10 +40,10 @@
 - **It is not professional advice.** Confirm values, deadlines and obligations with an accountant, lawyer, the Portuguese Tax Authority, the municipality or the land registry.
 - **Currency.** The symbol follows the UI language: PT/FR/ES use `€`; EN uses `$`. Separators and order follow the active culture.
 - **IMI and VPT are estimates.** The official VPT is on the Caderneta Predial; IMI depends on the municipal coefficient and may include exemptions/reductions the application does not apply. The coefficient is updated manually.
-- **PIT and income.** The rate is configurable and does not distinguish residents from non-residents; it does not replace tax returns. The minimum annual PIT (Portuguese IRS) and monthly income thresholds used by the application are configurable by the installation, must be reviewed annually and are not permanent legal values.
+- **IRS and income.** The rate is configurable and does not distinguish residents from non-residents; it does not replace tax returns. The minimum annual and monthly income thresholds for IRS (Portuguese personal income tax) used by the application are configurable by the installation, must be reviewed annually and are not permanent legal values.
 - **Rent coefficients and letters.** The annual coefficient is entered manually; letter deadlines and renewal/revocation rules are configurable but do not legally validate the action.
 - **Portuguese data.** Portuguese NIFs are validated; a foreign tax ID may be rejected. Caderneta Predial/Matriz, energy certificate, gas inspection, licence and insurance are informational records — confirm their legal validity.
-- **What the application does not do.** It does not issue certified invoices/electronic receipts/e-fatura/SAF-T, report leases to the Tax Authority, file IMI/PIT, or handle debt collection/eviction. Receipts are internal records.
+- **What the application does not do.** It does not issue certified invoices/electronic receipts/e-fatura/SAF-T, report leases to the Tax Authority, file IMI/IRS, or handle debt collection/eviction. Receipts are internal records.
 - **Personal data.** The application stores NIFs, identification, income and documents; backups contain personal data. Restrict access, define retention, and remember that archiving does not delete.
 
 > These limitations apply in particular to sections 5 (units), 6 (tenants), 7 (leases), 12 (letter templates), 13 (calculators) and 14.2 (backups).
@@ -121,6 +123,7 @@ It contains:
 - The **sidebar toggle** button.
 - The application name.
 - The **help** button (`?`) — opens this manual without leaving the page.
+- The **book icon** button — opens the **Operations guide** (unpaid rents, partial payments and alerts).
 - The **notifications bell**.
 - The **language selector**.
 - The **username** (link to manage the account).
@@ -196,7 +199,7 @@ A **unit** is a division inside a property — for example an apartment, a shop 
 
 - Identification and description.
 - **Unit type** and **status** (for example available or rented).
-- **Rent** and **property tax (IMI)** value.
+- **Rent** and **municipal property tax (IMI)** value.
 - Associated **insurance**.
 - **Active / inactive**.
 
@@ -279,17 +282,20 @@ A lease links a **tenant** to a **unit**, with a start date, term and rent amoun
 3. Enter the **start date**, **term** and **rent amount**.
 4. Save.
 
-> ⚠️ To create or save a lease, a landlord, property, unit, tenant and guarantor must be registered. Until then, the **New**, **Existing contract** and **Save** buttons are disabled and a warning is shown.
+> ⚠️ To create or save a lease, a landlord, property, unit and tenant must be registered. Until then, the **New**, **Existing contract** and **Save** buttons are disabled and a warning is shown.
 
 ### 7.3 Grid actions
 
 The toolbar and context menu allow you to:
 
+- **Issue contract** — for active leases, generates the contract and records the document; it also allows regeneration when the contract is marked as issued but has no document recorded.
 - **View the contract** (`View contract`).
+
+> ℹ️ Issuing requires a valid landlord, unit and tenant. If the lease has a guarantor, the guarantor data must also be valid; if any required data is missing, the application shows an error and leaves the lease unchanged. If the lease has no guarantor, the third-party block is omitted from the generated document; when present, the guarantor's tax number is filled in.
 - **Extend the contract term**.
 - **Update the rent amount** (changes the unit's rent, used by monthly rent processing).
 - **Update rents** and generate the corresponding letter.
-- Check the tenant's **current balance** (`/saldocorrenteinquilino`).
+- Check the tenant's **current balance** on the tenant record.
 
 > In **History**, only **View the contract** is available, and only when the contract has been issued; actions that change the lease require an active lease.
 
@@ -338,9 +344,19 @@ The grid allows searching, sorting and exporting to Excel.
 3. Review the preview of the rents to be processed.
 4. Confirm the processing.
 
+> ⚠️ The batch is created with **every rent marked as paid** (`ValorRecebido` = rent,
+> `ValorEmFalta` = 0). Use the confirmation screen to correct who did not pay or paid only part:
+> enter the amount received (0 for “not paid”, an intermediate amount for a partial payment).
+
 > ⚠️ Batch processing creates several records at once. Always review the list before confirming.
+>
+> 💡 The step-by-step for “paid in full / paid part / did not pay / paid later” is in the
+> **Operations guide** (book icon next to `?`).
 
 > ⚠️ Only **active** leases within their term generate rents. Ended leases stay in history and produce no new records.
+
+> ℹ️ Leases start on the **1st day of the month**; the start month is included in that month's
+> processing, provided the lease is active and the unit rent is filled in.
 
 > ℹ️ If no leases or units are registered, the **New** button is disabled and the reason is shown. The page no longer stays on "Preparing data".
 
@@ -352,14 +368,23 @@ The dashboard (`/payments/dashboard`) summarises payments by period and helps yo
 
 If no payments are registered, the dashboard shows **No data to display** instead of zero-value cards and empty grids.
 
-The dashboard also shows **Net amount** and **PIT withheld** (Personal Income Tax, the Portuguese IRS) for the current and previous year. The rate in force when each month was processed is stored with that processing run; runs created before the migration use `25%` as the backfilled rate.
+The dashboard also shows **Net amount** and **IRS withheld** (Portuguese personal income tax) for the current and previous year. The rate in force when each month was processed is stored with that processing run; runs created before the migration use `25%` as the backfilled rate.
 
 ### 8.4 Settling payments and partial payments
 
 In the **Payments → Maintenance** grid, each payment has two actions:
 
-- **Settle** (✓) — settles the **full outstanding amount** in one go.
+- **Settle** (✓) — settles the **full outstanding amount** in one go. It is only available for rents
+  that are **overdue** or **partially paid**; a fully paid rent has nothing to settle.
 - **Edit** (✏️) — records a **partial amount paid**. "Outstanding" shows what remains and the record is marked **partially paid**. For "pay as you can", edit the payment and enter the **total paid so far** (sum of the instalments); once it reaches the expected amount, the record becomes **Paid**.
+
+For a **rent**, the **trash icon** does not delete history: it opens **“Mark rent as unpaid”**. The
+row remains, with `ValorRecebido = 0` and `ValorEmFalta` equal to the expected amount, and the debt
+is posted to the tenant's current account. Use it when the tenant did not pay; use **Settle** when
+the outstanding amount is received later.
+
+> 💡 The **Operations guide** (book icon in the top bar) describes the four rent-month scenarios and
+> the processing limitations.
 
 ---
 
@@ -382,7 +407,7 @@ In **Expense types** you can create, edit and organise the categories used when 
 
 The dashboard shows expenses by type and over time (line and pie charts). Hover over a point to see the exact value.
 
-> ℹ️ The PIT calculation uses the **PIT rate (%)** set in Settings (25% by default). Older databases that stored the rate as a fraction (`0.25`) are automatically converted to `25`.
+> ℹ️ The IRS calculation uses the **IRS rate (%)** set in Settings (25% by default). Older databases that stored the rate as a fraction (`0.25`) are automatically converted to `25`.
 
 ---
 
@@ -409,14 +434,19 @@ Page: **Documents** (`/documentos`). Lets you register and upload general applic
 The **bell** in the top bar opens the notification centre. You can also open the full page at `/notifications`.
 
 - Notifications include operational alerts (appointments, rents, letters, contracts).
-- Each alert can include a **suggested action** — for example, open the tenant record, record a payment or generate the corresponding letter.
+- Each alert can include a **suggested action** — for example, open the tenant record, record a payment or generate the corresponding letter. The suggestion is a hint for the next step, not a complete explanation.
 - Alerts include: overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, a lease marked as issued without a generated document, and a lease terminated with outstanding rent. Alert messages are shown in the UI language.
 - Unread messages are highlighted.
 - Each alert behaves like a task: use **Mark done** to complete it and **Reopen** to make it pending again. Opening an alert only follows its suggested link — it does not complete it.
+- **Mark done does not fix the problem**: it only archives the alert for the current user. Fixing the debt or issuing the letter **does not close the alert automatically**; after resolving it, click **Mark done**. If you completed it by mistake, use **Reopen**.
+- Notifications are **per user**: each account has its own inbox and completing an alert in one account does not complete it in the others.
 - The **revocation letter with no reply** alert is closed by registering the tenant's reply: in the lease edit form, the **Register tenant's reply** button records the response date.
 - The **All** tab shows both pending and completed alerts; **To do** shows only pending ones. The bell counter shows pending alerts.
 - The panel footer has **Mark all as done** (asks for confirmation); the header icon opens the full list at `/notifications`, which has a button to close it.
 - Pending alerts are generated automatically when the API starts, even on a new database; opening the bell does not duplicate them.
+
+> 💡 The “alert → when it appears → what to do → how it closes” table is in the **Operations guide**
+> (book icon in the top bar).
 
 ### 11.2 Messages
 
@@ -458,13 +488,13 @@ Templates contain **merge fields** (for example `«NomeInquilino»`) that are fi
 
 The **Calculators** menu includes:
 
-- **Property tax (IMI)** (`/CalculadoraIMI`) — Portuguese municipal property tax calculation.
+- **Municipal property tax (IMI)** (`/CalculadoraIMI`) — Portuguese municipal property tax calculation.
 - **Taxable value (VPT)** (`/CalculadoraVPT`) — VPT calculator (taxable property value).
-  VPT is the fiscal value used as the basis for IMI. It is usually lower than market value, and the calculator produces only an estimate; the official value is on the Caderneta Predial (property tax document).
+  VPT is the taxable value used as the basis for IMI. It is usually lower than market value, and the calculator produces only an estimate; the official value is on the Caderneta Predial (property tax document).
   The formula is `Vt = Vc × A × Ca × Cl × Cq × Cv`; fields `A` and `Cv` are filled automatically from the unit and property.
 - **Property tax (IMI) coefficient management** (`/ManutencaoCoeficientesIMI`).
 
-> ℹ️ The property tax (IMI) and VPT calculators need registered properties and units. With no data, the dropdowns are disabled, a warning is shown and the **Calculate** button is disabled. For IMI, confirm the VPT and coefficient; for VPT, confirm the unit data and coefficients.
+> ℹ️ The municipal property tax (IMI) and VPT calculators need registered properties and units. With no data, the dropdowns are disabled, a warning is shown and the **Calculate** button is disabled. For IMI, confirm the VPT and coefficient; for VPT, confirm the unit data and coefficients.
 
 ### 13.2 Maps
 
@@ -478,7 +508,7 @@ The pages `/maps` and `/gmap` show the location of properties on a map.
 
 Page: **Settings** (`/admin/appsettings`). Configures general parameters such as the default language and automatic rent adjustment.
 
-It also includes **PIT rate (%)** (a percentage; 25 by default), used for the net amount of processed rents and in the dashboards. Changing the default language here also changes the language of the templates and values in generated letters/contracts.
+It also includes **IRS rate (%)** (a percentage; 25 by default), used for the net amount of processed rents and in the dashboards. Changing the default language here also changes the language of the templates and values in generated letters/contracts.
 
 The **Market profile** (PT/ES/FR/EN) sets the app's market: outside `PT`, the **IMI/VPT** calculators — Portugal-specific — are hidden from the menu.
 
@@ -525,10 +555,17 @@ Yes. Portuguese, English, Spanish and French. Choose the language selector in th
 No. Only the interface changes.
 
 **What happens if I delete a tenant with contracts?**
-The application warns or prevents the deletion, depending on the configured rules. Resolve the associated contracts first.
+Tenants are not deleted: they are **archived**. The archive button sets `Ativo=0` and keeps the
+history. You cannot archive a tenant with an active lease; end the lease first.
 
 **How do I know whether a rent has been paid?**
-Check the tenant's **current balance** and the **payments dashboard**.
+Open **Payments → Maintenance** and check **Amount received**, **Outstanding** and **Status**
+(filter by tenant if needed). The **payments dashboard** provides the aggregated view. The legacy
+current-balance page is not reliable in this version.
+
+**What do I do if the tenant did not pay or paid only part?**
+Enter the amount received on the batch confirmation screen (0 for “not paid”) or edit the row in
+**Payments → Maintenance**. The step-by-step is in the **Operations guide** (book icon).
 
 **Is the manual updated without restarting the application?**
 Yes. The file is read from disk each time you open the dialog.
@@ -544,7 +581,7 @@ Yes. The file is read from disk each time you open the dialog.
 | Units | `/fracoes/viewunits`, `/fracoes/imagesmanager` |
 | Tenants | `/inquilinos`, `/Inquilinos/Detalhe` |
 | Leases | `/arrendamentos`, `/updaterentsletter`, `/updatecoefficients` |
-| Rents | `/monthlyrentprocessing`, `/saldocorrenteinquilino` |
+| Rents | `/monthlyrentprocessing` |
 | Payments | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Expenses | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |
 | Contacts | `/contactos` |

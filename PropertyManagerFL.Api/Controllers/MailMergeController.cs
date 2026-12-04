@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using PropertyManagerFL.Api.Helpers;
 using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.ViewModels.MailMerge;
 using PropertyManagerFL.Infrastructure.Security;
@@ -101,6 +102,16 @@ namespace PropertyManagerFL.Api.Controllers
 
                 FileStream fileStreamPath = new FileStream(sSourceDoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
                 WordDocument document = new WordDocument(fileStreamPath, FormatType.Dotx);
+
+                // O fiador é opcional. Remover o bloco completo (identificação,
+                // preâmbulo, cláusula, declaração e assinatura) antes do mail merge,
+                // enquanto os campos NomeOutorgante_3 ainda identificam o bloco.
+                if (model.TipoDocumentoEmitido == DocumentoEmitido.ContratoArrendamento &&
+                    !model.HasGuarantor)
+                {
+                    ContractDocumentProcessor.RemoveGuarantorContent(document);
+                }
+
                 document.MailMerge.Execute(model.MergeFields!, model.ValuesFields!);
 
                 outputWord = outputWord.Replace(@"\\\", @"\").Replace(@"\\", @"\");
@@ -110,6 +121,17 @@ namespace PropertyManagerFL.Api.Controllers
                     document.Save(outFileStreamPath, FormatType.Docx);
                     document.Close();
                     document.Dispose();
+                }
+
+                // Alguns templates têm campos que o mail merge não substitui
+                // (nomeadamente NIF_Outorgante_3). Resolver os placeholders antes do PDF.
+                var replaced = ContractDocumentProcessor.ReplaceUnresolvedPlaceholders(
+                    outputWord, model.MergeFields, model.ValuesFields);
+                if (replaced > 0)
+                {
+                    _logger.LogInformation(
+                        "MailMerge: {Count} placeholder(s) resolvido(s) no documento gerado",
+                        replaced);
                 }
 
                 GeneratePDF_FromDocx(outputWord, outputPDF);

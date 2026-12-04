@@ -28,7 +28,7 @@
                             </div>
                         }
                         <div>
-                            <SfMessage ShowIcon="true" Severity="MessageSeverity.Warning">@(Message)</SfMessage>
+                            <SfMessage ShowIcon="true" Severity="@MessageSeverityType">@(Message)</SfMessage>
                             </div>
                         </div>
                         <RightSideImageComponent Operation="@OperationType" />
@@ -64,6 +64,30 @@
     private DialogEffect Effects = DialogEffect.FadeZoom;
 
     private string TitleColor { get; set; } = "var(--app-info-text)";
+    private MessageSeverity MessageSeverityType { get; set; } = MessageSeverity.Warning;
+
+    protected override void OnParametersSet()
+    {
+        switch (AlertMessageType)
+        {
+            case AppDefinitions.AlertMessageType.Error:
+                MessageSeverityType = MessageSeverity.Error;
+                TitleColor = "var(--app-danger-text)";
+                break;
+            case AppDefinitions.AlertMessageType.Warning:
+                MessageSeverityType = MessageSeverity.Warning;
+                TitleColor = "var(--app-danger-text)";
+                break;
+            case AppDefinitions.AlertMessageType.Success:
+                MessageSeverityType = MessageSeverity.Success;
+                TitleColor = "var(--app-success-text)";
+                break;
+            default:
+                MessageSeverityType = MessageSeverity.Info;
+                TitleColor = "var(--app-info-text)";
+                break;
+        }
+    }
 
     protected void OnClose()
     {

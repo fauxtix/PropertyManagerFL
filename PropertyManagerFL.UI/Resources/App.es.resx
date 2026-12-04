@@ -126,11 +126,20 @@
   <data name="btnHelp" xml:space="preserve">
     <value>Ayuda</value>
   </data>
+  <data name="btnOperationalGuide" xml:space="preserve">
+    <value>Guía de operaciones</value>
+  </data>
   <data name="HelpFileNotFound" xml:space="preserve">
     <value>No se pudo encontrar el manual del usuario.</value>
   </data>
   <data name="HelpFileLoadError" xml:space="preserve">
     <value>No se pudo cargar el manual: {0}</value>
+  </data>
+  <data name="GuideFileNotFound" xml:space="preserve">
+    <value>No se pudo encontrar la guía de operaciones.</value>
+  </data>
+  <data name="GuideFileLoadError" xml:space="preserve">
+    <value>No se pudo cargar la guía: {0}</value>
   </data>
   <data name="HelpScrollToTop" xml:space="preserve">
     <value>Volver arriba</value>
@@ -448,6 +457,9 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="TituloAcertarPagamento" xml:space="preserve">
     <value>Arreglo de pago</value>
   </data>
+  <data name="TituloAcertarSoEmDivida" xml:space="preserve">
+    <value>Solo se pueden liquidar rentas atrasadas o pagadas parcialmente.</value>
+  </data>
   <data name="TituloPagamentos" xml:space="preserve">
     <value>Pagos</value>
   </data>
@@ -610,8 +622,11 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="TituloFiador" xml:space="preserve">
     <value>Garante del contrato</value>
   </data>
+  <data name="SemFiador" xml:space="preserve">
+    <value>Sin avalista</value>
+  </data>
   <data name="TituloIrsAnual" xml:space="preserve">
-    <value>Renta anual (IRPF)</value>
+    <value>Renta anual (IRS)</value>
   </data>
   <data name="TituloMovimento" xml:space="preserve">
     <value>Fecha</value>
@@ -827,7 +842,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Balcón</value>
   </data>
   <data name="TituloComprovativoIRS" xml:space="preserve">
-    <value>Justificante del IRPF</value>
+    <value>Justificante del IRS</value>
   </data>
   <data name="TituloContratoNovo" xml:space="preserve">
     <value>Nuevo contrato</value>
@@ -1054,6 +1069,30 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="TituloEmiteContrato" xml:space="preserve">
     <value>¿Emitir contrato?</value>
   </data>
+  <data name="TituloEmitirContrato" xml:space="preserve">
+    <value>Emitir contrato</value>
+  </data>
+  <data name="ErroGeracaoContrato" xml:space="preserve">
+    <value>No se pudo generar el contrato. Compruebe los datos del contrato, del propietario, del inquilino y de la unidad e inténtelo de nuevo.</value>
+  </data>
+  <data name="MsgConfirmarEmissaoContrato" xml:space="preserve">
+    <value>Contrato #{0} — {1} ({2})</value>
+  </data>
+  <data name="TituloContratoEmitidoSucesso" xml:space="preserve">
+    <value>Contrato emitido</value>
+  </data>
+  <data name="MsgContratoEmitidoSucesso" xml:space="preserve">
+    <value>Contrato #{0} — {1} ({2}) emitido correctamente. El documento se ha registrado en la ficha del inquilino.</value>
+  </data>
+  <data name="TituloErroEmissaoContrato" xml:space="preserve">
+    <value>Error al emitir el contrato</value>
+  </data>
+  <data name="MsgErroEmissaoContrato" xml:space="preserve">
+    <value>No se pudo emitir el contrato #{0} — {1} ({2}). {3}</value>
+  </data>
+  <data name="MsgSelecioneContrato" xml:space="preserve">
+    <value>Seleccione un contrato en la rejilla antes de emitir.</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>Ver contrato de alquiler</value>
   </data>
@@ -1133,7 +1172,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Finanzas</value>
   </data>
   <data name="TituloIMI" xml:space="preserve">
-    <value>IBI (IMI)</value>
+    <value>Impuesto municipal sobre inmuebles (IMI)</value>
   </data>
   <data name="TituloPessoais" xml:space="preserve">
     <value>Personal</value>
@@ -1163,7 +1202,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Calculadoras</value>
   </data>
   <data name="TituloCalculadoraIMI" xml:space="preserve">
-    <value>Calculadora de IBI (IMI)</value>
+    <value>Calculadora del impuesto municipal sobre inmuebles (IMI)</value>
   </data>
   <data name="TituloPrazosValores" xml:space="preserve">
     <value>Plazos y valores</value>
@@ -1172,7 +1211,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Opciones e integraciones</value>
   </data>
   <data name="TituloValorPatrimonial" xml:space="preserve">
-    <value>Valor catastral (VPT)</value>
+    <value>Valor patrimonial tributario (VPT)</value>
   </data>
   <data name="TituloTodosRegistos" xml:space="preserve">
     <value>Todos los registros</value>
@@ -1185,7 +1224,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <comment>T</comment>
   </data>
   <data name="TituloIRS" xml:space="preserve">
-    <value>IRPF</value>
+    <value>IRS</value>
   </data>
   <data name="TituloPremio" xml:space="preserve">
     <value>Prima</value>
@@ -1653,7 +1692,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Error en el módulo de Inmuebles/Fracciones: {0}</value>
   </data>
   <data name="Requisitos iniciais não foram preenchidos (Proprietário, Imóvel, Fração / Inquilino e Fiador)." xml:space="preserve">
-    <value>No se cumplieron los requisitos iniciales (propietario, inmueble, vivienda/inquilino y avalista).</value>
+    <value>No se cumplieron los requisitos iniciales (propietario, inmueble, vivienda/inquilino).</value>
   </data>
   <data name="Pagamentos em dia" xml:space="preserve">
     <value>Pagos al día</value>
@@ -1956,7 +1995,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Comparación: {0} / {1}</value>
   </data>
   <data name="home-historical-estimate" xml:space="preserve">
-    <value>Los valores de IBI (IMI), IRPF y Seguros a continuación son una estimación basada en datos actuales.</value>
+    <value>Los valores del impuesto municipal (IMI), IRS y seguros a continuación son una estimación basada en datos actuales.</value>
   </data>
   <data name="Meses/início" xml:space="preserve">
     <value>Meses/inicio</value>
@@ -2064,7 +2103,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>Hay gastos de este tipo. Confírmelos, por favor.</value>
   </data>
   <data name="Valor patrimonial tributável" xml:space="preserve">
-    <value>Valor catastral (VPT)</value>
+    <value>Valor patrimonial tributario (VPT)</value>
   </data>
   <data name="Distrito" xml:space="preserve">
     <value>Provincia</value>
@@ -2079,16 +2118,16 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
     <value>N ° de hijos</value>
   </data>
   <data name="Calcular VPT" xml:space="preserve">
-    <value>Calcular el valor catastral (VPT)</value>
+    <value>Calcular el valor patrimonial tributario (VPT)</value>
   </data>
   <data name="TituloVPT" xml:space="preserve">
-    <value>Valor catastral (VPT)</value>
+    <value>Valor patrimonial tributario (VPT)</value>
   </data>
   <data name="TituloCalculadoraVPT" xml:space="preserve">
-    <value>Calculadora de valor catastral (VPT)</value>
+    <value>Calculadora del valor patrimonial tributario (VPT)</value>
   </data>
   <data name="VPTNota" xml:space="preserve">
-    <value>El VPT es el valor fiscal usado como base del IMI. No es el valor catastral español; suele ser inferior al valor de mercado y esta calculadora solo produce una estimación. El valor oficial figura en la Caderneta Predial (documento fiscal portugués).</value>
+    <value>El VPT es el valor patrimonial tributario usado como base del IMI. No es el valor catastral español; suele ser inferior al valor de mercado y esta calculadora solo produce una estimación. El valor oficial figura en la Caderneta Predial (documento fiscal portugués).</value>
   </data>
   <data name="VPTNotaCurta" xml:space="preserve">
     <value>Introduzca el VPT, no el precio de compra.</value>
@@ -2099,7 +2138,7 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="VPTCamposAjuda" xml:space="preserve">
     <value>Vt = Vc × A × Ca × Cl × Cq × Cv
 
-Vt: VPT (valor catastral portugués)
+Vt: VPT (valor patrimonial tributario portugués)
 Vc: valor base de los edificios (precio de construcción por m²)
 A: superficie bruta de construcción
 Ca: coeficiente de asignación (uso del inmueble)
@@ -2120,7 +2159,7 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
     <value>Coef. asignación (Ca)</value>
   </data>
   <data name="Coeficientes IMI" xml:space="preserve">
-    <value>Coeficientes del IBI (IMI)</value>
+    <value>Coeficientes del impuesto municipal (IMI)</value>
   </data>
   <data name="Outros" xml:space="preserve">
     <value>Otros</value>
@@ -2198,13 +2237,13 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
     <value>Ficheros</value>
   </data>
   <data name="Calcular IMI" xml:space="preserve">
-    <value>Calcular el IBI (IMI)</value>
+    <value>Calcular el impuesto municipal (IMI)</value>
   </data>
   <data name="Resultado da simulação" xml:space="preserve">
     <value>Resultado de la simulación</value>
   </data>
   <data name="Montante de IMI a pagar" xml:space="preserve">
-    <value>Importe del IBI (IMI) a pagar</value>
+    <value>Importe del impuesto municipal (IMI) a pagar</value>
   </data>
   <data name="Coeficiente" xml:space="preserve">
     <value>Coeficiente</value>
@@ -2216,7 +2255,7 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
     <value>Resultado para {0} ({1})</value>
   </data>
   <data name="Valor Patrimonial" xml:space="preserve">
-    <value>Valor catastral (VPT)</value>
+    <value>Valor patrimonial tributario (VPT)</value>
   </data>
   <data name="Coeficiente Localização" xml:space="preserve">
     <value>Coef. ubicación (Cl)</value>
@@ -2300,7 +2339,7 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
     <value>Coeficientes de actualización de alquileres</value>
   </data>
   <data name="Coeficientes de IMI" xml:space="preserve">
-    <value>Coeficientes del IBI (IMI)</value>
+    <value>Coeficientes del impuesto municipal (IMI)</value>
   </data>
   <data name="Integrações" xml:space="preserve">
     <value>Integraciones</value>
@@ -2678,7 +2717,7 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
     <value>Confirme los datos de la unidad y los coeficientes antes de calcular.</value>
   </data>
   <data name="ArrendamentoPrerequisitosEmFalta" xml:space="preserve">
-    <value>No se puede crear un arrendamiento hasta que existan registrados propietario, inmueble, fracción, inquilino y fiador.</value>
+    <value>No se puede crear un arrendamiento hasta que existan registrados propietario, inmueble, fracción e inquilino.</value>
   </data>
   <data name="NotificationRentLetterTitle" xml:space="preserve">
     <value>Hay que enviar la carta de actualización de la renta</value>
@@ -2747,7 +2786,7 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
     <value>El contrato está marcado como emitido pero no hay ningún archivo generado registrado.</value>
   </data>
   <data name="NotificationContractDocumentMissingSuggested" xml:space="preserve">
-    <value>Genere de nuevo el contrato o corrija la indicación de emisión.</value>
+    <value>Genere de nuevo el contrato.</value>
   </data>
   <data name="NotificationsToday" xml:space="preserve">
     <value>Hoy</value>
@@ -2885,13 +2924,13 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
     <value>No se pudo archivar el registro. Consulte el log, por favor.</value>
   </data>
   <data name="TituloTaxaIRS" xml:space="preserve">
-    <value>Tasa del IRPF (%)</value>
+    <value>Tasa del IRS (%)</value>
   </data>
   <data name="TituloValorLiquido" xml:space="preserve">
     <value>Importe neto</value>
   </data>
   <data name="TituloIRSRetido" xml:space="preserve">
-    <value>IRPF retenido</value>
+    <value>IRS retenido</value>
   </data>
   <data name="MSG_Fracoes" xml:space="preserve">
     <value>¿Desea eliminar la fracción seleccionada?</value>

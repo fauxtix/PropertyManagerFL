@@ -5,6 +5,8 @@
 > Destina-se a utilizadores finais e administradores. Não são necessários conhecimentos de programação.
 >
 > 💡 Este manual está disponível **dentro da aplicação**: clique no botão `?` na **barra superior** para o abrir num diálogo, sem perder a página onde está.
+>
+> 💡 O botão com o **ícone de livro**, ao lado do `?`, abre o **Guia de operações do dia a dia** — um complemento mais curto, focado em rendas não pagas/parciais e no funcionamento dos alertas.
 
 ---
 
@@ -121,6 +123,8 @@ Contém:
 - O botão de **abrir/fechar menu lateral**.
 - O nome da aplicação.
 - O botão de **ajuda** (`?`) — abre este manual sem sair da página.
+- O botão com **ícone de livro** — abre o **Guia de operações** (rendas não pagas, pagamentos
+  parciais e alertas).
 - O **sino de notificações**.
 - O **seletor de idioma**.
 - O **nome de utilizador** (ligação para gerir a conta).
@@ -279,17 +283,20 @@ O arrendamento liga um **inquilino** a uma **fração**, com data de início, pr
 3. Indique **data de início**, **prazo** e **valor da renda**.
 4. Guarde.
 
-> ⚠️ Para criar ou gravar um arrendamento é necessário ter registados proprietário, imóvel, fração, inquilino e fiador. Enquanto não existirem, os botões **Novo**, **Contrato existente** e **Gravar** ficam desactivados e é apresentado um aviso.
+> ⚠️ Para criar ou gravar um arrendamento é necessário ter registados proprietário, imóvel, fração e inquilino. Enquanto não existirem, os botões **Novo**, **Contrato existente** e **Gravar** ficam desactivados e é apresentado um aviso.
 
 ### 7.3 Ações na grelha
 
 A barra de ferramentas e o menu de contexto permitem:
 
+- **Emitir contrato** — em contratos ativos, gera o contrato e regista o documento; também permite regenerar quando o contrato está marcado como emitido mas não tem documento registado.
 - **Ver o contrato** (`Visualizar contrato`).
+
+> ℹ️ A emissão exige que o contrato tenha proprietário, fração e inquilino válidos. Se o contrato tiver fiador, os dados do fiador também têm de ser válidos; se faltar algum dado obrigatório, a aplicação mostra um erro e mantém o contrato como está. Se o contrato não tiver fiador, o bloco do terceiro outorgante é omitido no documento gerado; quando existe, o NIF do fiador é preenchido.
 - **Estender o prazo do contrato**.
 - **Atualizar o valor da renda** (altera a renda da fração, usada no processamento de rendas).
 - **Atualizar rendas** e gerar a carta correspondente.
-- Consultar o **saldo corrente do inquilino** (`/saldocorrenteinquilino`).
+- Consultar o **saldo corrente do inquilino** na ficha do inquilino.
 
 > Em **Histórico** só fica disponível **Ver o contrato**, e apenas quando o contrato foi emitido; as ações que alteram o contrato exigem um contrato ativo.
 
@@ -338,9 +345,19 @@ A grelha permite pesquisar, ordenar e exportar a Excel.
 3. Reveja a pré-visualização das rendas a processar.
 4. Confirme o processamento.
 
+> ⚠️ O lote é criado com **todas as rendas marcadas como pagas** (`ValorRecebido` = renda,
+> `ValorEmFalta` = 0). É no ecrã de confirmação que deve corrigir quem não pagou ou pagou só parte:
+> indique o valor recebido (0 para “não pagou”, um valor intermédio para pagamento parcial).
+
 > ⚠️ O processamento em lote cria vários registos de uma só vez. Reveja sempre a lista antes de confirmar.
+>
+> 💡 O passo a passo de “pagou tudo / pagou parte / não pagou / pagou depois” está no **Guia de
+> operações** (botão com ícone de livro, ao lado do `?`).
 
 > ⚠️ Apenas contratos **ativos** e dentro do prazo geram rendas. Contratos terminados ficam no histórico e não produzem novos movimentos.
+
+> ℹ️ Os contratos começam no **dia 1 do mês**; o mês de início entra no processamento desse mês,
+> desde que o contrato esteja ativo e a renda da fração esteja preenchida.
 
 > ℹ️ Se não existirem arrendamentos ou frações registadas, o botão **Novo** fica desactivado e é apresentado o motivo. O ecrã deixa de ficar preso em "Preparando dados".
 
@@ -358,8 +375,17 @@ O painel apresenta também **Valor líquido** e **IRS retido** para o ano corren
 
 Na grelha de **Pagamentos → Manutenção**, cada recebimento tem duas ações:
 
-- **Acertar** (✓) — liquida de uma só vez o **valor total em falta**.
+- **Acertar** (✓) — liquida de uma só vez o **valor total em falta**. Só está disponível para rendas
+  **em atraso** ou **pagas parcialmente**; numa renda já paga não há nada para acertar.
 - **Editar** (✏️) — permite registar um **valor pago parcial**. O "Em falta" passa a mostrar o que resta e o registo fica como **pago parcialmente**. Para "paga como pode", edite o recebimento e indique o **total pago até à data** (soma das prestações); ao atingir o valor previsto, o registo fica **Pago**.
+
+Numa **renda**, o **caixote do lixo** não apaga o histórico: abre a confirmação **“Marcar renda como
+não paga”**. A linha mantém-se, com `ValorRecebido = 0` e `ValorEmFalta` igual ao previsto, e a
+dívida é lançada na conta corrente do inquilino. Use esta ação quando o inquilino não pagou; use
+**Acertar** quando mais tarde receber o valor que falta.
+
+> 💡 O **Guia de operações** (botão de livro na barra superior) descreve os quatro cenários do mês de
+> rendas e as limitações do processamento.
 
 ---
 
@@ -409,14 +435,19 @@ Página: **Documentos** (`/documentos`). Permite registar e carregar documentos 
 O **sino** na barra superior abre o centro de notificações. Também pode abrir a página completa em `/notifications`.
 
 - As notificações incluem avisos operacionais (consultas, rendas, cartas, contratos).
-- Cada aviso pode trazer uma **sugestão de ação** — por exemplo, abrir a ficha do inquilino, registar um pagamento ou gerar a carta correspondente.
+- Cada aviso pode trazer uma **sugestão de ação** — por exemplo, abrir a ficha do inquilino, registar um pagamento ou gerar a carta correspondente. A sugestão é uma indicação do próximo passo, não uma explicação completa.
 - Os alertas incluem: rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta, contrato emitido sem documento gerado e contrato terminado com rendas em dívida. As mensagens dos alertas são apresentadas no idioma da interface.
 - As mensagens por ler aparecem assinaladas.
 - Cada aviso funciona como uma tarefa: use o botão **Concluir** para o marcar como concluído e **Reabrir** para o devolver a pendente. Abrir o aviso apenas navega para a página sugerida — não o conclui.
+- **Concluir não resolve o problema**: apenas arquiva o alerta para o utilizador atual. Corrigir a dívida ou emitir a carta **não fecha o alerta sozinho**; depois de resolver, clique **Concluir**. Se concluiu por engano, use **Reabrir**.
+- As notificações são **por utilizador**: cada conta tem a sua caixa e concluir numa conta não conclui nas outras.
 - O alerta **carta de revogação sem resposta** fecha-se ao registar a resposta do inquilino: na edição do contrato, o botão **Registar resposta do inquilino** grava a data da resposta.
 - A aba **Todas** mostra pendentes e concluídos; a aba **Por tratar** mostra apenas os pendentes. O contador do sino conta os pendentes.
 - O rodapé do painel tem **Marcar todas como concluídas** (pede confirmação); o ícone no cabeçalho abre a lista completa em `/notifications`, que tem um botão para fechar.
 - Os alertas pendentes são gerados automaticamente ao arranque da API, incluindo numa base nova; abrir o sino não os duplica.
+
+> 💡 A tabela “alerta → quando aparece → o que fazer → como fecha” está no **Guia de operações**
+> (botão de livro na barra superior).
 
 ### 11.2 Mensagens
 
@@ -525,10 +556,17 @@ Sim. Português, Inglês, Espanhol e Francês. A escolha faz-se no seletor de id
 Não. Apenas a interface muda.
 
 **O que acontece se eu apagar um inquilino com contratos?**
-A aplicação avisa ou impede a eliminação, consoante as regras configuradas. Resolva primeiro os contratos associados.
+Os inquilinos não são apagados: são **arquivados**. O botão de arquivo marca `Ativo=0` e mantém o
+histórico. Não é possível arquivar um inquilino com contrato ativo; termine primeiro o contrato.
 
 **Como sei se uma renda foi paga?**
-Consulte o **saldo corrente do inquilino** e o **dashboard de pagamentos**.
+Abra **Pagamentos → Manutenção** e consulte as colunas **Valor recebido**, **Valor em falta** e
+**Estado** (filtre pelo inquilino se necessário). O **dashboard de pagamentos** dá a visão agregada.
+A página antiga de saldo corrente não é fiável nesta versão.
+
+**O que faço se o inquilino não pagou ou pagou só parte?**
+Indique o valor recebido na confirmação do lote (0 para não pagou) ou edite a linha em
+**Pagamentos → Manutenção**. O passo a passo está no **Guia de operações** (botão de livro).
 
 **O manual é atualizado sem reiniciar a aplicação?**
 Sim. O ficheiro é lido do disco cada vez que abre o diálogo.
@@ -544,7 +582,7 @@ Sim. O ficheiro é lido do disco cada vez que abre o diálogo.
 | Frações | `/fracoes/viewunits`, `/fracoes/imagesmanager` |
 | Inquilinos | `/inquilinos`, `/Inquilinos/Detalhe` |
 | Arrendamentos | `/arrendamentos`, `/updaterentsletter`, `/updatecoefficients` |
-| Rendas | `/monthlyrentprocessing`, `/saldocorrenteinquilino` |
+| Rendas | `/monthlyrentprocessing` |
 | Pagamentos | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Despesas | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |
 | Contactos | `/contactos` |

@@ -32,5 +32,6 @@
         public string? Valor_Caucao_Extenso { get; set; }
         public string? IBAN { get; set; }
         public bool ContratoEmitido { get; set; }
+        public bool HasGuarantor { get; set; } = true;
     }
 }

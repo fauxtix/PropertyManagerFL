@@ -1,4 +1,5 @@
 ﻿using EmailService;
+using PropertyManagerFL.Application.Interfaces.DapperContext;
 using PropertyManagerFL.Application.Interfaces.Repositories;
 using PropertyManagerFL.Application.Security;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
@@ -9,6 +10,7 @@ using PropertyManagerFL.Application.Interfaces.Services.Stats;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.Validator;
 using PropertyManagerFL.Infrastructure.Adapters;
+using PropertyManagerFL.Infrastructure.Context;
 using PropertyManagerFL.Infrastructure.Repositories;
 using PropertyManagerFL.Infrastructure.Services.CommonServices;
 using PropertyManagerFL.Infrastructure.Security;
@@ -31,6 +33,8 @@ public static class DependencyInjectionConfig
     public static void AddServicesDependencyInjectionConfiguration(this IServiceCollection services, IWebHostEnvironment environment)
     {
         services.AddTransient<IValidationService, ValidationService>();
+        services.AddScoped<IDapperContext, DapperContext>();
+        services.AddScoped<IAppSettingsRepository, AppSettingsRepository>();
         services.AddScoped<IDataSecurityRepository, DataSecurityRepository>();
         services.AddTransient<ILookupTableService, WrapperLookupTables>();
 

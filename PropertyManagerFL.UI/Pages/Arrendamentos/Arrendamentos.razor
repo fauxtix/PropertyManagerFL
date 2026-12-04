@@ -63,6 +63,11 @@ else
             <SfToolbar CssClass="mb-2">
                 <ToolbarEvents Clicked="ToolbarClickHandler" />
                 <ToolbarItems>
+                    <ToolbarItem Id="IssueLeaseContract" Visible="@ShowToolbarIssueContract" PrefixIcon="fa fa-file-contract"
+                                 Text="@L["TituloEmitirContrato"]"
+                                 CssClass="e-btn e-primary e-outline e-round-corner my-1"
+                                 ShowTextOn="Syncfusion.Blazor.Navigations.DisplayMode.Overflow"
+                                 ShowAlwaysInPopup="true" />
                     <ToolbarItem Id="ViewLeaseContract" Visible="@ShowToolbarViewContract" PrefixIcon="fa fa-file"
                                  Text="@L["TituloVisualizarContrato"]"
                                  CssClass="e-btn e-primary e-outline e-round-corner my-1"
@@ -373,7 +378,7 @@ else
                    OnConfirmationNo="ContinueEditEndLease" />
 
 <SfDialog Target="#target"
-          Width="50%"
+          Width="60%"
           Height="85%"
           IsModal="true"
           ShowCloseIcon="false"
@@ -383,7 +388,7 @@ else
         <Content>
             @if (!string.IsNullOrEmpty(PdfFilePath))
             {
-                <PdfViewer PdfPath="@PdfFilePath" />
+                <PdfViewer PdfPath="@PdfFilePath" Height="70vh" />
             }
         </Content>
         <FooterTemplate>
@@ -419,8 +424,8 @@ else
                    OnConfirmationNo="CancelExtendLeaseTerm" />
 
 <ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
-                   DialogTitle="@L["SuccessInsert"]"
-                   Message="@SelectedLease?.Fracao"
+                   DialogTitle="@L["TituloEmitirContrato"]"
+                   Message="@ContractConfirmationMessage"
                    Visible="@IssueRentalContractVisibility"
                    AlertMessage="@L["TituloEmiteContrato"]"
                    OnConfirmationYes="@(async ()=>await Emite_Contrato())"
@@ -480,9 +485,9 @@ else
                         OnConfirmationYes="ConfirmDeleteYes"
                         OnConfirmationNo="ConfirmDeleteNo" />
 
-<AlertUserComponent AlertMessageType="AlertMessageType.Warning"
+<AlertUserComponent AlertMessageType="@alertMessageType"
                     Title="@alertTitle"
-                    OperationType="OpcoesRegisto.Warning"
+                    OperationType="@alertOperationType"
                     Visibility="@AlertVisibility"
                     Message="@WarningMessage"
                     OnCloseDialog="(()=>AlertVisibility=false)"></AlertUserComponent>

@@ -126,11 +126,20 @@
   <data name="btnHelp" xml:space="preserve">
     <value>Aide</value>
   </data>
+  <data name="btnOperationalGuide" xml:space="preserve">
+    <value>Guide des opérations</value>
+  </data>
   <data name="HelpFileNotFound" xml:space="preserve">
     <value>Le manuel utilisateur est introuvable.</value>
   </data>
   <data name="HelpFileLoadError" xml:space="preserve">
     <value>Impossible de charger le manuel : {0}</value>
+  </data>
+  <data name="GuideFileNotFound" xml:space="preserve">
+    <value>Le guide des opérations est introuvable.</value>
+  </data>
+  <data name="GuideFileLoadError" xml:space="preserve">
+    <value>Impossible de charger le guide : {0}</value>
   </data>
   <data name="HelpScrollToTop" xml:space="preserve">
     <value>Retour en haut</value>
@@ -447,6 +456,9 @@
   <data name="TituloAcertarPagamento" xml:space="preserve">
     <value>Réglez le paiement</value>
   </data>
+  <data name="TituloAcertarSoEmDivida" xml:space="preserve">
+    <value>Seuls les loyers en retard ou partiellement payés peuvent être réglés.</value>
+  </data>
   <data name="TituloPagamentos" xml:space="preserve">
     <value>Paiements</value>
   </data>
@@ -609,8 +621,11 @@
   <data name="TituloFiador" xml:space="preserve">
     <value>Le garant</value>
   </data>
+  <data name="SemFiador" xml:space="preserve">
+    <value>Sans garant</value>
+  </data>
   <data name="TituloIrsAnual" xml:space="preserve">
-    <value>Revenu annuel (IR)</value>
+    <value>Revenu annuel (IRS)</value>
   </data>
   <data name="TituloMovimento" xml:space="preserve">
     <value>Mouvement</value>
@@ -826,7 +841,7 @@
     <value>Balcon</value>
   </data>
   <data name="TituloComprovativoIRS" xml:space="preserve">
-    <value>Justificatif d'IR</value>
+    <value>Justificatif d'IRS</value>
   </data>
   <data name="TituloContratoNovo" xml:space="preserve">
     <value>Nouveau contrat</value>
@@ -1053,6 +1068,30 @@
   <data name="TituloEmiteContrato" xml:space="preserve">
     <value>Émettre un contrat ?</value>
   </data>
+  <data name="TituloEmitirContrato" xml:space="preserve">
+    <value>Émettre le contrat</value>
+  </data>
+  <data name="ErroGeracaoContrato" xml:space="preserve">
+    <value>Impossible de générer le contrat. Vérifiez les données du bail, du propriétaire, du locataire et de l’unité, puis réessayez.</value>
+  </data>
+  <data name="MsgConfirmarEmissaoContrato" xml:space="preserve">
+    <value>Contrat #{0} — {1} ({2})</value>
+  </data>
+  <data name="TituloContratoEmitidoSucesso" xml:space="preserve">
+    <value>Contrat émis</value>
+  </data>
+  <data name="MsgContratoEmitidoSucesso" xml:space="preserve">
+    <value>Contrat #{0} — {1} ({2}) émis avec succès. Le document a été enregistré dans la fiche du locataire.</value>
+  </data>
+  <data name="TituloErroEmissaoContrato" xml:space="preserve">
+    <value>Échec de l’émission du contrat</value>
+  </data>
+  <data name="MsgErroEmissaoContrato" xml:space="preserve">
+    <value>Impossible d’émettre le contrat #{0} — {1} ({2}). {3}</value>
+  </data>
+  <data name="MsgSelecioneContrato" xml:space="preserve">
+    <value>Sélectionnez un bail dans la grille avant l’émission.</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>Voir le contrat de bail</value>
   </data>
@@ -1135,7 +1174,7 @@
     <value>Finances</value>
   </data>
   <data name="TituloIMI" xml:space="preserve">
-    <value>Taxe foncière (IMI)</value>
+    <value>Impôt municipal sur les biens immobiliers (IMI)</value>
   </data>
   <data name="TituloPessoais" xml:space="preserve">
     <value>Personnel</value>
@@ -1165,7 +1204,7 @@
     <value>Calculatrices</value>
   </data>
   <data name="TituloCalculadoraIMI" xml:space="preserve">
-    <value>Calculateur de taxe foncière (IMI)</value>
+    <value>Calculateur de l'impôt municipal sur les biens immobiliers (IMI)</value>
   </data>
   <data name="TituloPrazosValores" xml:space="preserve">
     <value>Délais et valeurs</value>
@@ -1187,7 +1226,7 @@
     <comment>T</comment>
   </data>
   <data name="TituloIRS" xml:space="preserve">
-    <value>IR</value>
+    <value>IRS</value>
   </data>
   <data name="TituloPremio" xml:space="preserve">
     <value>Prime</value>
@@ -1655,7 +1694,7 @@
     <value>Erreur dans le module Biens immobiliers/Lots : {0}</value>
   </data>
   <data name="Requisitos iniciais não foram preenchidos (Proprietário, Imóvel, Fração / Inquilino e Fiador)." xml:space="preserve">
-    <value>Les conditions initiales n’ont pas été remplies (propriétaire, bien immobilier, lot/locataire et garant).</value>
+    <value>Les conditions initiales n'ont pas été remplies (propriétaire, bien immobilier, lot/locataire).</value>
   </data>
   <data name="Pagamentos em dia" xml:space="preserve">
     <value>Paiements à jour</value>
@@ -1958,7 +1997,7 @@
     <value>Comparaison : {0} / {1}</value>
   </data>
   <data name="home-historical-estimate" xml:space="preserve">
-    <value>Les valeurs de taxe foncière (IMI), IR et Assurance ci-dessous sont une estimation basée sur les données actuelles.</value>
+    <value>Les valeurs de l'impôt municipal (IMI), de l'IRS et de l'assurance ci-dessous sont une estimation basée sur les données actuelles.</value>
   </data>
   <data name="Meses/início" xml:space="preserve">
     <value>Mois/début</value>
@@ -2084,13 +2123,13 @@
     <value>Calculer la valeur patrimoniale imposable (VPT)</value>
   </data>
   <data name="TituloVPT" xml:space="preserve">
-    <value>Valeur fiscale (VPT)</value>
+    <value>Valeur patrimoniale imposable (VPT)</value>
   </data>
   <data name="TituloCalculadoraVPT" xml:space="preserve">
     <value>Calculateur de valeur patrimoniale imposable (VPT)</value>
   </data>
   <data name="VPTNota" xml:space="preserve">
-    <value>Le VPT est la valeur fiscale utilisée comme base de l'IMI. Elle est généralement inférieure à la valeur de marché et ce calculateur ne produit qu'une estimation ; la valeur officielle figure sur la Caderneta Predial (document fiscal portugais).</value>
+    <value>Le VPT est la valeur patrimoniale imposable utilisée comme base de l'IMI. Elle est généralement inférieure à la valeur de marché et ce calculateur ne produit qu'une estimation ; la valeur officielle figure sur la Caderneta Predial (document fiscal portugais).</value>
   </data>
   <data name="VPTNotaCurta" xml:space="preserve">
     <value>Saisissez le VPT, pas le prix d'achat.</value>
@@ -2122,7 +2161,7 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Coef. affectation (Ca)</value>
   </data>
   <data name="Coeficientes IMI" xml:space="preserve">
-    <value>Coefficients de taxe foncière (IMI)</value>
+    <value>Coefficients de l'impôt municipal (IMI)</value>
   </data>
   <data name="Outros" xml:space="preserve">
     <value>Autres</value>
@@ -2200,13 +2239,13 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Fichiers</value>
   </data>
   <data name="Calcular IMI" xml:space="preserve">
-    <value>Calculer la taxe foncière (IMI)</value>
+    <value>Calculer l'impôt municipal (IMI)</value>
   </data>
   <data name="Resultado da simulação" xml:space="preserve">
     <value>Résultat de la simulation</value>
   </data>
   <data name="Montante de IMI a pagar" xml:space="preserve">
-    <value>Montant de la taxe foncière (IMI) à payer</value>
+    <value>Montant de l'impôt municipal (IMI) à payer</value>
   </data>
   <data name="Coeficiente" xml:space="preserve">
     <value>Coefficient</value>
@@ -2302,7 +2341,7 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Coefficients de mise à jour des loyers</value>
   </data>
   <data name="Coeficientes de IMI" xml:space="preserve">
-    <value>Coefficients de taxe foncière (IMI)</value>
+    <value>Coefficients de l'impôt municipal (IMI)</value>
   </data>
   <data name="Integrações" xml:space="preserve">
     <value>Intégrations</value>
@@ -2680,7 +2719,7 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Confirmez les données de la fraction et les coefficients avant de calculer.</value>
   </data>
   <data name="ArrendamentoPrerequisitosEmFalta" xml:space="preserve">
-    <value>Impossible de créer un bail tant que le propriétaire, le bien, la fraction, le locataire et le garant ne sont pas enregistrés.</value>
+    <value>Impossible de créer un bail tant que le propriétaire, le bien, la fraction et le locataire ne sont pas enregistrés.</value>
   </data>
   <data name="NotificationRentLetterTitle" xml:space="preserve">
     <value>Lettre de mise à jour du loyer à envoyer</value>
@@ -2749,7 +2788,7 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Le bail est marqué comme émis mais aucun fichier généré n'est enregistré.</value>
   </data>
   <data name="NotificationContractDocumentMissingSuggested" xml:space="preserve">
-    <value>Générez à nouveau le bail ou corrigez l'indication d'émission.</value>
+    <value>Générez à nouveau le bail.</value>
   </data>
   <data name="NotificationsToday" xml:space="preserve">
     <value>Aujourd'hui</value>
@@ -2887,13 +2926,13 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Impossible d'archiver l'enregistrement. Consultez le journal, s'il vous plaît.</value>
   </data>
   <data name="TituloTaxaIRS" xml:space="preserve">
-    <value>Taux d'IR (%)</value>
+    <value>Taux d'IRS (%)</value>
   </data>
   <data name="TituloValorLiquido" xml:space="preserve">
     <value>Montant net</value>
   </data>
   <data name="TituloIRSRetido" xml:space="preserve">
-    <value>IR retenu</value>
+    <value>IRS retenu</value>
   </data>
   <data name="MSG_Fracoes" xml:space="preserve">
     <value>Voulez-vous supprimer le lot sélectionné ?</value>

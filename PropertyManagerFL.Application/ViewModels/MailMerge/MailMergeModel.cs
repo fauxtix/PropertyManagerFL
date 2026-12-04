@@ -13,6 +13,8 @@ namespace PropertyManagerFL.Application.ViewModels.MailMerge
         public string DocumentHeader { get; set; } = string.Empty;
         public bool Referral { get; set; }
         public bool SaveFile { get; set; }
+        /// <summary>Indica se o contrato tem fiador. Se falso, o bloco do fiador é omitido.</summary>
+        public bool HasGuarantor { get; set; } = true;
         public DocumentoEmitido TipoDocumentoEmitido { get; set; }
     }
 }

@@ -126,10 +126,11 @@ dotnet user-secrets set --project PropertyManagerFL.Api "JWT:ExpiraEmMinutos" "1
 ```powershell
 dotnet user-secrets set --project PropertyManagerFL.UI "ApiKey" "<mesma-api-key-local>"
 dotnet user-secrets set --project PropertyManagerFL.UI "SyncfusionLicenseKey" "<chave-syncfusion>"
+dotnet user-secrets set --project PropertyManagerFL.UI "GoogleMaps:ApiKey" "<chave-google-maps>"
 dotnet user-secrets set --project PropertyManagerFL.UI "ConnectionStrings:PMConnection" "Data Source=.\SQLEXPRESS;Initial Catalog=PropertyManagerDB;Integrated Security=True;TrustServerCertificate=True;Encrypt=False"
 ```
 
-`ApiKey` da UI tem de ser **exatamente igual** ao da API. A Syncfusion deve ser a **mesma chave válida 35.2.x** nos dois projetos, com todas as edições. Em Development **não** é preciso configurar `EmailConfiguration`: a secção base já existe no `appsettings.json` e o sender de Development não abre SMTP. Em Production, o envio real usa os Secrets `PM_EMAIL_*` (§7).
+`ApiKey` da UI tem de ser **exatamente igual** ao da API. A Syncfusion deve ser a **mesma chave válida 35.2.x** nos dois projetos, com todas as edições. `GoogleMaps:ApiKey` só é necessária para os mapas (`/maps`, `/gmap`); sem ela o script do Google Maps não é carregado. Em Development **não** é preciso configurar `EmailConfiguration`: a secção base já existe no `appsettings.json` e o sender de Development não abre SMTP. Em Production, o envio real usa os Secrets `PM_EMAIL_*` (§7).
 
 > Em `Production` os user-secrets **não** são carregados — ver §7 e [PRODUCTION.md](PRODUCTION.md).
 
@@ -194,7 +195,7 @@ Mais detalhes: [LOCAL-SETUP.md](LOCAL-SETUP.md) e [DATABASE.md](DATABASE.md).
 
 1. **Instalar antes do deploy:** IIS, **.NET Hosting Bundle/ANCM** (o `web.config` publicado usa `system.webServer/aspNetCore`) e o SDK .NET 10 no runner. O `deploy-iis.ps1` cria sites/pools se faltarem, mas não instala IIS nem o hosting bundle e não usa URL Rewrite.
 2. **Registar o runner** no mesmo repo/fork com `[self-hosted, Windows, iis-propertymanager]`. O serviço corre como `SYSTEM` (ou equivalente com permissão para IIS e certificados em `LocalMachine\My`). Usa Windows PowerShell.
-3. **Configurar os GitHub Secrets** listados em [PRODUCTION.md](PRODUCTION.md): `PM_API_KEY`, `PM_SYNCFUSION_LICENSE`, `PM_SYNCFUSION_LICENSE_API`, `PM_PMCONNECTION`, `PM_JWT_*`, `PM_EMAIL_*` e, opcionalmente, `PM_UI_CERT_THUMBPRINT`. `PM_PMCONNECTION` serve só ao script de deploy para ACLs; a connection string das apps vem de `appsettings.Production.json` → `PropertyManagerDB_Production`.
+3. **Configurar os GitHub Secrets** listados em [PRODUCTION.md](PRODUCTION.md): `PM_API_KEY`, `PM_SYNCFUSION_LICENSE`, `PM_SYNCFUSION_LICENSE_API`, `PM_GOOGLE_MAPS_KEY`, `PM_PMCONNECTION`, `PM_JWT_*`, `PM_EMAIL_*` e, opcionalmente, `PM_UI_CERT_THUMBPRINT`. `PM_PMCONNECTION` serve só ao script de deploy para ACLs; a connection string das apps vem de `appsettings.Production.json` → `PropertyManagerDB_Production`.
 4. **Preparar a BD antes do código:** criar `PropertyManagerDB_Production` vazia e instalar o esquema pela §3, **ou** fazer backup e aplicar apenas as migrações idempotentes necessárias (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`) se a BD já existir — sempre com autorização e backup prévio. Pools novos não têm login SQL: executar `Login_App.sql`, `Login_Api.sql` e `UsersAndSchemas.sql` e dar `db_owner`, ou usar os nomes `PropertyManagerApi` / `PropertyManagerFL` já configurados.
 5. **Disparar o CD** (num fork, trocar `--repo`):
 
@@ -213,6 +214,7 @@ Mais detalhes: [LOCAL-SETUP.md](LOCAL-SETUP.md) e [DATABASE.md](DATABASE.md).
 - [ ] BD `PropertyManagerDB` criada **antes** dos scripts; contagens 79 / 6 / 2 / 297 e `TaxaIRS = 25`
 - [ ] `ApiKey` igual na API e na UI; `JWT:Secret` com 32+ caracteres
 - [ ] Chave Syncfusion 35.2.x válida nos dois projetos
+- [ ] Chave Google Maps configurada (`GoogleMaps:ApiKey` em Development; `PM_GOOGLE_MAPS_KEY` em Production)
 - [ ] Em Production, `PM_EMAIL_*` configurado com um SMTP real (Development não precisa)
 - [ ] Utilizador registado **e** confirmado; login feito com sucesso
 - [ ] API + UI a correr em simultâneo nas portas 5001 / 7181

@@ -126,11 +126,20 @@
   <data name="btnHelp" xml:space="preserve">
     <value>Ajuda</value>
   </data>
+  <data name="btnOperationalGuide" xml:space="preserve">
+    <value>Guia de operações</value>
+  </data>
   <data name="HelpFileNotFound" xml:space="preserve">
     <value>Não foi possível encontrar o manual do utilizador.</value>
   </data>
   <data name="HelpFileLoadError" xml:space="preserve">
     <value>Não foi possível carregar o manual: {0}</value>
+  </data>
+  <data name="GuideFileNotFound" xml:space="preserve">
+    <value>Não foi possível encontrar o guia de operações.</value>
+  </data>
+  <data name="GuideFileLoadError" xml:space="preserve">
+    <value>Não foi possível carregar o guia: {0}</value>
   </data>
   <data name="HelpScrollToTop" xml:space="preserve">
     <value>Voltar ao topo</value>
@@ -442,6 +451,9 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   <data name="TituloAcertarPagamento" xml:space="preserve">
     <value>Acertar pagamento</value>
   </data>
+  <data name="TituloAcertarSoEmDivida" xml:space="preserve">
+    <value>Só é possível acertar rendas em dívida ou pagas parcialmente.</value>
+  </data>
   <data name="TituloPagamentos" xml:space="preserve">
     <value>Pagamentos</value>
   </data>
@@ -603,6 +615,9 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   </data>
   <data name="TituloFiador" xml:space="preserve">
     <value>Fiador</value>
+  </data>
+  <data name="SemFiador" xml:space="preserve">
+    <value>Sem fiador</value>
   </data>
   <data name="TituloIrsAnual" xml:space="preserve">
     <value>IRS Anual</value>
@@ -1056,6 +1071,30 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
   </data>
   <data name="TituloEmiteContrato" xml:space="preserve">
     <value>Emite contrato?</value>
+  </data>
+  <data name="TituloEmitirContrato" xml:space="preserve">
+    <value>Emitir contrato</value>
+  </data>
+  <data name="ErroGeracaoContrato" xml:space="preserve">
+    <value>Não foi possível gerar o contrato. Verifique os dados do contrato, do proprietário, do inquilino e da fração e tente novamente.</value>
+  </data>
+  <data name="MsgConfirmarEmissaoContrato" xml:space="preserve">
+    <value>Contrato #{0} — {1} ({2})</value>
+  </data>
+  <data name="TituloContratoEmitidoSucesso" xml:space="preserve">
+    <value>Contrato emitido</value>
+  </data>
+  <data name="MsgContratoEmitidoSucesso" xml:space="preserve">
+    <value>Contrato #{0} — {1} ({2}) emitido com sucesso. O documento foi registado na ficha do inquilino.</value>
+  </data>
+  <data name="TituloErroEmissaoContrato" xml:space="preserve">
+    <value>Erro ao emitir contrato</value>
+  </data>
+  <data name="MsgErroEmissaoContrato" xml:space="preserve">
+    <value>Não foi possível emitir o contrato #{0} — {1} ({2}). {3}</value>
+  </data>
+  <data name="MsgSelecioneContrato" xml:space="preserve">
+    <value>Selecione um contrato na grelha antes de emitir.</value>
   </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>Visualizar contrato</value>
@@ -1659,7 +1698,7 @@ Pode copiar o detalhe ou reportar o problema por e-mail.</value>
     <value>Erro no módulo de Imóveis/Frações: {0}</value>
   </data>
   <data name="Requisitos iniciais não foram preenchidos (Proprietário, Imóvel, Fração / Inquilino e Fiador)." xml:space="preserve">
-    <value>Requisitos iniciais não foram preenchidos (Proprietário, Imóvel, Fração / Inquilino e Fiador).</value>
+    <value>Requisitos iniciais não foram preenchidos (Proprietário, Imóvel, Fração / Inquilino).</value>
   </data>
   <data name="Pagamentos em dia" xml:space="preserve">
     <value>Pagamentos em dia</value>
@@ -2684,7 +2723,7 @@ Cv: coeficiente de vetustez (idade do imóvel)</value>
     <value>Confirme os dados da fração e os coeficientes antes de calcular.</value>
   </data>
   <data name="ArrendamentoPrerequisitosEmFalta" xml:space="preserve">
-    <value>Não é possível criar um arrendamento enquanto não existirem proprietário, imóvel, fração, inquilino e fiador registados.</value>
+    <value>Não é possível criar um arrendamento enquanto não existirem proprietário, imóvel, fração e inquilino registados.</value>
   </data>
   <data name="NotificationRentLetterTitle" xml:space="preserve">
     <value>Necessário envio de carta de atualização</value>
@@ -2753,7 +2792,7 @@ Cv: coeficiente de vetustez (idade do imóvel)</value>
     <value>O contrato está assinalado como emitido mas não tem ficheiro gerado registado.</value>
   </data>
   <data name="NotificationContractDocumentMissingSuggested" xml:space="preserve">
-    <value>Gerar novamente o contrato ou corrigir a indicação de emissão.</value>
+    <value>Gerar novamente o contrato.</value>
   </data>
   <data name="NotificationsToday" xml:space="preserve">
     <value>Hoje</value>

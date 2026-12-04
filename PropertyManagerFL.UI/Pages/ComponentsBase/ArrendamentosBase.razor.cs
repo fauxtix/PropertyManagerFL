@@ -100,9 +100,11 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected bool ShowToolbarContractLeaseTerm { get; set; }
     protected bool ShowToolbarUpdateRentValue { get; set; }
     protected bool ShowToolbarViewContract { get; set; }
+    protected bool ShowToolbarIssueContract { get; set; }
 
     // Separadores só existem entre dois botões visíveis, para não deixar separadores órfãos.
-    protected bool ShowContextSeparator1 => ShowToolbarViewContract && ShowToolbarDueRentLetter;
+    protected bool ShowContextSeparator1 =>
+        (ShowToolbarViewContract || ShowToolbarIssueContract) && ShowToolbarDueRentLetter;
     protected bool ShowContextSeparator2 => ShowToolbarDueRentLetter && ShowToolbarContractLeaseTerm;
     protected bool ShowContextSeparator3 => ShowToolbarContractLeaseTerm && ShowToolbarUpdateRentValue;
     protected bool ShowContextSeparator4 => ShowToolbarUpdateRentValue && ShowToolbarEndLease;
@@ -123,6 +125,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     protected bool ErrorVisibility { get; set; } = false;
     protected bool IssueRentalContractVisibility { get; set; } = false;
+    private int issueContractLeaseId;
+    private ArrendamentoVM? selectedRowData;
     public bool LeaseTermVisibility { get; set; } = false;
     protected string? LeaseTermCaption { get; set; } = "";
     protected string? LeaseTermCaptionNote { get; set; } = "";
@@ -147,6 +151,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
     protected Modules? modulo { get; set; }
     protected AlertMessageType alertMessageType = AlertMessageType.Warning;
+    protected OpcoesRegisto alertOperationType = OpcoesRegisto.Warning;
 
     protected DocumentoEmitido SendingLetterType { get; set; }
     protected bool SendLetterDialogVisibility { get; set; } = false;
@@ -277,6 +282,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
         if (ValidationMessages == null) // Dados ok, atualizada ou insere dados
         {
+            SelectedLease!.Fiador = SelectedLease.ID_Fiador > 0;
+
             if (RecordMode == OpcoesRegisto.Gravar)
             {
                 var updateOk = await arrendamentosService!.UpdateArrendamento(SelectedLease!.Id, SelectedLease);
@@ -328,6 +335,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                     {
                         AddEditLeaseVisibility = false;
                         LeaseId = await arrendamentosService.GetLastId();
+                        SelectedLease = await arrendamentosService.GetArrendamento_ById(LeaseId) ?? SelectedLease;
+                        issueContractLeaseId = LeaseId;
 
                         if (SelectedLease.ArrendamentoNovo == false)
                         {
@@ -389,6 +398,31 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         if (args.Item.Id == "UpdateRentValue")
         {
             await OpenUpdateRentValueDialog();
+            return;
+        }
+
+        if (args.Item.Id == "IssueLeaseContract")
+        {
+            var selected = await GetSelectedLeaseFromGridAsync();
+            if (selected is null)
+            {
+                ShowContractResult(
+                    L["TituloErroEmissaoContrato"],
+                    L["MsgSelecioneContrato"],
+                    AlertMessageType.Error,
+                    OpcoesRegisto.Error);
+                return;
+            }
+
+            LeaseId = selected.Id;
+            SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId) ?? selected;
+
+            // Repetir a emissão só é permitido quando ainda não existe documento gerado.
+            if (SelectedLease.ContratoEmitido && !string.IsNullOrWhiteSpace(SelectedLease.DocumentoGerado))
+                return;
+
+            issueContractLeaseId = LeaseId;
+            IssueRentalContractVisibility = true;
             return;
         }
 
@@ -641,6 +675,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
         IsDirty = false;
         LeaseId = args!.RowData!.Id;
+        selectedRowData = args.RowData;
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
         OriginalLeaseData = DirtyState.Snapshot(SelectedLease);
 
@@ -655,6 +690,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
         IsDirty = false;
         LeaseId = args!.RowData!.Id;
+        selectedRowData = args.RowData;
         var optionId = args!.CommandColumn!.ID;
 
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
@@ -932,76 +968,185 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         await arrendamentosService!.GeraMovimentos(arrendamento, idFracao);
     }
 
+    protected string ContractConfirmationMessage =>
+        SelectedLease is null
+            ? string.Empty
+            : L["MsgConfirmarEmissaoContrato",
+                SelectedLease.Id,
+                SelectedLease.NomeInquilino ?? string.Empty,
+                SelectedLease.Fracao ?? string.Empty].Value;
+
+    private async Task<ArrendamentoVM?> GetSelectedLeaseFromGridAsync()
+    {
+        if (leasesGridObj is not null)
+        {
+            var selected = await leasesGridObj.GetSelectedRecordsAsync();
+            if (selected?.Any() == true)
+                return selected.First();
+        }
+
+        // Fallback para o último RowSelected. Em alguns fluxos o Syncfusion ainda
+        // não expõe a seleção através de GetSelectedRecordsAsync quando o toolbar
+        // recebe o clique.
+        return selectedRowData;
+    }
+
+    private void ShowContractResult(
+        string title,
+        string message,
+        AlertMessageType type,
+        OpcoesRegisto operation)
+    {
+        ErrorVisibility = false;
+        alertTitle = title;
+        WarningMessage = message;
+        alertMessageType = type;
+        alertOperationType = operation;
+        AlertVisibility = true;
+    }
+
 
     protected async Task Emite_Contrato()
     {
-        if (await arrendamentosService!.ContratoEmitido(LeaseId))
+        // A linha selecionada na grelha é a fonte de verdade. O issueContractLeaseId
+        // fica fixado quando o diálogo é aberto (grelha ou fluxo pós-criação).
+        var selected = await GetSelectedLeaseFromGridAsync();
+        var leaseId = issueContractLeaseId > 0
+            ? issueContractLeaseId
+            : selected?.Id ?? LeaseId;
+
+        if (leaseId <= 0)
         {
-            ErrorVisibility = true;
             IssueRentalContractVisibility = false;
-            ValidationMessages = new List<string> { L["Contrato já foi emitido.\r\n\r\nVerifique, p.f"] };
+            ShowContractResult(
+                L["TituloErroEmissaoContrato"],
+                L["MsgSelecioneContrato"],
+                AlertMessageType.Error,
+                OpcoesRegisto.Error);
+            return;
         }
-        else
+
+        var lease = await arrendamentosService!.GetArrendamento_ById(leaseId);
+        if (lease is null)
         {
-            try
+            IssueRentalContractVisibility = false;
+            issueContractLeaseId = 0;
+            ShowContractResult(
+                L["TituloErroEmissaoContrato"],
+                L["ErroGeracaoContrato"],
+                AlertMessageType.Error,
+                OpcoesRegisto.Error);
+            return;
+        }
+
+        LeaseId = lease.Id;
+        SelectedLease = lease;
+
+        // Um contrato com documento já emitido não deve ser gerado outra vez.
+        // A exceção é o estado inconsistente detetado pelo alerta
+        // "Contrato emitido sem documento": ContratoEmitido=true, DocumentoGerado vazio.
+        if (lease.ContratoEmitido && !string.IsNullOrWhiteSpace(lease.DocumentoGerado))
+        {
+            IssueRentalContractVisibility = false;
+            issueContractLeaseId = 0;
+            ShowContractResult(
+                L["TituloErroEmissaoContrato"],
+                L["MsgErroEmissaoContrato",
+                    lease.Id,
+                    lease.NomeInquilino ?? string.Empty,
+                    lease.Fracao ?? string.Empty,
+                    L["Contrato já foi emitido.\r\n\r\nVerifique, p.f"].Value].Value,
+                AlertMessageType.Error,
+                OpcoesRegisto.Error);
+            return;
+        }
+
+        try
+        {
+            await ShowSpinner();
+            IssueRentalContractVisibility = false;
+
+            // Emite contrato
+            Contrato contrato = await contratosService!.GetDadosContrato(lease);
+
+            // O mail merge recusa gerar quando ContratoEmitido=true. No estado
+            // inconsistente (flag ligada, documento em falta) a flag está errada:
+            // limpamos apenas o objeto em memória para permitir a regeneração.
+            if (lease.ContratoEmitido && string.IsNullOrWhiteSpace(lease.DocumentoGerado))
             {
-                await ShowSpinner();
-                var _arrendamento = await arrendamentosService!.GetArrendamento_ById(LeaseId);
-                IssueRentalContractVisibility = false;
+                contrato.ContratoEmitido = false;
+            }
 
-                // Emite contrato
-                Contrato contrato = await contratosService!.GetDadosContrato(_arrendamento);
-                string docGerado = await contratosService.EmiteContrato(contrato);
+            string docGerado = await contratosService.EmiteContrato(contrato);
 
-                // Verifica se contrato foi gerado (fração está livre?)
-                if (string.IsNullOrEmpty(docGerado))
+            // Verifica se contrato foi gerado (fração está livre?)
+            if (string.IsNullOrEmpty(docGerado))
+            {
+                await HideSpinner();
+                ShowContractResult(
+                    L["TituloErroEmissaoContrato"],
+                    L["MsgErroEmissaoContrato",
+                        lease.Id,
+                        lease.NomeInquilino ?? string.Empty,
+                        lease.Fracao ?? string.Empty,
+                        L["Fração não está livre para arrendamento..."].Value].Value,
+                    AlertMessageType.Error,
+                    OpcoesRegisto.Error);
+            }
+            else
+            {
+                // Marca contrato de arrendamento como emitido
+                await AtualizaSituacaoContrato(lease.Id, docGerado);
+
+                bool creationOk = await CreateTenantLease(contrato, docGerado);
+                await HideSpinner();
+
+                if (creationOk)
                 {
-                    await HideSpinner();
-                    ErrorVisibility = true;
-                    ValidationMessages = new List<string> { L["Fração não está livre para arrendamento..."] };
+                    ShowContractResult(
+                        L["TituloContratoEmitidoSucesso"],
+                        L["MsgContratoEmitidoSucesso",
+                            lease.Id,
+                            lease.NomeInquilino ?? string.Empty,
+                            lease.Fracao ?? string.Empty].Value,
+                        AlertMessageType.Success,
+                        OpcoesRegisto.Inserir);
                 }
                 else
                 {
-                    // Marca contrato de arrendamento como emitido
-
-                    // Neste momento está a fazer a atualização automática da renda, aquando da emissão;
-                    // Este processo deverá ser executado apenas aquando do processamento mensal de rendas
-                    // criar registo de log para esta situação
-
-                    await AtualizaSituacaoContrato(LeaseId, docGerado);
-
-                    bool creationOk = await CreateTenantLease(contrato, docGerado);
-
-                    await HideSpinner();
-
-                    if (creationOk)
-                    {
-                        alertTitle = L["Geração de contrato e criação de documento na ficha do Inquilino"];
-                        WarningMessage = ToastMessage = L["TituloOperacaoOk"];
-                        AlertVisibility = true;
-                    }
-                    else
-                    {
-                        alertTitle = L["Erro na criação de documento na ficha do Inquilino"];
-                        WarningMessage = ToastMessage = L["FalhaCriacaoRegisto"];
-                        AlertVisibility = true;
-
-                    }
-
-
-                    await ClearLeaseSelectionAsync();
-                    return;
+                    ShowContractResult(
+                        L["TituloErroEmissaoContrato"],
+                        L["MsgErroEmissaoContrato",
+                            lease.Id,
+                            lease.NomeInquilino ?? string.Empty,
+                            lease.Fracao ?? string.Empty,
+                            L["FalhaCriacaoRegisto"].Value].Value,
+                        AlertMessageType.Error,
+                        OpcoesRegisto.Error);
                 }
 
+                issueContractLeaseId = 0;
+                await ClearLeaseSelectionAsync();
+                return;
             }
-            catch (Exception ex)
-            {
-                await HideSpinner();
-                _logger.LogError(ex, "Operation failed");
-            }
-
-            await ClearLeaseSelectionAsync();
         }
+        catch (Exception ex)
+        {
+            await HideSpinner();
+            _logger.LogError(ex, "Operation failed");
+            ShowContractResult(
+                L["TituloErroEmissaoContrato"],
+                L["MsgErroEmissaoContrato",
+                    lease.Id,
+                    lease.NomeInquilino ?? string.Empty,
+                    lease.Fracao ?? string.Empty,
+                    L["ErroGeracaoContrato"].Value].Value,
+                AlertMessageType.Error,
+                OpcoesRegisto.Error);
+        }
+
+        issueContractLeaseId = 0;
+        await ClearLeaseSelectionAsync();
     }
 
     private async Task AtualizaSituacaoContrato(int idArrendamento, string docGerado)
@@ -1456,6 +1601,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected async Task RowSelectHandler(RowSelectEventArgs<ArrendamentoVM> args)
     {
         LeaseId = args!.Data!.Id;
+        selectedRowData = args.Data;
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
 
         ShowToolbar_LetterOptions();
@@ -1521,6 +1667,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         SelectedLease = null;
         OriginalLeaseData = null;
         LeaseId = 0;
+        selectedRowData = null;
         RentIncreaseDeadlineWarning = string.Empty;
     }
 
@@ -1536,6 +1683,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         SelectedLease = null;
         OriginalLeaseData = null;
         LeaseId = 0;
+        issueContractLeaseId = 0;
+        selectedRowData = null;
         RentIncreaseDeadlineWarning = string.Empty;
         HideToolbar_LetterOptions();
 
@@ -1595,6 +1744,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected async Task CancelIssueRentalContract()
     {
         IssueRentalContractVisibility = false;
+        issueContractLeaseId = 0;
         await ClearLeaseSelectionAsync();
     }
 
@@ -1801,6 +1951,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     private void HideToolbar_LetterOptions()
     {
         ShowToolbarViewContract = false;
+        ShowToolbarIssueContract = false;
         ShowToolbarDueRentLetter = false;
         ShowToolbarContractLeaseTerm = false;
         ShowToolbarUpdateRentValue = false;
@@ -1815,8 +1966,13 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     private void ShowToolbar_LetterOptions()
     {
         var isActive = SelectedLease?.Ativo == true;
+        var hasDocument = SelectedLease?.ContratoEmitido == true &&
+                          !string.IsNullOrWhiteSpace(SelectedLease.DocumentoGerado);
 
-        ShowToolbarViewContract = SelectedLease?.ContratoEmitido == true;
+        ShowToolbarViewContract = hasDocument;
+        // Emitir também serve para regenerar o documento em falta no estado
+        // inconsistente que origina o alerta "Contrato emitido sem documento".
+        ShowToolbarIssueContract = isActive && !hasDocument;
         ShowToolbarDueRentLetter = isActive && (AppSettings?.CartasAumentoAutomaticas == true);
         ShowToolbarContractLeaseTerm = isActive;
         ShowToolbarUpdateRentValue = isActive;

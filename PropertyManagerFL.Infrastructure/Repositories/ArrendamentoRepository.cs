@@ -374,13 +374,6 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             var propertyCreated = await _repoProperty.TableHasData();
             var unitCreated = await _repoFracao.TableHasData();
             var tenantCreated = await _repoInquilino.TableHasData();
-            if (tenantCreated)
-            {
-                if (await _repoFiador.TableHasData() == false) // tenant created but with no guarantor... (required)
-                {
-                    tenantCreated = false;
-                }
-            }
 
             return ownerExist && propertyCreated && unitCreated && tenantCreated;
         }

@@ -186,7 +186,26 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 idxFiador = SelectedLease.ID_Fiador;
 
                 nomeInquilino = (await inquilinosService.GetInquilino_ById(idxTenant)).Nome;
-                nomeFiador = (await fiadoresService.GetFiador_ById(idxFiador)).Nome;
+                if (idxFiador > 0)
+                {
+                    var fiador = await fiadoresService.GetFiador_ById(idxFiador);
+                    if (fiador is null)
+                    {
+                        idxFiador = 0;
+                        SelectedLease.ID_Fiador = 0;
+                        SelectedLease.Fiador = false;
+                        nomeFiador = L["SemFiador"];
+                    }
+                    else
+                    {
+                        nomeFiador = fiador.Nome;
+                        SelectedLease.Fiador = true;
+                    }
+                }
+                else
+                {
+                    nomeFiador = L["SemFiador"];
+                }
             }
 
             else if (EditMode == OpcoesRegisto.Inserir)
@@ -440,11 +459,14 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 nomeFiador = fiadorInquilino.Nome;
                 idxFiador = fiadorInquilino.Id;
                 SelectedLease.ID_Fiador = idxFiador;
+                SelectedLease.Fiador = true;
             }
             else
             {
-                nomeFiador = L["Fiador não foi encontrado. Verifique, p.f."];
+                nomeFiador = L["SemFiador"];
                 idxFiador = 0;
+                SelectedLease.ID_Fiador = 0;
+                SelectedLease.Fiador = false;
             }
 
             ShowNomeFiador = true;

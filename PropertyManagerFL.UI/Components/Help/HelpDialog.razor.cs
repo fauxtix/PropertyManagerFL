@@ -35,6 +35,15 @@ namespace PropertyManagerFL.UI.Components.Help
         /// <summary>Optional custom title. Defaults to the localized "Help" label.</summary>
         [Parameter] public string DialogTitle { get; set; } = string.Empty;
 
+        /// <summary>
+        /// Markdown file to render. Defaults to <c>Help.md</c>; the operations guide uses
+        /// <c>GuiaOperacoes.md</c>. Only the file name is used (directories are stripped).
+        /// </summary>
+        [Parameter] public string FileName { get; set; } = DefaultHelpFileName;
+
+        /// <summary>Font Awesome icon shown in the dialog header.</summary>
+        [Parameter] public string IconCss { get; set; } = "fa fa-question-circle";
+
         [Parameter] public string Width { get; set; } = "50%";
 
         [Parameter] public int ZIndex { get; set; } = 1000;
@@ -43,6 +52,16 @@ namespace PropertyManagerFL.UI.Components.Help
         private bool _wasVisible;
         private string? _html;
         private string? _error;
+
+        private bool IsGuide => !string.Equals(
+            GetEffectiveFileName(), DefaultHelpFileName, StringComparison.OrdinalIgnoreCase);
+
+        private string GetEffectiveFileName()
+        {
+            var fileName = string.IsNullOrWhiteSpace(FileName) ? DefaultHelpFileName : FileName.Trim();
+            // Never allow a caller-supplied path to escape the docs folder.
+            return Path.GetFileName(fileName);
+        }
 
         private string EffectiveTitle => string.IsNullOrWhiteSpace(DialogTitle)
             ? L["btnHelp"].Value
@@ -91,17 +110,18 @@ namespace PropertyManagerFL.UI.Components.Help
 
             try
             {
-                var path = ResolveHelpPath();
+                var effectiveFileName = GetEffectiveFileName();
+                var path = ResolveHelpPath(effectiveFileName);
                 if (path is null)
                 {
                     Logger.LogWarning(
-                        "Help manual not found. Searched localized manual and '{DefaultFileName}' from '{ContentRoot}' and '{BaseDirectory}'.",
-                        DefaultHelpFileName,
+                        "Help document '{FileName}' not found from '{ContentRoot}' or '{BaseDirectory}'.",
+                        effectiveFileName,
                         HostEnvironment.ContentRootPath,
                         AppContext.BaseDirectory);
 
                     _html = null;
-                    _error = L["HelpFileNotFound"];
+                    _error = IsGuide ? L["GuideFileNotFound"] : L["HelpFileNotFound"];
                     return;
                 }
 
@@ -110,9 +130,11 @@ namespace PropertyManagerFL.UI.Components.Help
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "Failed to load the help manual.");
+                Logger.LogError(ex, "Failed to load the help document.");
                 _html = null;
-                _error = string.Format(L["HelpFileLoadError"].Value, ex.Message);
+                _error = string.Format(
+                    (IsGuide ? L["GuideFileLoadError"] : L["HelpFileLoadError"]).Value,
+                    ex.Message);
             }
             finally
             {
@@ -121,18 +143,25 @@ namespace PropertyManagerFL.UI.Components.Help
         }
 
         /// <summary>
-        /// Looks for the localized manual before <c>docs/Help.md</c> in the content
-        /// root (development) and published app, walking parent folders as a fallback.
+        /// Looks for the localized document before the base file in the content root
+        /// (development) and published app, walking parent folders as a fallback.
         /// </summary>
-        private string? ResolveHelpPath()
+        private string? ResolveHelpPath(string fileName)
         {
             var roots = new[] { HostEnvironment.ContentRootPath, AppContext.BaseDirectory };
             var language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            var fileNames = language is "en" or "fr" or "es"
-                ? new[] { $"Help.{language}.md", DefaultHelpFileName }
-                : new[] { DefaultHelpFileName };
+            var extension = Path.GetExtension(fileName);
+            if (string.IsNullOrEmpty(extension))
+            {
+                extension = ".md";
+            }
 
-            foreach (var fileName in fileNames)
+            var baseName = Path.GetFileNameWithoutExtension(fileName);
+            var fileNames = language is "en" or "fr" or "es"
+                ? new[] { $"{baseName}.{language}{extension}", fileName }
+                : new[] { fileName };
+
+            foreach (var candidateFileName in fileNames)
             {
                 foreach (var root in roots)
                 {
@@ -144,7 +173,7 @@ namespace PropertyManagerFL.UI.Components.Help
                     var directory = new DirectoryInfo(root);
                     for (var depth = 0; directory is not null && depth < 6; depth++)
                     {
-                        var candidate = Path.Combine(directory.FullName, DocsFolderName, fileName);
+                        var candidate = Path.Combine(directory.FullName, DocsFolderName, candidateFileName);
                         if (File.Exists(candidate))
                         {
                             return candidate;

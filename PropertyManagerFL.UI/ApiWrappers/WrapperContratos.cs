@@ -155,7 +155,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                         WordDocument = "ContratoArrendamento.dotx",
                         Culture = letterCulture.Name,
                         SaveFile = true,
-                        Referral = true
+                        Referral = true,
+                        HasGuarantor = contrato.HasGuarantor
                     };
 
                     var result = await _MailMergeSvc.MailMergeLetter(mergeModel); // returns the full path of the generated file (docx)
@@ -189,13 +190,16 @@ namespace PropertyManagerFL.UI.ApiWrappers
             ImovelVM DadosImovel = await _svcImoveis.GetImovel_ById(DadosFracao.Id_Imovel);
 
             FiadorVM DadosFiador = await _svcFiadores.GetFiador_ById(_arrendamento.ID_Fiador);
+            var hasGuarantor = DadosFiador is not null && DadosFiador.Id > 0;
 
             string tipologia = await NormalizeLookupDescription(DadosFracao.Tipologia, "TipologiaFracao"); 
             string estadoCivilProprietario = await NormalizeLookupDescription(DadosProprietario.ID_EstadoCivil, "EstadoCivil");
             string estadoCivilInquilino = await NormalizeLookupDescription(DadosInquilino.ID_EstadoCivil, "EstadoCivil"); 
-            string estadoCivilFiador = await NormalizeLookupDescription(DadosFiador.ID_EstadoCivil, "EstadoCivil"); 
+            string estadoCivilFiador = hasGuarantor
+                ? await NormalizeLookupDescription(DadosFiador!.ID_EstadoCivil, "EstadoCivil")
+                : string.Empty;
 
-            string quartos = tipologia.Substring(1); // T1, T2, ...
+            string quartos = tipologia.Length > 1 ? tipologia.Substring(1) : ""; // T1, T2, ...
 
             var settings = await _appSettingsService.GetSettingsAsync();
             var mesesCaucao = settings.MesesCaucao > 0 ? settings.MesesCaucao : (byte)1;
@@ -226,15 +230,24 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     Validade_CC = DadosInquilino.ValidadeCC,
                     NIF = DadosInquilino.NIF!
                 },
-                Fiador = new DadosOutorgante()
-                {
-                    Nome = DadosFiador.Nome!,
-                    Morada = DadosFiador.Morada!,
-                    EstadoCivil = estadoCivilFiador,
-                    Identificação = DadosFiador.Identificacao!,
-                    Validade_CC = DadosFiador.ValidadeCC,
-                    NIF = DadosFiador.NIF!
-                },
+                Fiador = hasGuarantor
+                    ? new DadosOutorgante()
+                    {
+                        Nome = DadosFiador!.Nome!,
+                        Morada = DadosFiador.Morada!,
+                        EstadoCivil = estadoCivilFiador,
+                        Identificação = DadosFiador.Identificacao!,
+                        Validade_CC = DadosFiador.ValidadeCC,
+                        NIF = DadosFiador.NIF!
+                    }
+                    : new DadosOutorgante
+                    {
+                        Nome = string.Empty,
+                        Morada = string.Empty,
+                        EstadoCivil = string.Empty,
+                        Identificação = string.Empty,
+                        NIF = string.Empty
+                    },
                 IdFracao = DadosFracao.Id,
                 LetraFracao = DadosFracao.Lado,  // TODO - não existe esta informação, será necessária?
                 Andar = DadosFracao.Andar,
@@ -258,6 +271,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 Inicio = DadosArrendamento.Data_Inicio,
                 Termo = DadosArrendamento.Data_Fim,
                 ContratoEmitido = DadosArrendamento.ContratoEmitido,
+                HasGuarantor = hasGuarantor,
                 Valor_Renda = DadosArrendamento.Valor_Renda,
                 Valor_Renda_Extenso = Utilitarios.ValorPorExtenso(DadosArrendamento.Valor_Renda),
                 Valor_Caucao = DadosArrendamento.Valor_Renda * mesesCaucao,
@@ -269,9 +283,23 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
         private async Task<string> NormalizeLookupDescription(int fkId, string tableToSearch)
         {
-            var normalizedString = await _svcLookupTable.GetDescription(fkId, tableToSearch);
-            normalizedString = normalizedString.Replace("\"", "").Replace("\\\\", "\\");
-            return normalizedString;
+            if (fkId <= 0)
+            {
+                return string.Empty;
+            }
+
+            try
+            {
+                var normalizedString = await _svcLookupTable.GetDescription(fkId, tableToSearch);
+                return normalizedString.Replace("\"", "").Replace("\\\\", "\\");
+            }
+            catch (HttpRequestException ex)
+            {
+                // Um código de lookup inválido não deve impedir a emissão do
+                // contrato; o campo fica vazio e o utilizador corrige os dados.
+                _logger.LogWarning(ex, "Lookup {Table} com o id {Id} não encontrado", tableToSearch, fkId);
+                return string.Empty;
+            }
         }
     }
 }

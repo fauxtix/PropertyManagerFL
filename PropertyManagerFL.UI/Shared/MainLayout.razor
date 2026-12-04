@@ -40,6 +40,12 @@
                     <i class="fa fa-question-circle" aria-hidden="true"></i>
                 </button>
 
+                <button type="button" class="topbar-action help-topbar-button"
+                        @onclick="OpenOperationalGuide"
+                        aria-label="@L["btnOperationalGuide"]" title="@L["btnOperationalGuide"]">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                </button>
+
                 <AuthorizeView>
                     <Authorized>
                         <NotificationBell />
@@ -62,26 +68,34 @@
     </div>
 
     <HelpDialog @bind-Visible="helpVisible" />
+    <HelpDialog @bind-Visible="guideVisible"
+                FileName="GuiaOperacoes.md"
+                DialogTitle="@L["btnOperationalGuide"]"
+                IconCss="fas fa-book-open" />
 </div>
 
 @code {
     private SidebarComponent? sideBarComponent;
     private bool helpVisible;
+    private bool guideVisible;
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
             var settings = await AppSettingsService.GetSettingsAsync();
-            CultureHelper.ApplyCulture(settings.DefaultLanguage);
+            if (!string.IsNullOrWhiteSpace(settings.DefaultLanguage))
+                CultureHelper.ApplyCulture(settings.DefaultLanguage);
         }
         catch
         {
-            CultureHelper.ApplyCulture(null);
+            // Mantém a cultura aplicada no arranque (cookie/ApplicationSettings);
+            // nunca forçar pt-PT por falha da API.
         }
     }
 
     private void OpenHelp() => helpVisible = true;
+    private void OpenOperationalGuide() => guideVisible = true;
 
     private void ToggleSidebar() => sideBarComponent?.BtnToggleClicked();
 

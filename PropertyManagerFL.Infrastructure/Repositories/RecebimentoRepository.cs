@@ -207,10 +207,9 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                                     commandType: CommandType.StoredProcedure,
                                     transaction: tran);
 
-                                var status = pagamento!.ValorPrevisto == pagamento.ValorRecebido &&
-                                    pagamento.ValorRecebido > 0 ? "Ok" :
+                                var status = pagamento.ValorRecebido <= 0 ? "Em dívida" :
                                     pagamento.ValorEmFalta > 0 ? "Pagamento parcial" :
-                                    pagamento.ValorRecebido == 0 ? "Em dívida" : "Should know better...";
+                                    pagamento.ValorPrevisto == pagamento.ValorRecebido ? "Ok" : "Should know better...";
 
                                 // Atualiza data do último pagamento + situação do pagamento (contrato)
                                 await connection.ExecuteAsync("usp_Arrendamentos_Update_LastPaymentDate",
@@ -354,6 +353,22 @@ namespace PropertyManagerFL.Infrastructure.Repositories
         public async Task<bool> AcertaPagamentoRenda(int idRecebimento, int paymentState, decimal valorAcerto)
         {
             var recebimento = await GetRecebimento_ById(idRecebimento);
+            if (recebimento is null)
+            {
+                _logger.LogWarning("Acerto ignorado: recebimento {Id} não encontrado.", idRecebimento);
+                return false;
+            }
+
+            // Uma renda já paga (ou sem valor em falta) não pode ser "acertada": a SP
+            // gravaria ValorRecebido = valorAcerto (0) e apagaria o pagamento registado.
+            if (recebimento.ValorEmFalta <= 0 || (paymentState != 2 && paymentState != 3))
+            {
+                _logger.LogInformation(
+                    "Acerto ignorado para o recebimento {Id}: estado {State}, valor em falta {Outstanding}.",
+                    idRecebimento, paymentState, recebimento.ValorEmFalta);
+                return true;
+            }
+
             var idInquilino = recebimento.ID_Inquilino;
             var inquilino = await _repoInquilinos.GetInquilino_ById(idInquilino);
             var saldoCorrente = inquilino.SaldoCorrente + valorAcerto;
@@ -887,9 +902,9 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     if (arrendamento.Data_Saida != default && dataRenda.Date > arrendamento.Data_Saida.Date)
                         continue;
 
-                    // verifica se contrato já iniciou
-                    var monthsUntilNow = GetMonthDifference(arrendamento.Data_Inicio, DateTime.Now);
-                    if (monthsUntilNow == 0) // contrato ainda não iniciou... interrompe sequência
+                    // Os contratos começam no dia 1: o mês de início é elegível. A comparação
+                    // mantém-se genérica para dados antigos com outro dia de início.
+                    if (dataRenda.Date < arrendamento.Data_Inicio.Date)
                     {
                         continue;
                     }
@@ -1054,17 +1069,6 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                 _logger.LogError(ex, "Operation failed");
                 return -1;
             }
-        }
-
-        private int GetMonthDifference(DateTime startDate, DateTime endDate)
-        {
-            if (endDate.Date < startDate.Date)
-            {
-                return 0;
-            }
-
-            int monthsApart = 12 * (startDate.Year - endDate.Year) + startDate.Month - endDate.Month;
-            return Math.Abs(monthsApart);
         }
 
     }

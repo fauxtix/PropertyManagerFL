@@ -1,0 +1,154 @@
+using System.Globalization;
+using System.Resources;
+using System.Xml.Linq;
+
+namespace PropertyManagerFL.Tests;
+
+/// <summary>
+/// The application is Portugal-specific: IRS, IMI and VPT are Portuguese taxes/values.
+/// Translations must keep the Portuguese acronyms instead of substituting the local
+/// equivalents (PIT, IRPF, IR, IBI, taxe foncière, valor catastral), which name
+/// different taxes in other jurisdictions.
+/// </summary>
+public class AcronymLocalizationTests
+{
+    [Fact]
+    public void English_KeepsPortugueseTaxAcronyms()
+    {
+        var resources = Load("App.en.resx");
+
+        Assert.Equal("IRS", resources["TituloIRS"]);
+        Assert.Contains("IRS", resources["TituloIrsAnual"]);
+        Assert.Contains("IRS", resources["TituloTaxaIRS"]);
+        Assert.Contains("IRS", resources["TituloIRSRetido"]);
+        Assert.Contains("IMI", resources["TituloIMI"]);
+        Assert.Contains("VPT", resources["TituloVPT"]);
+        Assert.DoesNotMatch(@"\bPIT\b", AllValues(resources));
+        Assert.DoesNotMatch(@"\bIRPF\b", AllValues(resources));
+        Assert.DoesNotMatch(@"\bIBI\b", AllValues(resources));
+    }
+
+    [Fact]
+    public void Spanish_KeepsPortugueseTaxAcronyms()
+    {
+        var resources = Load("App.es.resx");
+
+        Assert.Equal("IRS", resources["TituloIRS"]);
+        Assert.Contains("IRS", resources["TituloIrsAnual"]);
+        Assert.Contains("IRS", resources["TituloTaxaIRS"]);
+        Assert.Contains("IRS", resources["TituloIRSRetido"]);
+        Assert.Contains("IMI", resources["TituloIMI"]);
+        Assert.Contains("VPT", resources["TituloVPT"]);
+        Assert.DoesNotMatch(@"\bIRPF\b", AllValues(resources));
+        Assert.DoesNotMatch(@"\bIBI\b", AllValues(resources));
+        Assert.DoesNotContain("Valor catastral", resources["TituloVPT"]);
+    }
+
+    [Fact]
+    public void French_KeepsPortugueseTaxAcronyms()
+    {
+        var resources = Load("App.fr.resx");
+
+        Assert.Equal("IRS", resources["TituloIRS"]);
+        Assert.Contains("IRS", resources["TituloIrsAnual"]);
+        Assert.Contains("IRS", resources["TituloTaxaIRS"]);
+        Assert.Contains("IRS", resources["TituloIRSRetido"]);
+        Assert.Contains("IMI", resources["TituloIMI"]);
+        Assert.Contains("VPT", resources["TituloVPT"]);
+        Assert.DoesNotMatch(@"\bIR\b", AllValues(resources));
+        Assert.DoesNotContain("taxe foncière", AllValues(resources), StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData("en-US")]
+    [InlineData("es")]
+    [InlineData("fr")]
+    public void CompiledResources_UsePortugueseAcronyms(string cultureName)
+    {
+        var resourceManager = new ResourceManager(
+            "PropertyManagerFL.UI.Resources.App",
+            typeof(PropertyManagerFL.UI.Resources.App).Assembly);
+        var culture = CultureInfo.GetCultureInfo(cultureName);
+
+        Assert.Equal("IRS", resourceManager.GetString("TituloIRS", culture));
+        Assert.Contains("IRS", resourceManager.GetString("TituloTaxaIRS", culture));
+        Assert.Contains("IMI", resourceManager.GetString("TituloIMI", culture));
+        Assert.Contains("VPT", resourceManager.GetString("TituloVPT", culture));
+    }
+
+    [Fact]
+    public void ContractIssueDialogKeys_ExistInEveryCulture()
+    {
+        var files = new[] { "App.resx", "App.en.resx", "App.es.resx", "App.fr.resx" };
+        var keys = new[]
+        {
+            "TituloEmitirContrato",
+            "ErroGeracaoContrato",
+            "MsgConfirmarEmissaoContrato",
+            "TituloContratoEmitidoSucesso",
+            "MsgContratoEmitidoSucesso",
+            "TituloErroEmissaoContrato",
+            "MsgErroEmissaoContrato",
+            "MsgSelecioneContrato"
+        };
+
+        foreach (var file in files)
+        {
+            var resources = Load(file);
+            foreach (var key in keys)
+            {
+                Assert.True(resources.ContainsKey(key), $"{file}: missing key '{key}'");
+                Assert.False(string.IsNullOrWhiteSpace(resources[key]), $"{file}: empty key '{key}'");
+            }
+        }
+    }
+
+    private static string AllValues(Dictionary<string, string> resources)
+        => string.Join("\n", resources.Values);
+
+    private static Dictionary<string, string> Load(string fileName)
+    {
+        var path = FindResource(fileName);
+        Assert.NotNull(path);
+
+        var document = XDocument.Load(path!);
+        return document.Descendants()
+            .Where(element => element.Name.LocalName == "data")
+            .Select(element => new
+            {
+                Name = element.Attribute("name")?.Value,
+                Value = element.Elements()
+                    .FirstOrDefault(child => child.Name.LocalName == "value")?.Value ?? string.Empty
+            })
+            .Where(entry => !string.IsNullOrWhiteSpace(entry.Name))
+            .GroupBy(entry => entry.Name!, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First().Value, StringComparer.Ordinal);
+    }
+
+    private static string? FindResource(string fileName)
+    {
+        var roots = new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory };
+
+        foreach (var root in roots)
+        {
+            var directory = new DirectoryInfo(root);
+            for (var depth = 0; directory is not null && depth < 8; depth++)
+            {
+                var candidate = Path.Combine(
+                    directory.FullName,
+                    "PropertyManagerFL.UI",
+                    "Resources",
+                    fileName);
+
+                if (File.Exists(candidate))
+                {
+                    return candidate;
+                }
+
+                directory = directory.Parent;
+            }
+        }
+
+        return null;
+    }
+}

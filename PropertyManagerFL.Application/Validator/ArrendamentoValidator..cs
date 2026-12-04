@@ -8,9 +8,6 @@ namespace PropertyManagerFL.Application.Validator
     {
         public ArrendamentoValidator()
         {
-            RuleFor(p => p.ID_Fiador)
-                .NotNull()
-                .GreaterThan(0).WithMessage("Deve selecionar Fiador");
             RuleFor(p => p.ID_Inquilino)
                 .NotNull()
                 .GreaterThan(0).WithMessage("Deve selecionar Inquilino");

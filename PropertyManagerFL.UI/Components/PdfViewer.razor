@@ -16,22 +16,26 @@
 <div class="container-fluid">
     <hr />
     <div>
-        <SfPdfViewer2 
-                           Width="100%"
-                           Height="800px"
-                           DocumentPath="@PdfPath"
-                           EnablePrint="true"
-                           EnableThumbnailPanel = "false"
-                           ZoomValue="100"
-                           EnableDownload="true">
+        <SfPdfViewer2 Width="100%"
+                      Height="@Height"
+                      DocumentPath="@PdfPath"
+                      EnablePrint="true"
+                      EnableThumbnailPanel="false"
+                      ZoomValue="100"
+                      EnableDownload="true">
             @* <PdfViewerEvents DocumentLoaded="@OnDocumentLoaded" Created="OnCreate"></PdfViewerEvents> *@
         </SfPdfViewer2>
-
     </div>
 </div>
 
 @code {
     [Parameter] public string? PdfPath { get; set; }
+
+    /// <summary>
+    /// Altura do visualizador. O valor por omissão mantém o comportamento
+    /// anterior; o diálogo dos contratos passa um valor que caiba no diálogo.
+    /// </summary>
+    [Parameter] public string Height { get; set; } = "800px";
 
     // private SfPdfViewerServer? Viewer { get; set; }
     private SfSpinner? SpinnerObj { get; set; }

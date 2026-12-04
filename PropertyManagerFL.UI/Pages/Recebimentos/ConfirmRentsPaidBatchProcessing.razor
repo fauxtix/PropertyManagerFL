@@ -244,13 +244,17 @@
 
         // Estado/Payment status => 1 = full paid, 2 = partially paid, 3 = not paid (0), else = no change (pending)
 
-        var unitId = args!.RowData!.ID_Propriedade;
-        rentValue = (decimal)args.PreviousValue!;
-
-        var index = await gridObj!.GetRowIndexByPrimaryKeyAsync(args.RowData.Id);
+        var rowData = args!.RowData!;
+        var index = await gridObj!.GetRowIndexByPrimaryKeyAsync(rowData.Id);
         if (args.ColumnName == "ValorRecebido") // rent amount  paid
         {
-            var inputAmount = args!.Data!.ValorRecebido;
+            var inputAmount = args.Data!.ValorRecebido;
+
+            // A base do cálculo é sempre o ValorPrevisto, não o valor anterior da
+            // célula: numa segunda edição (ex.: 100 -> 50 -> 0) usar PreviousValue
+            // deixaria o "Em falta" errado.
+            rentValue = rowData.ValorPrevisto;
+
             if (inputAmount > rentValue)
             {
                 args.Data.ValorRecebido = rentValue;
@@ -262,32 +266,23 @@
                 return;
             }
 
-            if (inputAmount == 0)
-            {
-                args.Data.ValorRecebido = rentValue;
-                args.Cancel = true;
-                AlertTitle = L["TituloProcessamentoRendas"];
-                WarningMessage = L["TituloErroValorRecebidoNaoPositivoRenda"];
-                AlertVisibility = true;
-                await gridObj.CloseEditAsync();
-                return;
-            }
-
             if (inputAmount == rentValue)
             {
-                await gridObj.UpdateCellAsync(index, "Estado", 1); // full payment, no need to update amounts
+                await gridObj.UpdateCellAsync(index, "Estado", 1); // full payment
+                await gridObj.UpdateCellAsync(index, "ValorRecebido", rentValue);
+                await gridObj.UpdateCellAsync(index, "ValorEmFalta", 0);
             }
-            else if (inputAmount < rentValue && inputAmount > 0)
+            else if (inputAmount > 0)
             {
                 await gridObj.UpdateCellAsync(index, "Estado", 2); // partial payment
-                await gridObj.UpdateCellAsync(index, "ValorRecebido", inputAmount); // changed value
-                await gridObj.UpdateCellAsync(index, "ValorEmFalta", rentValue - inputAmount); // amount due
+                await gridObj.UpdateCellAsync(index, "ValorRecebido", inputAmount);
+                await gridObj.UpdateCellAsync(index, "ValorEmFalta", rentValue - inputAmount);
             }
-            else if (inputAmount == 0)
+            else
             {
                 await gridObj.UpdateCellAsync(index, "Estado", 3); // not paid
-                await gridObj.UpdateCellAsync(index, "ValorRecebido", 0); // amount paid (should be 0)
-                await gridObj.UpdateCellAsync(index, "ValorEmFalta", rentValue); // amount due (shoul be the full amount)
+                await gridObj.UpdateCellAsync(index, "ValorRecebido", 0);
+                await gridObj.UpdateCellAsync(index, "ValorEmFalta", rentValue);
             }
         }
     }
@@ -300,7 +295,7 @@
 
             if (changedRecords.Any())
             {
-                var invalidTransactions = changedRecords.Where(p => (p.ValorRecebido > p.ValorPrevisto) || (p.ValorRecebido == 0));
+                var invalidTransactions = changedRecords.Where(p => p.ValorRecebido < 0 || p.ValorRecebido > p.ValorPrevisto);
                 if (invalidTransactions.Any())
                 {
                     AlertTitle = L["TituloProcessamentoRendas"];

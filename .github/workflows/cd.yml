@@ -34,6 +34,7 @@ jobs:
       PM_EMAIL_PORT: ${{ secrets.PM_EMAIL_PORT }}
       PM_EMAIL_PASSWORD: ${{ secrets.PM_EMAIL_PASSWORD }}
       PM_EMAIL_FROM: ${{ secrets.PM_EMAIL_FROM }}
+      PM_GOOGLE_MAPS_KEY: ${{ secrets.PM_GOOGLE_MAPS_KEY }}
 
     steps:
       - name: Checkout

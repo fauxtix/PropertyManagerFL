@@ -4,7 +4,7 @@
 
 > Para instalar a aplicação num PC limpo, seguir primeiro o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md) — este ficheiro é a referência detalhada de configuração, portas e resolução de problemas.
 
-> **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Developer/Community, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)) and, for Production only, SMTP settings. **Create an empty `PropertyManagerDB` first** — no repo script contains `CREATE DATABASE`; then install the schema with one of the two paths in [DATABASE.md](DATABASE.md). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.
+> **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Developer/Community, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)), a Google Maps key and, for Production only, SMTP settings. **Create an empty `PropertyManagerDB` first** — no repo script contains `CREATE DATABASE`; then install the schema with one of the two paths in [DATABASE.md](DATABASE.md). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.
 
 ## 1. Pré-requisitos
 
@@ -78,11 +78,13 @@ dotnet user-secrets set --project PropertyManagerFL.Api "JWT:ExpiraEmMinutos" "1
 |---|---|
 | `ApiKey` | **mesmo valor** da API; é o cabeçalho `ApiKey` que o `ApiKeyMiddleware` exige |
 | `SyncfusionLicenseKey` | a sua chave Syncfusion da UI — pode ser igual à da API se a chave cobrir todas as edições |
+| `GoogleMaps:ApiKey` | chave Google Maps; sem ela os mapas (`/maps`, `/gmap`) não carregam |
 | `ConnectionStrings:PMConnection` | opcional; só se a instância SQL diferir do `appsettings.Development.json` |
 
 ```powershell
 dotnet user-secrets set --project PropertyManagerFL.UI "ApiKey" "<mesma-api-key-local>"
 dotnet user-secrets set --project PropertyManagerFL.UI "SyncfusionLicenseKey" "<chave-syncfusion-da-ui>"
+dotnet user-secrets set --project PropertyManagerFL.UI "GoogleMaps:ApiKey" "<chave-google-maps>"
 ```
 
 > O valor base de construção usado na calculadora VPT (`AppSettings:VPT:PrecoConstrucaoMetroQuadrado`) está no `appsettings.json` e pode ser atualizado sem alterar código quando a portaria mudar; por omissão é `603.00`.
@@ -145,7 +147,7 @@ Em Production o envio é real e usa os Secrets `PM_EMAIL_*`. O passo a passo com
 
 ## 5. Idiomas, temas e documentos
 
-- **Idiomas:** a UI suporta `en-US` (culture por omissão), `pt-PT`, `es` e `fr` (`Program.cs`, `UseRequestLocalization`). O idioma efetivo é `ApplicationSettings.DefaultLanguage` (gravado em **Admin → Definições**; o snapshot traz `en-US`) — não é o antigo `AppSettings:Language` do `appsettings.Development.json`. As traduções da interface estão em `PropertyManagerFL.UI/Resources/App.*.resx` e as dos componentes Syncfusion em `SfResources.*.resx`.
+- **Idiomas:** a UI suporta `en-US` (culture por omissão), `pt-PT`, `es` e `fr` (`Program.cs`, `UseRequestLocalization`). O idioma efetivo é `ApplicationSettings.DefaultLanguage` (gravado em **Admin → Definições**; o snapshot traz `en-US`) — não é o antigo `AppSettings:Language` do `appsettings.Development.json`. As traduções da interface estão em `PropertyManagerFL.UI/Resources/App.*.resx` e as dos componentes Syncfusion em `SfResources.*.resx`. A escolha fica também num cookie persistente (`.AspNetCore.Culture`, 1 ano) e, em cada pedido de página, o idioma é relido de `DefaultLanguage`; assim o arranque não depende do `Accept-Language` do browser e sobrevive a fechar/abrir o browser.
 - **Dados de lookup:** as tabelas criadas por `LookupTablesWithData.sql` estão em português. Para outro idioma, adaptar os dados na BD.
 - **Temas:** existe um interruptor claro/escuro (`Components/ThemeToggle.razor`, `Services/ThemeStateService.cs`, `wwwroot/js/themeToggle.js`). O **dark** é o tema por omissão; a escolha fica em `localStorage`. Os estilos usam `wwwroot/css/theme-tokens.css` e os temas Syncfusion `bootstrap5.css` / `bootstrap5-dark.css` em `Pages/_Layout.cshtml`.
 - **Cartas/contratos:** os modelos `.dotx` estão em `PropertyManagerFL.Api/Reports/Docs` e são essenciais em **Development e Production**. Existem 5 famílias (`ContratoArrendamento`, `CartaAtualizacaoRendas`, `CartaAtualizacaoRendasManual`, `RevogacaoContrato`, `AvisoRendasEmAtraso`) × 4 idiomas, com os sufixos `_Portugues`, `_Ingles`, `_Frances` e `_Espanhol`. A geração resolve o sufixo a partir de `DefaultLanguage` e formata os valores (moeda, decimais, mês e data) com a mesma cultura; os pedidos com nome sem sufixo continuam a funcionar por fallback para o ficheiro base, se ele existir. A API lê os modelos de `ContentRootPath/reports/docs`: em Dev são os ficheiros do projeto; em Prod são copiados para a publicação pela regra `CopyToOutputDirectory` no `PropertyManagerFL.Api.csproj` e verificados pelo CI/CD. Ao traduzir, editar o ficheiro sufixado do idioma e preservar os *placeholders* dos campos variáveis (por exemplo `«NomeInquilino»`).
@@ -166,6 +168,7 @@ Em Production o envio é real e usa os Secrets `PM_EMAIL_*`. O passo a passo com
 | Editor de cartas mostra "sem modelos" | A API não encontrou `Reports\Docs` no content root | Confirmar os `.dotx` na pasta da API e o endpoint `GetTemplatesFilenamesFromServer` |
 | `Template do documento não encontrado (<nome>)` | Falta o ficheiro sufixado para o idioma ativo | Confirmar os 20 `.dotx` em `Reports\Docs` e o nome resolvido no log da API (`MailMerge: cultura=...; template resolvido=...`) |
 | Carta/contrato com texto e valores em idiomas diferentes | `DefaultLanguage` desatualizado ou ficheiro sufixado editado no idioma errado | Definir o idioma em **Admin → Definições** e editar o `.dotx` com o sufixo correspondente |
+| App arranca em português apesar de outro idioma em **Admin → Definições** | Cookie `.AspNetCore.Culture` em falta (browser novo) ou de uma sessão antiga | O arranque já aplica `DefaultLanguage` e reescreve o cookie; confirmar o valor na BD e recarregar a página |
 | Falha ao criar/editar coeficiente com `ID <...>` no toast | Validação (`Ano` 4 dígitos, `0 < Coeficiente <= 10`) ou erro SQL | O toast traz o motivo e o ID de correlação; procurar o mesmo ID em `dbo.PMLogs` (API e UI) |
 | Documentos estáticos desapareceram após **Inicializar tabelas** | Versão antiga apagava todos os ficheiros das pastas de documentos | Agora só são removidos os ficheiros gerados com os prefixos `ActR_`, `Ctr_`, `OpoRC_` e `RenA_` |
 | Registo devolve `500` em Production | SMTP real inacessível ou sem AUTH; `SendEmailAsync` falha antes da confirmação | Confirmar os Secrets `PM_EMAIL_*` e o acesso ao servidor SMTP (em Development não há envio real) |

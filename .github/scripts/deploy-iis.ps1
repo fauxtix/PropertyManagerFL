@@ -383,6 +383,7 @@ try {
     }
     $uiEnv = $commonEnv + @{
         'SyncfusionLicenseKey'          = $env:PM_SYNCFUSION_LICENSE
+        'GoogleMaps:ApiKey'             = $env:PM_GOOGLE_MAPS_KEY
         'EmailConfiguration:Username'   = $env:PM_EMAIL_USERNAME
         'EmailConfiguration:SmtpServer' = $env:PM_EMAIL_SMTPSERVER
         'EmailConfiguration:Port'       = $env:PM_EMAIL_PORT

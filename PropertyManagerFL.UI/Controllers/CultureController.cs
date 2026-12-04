@@ -7,13 +7,12 @@ public class CultureController : Controller
 {
     public IActionResult SetCulture(string culture, string redirectUri)
     {
-        if (culture != null)
+        if (!string.IsNullOrWhiteSpace(culture))
         {
-            var effectiveCulture = CultureHelper.GetEffectiveCultureName(culture);
             HttpContext.Response.Cookies.Append(
                 CookieRequestCultureProvider.DefaultCookieName,
-                CookieRequestCultureProvider.MakeCookieValue(
-                    new RequestCulture(effectiveCulture)));
+                CultureCookie.CreateValue(culture),
+                CultureCookie.CreateOptions(HttpContext.Request));
         }
         return LocalRedirect(redirectUri);
     }

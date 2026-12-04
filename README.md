@@ -33,6 +33,8 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 | [PRODUCTION.md](docs/PRODUCTION.md) | GitHub Secrets, runner IIS, pools, deploy, rotação de chaves |
 | [screenshots.md](docs/screenshots.md) · [EN](docs/screenshots.en.md) | Galeria de capturas de ecrã da aplicação, organizada por área funcional |
 
+> Dentro da aplicação, o `?` da barra superior abre o manual completo e o ícone de livro abre o **Guia de operações** (rendas não pagas/parciais e alertas).
+
 ## Capturas de ecrã
 
 Galeria comentada da interface, organizada por área: operação diária, rendas e IRS, documentos, configuração, administração e diagramas de arquitetura.
@@ -60,7 +62,7 @@ Galeria comentada da interface, organizada por área: operação diária, rendas
 
 - **Informação centralizada sobre propriedades e inquilinos**: O PMFL permite que os proprietários armazenem todos os detalhes da propriedade e do inquilino num único local conveniente. Desde especificações de propriedades a registos de inquilinos e informações de contacto, tudo é facilmente acessível sempre que precisar.
 
-- **Criação de contratos de arrendamento**: O PMFL simplifica o processo de criação de contratos de arrendamento (novos e existentes). O contrato usa o **IBAN** do senhorio, a **caução** (renda × meses configurados) e a **validade do certificado energético** (emissão + anos configurados).
+- **Criação de contratos de arrendamento**: O PMFL simplifica o processo de criação de contratos de arrendamento (novos e existentes). O contrato usa o **IBAN** do senhorio, a **caução** (renda × meses configurados) e a **validade do certificado energético** (emissão + anos configurados). O fiador é opcional: sem fiador, o documento gerado omite o bloco do terceiro outorgante; com fiador, o NIF é preenchido.
 
 - **Controlo de pagamentos de rendas**: O PMFL fornece um sistema abrangente de acompanhamento de pagamentos de rendas, ajudando os senhorios a manterem-se actualizados sobre as transacções e a tratarem prontamente de quaisquer pagamentos em atraso.
 
@@ -87,7 +89,7 @@ Galeria comentada da interface, organizada por área: operação diária, rendas
 
   >Carta de pagamento ou desistência - aviso sobre rendas não pagas. Exige o pagamento da renda atual e das rendas em atraso até uma determinada data ou será iniciado um processo de despejo
 
-  >Aumentos de renda - o processo é automático para o ano seguinte, a partir da data de início do contrato, ou através de um procedimento manual para cada inquilino.
+  >Aumentos de renda - a aplicação prepara a atualização (coeficiente anual e carta), mas o aumento é confirmado pelo utilizador; a renda não é alterada automaticamente.
     Cada uma destas situações pressupõe uma carta a alertar para a alteração
 
 - A carta de atualização de rendas usa o aumento manual registado para o inquilino no ano corrente e o coeficiente do ano. Só deve ser enviada entre `Data_Fim - PrazoEnvioCartaAumento` e a própria `Data_Fim` (inclusive); fora dessa janela a aplicação mostra um aviso **não bloqueante**. Com prazo `0` a verificação fica desativada.

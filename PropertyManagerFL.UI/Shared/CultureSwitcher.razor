@@ -61,8 +61,11 @@
         portugues = Loc["TituloIdiomaPortugues"];
 
         appSettings = await GetSettings();
-        selectedCulture = CultureHelper.ResolveCulture(appSettings.DefaultLanguage).Name;
-        CultureHelper.ApplyCulture(selectedCulture);
+        if (!string.IsNullOrWhiteSpace(appSettings.DefaultLanguage))
+        {
+            selectedCulture = CultureHelper.ResolveCulture(appSettings.DefaultLanguage).Name;
+            CultureHelper.ApplyCulture(selectedCulture);
+        }
     }
     private async void OnSelected(Syncfusion.Blazor.DropDowns.ChangeEventArgs<string, CountryModel> e)
     {

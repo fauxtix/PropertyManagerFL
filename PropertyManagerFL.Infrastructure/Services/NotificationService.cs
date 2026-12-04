@@ -379,7 +379,7 @@ public class NotificationService : INotificationService
                         Severity = "Warning",
                         Title = $"Contrato emitido sem documento — {lease.NomeInquilino} ({lease.Fracao})",
                         Body = "O contrato está assinalado como emitido mas não tem ficheiro gerado registado.",
-                        SuggestedAction = "Gerar novamente o contrato ou corrigir a indicação de emissão.",
+                        SuggestedAction = "Gerar novamente o contrato.",
                         Link = "/arrendamentos",
                         ResourceType = "LeaseContract",
                         ResourceId = lease.Id,

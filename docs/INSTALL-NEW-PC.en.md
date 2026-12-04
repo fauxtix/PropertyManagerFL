@@ -124,10 +124,11 @@ dotnet user-secrets set --project PropertyManagerFL.Api "JWT:ExpiraEmMinutos" "1
 ```powershell
 dotnet user-secrets set --project PropertyManagerFL.UI "ApiKey" "<same-local-api-key>"
 dotnet user-secrets set --project PropertyManagerFL.UI "SyncfusionLicenseKey" "<syncfusion-key>"
+dotnet user-secrets set --project PropertyManagerFL.UI "GoogleMaps:ApiKey" "<google-maps-key>"
 dotnet user-secrets set --project PropertyManagerFL.UI "ConnectionStrings:PMConnection" "Data Source=.\SQLEXPRESS;Initial Catalog=PropertyManagerDB;Integrated Security=True;TrustServerCertificate=True;Encrypt=False"
 ```
 
-The UI `ApiKey` must be **exactly the same** as the API one. Syncfusion must be the **same valid 35.2.x key** in both projects, with all editions. Development does **not** need `EmailConfiguration` values: the base section already exists in `appsettings.json` and the Development sender does not open SMTP. In Production, real delivery uses the `PM_EMAIL_*` Secrets (§7).
+The UI `ApiKey` must be **exactly the same** as the API one. Syncfusion must be the **same valid 35.2.x key** in both projects, with all editions. `GoogleMaps:ApiKey` is only needed for the maps (`/maps`, `/gmap`); without it the Google Maps script is not loaded. Development does **not** need `EmailConfiguration` values: the base section already exists in `appsettings.json` and the Development sender does not open SMTP. In Production, real delivery uses the `PM_EMAIL_*` Secrets (§7).
 
 > In `Production` user-secrets are **not** loaded — see §7 and [PRODUCTION.md](PRODUCTION.md) (PT).
 
@@ -192,7 +193,7 @@ More details: [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) and [DATABASE.md](DATABASE.m
 
 1. **Install before deploying:** IIS, the **.NET Hosting Bundle/ANCM** (the published `web.config` uses `system.webServer/aspNetCore`) and the .NET 10 SDK on the runner. `deploy-iis.ps1` creates sites/pools if missing, but does not install IIS or the hosting bundle and does not use URL Rewrite.
 2. **Register the runner** in the same repo/fork with `[self-hosted, Windows, iis-propertymanager]`. The service runs as `SYSTEM` (or an equivalent account with permission for IIS and certificates in `LocalMachine\My`). It uses Windows PowerShell.
-3. **Configure the GitHub Secrets** listed in [PRODUCTION.md](PRODUCTION.md) (PT): `PM_API_KEY`, `PM_SYNCFUSION_LICENSE`, `PM_SYNCFUSION_LICENSE_API`, `PM_PMCONNECTION`, `PM_JWT_*`, `PM_EMAIL_*` and, optionally, `PM_UI_CERT_THUMBPRINT`. `PM_PMCONNECTION` is only used by the deploy script for ACLs; the apps' connection string comes from `appsettings.Production.json` → `PropertyManagerDB_Production`.
+3. **Configure the GitHub Secrets** listed in [PRODUCTION.md](PRODUCTION.md) (PT): `PM_API_KEY`, `PM_SYNCFUSION_LICENSE`, `PM_SYNCFUSION_LICENSE_API`, `PM_GOOGLE_MAPS_KEY`, `PM_PMCONNECTION`, `PM_JWT_*`, `PM_EMAIL_*` and, optionally, `PM_UI_CERT_THUMBPRINT`. `PM_PMCONNECTION` is only used by the deploy script for ACLs; the apps' connection string comes from `appsettings.Production.json` → `PropertyManagerDB_Production`.
 4. **Prepare the database before the code:** create an empty `PropertyManagerDB_Production` and install the schema from §3, **or** make a backup and apply only the idempotent migrations needed (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`) if the database already exists — always with authorisation and a prior backup. New pools have no SQL login: run `Login_App.sql`, `Login_Api.sql` and `UsersAndSchemas.sql` and grant `db_owner`, or use the already configured names `PropertyManagerApi` / `PropertyManagerFL`.
 5. **Trigger the CD** (on a fork, change `--repo`):
 
@@ -211,6 +212,7 @@ More details: [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) and [DATABASE.md](DATABASE.m
 - [ ] `PropertyManagerDB` created **before** the scripts; counts 79 / 6 / 2 / 297 and `TaxaIRS = 25`
 - [ ] `ApiKey` identical in the API and the UI; `JWT:Secret` with 32+ characters
 - [ ] Valid 35.2.x Syncfusion key in both projects
+- [ ] Google Maps key configured (`GoogleMaps:ApiKey` in Development; `PM_GOOGLE_MAPS_KEY` in Production)
 - [ ] In Production, `PM_EMAIL_*` configured with a real SMTP (Development does not need it)
 - [ ] User registered **and** confirmed; login successful
 - [ ] API + UI running simultaneously on ports 5001 / 7181
