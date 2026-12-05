@@ -38,7 +38,7 @@
 > **This application is for Portugal.** The UI and templates are available in four languages, but the tax, registry and coefficient rules are Portuguese. Translating the UI or a template does not change the jurisdiction.
 
 - **It is not professional advice.** Confirm values, deadlines and obligations with an accountant, lawyer, the Portuguese Tax Authority, the municipality or the land registry.
-- **Currency.** The symbol follows the UI language: PT/FR/ES use `€`; EN uses `$`. Separators and order follow the active culture.
+- **Currency.** Amounts are always in euros, regardless of the language: the symbol is `€` and separators/order follow the active culture.
 - **IMI and VPT are estimates.** The official VPT is on the Caderneta Predial; IMI depends on the municipal coefficient and may include exemptions/reductions the application does not apply. The coefficient is updated manually.
 - **IRS and income.** The rate is configurable and does not distinguish residents from non-residents; it does not replace tax returns. The minimum annual and monthly income thresholds for IRS (Portuguese personal income tax) used by the application are configurable by the installation, must be reviewed annually and are not permanent legal values.
 - **Rent coefficients and letters.** The annual coefficient is entered manually; letter deadlines and renewal/revocation rules are configurable but do not legally validate the action.
@@ -66,6 +66,8 @@
 3. The choice is saved in the application settings and reloads the interface.
 
 > 💡 Content you enter (names, addresses, descriptions) is **not translated** — only the interface. You can have the interface in English and your data in Portuguese.
+>
+> 📄 **UI language ≠ document language.** Issued contracts and letters are always in **Portuguese**, which is the version that prevails. The UI language only changes menus and on-screen text. In **Letter Templates** you can view each template in PT/EN/ES/FR; translated versions are marked as **courtesy translations** (watermark and footer) and do not replace the Portuguese version.
 
 ### 1.3 Creating your first property
 
@@ -257,7 +259,7 @@ The tenant context menu can generate directly:
 
 > ℹ️ The generated lease uses the landlord's **IBAN**, the **deposit** set in Settings (rent × months) and the **energy certificate validity** (unit issue date + configured years).
 
-> ℹ️ The document language follows **Admin → Settings → default language**: the app picks the template with the `_Portugues`, `_Ingles`, `_Frances` or `_Espanhol` suffix and formats the values (currency, decimals, month and date) in that same language.
+> ℹ️ Issued documents are always in **Portuguese** and use the `_Portugues` template; amounts are always in **euros**. The default language in **Admin → Settings** only affects the interface. To read a template in another language, use **Letter Templates → Document language**: EN/ES/FR versions are courtesy translations, marked with a watermark and footer, and the Portuguese version prevails. You do not need to change the application language to issue Portuguese documents.
 
 ### 6.5 Archiving a tenant or guarantor
 
@@ -531,7 +533,7 @@ The pages `/maps` and `/gmap` show the location of properties on a map.
 
 Page: **Settings** (`/admin/appsettings`). Configures general parameters such as the default language and automatic rent adjustment.
 
-It also includes **IRS rate (%)** (a percentage; 25 by default), used for the net amount of processed rents and in the dashboards. Changing the default language here also changes the language of the templates and values in generated letters/contracts.
+It also includes **IRS rate (%)** (a percentage; 25 by default), used for the net amount of processed rents and in the dashboards. Changing the default language here only changes the interface; issued letters/contracts remain in Portuguese.
 
 The **Market profile** (PT/ES/FR/EN) sets the app's market: outside `PT`, the **IMI/VPT** calculators — Portugal-specific — are hidden from the menu.
 

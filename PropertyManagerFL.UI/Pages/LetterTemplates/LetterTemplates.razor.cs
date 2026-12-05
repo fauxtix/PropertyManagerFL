@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
-using PropertyManagerFL.Application.ViewModels.AppSettings;
 using PropertyManagerFL.Application.ViewModels.MailMerge;
 using PropertyManagerFL.Core.Entities;
 using PropertyManagerFL.Core.Helpers;
@@ -16,7 +16,6 @@ namespace PropertyManagerFL.UI.Pages.LetterTemplates;
 public partial class LetterTemplates
 {
     [Inject] ILetterTemplatesService documentsSevice { get; set; } = default!;
-    [Inject] public IAppSettingsService appSettingsService { get; set; } = default!;
 
     [Inject] public IStringLocalizer<App> L { get; set; } = default!;
     [Inject] public ILogger<LetterTemplates> Logger { get; set; } = default!;
@@ -39,11 +38,10 @@ public partial class LetterTemplates
 
     AlertMessageType AlertMessageType = AlertMessageType.Warning;
     OpcoesRegisto OpcoesRegisto = OpcoesRegisto.Warning;
-    private ApplicationSettingsVM? appSettings;
 
     protected int idxFileSelected;
 
-    private string? selectedCulture = Thread.CurrentThread.CurrentCulture.Name;
+    private string documentCulture = DocumentCulture.DefaultCultureName;
     private string? currentTemplateName;
     private string? currentTemplateDisplayName;
     private bool showTemplateLanguage;
@@ -64,6 +62,22 @@ public partial class LetterTemplates
     protected bool TemplatesLoaded { get; private set; }
     protected IReadOnlyList<MergeField> AvailableFields =>
         MergeFieldCatalog.GetFieldsForTemplate(currentTemplateName);
+
+    /// <summary>
+    /// Idiomas dos modelos de carta. É independente do idioma da interface: os
+    /// documentos emitidos são sempre em português e as restantes versões são
+    /// traduções de cortesia, assinaladas com marca de água.
+    /// </summary>
+    protected IReadOnlyList<DocumentLanguageOption> DocumentLanguages { get; } = new[]
+    {
+        new DocumentLanguageOption { Culture = DocumentCulture.DefaultCultureName, Name = "Português" },
+        new DocumentLanguageOption { Culture = "en-US", Name = "English" },
+        new DocumentLanguageOption { Culture = "es-ES", Name = "Español" },
+        new DocumentLanguageOption { Culture = "fr-FR", Name = "Français" }
+    };
+
+    protected bool IsCourtesyTranslation =>
+        DocumentCulture.GetCultureInfo(documentCulture).TwoLetterISOLanguageName != "pt";
 
 
     protected List<Object> Items => new List<Object> { "New", new CustomToolbarItemModel(){ Id="save", Text=L?["Guardar"] ?? "Save", PrefixIcon="saveIcon"},
@@ -111,12 +125,7 @@ public partial class LetterTemplates
         TemplatesLoaded = false;
         int counter = 0;
 
-        appSettings = await GetSettings();
-        selectedCulture = appSettings?.DefaultLanguage;
-        if (string.IsNullOrWhiteSpace(selectedCulture))
-            selectedCulture = Thread.CurrentThread.CurrentCulture.Name;
-
-        FileList = (await documentsSevice!.GetTemplatesFilenamesFromServer(selectedCulture!)).ToList();
+        FileList = (await documentsSevice!.GetTemplatesFilenamesFromServer(documentCulture)).ToList();
         showTemplateLanguage = TemplateDisplayCatalog.HasMixedLanguages(FileList);
         FileNamesOnlyList = new();
         foreach (var item in FileList)
@@ -146,7 +155,7 @@ public partial class LetterTemplates
         {
             Logger?.LogWarning(
                 "No letter templates found for culture '{Culture}'. Check the API connection and the .dotx files in the API's Reports/Docs folder.",
-                selectedCulture);
+                documentCulture);
         }
 
         StateHasChanged();
@@ -336,13 +345,14 @@ public partial class LetterTemplates
 
             IReadOnlyList<MergeField> fields = AvailableFields;
             string[] fieldCodes = fields.Select(field => field.Code).ToArray();
-            string[] sampleValues = fieldCodes.Select(MergeFieldSampleValues.For).ToArray();
+            string[] sampleValues = fieldCodes.Select(code => MergeFieldSampleValues.For(code, documentCulture)).ToArray();
 
             byte[]? pdf = await documentsSevice!.PreviewDocumentAsync(new MailMergePreviewModel
             {
                 TemplateBase64 = Convert.ToBase64String(templateBytes),
                 MergeFields = fieldCodes,
-                ValuesFields = sampleValues
+                ValuesFields = sampleValues,
+                Culture = documentCulture
             });
 
             if (pdf is null || pdf.Length == 0)
@@ -461,9 +471,41 @@ public partial class LetterTemplates
         StateHasChanged();
     }
 
-    private async Task<ApplicationSettingsVM> GetSettings()
+    protected void OnDocumentLanguageChanged(
+        Syncfusion.Blazor.DropDowns.ChangeEventArgs<string, DocumentLanguageOption> args)
     {
-        return await appSettingsService!.GetSettingsAsync();
+        var culture = args.ItemData?.Culture ?? args.Value;
+        if (string.IsNullOrWhiteSpace(culture) ||
+            string.Equals(culture, documentCulture, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        if (IsDirty)
+        {
+            pendingAction = () => ApplyDocumentLanguage(culture);
+            WarningVisible = true;
+            StateHasChanged();
+            return;
+        }
+
+        ApplyDocumentLanguage(culture);
+    }
+
+    private void ApplyDocumentLanguage(string culture)
+    {
+        documentCulture = culture;
+        ClosePreview();
+        _ = ReloadDocumentLanguageAsync();
+    }
+
+    private async Task ReloadDocumentLanguageAsync()
+    {
+        await LoadTemplatesAsync();
+        if (!string.IsNullOrEmpty(filePath))
+        {
+            OnCreated();
+        }
     }
 
     protected class TemplateFileName
@@ -471,5 +513,11 @@ public partial class LetterTemplates
         public int Id { get; set; }
         public string? TemplateFile { get; set; }
         public string? FilePath { get; set; }
+    }
+
+    protected class DocumentLanguageOption
+    {
+        public string Culture { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
     }
 }

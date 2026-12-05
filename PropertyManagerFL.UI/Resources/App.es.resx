@@ -2422,6 +2422,12 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
   <data name="lt-preview-error" xml:space="preserve">
     <value>No se pudo generar la vista previa.</value>
   </data>
+  <data name="lt-doc-language" xml:space="preserve">
+    <value>Idioma del documento</value>
+  </data>
+  <data name="lt-courtesy-banner" xml:space="preserve">
+    <value>Traducción de cortesía. Prevalece la versión portuguesa; este documento no sustituye al original en portugués.</value>
+  </data>
   <data name="lt-save-title" xml:space="preserve">
     <value>Guardar plantilla</value>
   </data>

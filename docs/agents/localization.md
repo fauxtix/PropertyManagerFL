@@ -9,8 +9,14 @@ Read this before changing UI culture, adding user-facing strings, or editing the
 - `UI/Program.cs` middleware re-applies the DB language on document requests.
   `Pages/_Host.cshtml` must **not** rewrite the cookie from `CurrentCulture`.
   `CultureSwitcher` and Admin → Definições must save the DB value and reload.
-- `DefaultLanguage` also selects the contract/letter template suffix and formats the document
-  values.
+- `DefaultLanguage` selects the **UI** language and the contract/letter templates shown in
+  **Cartas Modelo**. Issued contracts and letters are always Portuguese (`pt-PT`) and always use the
+  `_Portugues` template: the UI language must not change the legal document.
+- `LetterTemplates` has its own **Idioma do documento** selector (default PT), independent of the UI
+  culture. EN/ES/FR previews are courtesy translations: `CourtesyTranslation` adds a watermark and
+  footer in `MailMergeController`, and the PT version is the only one without them.
+- Amounts in letters/contracts are always EUR. Use `EuroAmount.Format`, not `ToString("C2")`, which
+  renders `$` under `en-US`.
 
 ## Acronyms
 

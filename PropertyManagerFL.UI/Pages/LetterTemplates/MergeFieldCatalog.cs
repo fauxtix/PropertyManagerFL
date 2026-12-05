@@ -55,6 +55,7 @@ public static class MergeFieldCatalog
 
     private static readonly MergeField[] ContractFields = OutorganteFields.Concat(new[]
     {
+        F("LocalEmissao", CategoryGeneral),
         F("Letra", CategoryProperty),
         F("Andar", CategoryProperty),
         F("Lado", CategoryProperty),

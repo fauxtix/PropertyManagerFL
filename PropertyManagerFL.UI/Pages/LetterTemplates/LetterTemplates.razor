@@ -42,9 +42,18 @@ else
             }
 
             <div class="lt-topbar-tools">
+                <div class="lt-topbar-language">
+                    <SfDropDownList TValue="string" TItem="DocumentLanguageOption" CssClass="e-dropdown-popup"
+                                    Width="160px" Value="@documentCulture"
+                                    Placeholder="@L["lt-doc-language"]" DataSource="@DocumentLanguages"
+                                    FloatLabelType="FloatLabelType.Always">
+                        <DropDownListFieldSettings Value="Culture" Text="Name"></DropDownListFieldSettings>
+                        <DropDownListEvents TValue="string" TItem="DocumentLanguageOption" ValueChange="OnDocumentLanguageChanged"></DropDownListEvents>
+                    </SfDropDownList>
+                </div>
                 <div class="lt-topbar-template">
                     <SfDropDownList TValue="int" TItem="TemplateFileName" AllowFiltering="true" CssClass="e-dropdown-popup ml-5"
-                                    ShowClearButton="true" Width="420px" Index="@idxFileSelected"
+                                    ShowClearButton="true" Width="320px" Index="@idxFileSelected"
                                     FilterBarPlaceholder="@L["TituloSelecao"]" FilterType="Syncfusion.Blazor.DropDowns.FilterType.Contains"
                                     Placeholder="@L["Ficheiros"]" DataSource="@FileNamesOnlyList" FloatLabelType="FloatLabelType.Always">
                         <DropDownListTemplates TItem="TemplateFileName">
@@ -97,6 +106,13 @@ else
                         <span class="lt-preview-caption">@L["lt-preview-title"] — @currentTemplateDisplayName</span>
                     </Header>
                     <Content>
+                        @if (IsCourtesyTranslation)
+                        {
+                            <div class="lt-courtesy-banner" role="status">
+                                <i class="fas fa-language" aria-hidden="true"></i>
+                                <span>@L["lt-courtesy-banner"]</span>
+                            </div>
+                        }
                         @if (PreviewBusy || PreviewPdfBytes is null)
                         {
                             <LoadingData />

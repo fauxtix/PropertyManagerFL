@@ -1,4 +1,6 @@
 using System;
+using System.Globalization;
+using PropertyManagerFL.Application.Formatting;
 
 namespace PropertyManagerFL.UI.Pages.LetterTemplates;
 
@@ -10,7 +12,10 @@ public static class MergeFieldSampleValues
 {
     private static readonly string Today = DateTime.Now.ToString("dd/MM/yyyy");
 
-    public static string For(string code) => code switch
+    public static string For(string code, string? cultureName)
+        => For(code, DocumentCulture.GetCultureInfo(cultureName));
+
+    public static string For(string code, CultureInfo culture) => code switch
     {
         "NomeOutorgante_1" => "João Silva",
         "NomeOutorgante_2" => "Maria Silva",
@@ -65,13 +70,13 @@ public static class MergeFieldSampleValues
         "CodigoPostalInquilino" => "1000-003",
         "MoradaFracao" => "Rua das Flores, 12, 1.º Esq., 1000-001 Lisboa",
 
-        "ValorRenda" => "650,00 €",
-        "ValorRendaExtenso" => "seiscentos e cinquenta euros",
-        "NovoValorRenda" => "663,00 €",
-        "ExtensoNovoValor" => "seiscentos e sessenta e três euros",
-        "MontanteRendasEmAtraso" => "1.300,00 €",
-        "ValorExtenso" => "mil e trezentos euros",
-        "RendasEmAtraso" => "2",
+        "ValorRenda" => EuroAmount.Format(650m, culture),
+        "ValorRendaExtenso" => ValorPorExtenso.ToEuro(650m, culture),
+        "NovoValorRenda" => EuroAmount.Format(663m, culture),
+        "ExtensoNovoValor" => ValorPorExtenso.ToEuro(663m, culture),
+        "MontanteRendasEmAtraso" => EuroAmount.Format(1300m, culture),
+        "ValorExtenso" => ValorPorExtenso.ToEuro(1300m, culture),
+        "RendasEmAtraso" => LetterText.FormatDueMonths(new DateTime(2026, 3, 1), 2, culture),
         "PrazoEmDias" => "15",
         "Coeficiente" => "1,02",
         "Lei" => "Lei n.º 6/2006",

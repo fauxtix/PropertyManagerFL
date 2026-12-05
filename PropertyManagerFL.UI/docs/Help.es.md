@@ -38,7 +38,7 @@
 > **Esta aplicación está pensada para Portugal.** La interfaz y las plantillas existen en cuatro idiomas, pero las reglas fiscales, registrales y los coeficientes son portugueses. Traducir la interfaz o una plantilla no cambia la jurisdicción.
 
 - **No sustituye el asesoramiento profesional.** Confirme valores, plazos y obligaciones con un contable, abogado, la Autoridad Tributaria portuguesa, el ayuntamiento o el registro de la propiedad.
-- **Moneda.** El símbolo sigue el idioma de la interfaz: PT/FR/ES usan `€`; EN usa `$`. Los separadores y el orden siguen la cultura activa.
+- **Moneda.** Los importes son siempre en euros, independientemente del idioma: el símbolo es `€` y los separadores/orden siguen la cultura activa.
 - **IMI y VPT son estimaciones.** El VPT oficial figura en la Caderneta Predial; el IMI depende del coeficiente municipal y puede incluir exenciones/reducciones que la aplicación no aplica. El coeficiente se actualiza manualmente.
 - **IRS e ingresos.** El tipo es configurable y no distingue residentes de no residentes; no sustituye las declaraciones fiscales. Los límites mínimos de ingresos anuales y mensuales a efectos del IRS (impuesto portugués sobre la renta de las personas físicas) usados por la aplicación son configurables por la instalación, deben revisarse anualmente y no son valores legales permanentes.
 - **Coeficientes de renta y cartas.** El coeficiente anual se introduce manualmente; los plazos de las cartas y las reglas de renovación/revocación son configurables pero no validan jurídicamente el acto.
@@ -66,6 +66,8 @@
 3. La elección se guarda en la configuración de la aplicación y recarga la interfaz.
 
 > 💡 El contenido que introduce (nombres, direcciones, descripciones) **no se traduce**: solo se traduce la interfaz. Puede tener la interfaz en español y sus datos en portugués.
+>
+> 📄 **Idioma de la interfaz ≠ idioma de los documentos.** Los contratos y cartas emitidos son siempre en **portugués**, que es la versión que prevalece. El idioma de la interfaz solo cambia los menús y los textos de pantalla. En **Plantillas de cartas** puede consultar cada plantilla en PT/EN/ES/FR; las versiones traducidas aparecen marcadas como **traducción de cortesía** (marca de agua y pie de página) y no sustituyen a la versión portuguesa.
 
 ### 1.3 Crear el primer inmueble
 
@@ -257,7 +259,7 @@ El menú contextual del inquilino permite generar directamente:
 
 > ℹ️ El contrato generado usa el **IBAN** del propietario, la **fianza** definida en Ajustes (renta × meses) y la **validez del certificado energético** (fecha de emisión de la unidad + años configurados).
 
-> ℹ️ El idioma del documento sigue **Administración → Ajustes → idioma predeterminado**: la aplicación elige la plantilla con el sufijo `_Portugues`, `_Ingles`, `_Frances` o `_Espanhol` y formatea los valores (moneda, decimales, mes y fecha) en ese mismo idioma.
+> ℹ️ Los documentos emitidos son siempre en **portugués** y usan la plantilla `_Portugues`; los importes son siempre en **euros**. El idioma predeterminado en **Administración → Ajustes** solo afecta a la interfaz. Para leer una plantilla en otro idioma, use **Plantillas de cartas → Idioma del documento**: las versiones EN/ES/FR son traducciones de cortesía, señaladas con marca de agua y pie de página, y prevalece la versión portuguesa. No es necesario cambiar el idioma de la aplicación para emitir documentos en portugués.
 
 ### 6.5 Archivar inquilino o garante
 
@@ -532,7 +534,7 @@ Las páginas `/maps` y `/gmap` muestran la ubicación de los inmuebles en un map
 
 Página: **Ajustes** (`/admin/appsettings`). Permite configurar parámetros generales como el idioma predeterminado y el ajuste automático de rentas.
 
-Incluye también la **tasa del IRS (%)** (un porcentaje; 25 por defecto), usada para el importe neto de las rentas procesadas y en los paneles. Cambiar el idioma predeterminado aquí cambia también el idioma de las plantillas y de los valores de las cartas/contratos generados.
+Incluye también la **tasa del IRS (%)** (un porcentaje; 25 por defecto), usada para el importe neto de las rentas procesadas y en los paneles. Cambiar el idioma predeterminado aquí solo cambia la interfaz; las cartas/contratos emitidos siguen en portugués.
 
 El **Perfil de mercado** (PT/ES/FR/EN) define el mercado de la aplicación: fuera de `PT`, las calculadoras **IMI/VPT** — específicas de Portugal — se ocultan del menú.
 

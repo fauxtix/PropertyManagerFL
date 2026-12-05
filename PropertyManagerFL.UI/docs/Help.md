@@ -38,7 +38,7 @@
 > **A aplicação é para Portugal.** A interface e os modelos estão em quatro idiomas, mas as regras fiscais, registrais e os coeficientes são portugueses. Traduzir a interface ou um modelo não altera a jurisdição.
 
 - **Não substitui aconselhamento profissional.** Confirme valores, prazos e obrigações com contabilista, advogado, Autoridade Tributária, câmara municipal ou Conservatória do Registo Predial.
-- **Moeda.** O símbolo segue o idioma da interface: PT/FR/ES usam `€`; EN usa `$`. Os separadores e a ordem acompanham a cultura ativa.
+- **Moeda.** Os valores são sempre em euros, independentemente do idioma: o símbolo é `€` e os separadores/ordem acompanham a cultura ativa.
 - **IMI e VPT são estimativas.** O VPT oficial está na Caderneta Predial; o IMI depende do coeficiente municipal e pode ter isenções/reduções que a aplicação não aplica. O coeficiente é atualizado manualmente.
 - **IRS e rendimentos.** A taxa é configurável e não distingue residente/não residente; não substitui declarações. Os limites mínimos de IRS anual/vencimento usados pela aplicação são configuráveis pela instalação, devem ser revistos anualmente e não são valores legais permanentes.
 - **Coeficientes de renda e cartas.** O coeficiente anual é introduzido manualmente; prazos de cartas e regras de renovação/revogação são configuráveis, mas não validam juridicamente o ato.
@@ -66,6 +66,8 @@
 3. A escolha é guardada nas definições da aplicação e recarrega a interface.
 
 > 💡 O conteúdo que introduziu (nomes, moradas, descrições) **não é traduzido** — apenas a interface. Pode ter a interface em inglês e os dados em português.
+>
+> 📄 **Idioma da interface ≠ idioma dos documentos.** Os contratos e cartas emitidos são sempre em **português**, que é a versão que prevalece. O idioma da interface só muda os menus e os textos do ecrã. Em **Cartas Modelo** pode consultar cada modelo em PT/EN/ES/FR; as versões traduzidas aparecem marcadas como **tradução de cortesia** (marca de água e rodapé) e não substituem a versão portuguesa.
 
 ### 1.3 Criar o primeiro imóvel
 
@@ -258,7 +260,7 @@ O menu de contexto do inquilino permite gerar diretamente:
 
 > ℹ️ O contrato gerado usa o **IBAN** do proprietário, a **caução** definida em Definições (renda × meses) e a **validade do certificado energético** (data de emissão da fração + anos configurados).
 
-> ℹ️ O idioma do documento segue **Admin → Definições → idioma predefinido**: a aplicação escolhe o modelo com sufixo `_Portugues`, `_Ingles`, `_Frances` ou `_Espanhol` e formata os valores (moeda, decimais, mês e data) no mesmo idioma.
+> ℹ️ Os documentos emitidos são sempre em **português** e usam o modelo `_Portugues`; os valores são sempre em **euros**. O idioma predefinido em **Admin → Definições** só afeta a interface. Para ler um modelo noutro idioma, use **Cartas Modelo → Idioma do documento**: as versões EN/ES/FR são traduções de cortesia, assinaladas com marca de água e rodapé, e a versão portuguesa prevalece. Não é necessário mudar o idioma da aplicação para emitir documentos em português.
 
 ### 6.5 Arquivar inquilino ou fiador
 

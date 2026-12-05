@@ -53,10 +53,12 @@ namespace PropertyManagerFL.UI.ApiWrappers
             _appSettingsService = appSettingsService;
         }
 
-        private async Task<CultureInfo> GetLetterCultureAsync()
+        private Task<CultureInfo> GetLetterCultureAsync()
         {
-            var settings = await _appSettingsService.GetSettingsAsync();
-            return DocumentCulture.GetCultureInfo(settings.DefaultLanguage);
+            // O idioma dos documentos emitidos é sempre o português. As versões
+            // em inglês, espanhol e francês existem apenas como traduções de
+            // cortesia na pré-visualização de modelos de carta.
+            return Task.FromResult(DocumentCulture.GetCultureInfo(DocumentCulture.DefaultCultureName));
         }
 
         public async Task AtualizaSituacaoFracao(int IdFracao)
@@ -69,6 +71,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             var letterCulture = await GetLetterCultureAsync();
 
             string[] aCampos = new string[] {
+                "LocalEmissao",
                 "NomeOutorgante_1", "NomeOutorgante_2", "NomeOutorgante_3",
                 "DtNasc_O_1", "DtNasc_O_2", "DtNasc_O_3",
                 "MoradaOutorgante_1", "MoradaOutorgante_2", "MoradaOutorgante_3",
@@ -86,6 +89,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
 
             string[] aDados = new string[] {
+                contrato.LocalEmissao ?? string.Empty,
                 contrato!.Proprietario!.Nome,
                 contrato!.Inquilino!.Nome,
                 contrato!.Fiador!.Nome,
@@ -259,6 +263,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 Numero = DadosImovel.Numero,
                 FreguesiaFracao = DadosImovel.FreguesiaImovel,
                 ConcelhoFracao = DadosImovel.ConcelhoImovel,
+                LocalEmissao = DadosImovel.ConcelhoImovel,
                 CamaraEmissoraLicencaHabitacao = DadosImovel.ConcelhoImovel,
                 EmissorCertificadoEnergetico = DadosImovel.ConcelhoImovel,
                 CertificadoEnergetico = DadosFracao.CertificadoEnergetico, 
@@ -276,7 +281,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 ContratoEmitido = DadosArrendamento.ContratoEmitido,
                 HasGuarantor = hasGuarantor,
                 Valor_Renda = DadosArrendamento.Valor_Renda,
-                Valor_Renda_Extenso = Utilitarios.ValorPorExtenso(DadosArrendamento.Valor_Renda),
+                Valor_Renda_Extenso = ValorPorExtenso.ToEuro(DadosArrendamento.Valor_Renda, letterCulture),
                 Valor_Caucao = DadosArrendamento.Valor_Renda * mesesCaucao,
                 IBAN = DadosProprietario.IBAN
             };

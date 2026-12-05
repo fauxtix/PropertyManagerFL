@@ -42,7 +42,6 @@ namespace PropertyManagerFL.UI.ApiWrappers
         readonly IRecebimentoService _svcRecebimentos;
 
         private ArrendamentoVM _arrendamento = new();
-        private readonly IAppSettingsService _appSettingsService;
 
 
         /// <summary>
@@ -60,7 +59,6 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <param name="svcRecebimentos"></param>
         /// <param name="environment"></param>
         /// <param name="httpClientConfigService"></param>
-        /// <param name="appSettingsService"></param>
         public WrapperArrendamentos(IConfiguration env,
                                     ILogger<WrapperArrendamentos> logger,
                                     HttpClient httpClient,
@@ -72,8 +70,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                                     IMailMergeService mailMergeSvc,
                                     IRecebimentoService svcRecebimentos,
                                     IWebHostEnvironment environment,
-                                    HttpClientConfigurationService httpClientConfigService,
-                                    IAppSettingsService appSettingsService)
+                                    HttpClientConfigurationService httpClientConfigService)
         {
             _env = env;
             _uri = $"{_env["BaseUrl"]}/Arrendamentos";
@@ -92,14 +89,15 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
             _httpClientConfigService = httpClientConfigService;
             _httpClientConfigService.ConfigureHttpClient(_httpClient);
-            _appSettingsService = appSettingsService;
 
         }
 
-        private async Task<CultureInfo> GetLetterCultureAsync()
+        private Task<CultureInfo> GetLetterCultureAsync()
         {
-            var settings = await _appSettingsService.GetSettingsAsync();
-            return DocumentCulture.GetCultureInfo(settings.DefaultLanguage);
+            // O idioma dos documentos emitidos é sempre o português. As versões
+            // em inglês, espanhol e francês existem apenas como traduções de
+            // cortesia na pré-visualização de modelos de carta.
+            return Task.FromResult(DocumentCulture.GetCultureInfo(DocumentCulture.DefaultCultureName));
         }
 
         /// <summary>
@@ -565,8 +563,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 DadosAtualizacao.Lei,
                 DadosAtualizacao.DataPublicacao,
                 DadosAtualizacao.MatrizPredial,
-                DadosAtualizacao.ValorRenda.ToString("C2", letterCulture),
-                DadosAtualizacao.NovoValorRenda.ToString("C2", letterCulture),
+                EuroAmount.Format(DadosAtualizacao.ValorRenda, letterCulture),
+                EuroAmount.Format(DadosAtualizacao.NovoValorRenda, letterCulture),
                 DadosAtualizacao.DiaAPartirDe,
                 DadosAtualizacao.MesAPartirDe,
                 DadosAtualizacao.AnoAPartirDe
@@ -707,32 +705,14 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 //var lastMonthCollect = rentMonthsCollected.Max(r => r.DataProcessamento).Month;
                 //var lastMonthPaid = _arrendamento.Data_Pagamento.Month;
                 //var monthsDued = lastMonthCollect - lastMonthPaid;
-                var lastPaymentDate = _arrendamento.Data_Pagamento;
-                string months = "";
 
                 if (tenantCurrentBalance > 0 && monthsDued == 0)
                     monthsDued = 1;
 
-                if (monthsDued == 1)
-                {
-                    months = $"{_arrendamento.Data_Pagamento.AddMonths(1).ToString("MMMM", letterCulture).ToTitleCase(letterCulture)}";
-                }
-                else
-                {
-                    StringBuilder sb = new StringBuilder();
-                    for (int i = 0; i < monthsDued; i++)
-                    {
-                        months += $"{_arrendamento.Data_Pagamento.AddMonths(i).ToString("MMMM", letterCulture).ToTitleCase(letterCulture)}, ";
-                    }
-
-                    months = months.Substring(0, months.Length - 2);
-                    var lastComma = months.LastIndexOf(',');
-                    if (lastComma != -1)
-                        months = months.Remove(lastComma, 1).Insert(lastComma, " e");
-                }
-
-                //lastPaymentDateAsString = $"{_arrendamento.Data_Pagamento.ToString("MMMM").ToTitleCase()} de {lastPaymentDate.ToString("yyyy")}";
-                dueRentsAsString = $"{months} de {lastPaymentDate.ToString("yyyy")}";
+                // Mantém a seleção de meses usada até aqui: com um único mês em
+                // atraso a carta refere o mês seguinte ao último pagamento.
+                var firstDueMonth = _arrendamento.Data_Pagamento.AddMonths(monthsDued == 1 ? 1 : 0);
+                dueRentsAsString = LetterText.FormatDueMonths(firstDueMonth, monthsDued, letterCulture);
 
                 CartaRendasAtraso dadosCartaRendasAtraso = new CartaRendasAtraso()
                 {
@@ -784,7 +764,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 dadosCartaAtraso.NomeInquilino,
                 dadosCartaAtraso.MoradaInquilino,
                 dadosCartaAtraso.MontanteRendasAtraso.ToString("N2", letterCulture),
-                dadosCartaAtraso.ValorExtenso = Utilitarios.ValorPorExtenso(dadosCartaAtraso.MontanteRendasAtraso),
+                dadosCartaAtraso.ValorExtenso = ValorPorExtenso.ToEuro(dadosCartaAtraso.MontanteRendasAtraso, letterCulture),
                 dadosCartaAtraso.RendasEmAtraso,
                 dadosCartaAtraso.PrazoEmDias
             };

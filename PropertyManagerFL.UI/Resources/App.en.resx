@@ -2424,6 +2424,12 @@ Cv: age coefficient (property age)</value>
   <data name="lt-preview-error" xml:space="preserve">
     <value>Could not generate the preview.</value>
   </data>
+  <data name="lt-doc-language" xml:space="preserve">
+    <value>Document language</value>
+  </data>
+  <data name="lt-courtesy-banner" xml:space="preserve">
+    <value>Courtesy translation. The Portuguese version prevails; this document does not replace the original in Portuguese.</value>
+  </data>
   <data name="lt-save-title" xml:space="preserve">
     <value>Save template</value>
   </data>

@@ -2428,6 +2428,12 @@ Cv: coeficiente de vetustez (idade do imóvel)</value>
   <data name="lt-preview-error" xml:space="preserve">
     <value>Não foi possível gerar a pré-visualização.</value>
   </data>
+  <data name="lt-doc-language" xml:space="preserve">
+    <value>Idioma do documento</value>
+  </data>
+  <data name="lt-courtesy-banner" xml:space="preserve">
+    <value>Tradução de cortesia. A versão portuguesa prevalece; este documento não substitui o original em português.</value>
+  </data>
   <data name="lt-save-title" xml:space="preserve">
     <value>Guardar modelo</value>
   </data>

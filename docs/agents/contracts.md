@@ -34,6 +34,10 @@ templates or the contract PDF viewer.
   declaration, signature and "Article 6 (Garantie)" **in memory before mail merge**.
 - After the DOCX is saved and before the PDF, the same helper replaces unresolved placeholders such
   as `«NIF_Outorgante_3»` with the field value. This is the fix for malformed/plain-text NIF fields.
+- The place of signature and the licence-issuing municipality are `«LocalEmissao»` in the four
+  contract templates (the value is the property's `ConcelhoImovel`). Do not hardcode a municipality.
+  Keep `LocalEmissao` in `MergeFieldCatalog.ContractFields` and in `WrapperContratos.EmiteContrato`
+  (`aCampos`/`aDados` must stay aligned).
 
 ## PDF viewer
 

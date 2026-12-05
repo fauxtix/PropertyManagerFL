@@ -2424,6 +2424,12 @@ Cv : coefficient de vétusté (âge du bien)</value>
   <data name="lt-preview-error" xml:space="preserve">
     <value>Impossible de générer l'aperçu.</value>
   </data>
+  <data name="lt-doc-language" xml:space="preserve">
+    <value>Langue du document</value>
+  </data>
+  <data name="lt-courtesy-banner" xml:space="preserve">
+    <value>Traduction de courtoisie. La version portugaise prévaut ; ce document ne remplace pas l'original en portugais.</value>
+  </data>
   <data name="lt-save-title" xml:space="preserve">
     <value>Enregistrer le modèle</value>
   </data>

@@ -11,8 +11,11 @@ the cross-cutting area; read [project-map.md](project-map.md) first when the scr
   20 `.dotx` (5 families × 4 languages) plus a Portuguese `.docx` copy of the contract and a
   Portuguese-only denúncia document. Never fix a missing folder by hand on IIS; fix the publish rule.
 - `TemplatesController.GetTemplatesFilenamesFromServer/{culture}` and `LetterTemplates.razor` list the
-  files for the selected culture. `DocumentCulture.ResolveTemplateName` picks the language suffix;
-  keep the fallback for installations that only have the base template.
+  files for the selected **document** culture (page-level selector, default PT), not the UI culture.
+  `DocumentCulture.ResolveTemplateName` picks the language suffix; keep the fallback for installations
+  that only have the base template.
+- Issuance is always Portuguese. `MailMergeController` calls `CourtesyTranslation.Apply` when the
+  requested culture is not PT, adding a watermark and footer; the PT document has neither.
 - Active mail merge is `Api/Controllers/MailMergeController.cs` + `Api/Helpers/ContractDocumentProcessor.cs`.
   It resolves the template with `SafePath`, saves under `Reports/Docs/<Contratos|AtualizacaoRendas|
   OposicaoRenovacaoContrato|RendasAtraso>` with the `Ctr_`/`ActR_`/`OpoRC_`/`RenA_` prefix, and

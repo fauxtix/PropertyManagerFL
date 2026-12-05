@@ -16,6 +16,7 @@
 - [5. Onde consultar os valores](#valores)
 - [6. Backups e logs](#backups-logs)
 - [7. Perguntas rápidas](#perguntas)
+- [8. Documentos: idioma e traduções de cortesia](#idioma-documentos)
 
 ---
 
@@ -319,3 +320,18 @@ Não. Só o mês corrente ou o seguinte, e nunca um mês já processado.
 
 **Alterei a taxa de IRS. Os meses anteriores mudam?**
 Não. A taxa e o valor líquido ficam gravados no momento de cada processamento.
+
+## 8. Documentos: idioma e traduções de cortesia {#idioma-documentos}
+
+- Os contratos e cartas **emitidos** são sempre em **português** — é a versão que prevalece. O idioma da
+  interface (barra superior) só muda os menus e os textos do ecrã; não altera os documentos gerados.
+- Os valores são sempre em **euros** (`€`), em qualquer idioma. A cultura ativa muda apenas os
+  separadores, as casas decimais e a ordem dos símbolos.
+- Em **Cartas Modelo** (`/LetterTemplates`) existe o seletor **Idioma do documento** (PT/EN/ES/FR),
+  independente do idioma da interface. É útil para consultar ou editar uma tradução.
+- As versões **EN/ES/FR** são **traduções de cortesia**: a pré-visualização e o PDF descarregado levam
+  marca de água e rodapé a dizer que a versão portuguesa prevalece. A versão **PT não tem marca**.
+- Uma tradução de cortesia **não substitui** o contrato português para assinatura. Se precisar de um
+  documento para assinar/enviar, emita-o em português.
+- Não é preciso mudar o idioma da aplicação para emitir documentos em português: a emissão já é sempre
+  em PT.

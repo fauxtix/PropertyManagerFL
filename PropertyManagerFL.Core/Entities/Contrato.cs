@@ -14,6 +14,7 @@
         public string? Numero { get; set; }
         public string? FreguesiaFracao { get; set; }
         public string? ConcelhoFracao { get; set; }
+        public string? LocalEmissao { get; set; }
         public string? Artigo { get; set; }
         public string? MatrizPredial { get; set; }
         public string? LicencaHabitacao { get; set; }

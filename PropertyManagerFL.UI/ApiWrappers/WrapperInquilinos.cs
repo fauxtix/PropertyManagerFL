@@ -42,7 +42,6 @@ namespace PropertyManagerFL.UI.ApiWrappers
         readonly IMailMergeService _MailMergeSvc;
 
         private ArrendamentoVM _arrendamento = new();
-        private readonly IAppSettingsService _appSettingsService;
 
         /// <summary>
         /// Tenant's service constructor
@@ -57,7 +56,6 @@ namespace PropertyManagerFL.UI.ApiWrappers
         /// <param name="mailMergeSvc"></param>
         /// <param name="httpClientConfigService"></param>
         /// <param name="localizer"></param>
-        /// <param name="appSettingsService"></param>
         public WrapperInquilinos(IConfiguration env,
                                  ILogger<WrapperInquilinos> logger,
                                  HttpClient httpClient,
@@ -67,8 +65,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                                  IFracaoService svcFracoes,
                                  IMailMergeService mailMergeSvc,
                                  HttpClientConfigurationService httpClientConfigService,
-                                 IStringLocalizer<App> localizer,
-                                 IAppSettingsService appSettingsService)
+                                 IStringLocalizer<App> localizer)
         {
             _localizer = localizer;
             _httpClient = httpClient;
@@ -84,14 +81,15 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
             _httpClientConfigService = httpClientConfigService;
             _httpClientConfigService.ConfigureHttpClient(_httpClient);
-            _appSettingsService = appSettingsService;
 
         }
 
-        private async Task<CultureInfo> GetLetterCultureAsync()
+        private Task<CultureInfo> GetLetterCultureAsync()
         {
-            var settings = await _appSettingsService.GetSettingsAsync();
-            return DocumentCulture.GetCultureInfo(settings.DefaultLanguage);
+            // O idioma dos documentos emitidos é sempre o português. As versões
+            // em inglês, espanhol e francês existem apenas como traduções de
+            // cortesia na pré-visualização de modelos de carta.
+            return Task.FromResult(DocumentCulture.GetCultureInfo(DocumentCulture.DefaultCultureName));
         }
 
         /// <summary>
@@ -909,9 +907,9 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 DadosAtualizacao.Lei,
                 DadosAtualizacao.DataPublicacao,
                 DadosAtualizacao.MatrizPredial,
-                DadosAtualizacao.ValorRenda.ToString("C2", letterCulture),
-                DadosAtualizacao.NovoValorRenda.ToString("C2", letterCulture),
-                DadosAtualizacao.NovoValorExtenso = Utilitarios.ValorPorExtenso(DadosAtualizacao.NovoValorRenda),
+                EuroAmount.Format(DadosAtualizacao.ValorRenda, letterCulture),
+                EuroAmount.Format(DadosAtualizacao.NovoValorRenda, letterCulture),
+                DadosAtualizacao.NovoValorExtenso = ValorPorExtenso.ToEuro(DadosAtualizacao.NovoValorRenda, letterCulture),
                 DadosAtualizacao.DiaAPartirDe,
                 DadosAtualizacao.MesAPartirDe,
                 DadosAtualizacao.AnoAPartirDe,

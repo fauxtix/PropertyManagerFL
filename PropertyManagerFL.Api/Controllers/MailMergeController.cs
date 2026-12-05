@@ -114,6 +114,11 @@ namespace PropertyManagerFL.Api.Controllers
 
                 document.MailMerge.Execute(model.MergeFields!, model.ValuesFields!);
 
+                // As versões traduzidas são traduções de cortesia: a versão
+                // portuguesa prevalece. A emissão normal é sempre em português,
+                // mas se algum fluxo pedir outra cultura o documento é marcado.
+                CourtesyTranslation.Apply(document, model.Culture);
+
                 outputWord = outputWord.Replace(@"\\\", @"\").Replace(@"\\", @"\");
                 outputWord += ".docx";
                 using (FileStream outFileStreamPath = new FileStream(outputWord, FileMode.CreateNew, FileAccess.Write, FileShare.ReadWrite))
@@ -168,8 +173,31 @@ namespace PropertyManagerFL.Api.Controllers
                 using WordDocument document = new(templateStream, FormatType.Dotx);
                 document.MailMerge.Execute(fields, values);
 
+                // A pré-visualização deve refletir o documento emitido: os
+                // placeholders que o mail merge não resolve (texto simples,
+                // campos malformados ou divididos por runs) são substituídos.
+                using MemoryStream mergedStream = new();
+                document.Save(mergedStream, FormatType.Docx);
+                mergedStream.Position = 0;
+                var replaced = ContractDocumentProcessor.ReplaceUnresolvedPlaceholders(
+                    mergedStream, fields, values);
+                if (replaced > 0)
+                {
+                    _logger.LogInformation(
+                        "MailMerge: {Count} placeholder(s) resolvido(s) na pré-visualização",
+                        replaced);
+                }
+
+                mergedStream.Position = 0;
+                using WordDocument mergedDocument = new(mergedStream, FormatType.Docx);
+
+                // A pré-visualização de um idioma que não seja português é uma
+                // tradução de cortesia e tem de mostrar a marca de água e o
+                // rodapé. Em português o documento fica sem marca.
+                CourtesyTranslation.Apply(mergedDocument, model.Culture);
+
                 using DocIORenderer renderer = new();
-                using PdfDocument pdfDocument = renderer.ConvertToPDF(document);
+                using PdfDocument pdfDocument = renderer.ConvertToPDF(mergedDocument);
                 using MemoryStream pdfStream = new();
                 pdfDocument.Save(pdfStream);
 

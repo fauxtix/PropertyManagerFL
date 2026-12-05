@@ -1,7 +1,8 @@
 using System.IO.Compression;
-using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Linq;
 using Syncfusion.DocIO;
 using Syncfusion.DocIO.DLS;
 
@@ -15,6 +16,8 @@ namespace PropertyManagerFL.Api.Helpers;
 /// </summary>
 public static class ContractDocumentProcessor
 {
+    private static readonly XNamespace W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+
     private static readonly string[] GuarantorHeadings =
     [
         "Terceiro Outorgante",
@@ -111,22 +114,41 @@ public static class ContractDocumentProcessor
     /// <summary>
     /// Replaces any remaining literal merge placeholders (for example
     /// <c>«NIF_Outorgante_3»</c>) in the generated DOCX. Some templates contain
-    /// the field as plain text/malformed field instructions, so mail merge alone
-    /// does not replace them. This runs before the PDF is generated.
+    /// the field as plain text or malformed field instructions, and Word/DocIO
+    /// may split a placeholder across several runs, so mail merge alone does not
+    /// replace them. This runs before the PDF is generated.
     /// </summary>
     public static int ReplaceUnresolvedPlaceholders(
         string docxPath,
         IReadOnlyList<string>? fields,
         IReadOnlyList<string>? values)
     {
-        if (string.IsNullOrWhiteSpace(docxPath) ||
-            fields is null || values is null || fields.Count == 0)
+        if (string.IsNullOrWhiteSpace(docxPath) || !HasReplaceableFields(fields, values))
         {
             return 0;
         }
 
+        using var stream = new FileStream(docxPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+        return ReplaceUnresolvedPlaceholders(stream, fields, values);
+    }
+
+    /// <summary>
+    /// Stream overload used by the letter/contract preview, so the preview and
+    /// the generated document show the same merge-field content.
+    /// </summary>
+    public static int ReplaceUnresolvedPlaceholders(
+        Stream docxStream,
+        IReadOnlyList<string>? fields,
+        IReadOnlyList<string>? values)
+    {
+        if (docxStream is null || !docxStream.CanRead || !docxStream.CanWrite ||
+            !HasReplaceableFields(fields, values))
+        {
+            return 0;
+        }
+
+        using var archive = new ZipArchive(docxStream, ZipArchiveMode.Update, leaveOpen: true);
         var replaced = 0;
-        using var archive = ZipFile.Open(docxPath, ZipArchiveMode.Update);
 
         foreach (var entry in archive.Entries.Where(IsDocumentPart).ToList())
         {
@@ -137,9 +159,54 @@ public static class ContractDocumentProcessor
                 xml = reader.ReadToEnd();
             }
 
-            var changed = false;
-            var count = Math.Min(fields.Count, values.Count);
-            for (var index = 0; index < count; index++)
+            var (updatedXml, count) = ReplaceInPart(xml, fields!, values!);
+            if (count == 0)
+            {
+                continue;
+            }
+
+            replaced += count;
+            using var writeStream = entry.Open();
+            writeStream.SetLength(0);
+            using var writer = new StreamWriter(writeStream, new UTF8Encoding(false));
+            writer.Write(updatedXml);
+        }
+
+        return replaced;
+    }
+
+    private static bool HasReplaceableFields(
+        IReadOnlyList<string>? fields,
+        IReadOnlyList<string>? values)
+        => fields is { Count: > 0 } &&
+           values is { Count: > 0 } &&
+           fields.Any(field => !string.IsNullOrWhiteSpace(field));
+
+    /// <summary>
+    /// Replaces <c>«Field»</c> inside text nodes, even when Word split the
+    /// placeholder across runs or stored it in a malformed field instruction.
+    /// </summary>
+    private static (string Xml, int Count) ReplaceInPart(
+        string xml,
+        IReadOnlyList<string> fields,
+        IReadOnlyList<string> values)
+    {
+        XDocument document;
+        try
+        {
+            document = XDocument.Parse(xml, LoadOptions.PreserveWhitespace);
+        }
+        catch (XmlException)
+        {
+            return (xml, 0);
+        }
+
+        var replaced = 0;
+        var fieldCount = Math.Min(fields.Count, values.Count);
+
+        foreach (var paragraph in document.Descendants(W + "p").ToList())
+        {
+            for (var index = 0; index < fieldCount; index++)
             {
                 var field = fields[index];
                 if (string.IsNullOrWhiteSpace(field))
@@ -148,29 +215,124 @@ public static class ContractDocumentProcessor
                 }
 
                 var placeholder = $"«{field}»";
-                if (!xml.Contains(placeholder, StringComparison.Ordinal))
+                var value = values[index] ?? string.Empty;
+                if (string.Equals(value, placeholder, StringComparison.Ordinal))
                 {
                     continue;
                 }
 
-                var value = SecurityElement.Escape(values[index] ?? string.Empty) ?? string.Empty;
-                xml = xml.Replace(placeholder, value, StringComparison.Ordinal);
-                changed = true;
-                replaced++;
+                while (ReplaceFirstOccurrence(paragraph, placeholder, value))
+                {
+                    replaced++;
+                }
             }
-
-            if (!changed)
-            {
-                continue;
-            }
-
-            using var writeStream = entry.Open();
-            writeStream.SetLength(0);
-            using var writer = new StreamWriter(writeStream, new UTF8Encoding(false));
-            writer.Write(xml);
         }
 
-        return replaced;
+        return replaced == 0 ? (xml, 0) : (Serialize(document), replaced);
+    }
+
+    private static bool ReplaceFirstOccurrence(XElement paragraph, string placeholder, string value)
+    {
+        var textNodes = paragraph.Descendants()
+            .Where(node => node.Name == W + "t" || node.Name == W + "instrText")
+            .ToList();
+        if (textNodes.Count == 0)
+        {
+            return false;
+        }
+
+        var texts = textNodes.Select(node => node.Value).ToArray();
+        var combined = string.Concat(texts);
+        var start = combined.IndexOf(placeholder, StringComparison.Ordinal);
+        if (start < 0)
+        {
+            return false;
+        }
+
+        var starts = new int[textNodes.Count];
+        var position = 0;
+        for (var index = 0; index < textNodes.Count; index++)
+        {
+            starts[index] = position;
+            position += texts[index].Length;
+        }
+
+        var end = start + placeholder.Length;
+        var first = FindNode(starts, texts, start);
+        var last = FindNode(starts, texts, end - 1);
+        if (first < 0 || last < 0)
+        {
+            return false;
+        }
+
+        var prefix = texts[first][..(start - starts[first])];
+        var suffix = texts[last][(end - starts[last])..];
+
+        if (first == last)
+        {
+            SetText(textNodes[first], prefix + value + suffix);
+        }
+        else
+        {
+            SetText(textNodes[first], prefix + value);
+            for (var index = first + 1; index < last; index++)
+            {
+                SetText(textNodes[index], string.Empty);
+            }
+
+            SetText(textNodes[last], suffix);
+        }
+
+        return true;
+    }
+
+    private static int FindNode(int[] starts, string[] texts, int position)
+    {
+        for (var index = 0; index < texts.Length; index++)
+        {
+            if (texts[index].Length > 0 &&
+                position >= starts[index] &&
+                position < starts[index] + texts[index].Length)
+            {
+                return index;
+            }
+        }
+
+        return -1;
+    }
+
+    private static void SetText(XElement node, string text)
+    {
+        if (node.Name == W + "instrText")
+        {
+            // A leftover field instruction is promoted to normal text so the
+            // value becomes visible instead of remaining a field code.
+            node.Name = W + "t";
+        }
+
+        node.Value = text;
+        if (text.Length > 0 && (char.IsWhiteSpace(text[0]) || char.IsWhiteSpace(text[^1])))
+        {
+            node.SetAttributeValue(XNamespace.Xml + "space", "preserve");
+        }
+    }
+
+    private static string Serialize(XDocument document)
+    {
+        using var stream = new MemoryStream();
+        var settings = new XmlWriterSettings
+        {
+            Encoding = new UTF8Encoding(false),
+            Indent = false,
+            OmitXmlDeclaration = false
+        };
+
+        using (var writer = XmlWriter.Create(stream, settings))
+        {
+            document.Save(writer);
+        }
+
+        return Encoding.UTF8.GetString(stream.ToArray());
     }
 
     private static IEnumerable<WParagraph> EnumerateParagraphs(WordDocument document)

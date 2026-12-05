@@ -38,7 +38,7 @@
 > **Cette application est destinée au Portugal.** L’interface et les modèles existent en quatre langues, mais les règles fiscales, registrales et les coefficients sont portugais. Traduire l’interface ou un modèle ne change pas la juridiction.
 
 - **Ce n’est pas un conseil professionnel.** Confirmez les valeurs, délais et obligations avec un comptable, un avocat, l’administration fiscale portugaise, la mairie ou le registre foncier.
-- **Monnaie.** Le symbole suit la langue de l’interface : PT/FR/ES utilisent `€` ; EN utilise `$`. Les séparateurs et l’ordre suivent la culture active.
+- **Monnaie.** Les montants sont toujours en euros, quelle que soit la langue : le symbole est `€` et les séparateurs/ordre suivent la culture active.
 - **L’IMI et le VPT sont des estimations.** Le VPT officiel figure sur la Caderneta Predial ; l’IMI dépend du coefficient municipal et peut inclure des exonérations/réductions que l’application n’applique pas. Le coefficient est mis à jour manuellement.
 - **IRS et revenus.** Le taux est configurable et ne distingue pas les résidents des non-résidents ; il ne remplace pas les déclarations fiscales. Les seuils minimaux de revenu annuel et mensuel au titre de l’IRS (impôt portugais sur le revenu des personnes physiques) utilisés par l’application sont configurables par l’installation, doivent être révisés chaque année et ne sont pas des valeurs légales permanentes.
 - **Coefficients de loyer et lettres.** Le coefficient annuel est saisi manuellement ; les délais des lettres et les règles de renouvellement/révocation sont configurables mais ne valident pas juridiquement l’acte.
@@ -66,6 +66,8 @@
 3. Le choix est enregistré dans les paramètres de l’application et recharge l’interface.
 
 > 💡 Le contenu que vous saisissez (noms, adresses, descriptions) **n’est pas traduit** : seule l’interface l’est. Vous pouvez avoir l’interface en français et vos données en portugais.
+>
+> 📄 **Langue de l’interface ≠ langue des documents.** Les contrats et lettres émis sont toujours en **portugais**, qui est la version qui prévaut. La langue de l’interface ne change que les menus et les textes à l’écran. Dans **Modèles de lettres**, vous pouvez consulter chaque modèle en PT/EN/ES/FR ; les versions traduites sont marquées comme **traductions de courtoisie** (filigrane et pied de page) et ne remplacent pas la version portugaise.
 
 ### 1.3 Créer votre premier immeuble
 
@@ -257,7 +259,7 @@ Le menu contextuel du locataire permet de générer directement :
 
 > ℹ️ Le bail généré utilise l'**IBAN** du propriétaire, la **caution** définie dans les Paramètres (loyer × mois) et la **validité du certificat énergétique** (date d'émission de l'unité + années configurées).
 
-> ℹ️ La langue du document suit **Administration → Paramètres → langue par défaut** : l’application choisit le modèle avec le suffixe `_Portugues`, `_Ingles`, `_Frances` ou `_Espanhol` et formate les valeurs (devise, décimales, mois et date) dans cette même langue.
+> ℹ️ Les documents émis sont toujours en **portugais** et utilisent le modèle `_Portugues` ; les montants sont toujours en **euros**. La langue par défaut dans **Administration → Paramètres** n’affecte que l’interface. Pour consulter un modèle dans une autre langue, utilisez **Modèles de lettres → Langue du document** : les versions EN/ES/FR sont des traductions de courtoisie, signalées par un filigrane et un pied de page, et la version portugaise prévaut. Il n’est pas nécessaire de changer la langue de l’application pour émettre des documents en portugais.
 
 ### 6.5 Archiver un locataire ou un garant
 
@@ -532,7 +534,7 @@ Les pages `/maps` et `/gmap` affichent la localisation des immeubles sur une car
 
 Page : **Paramètres** (`/admin/appsettings`). Permet de configurer les paramètres généraux, comme la langue par défaut et l’ajustement automatique des loyers.
 
-Elle contient aussi le **taux d’IRS (%)** (un pourcentage, 25 par défaut), utilisé pour le montant net des loyers traités et dans les tableaux de bord. Modifier la langue par défaut ici change également la langue des modèles et des valeurs des lettres/contrats générés.
+Elle contient aussi le **taux d’IRS (%)** (un pourcentage, 25 par défaut), utilisé pour le montant net des loyers traités et dans les tableaux de bord. Modifier la langue par défaut ici ne change que l’interface ; les lettres/contrats émis restent en portugais.
 
 Le **Profil de marché** (PT/ES/FR/EN) définit le marché de l'application : hors de `PT`, les calculatrices **IMI/VPT** — spécifiques au Portugal — sont masquées du menu.
 
