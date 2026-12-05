@@ -11,9 +11,9 @@
 
 <div>
     <PageTitle>@L["TituloMenuInquilinos"]</PageTitle>
-        @* <PageTitleComponent PageTitle="@HeaderCaption"></PageTitleComponent> *@
-    </div>
-    @if (Owner is null)
+    @* <PageTitleComponent PageTitle="@HeaderCaption"></PageTitleComponent> *@
+</div>
+@if (Owner is null)
 {
     <LoadingData />
 }
@@ -34,21 +34,23 @@ else
                                    @bind-Value="@Owner!.Nome">
                         </SfTextBox>
                     </div>
-                    <div class="form-group my-2">
-                        <SfTextBox Enabled="true"
-                                   Placeholder="@L["TituloMorada"]"
-                                   CssClass="form-control  e-corner"
-                                   FloatLabelType="FloatLabelType.Always"
-                                   @bind-Value="@Owner!.Morada">
-                        </SfTextBox>
-                    </div>
-                    <div class="form-group my-2">
-                        <SfTextBox Enabled="true"
-                                   Placeholder="@L["TituloCodigoPostal"]"
-                                   CssClass="form-control  e-corner"
-                                   FloatLabelType="FloatLabelType.Always"
-                                   @bind-Value="@Owner!.CodPostal">
-                        </SfTextBox>
+                    <div class="row my-2">
+                        <div class="col-md-7 form-group">
+                            <SfTextBox Enabled="true"
+                                       Placeholder="@L["TituloMorada"]"
+                                       CssClass="form-control  e-corner"
+                                       FloatLabelType="FloatLabelType.Always"
+                                       @bind-Value="@Owner!.Morada">
+                            </SfTextBox>
+                        </div>
+                        <div class="col-md-5 form-group">
+                            <SfTextBox Enabled="true"
+                                       Placeholder="@L["TituloCodigoPostal"]"
+                                       CssClass="form-control  e-corner"
+                                       FloatLabelType="FloatLabelType.Always"
+                                       @bind-Value="@Owner!.CodPostal">
+                            </SfTextBox>
+                        </div>
                     </div>
                     <div class="form-group my-2">
                         <SfTextBox Enabled="true"
@@ -122,9 +124,10 @@ else
             <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
                       @onclick="SaveLandlordData" Content="@L["btnSalvar"]">
             </SfButton>
-            <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
+        @*             <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
                       @onclick="GotoIndex" Content="@L["BtnSalir"]">
             </SfButton>
+        *@
         </div>
     </div>
 

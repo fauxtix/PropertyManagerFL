@@ -22,7 +22,7 @@ This is the entry guide to **install the application on a clean PC and test it**
 | Software | Development (recommended) | IIS/CD (optional) |
 |---|---|---|
 | **.NET 10 SDK** | Required — `global.json` pins `10.0.404` (`rollForward: latestPatch`). `dotnet --version` | The runner installs the SDK from `global.json` |
-| **SQL Server Developer, Community or Express** | Required; local instance, any name. The project was developed with `SQLEXPRESS` | Optional; the Production database may be on another machine |
+| **SQL Server Express or Developer** | Required; local instance, any name. The project was developed with `SQLEXPRESS` | Optional; the Production database may be on another machine |
 | **SSMS** or `sqlcmd` | Required to create the database and run the scripts | `sqlcmd` on the server, if the migration is manual |
 | **Dev HTTPS certificate** | `dotnet dev-certs https --trust` | Not applicable (CD uses a certificate in `LocalMachine\My`) |
 | **Your own Syncfusion account** | **35.2.x key with all editions**, for the UI **and** the API — [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) (PT) | Two GitHub Secrets, ideally with the same value |

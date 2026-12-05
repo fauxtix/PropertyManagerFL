@@ -187,7 +187,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
 
             await Task.Delay(1000);
-            nav?.NavigateTo("/");
+            nav?.NavigateTo("/admin/appsettings");
         }
 
         protected void ContinueEdit()

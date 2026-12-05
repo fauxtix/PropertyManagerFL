@@ -4,12 +4,12 @@
 
 > Para instalar a aplicação num PC limpo, seguir primeiro o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md) — este ficheiro é a referência detalhada de configuração, portas e resolução de problemas.
 
-> **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Developer/Community, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)), a Google Maps key and, for Production only, SMTP settings. **Create an empty `PropertyManagerDB` first** — no repo script contains `CREATE DATABASE`; then install the schema with one of the two paths in [DATABASE.md](DATABASE.md). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.
+> **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Express/Developer, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)), a Google Maps key and, for Production only, SMTP settings. **Create an empty `PropertyManagerDB` first** — no repo script contains `CREATE DATABASE`; then install the schema with one of the two paths in [DATABASE.md](DATABASE.md). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.
 
 ## 1. Pré-requisitos
 
 - [ ] **.NET 10 SDK** — a versão está fixada em `global.json` (`10.0.404`, `rollForward: latestPatch`). Verificar com `dotnet --version`.
-- [ ] **SQL Server Developer ou Community** com a base de dados `PropertyManagerDB` criada — ver [DATABASE.md](DATABASE.md).
+- [ ] **SQL Server Express ou Developer** com a base de dados `PropertyManagerDB` criada — ver [DATABASE.md](DATABASE.md).
 - [ ] **SSMS** ou `sqlcmd` para gerir a base de dados.
 - [ ] **Certificado HTTPS de desenvolvimento**: `dotnet dev-certs https --trust`.
 - [ ] **Conta Syncfusion e chaves próprias** para a UI e para a API — ver [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md).

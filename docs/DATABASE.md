@@ -4,18 +4,18 @@
 
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
-> **TL;DR (EN):** Install **SQL Server Developer** (dev/test) or **Community** (free, with limits), plus SSMS or `sqlcmd`. **Create an empty `PropertyManagerDB` first** — none of the scripts contains `CREATE DATABASE` or `DROP DATABASE`. Then choose **one** fresh-install path: run the individual scripts in the order below, or run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql`. The full script was regenerated on 2026-11-28 and is in sync with the modular scripts; it creates the `[Identity]` schema itself and contains **no operational/sample data**. Never run both paths. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
+> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. **Create an empty `PropertyManagerDB` first** — none of the scripts contains `CREATE DATABASE` or `DROP DATABASE`. Then choose **one** fresh-install path: run the individual scripts in the order below, or run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql`. The full script was regenerated on 2026-11-28 and is in sync with the modular scripts; it creates the `[Identity]` schema itself and contains **no operational/sample data**. Never run both paths. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
 ## 1. Pré-requisitos
 
 | Ferramenta | Para que serve | Notas |
 |---|---|---|
-| **SQL Server Developer** | Base de dados local de desenvolvimento/teste | Gratuito; não usar em produção |
-| **SQL Server Community** | Alternativa gratuita para produção pequena | Gratuita, com limites de licença; ver a página oficial |
+| **SQL Server Express** | Base de dados local — desenvolvimento e produção pequena | Gratuito; 10 GB por BD, 1 GB de RAM, 4 cores; sem SQL Agent (agendar backups fora do SQL Server) |
+| **SQL Server Developer** | Apenas desenvolvimento/teste | Gratuito; **não usar em produção** |
 | **SSMS** (SQL Server Management Studio) | Criar a BD e executar os scripts | Gratuito |
 | `sqlcmd` | Executar scripts por linha de comando | Vem com o SSMS ou com as *Microsoft Command Line Utilities* |
 
-Downloads: [SQL Server (Developer/Community/Express)](https://www.microsoft.com/pt-pt/sql-server/sql-server-downloads) · [SSMS](https://aka.ms/ssmsfullsetup).
+Downloads: [SQL Server (Express/Developer)](https://www.microsoft.com/pt-pt/sql-server/sql-server-downloads) · [SSMS](https://aka.ms/ssmsfullsetup).
 
 O projeto foi desenvolvido com uma instância `SQLEXPRESS`, mas serve qualquer instância local. As *connection strings* checked-in apontam para `DESKTOP-SLIMNUD\SQLEXPRESS` — **têm de ser sobrepostas** com a sua instância (ver [LOCAL-SETUP.md](LOCAL-SETUP.md)).
 
