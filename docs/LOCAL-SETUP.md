@@ -1,15 +1,15 @@
-# Configuração local (.NET 10)
+﻿# Configuração local (.NET 10)
 
 > **Idioma:** guia em português; o resumo em inglês (`TL;DR`) está abaixo. A versão inglesa completa existe apenas para o [guia de instalação](INSTALL-NEW-PC.en.md).
 
 > Para instalar a aplicação num PC limpo, seguir primeiro o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md) — este ficheiro é a referência detalhada de configuração, portas e resolução de problemas.
 
-> **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Express/Developer, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)), a Google Maps key and, for Production only, SMTP settings. **Create an empty `PropertyManagerDB` first** — no repo script contains `CREATE DATABASE`; then install the schema with one of the two paths in [DATABASE.md](DATABASE.md). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.
+> **TL;DR (EN):** Prerequisites: .NET 10 SDK (`global.json`), SQL Server Express/Developer, SSMS/`sqlcmd`, your own Syncfusion keys ([SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md)), a Google Maps key and, for Production only, SMTP settings. **Install the schema with the snapshot `SqlData_Script/PropertyManagerDB.sql`** (it creates `PropertyManagerDB` if missing; must be a new/empty DB - see [DATABASE.md](DATABASE.md)). Set secrets **per project** with `dotnet user-secrets set --project ...`, set `ASPNETCORE_ENVIRONMENT=Development`, then run the API (`https://localhost:5001`) and the UI (`https://localhost:7181`) in two terminals. These are the original **Kestrel** ports and are **different from the IIS/Production ports (4300/4310)**, so both can run on the same machine. GitHub Secrets are **not** copied by a clone.
 
 ## 1. Pré-requisitos
 
 - [ ] **.NET 10 SDK** — a versão está fixada em `global.json` (`10.0.404`, `rollForward: latestPatch`). Verificar com `dotnet --version`.
-- [ ] **SQL Server Express ou Developer** com a base de dados `PropertyManagerDB` criada — ver [DATABASE.md](DATABASE.md).
+- [ ] **SQL Server Express ou Developer** com o esquema instalado pelo snapshot (BD `PropertyManagerDB`) - ver [DATABASE.md](DATABASE.md).
 - [ ] **SSMS** ou `sqlcmd` para gerir a base de dados.
 - [ ] **Certificado HTTPS de desenvolvimento**: `dotnet dev-certs https --trust`.
 - [ ] **Conta Syncfusion e chaves próprias** para a UI e para a API — ver [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md).
@@ -148,7 +148,7 @@ Em Production o envio é real e usa os Secrets `PM_EMAIL_*`. O passo a passo com
 ## 5. Idiomas, temas e documentos
 
 - **Idiomas:** a UI suporta `en-US` (culture por omissão), `pt-PT`, `es` e `fr` (`Program.cs`, `UseRequestLocalization`). O idioma efetivo é `ApplicationSettings.DefaultLanguage` (gravado em **Admin → Definições**; o snapshot traz `en-US`) — não é o antigo `AppSettings:Language` do `appsettings.Development.json`. As traduções da interface estão em `PropertyManagerFL.UI/Resources/App.*.resx` e as dos componentes Syncfusion em `SfResources.*.resx`. A escolha fica também num cookie persistente (`.AspNetCore.Culture`, 1 ano) e, em cada pedido de página, o idioma é relido de `DefaultLanguage`; assim o arranque não depende do `Accept-Language` do browser e sobrevive a fechar/abrir o browser.
-- **Dados de lookup:** as tabelas criadas por `LookupTablesWithData.sql` estão em português. Para outro idioma, adaptar os dados na BD.
+- **Dados de lookup:** as tabelas de *lookup* vêm preenchidas em português no snapshot. Para outro idioma, adaptar os dados na BD.
 - **Temas:** existe um interruptor claro/escuro (`Components/ThemeToggle.razor`, `Services/ThemeStateService.cs`, `wwwroot/js/themeToggle.js`). O **dark** é o tema por omissão; a escolha fica em `localStorage`. Os estilos usam `wwwroot/css/theme-tokens.css` e os temas Syncfusion `bootstrap5.css` / `bootstrap5-dark.css` em `Pages/_Layout.cshtml`.
 - **Cartas/contratos:** os modelos `.dotx` estão em `PropertyManagerFL.Api/Reports/Docs` e são essenciais em **Development e Production**. Existem 5 famílias (`ContratoArrendamento`, `CartaAtualizacaoRendas`, `CartaAtualizacaoRendasManual`, `RevogacaoContrato`, `AvisoRendasEmAtraso`) × 4 idiomas, com os sufixos `_Portugues`, `_Ingles`, `_Frances` e `_Espanhol`. A geração resolve o sufixo a partir de `DefaultLanguage` e formata os valores (moeda, decimais, mês e data) com a mesma cultura; os pedidos com nome sem sufixo continuam a funcionar por fallback para o ficheiro base, se ele existir. A API lê os modelos de `ContentRootPath/reports/docs`: em Dev são os ficheiros do projeto; em Prod são copiados para a publicação pela regra `CopyToOutputDirectory` no `PropertyManagerFL.Api.csproj` e verificados pelo CI/CD. Ao traduzir, editar o ficheiro sufixado do idioma e preservar os *placeholders* dos campos variáveis (por exemplo `«NomeInquilino»`).
 - **Taxa de IRS:** em **Admin → Definições**, o campo **Taxa de IRS (%)** define a percentagem usada nos dashboards de despesas e no cálculo do valor líquido dos processamentos de rendas. O valor por omissão é `25` (25%); bases antigas que guardavam `0.25` são convertidas para `25` pela migração idempotente `TaxaIRSAndNetValues.sql`.

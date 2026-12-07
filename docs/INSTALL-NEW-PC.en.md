@@ -1,4 +1,4 @@
-# Installing on another PC to test (single guide)
+﻿# Installing on another PC to test (single guide)
 
 > **Language:** this guide is in English. Portuguese original: [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md). The remaining detailed guides ([DATABASE.md](DATABASE.md), [LOCAL-SETUP.md](LOCAL-SETUP.md), [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md), [PRODUCTION.md](PRODUCTION.md)) are written in Portuguese and start with a short English `TL;DR`.
 
@@ -51,24 +51,39 @@ If you are working on a **fork**, adjust every `gh --repo fauxtix/PropertyManage
 
 ## 3. Database
 
-### 3.1 Create the empty database
+**Quick rule:** you just ran `git clone` (the `PropertyManagerDB` database does not exist yet)? → do **3.1 only**. You already had a `PropertyManagerDB` from an older app version? → do **3.2 only**. Never both.
 
-**No** script in the repository contains `CREATE DATABASE` or `DROP DATABASE` — create it first, in SSMS or with `sqlcmd`:
+When in doubt, run this diagnostic first:
 
 ```sql
-CREATE DATABASE [PropertyManagerDB];
-GO
+-- 1) Does the database exist on this SQL Server?
+SELECT name FROM sys.databases WHERE name = 'PropertyManagerDB';
+
+-- 2) If it exists, does it already have the application tables/columns?
+USE [PropertyManagerDB];
+SELECT OBJECT_ID(N'dbo.Arrendamentos', N'U')                 AS HasApp,     -- NULL = empty DB
+       COL_LENGTH('dbo.Proprietarios', 'IBAN')               AS HasIBAN,    -- NULL = MarketFields missing
+       COL_LENGTH('dbo.ApplicationSettings', 'MarketProfile') AS HasMarket;  -- NULL = MarketFields missing
 ```
 
-### 3.2 Install the schema — choose **one** path
+- No row in step 1, or `HasApp` = `NULL` → new/empty DB: run **3.1** (snapshot).
+- `HasApp` not null → this is an older install: make a backup and run **3.2** (migrations). If it is a test DB with no data you care about, you may drop it and use **3.1**.
 
-**Recommended on a new PC: the generated snapshot.** It is the same schema as the modular scripts, already includes the end-lease/archiving migrations, `TaxaIRS`/net amount and the log-reset fix, plus notifications; it contains no operational data:
+> “Database from an older version” simply means: a `PropertyManagerDB` already created by an older install of this app (schema without `HistoricoArrendamentos`, `TaxaIRS` or `MarketFields`, for example), possibly with your data. It does **not** mean any `.bak`, nor a 2024 database, nor a demo database — nothing needs to be restored.
+
+### 3.1 Fresh clone — run **only** this script (1 command)
+
+The snapshot `SqlData_Script/PropertyManagerDB.sql` creates the `PropertyManagerDB` database if missing, creates the `[Identity]` schema and installs the full schema + reference data. **It must run against a new/empty database** (it fails fast with an explicit error if application tables already exist):
 
 ```powershell
 sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
 ```
 
-Alternative: run the modular scripts in the order given in [DATABASE.md](DATABASE.md) (PT) (`WorkingTables.sql`, `LookupTablesWithData.sql`, `UserDefinedFunctions.sql`, `StoredProcedures.sql`, `Views.sql`). **Never run both paths on the same database.**
+> Nothing else is needed. The files in `PropertyManagerFL.Infrastructure/Database/` are **not** part of a clone install (their changes are already inside this snapshot). The 3 `maximum key length for a clustered index is 900 bytes` warnings (`PK_UserLogins/UserRoles/UserTokens`) are expected for the Identity schema — not errors. The file is **UTF-16 LE** (SMO native format): it preserves accents and does not trigger the line-1 `Msg 102`.
+
+### 3.2 Only if you already had a database from an older version
+
+If `PropertyManagerDB` already exists (old install, with data), do **not** run the snapshot. Make a backup and apply the idempotent migrations in `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) once — see [DATABASE.md](DATABASE.md), section 4.
 
 ### 3.3 Verify
 

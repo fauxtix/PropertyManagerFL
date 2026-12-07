@@ -88,9 +88,10 @@ PII in them.
 
 ## Data and runtime assets
 
-- DB setup is manual: create an empty `PropertyManagerDB`, then use
-  `Infrastructure/Database/*.sql` or `SqlData_Script/PropertyManagerDB.sql`; existing Dev/test DBs
-  use the idempotent migrations. EF migrations are disabled. See `docs/DATABASE.md`.
+- DB setup: run `SqlData_Script/PropertyManagerDB.sql` (creates `PropertyManagerDB` if missing; it
+  requires a new/empty DB and stops with an explicit error otherwise). Existing Dev/test DBs use the
+  idempotent migrations in `Infrastructure/Database/` (never the snapshot). EF migrations are
+  disabled. See `docs/DATABASE.md`.
 - `Api/Reports/Docs` holds 22 runtime assets: 20 `.dotx` (5 families × 4 languages), a Portuguese
   `.docx` copy of the contract and a Portuguese-only denúncia document. They are copied to publish;
   never fix a missing IIS folder by hand. Contract/guarantor/NIF rules: `docs/agents/contracts.md`.

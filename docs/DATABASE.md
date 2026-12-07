@@ -4,7 +4,7 @@
 
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
-> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. **Create an empty `PropertyManagerDB` first** — none of the scripts contains `CREATE DATABASE` or `DROP DATABASE`. Then choose **one** fresh-install path: run the individual scripts in the order below, or run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql`. The full script was regenerated on 2026-11-28 and is in sync with the modular scripts; it creates the `[Identity]` schema itself and contains **no operational/sample data**. Never run both paths. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
+> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
 ## 1. Pré-requisitos
 
@@ -19,17 +19,17 @@ Downloads: [SQL Server (Express/Developer)](https://www.microsoft.com/pt-pt/sql-
 
 O projeto foi desenvolvido com uma instância `SQLEXPRESS`, mas serve qualquer instância local. As *connection strings* checked-in apontam para `DESKTOP-SLIMNUD\SQLEXPRESS` — **têm de ser sobrepostas** com a sua instância (ver [LOCAL-SETUP.md](LOCAL-SETUP.md)).
 
-> As migrações EF estão desativadas (`Api/Configuration/DataBaseConfig.cs`). A criação da base de dados é **manual**.
+> As migrações EF estão desativadas (`Api/Configuration/DataBaseConfig.cs`). A criação/atualização da base de dados é feita por scripts SQL (manual, não pelo CD).
 
-Resumo para quem faz `clone`:
+Resumo para quem faz `clone` (uma pergunta decide tudo: **a BD `PropertyManagerDB` já existe neste SQL Server?**):
 
 | Situação | O que fazer |
 |---|---|
-| BD nova para testar a app localmente | Criar a BD vazia, depois escolher **um** dos dois caminhos de instalação da secção 3 |
-| BD Dev/test já existente | Aplicar a migração idempotente da secção 4 (com backup) |
+| **Não** existe (clone novo / PC novo) | Correr **só** o snapshot `SqlData_Script/PropertyManagerDB.sql` (secção 3). É 1 comando; os ficheiros de `Infrastructure/Database/` não são necessários |
+| **Já** existe (a app já estava instalada numa versão anterior, com dados) | **Não** correr o snapshot. Fazer backup e aplicar uma vez as migrações idempotentes da secção 4 |
 | Deploy IIS/Produção | O CD publica só a aplicação; a BD é criada/atualizada pelo administrador do SQL Server, fora do CD |
 
-Nos dois caminhos de instalação fresca a BD **já tem de existir**: os ficheiros começam com `USE [PropertyManagerDB]` (ou `USE [master]` nos logins IIS) e não criam nem largam bases de dados.
+> Nota: o snapshot cria `PropertyManagerDB` se faltar e falha cedo se detetar tabelas da aplicação já existentes (proteção contra corrida em BD não vazia). Os scripts de login IIS usam `master`.
 
 ## 2. Ficheiros disponíveis
 
@@ -37,12 +37,7 @@ Nos dois caminhos de instalação fresca a BD **já tem de existir**: os ficheir
 
 | Ficheiro | Conteúdo |
 |---|---|
-| `WorkingTables.sql` | Tabelas, incluindo os seus índices, e as tabelas do schema `[Identity]` usadas pelo ASP.NET Identity |
-| `LookupTablesWithData.sql` | Tabelas de *lookup* e dados iniciais (redigidos em português — ver a secção 6) |
-| `UserDefinedFunctions.sql` | Funções SQL |
-| `StoredProcedures.sql` | *Stored procedures* |
-| `Views.sql` | Vistas |
-| `UsersAndSchemas.sql` | Schema `[Identity]`, users `IIS APPPOOL\*`, permissão `db_owner` |
+| `UsersAndSchemas.sql` | Schema `[Identity]`, users `IIS APPPOOL\*`, permissão `db_owner` (só para IIS; ver secção 3) |
 | `Login_App.sql` | Login `IIS APPPOOL\PropertyManagerFL` (executado em `master`) |
 | `Login_Api.sql` | Login `IIS APPPOOL\PropertyManagerAPI` (executado em `master`) |
 | `EndLeaseAndArchiving.sql` | **Migração idempotente** para bases de dados Dev/test já existentes: arquivamento de inquilino/fiador, `ID_Arrendamento` nos movimentos de renda, `HistoricoArrendamentos`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` |
@@ -50,9 +45,13 @@ Nos dois caminhos de instalação fresca a BD **já tem de existir**: os ficheir
 | `MarketFields.sql` | **Migração idempotente**: `Proprietarios.IBAN`, `Fracoes.DataEmissaoCertificadoEnergetico`, `ApplicationSettings.MesesCaucao` (default 1), `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default 10) e `ApplicationSettings.MarketProfile` (default `PT`) — usados no contrato e no perfil de mercado |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 
+> Os 4 ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `DevelopmentInitializeLoggingFix`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
+
 ### `SqlData_Script/PropertyManagerDB.sql`
 
-Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes de 2026-11-26 (`EndLeaseAndArchiving.sql`) e 2026-11-28 (`TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`). Cria o schema `[Identity]`, 79 tabelas, 2 funções, 6 vistas e 297 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt` e a linha de `ApplicationSettings` (com `TaxaIRS = 25`).
+Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`). Cria a BD `PropertyManagerDB` se não existir, cria o schema `[Identity]`, 79 tabelas, 2 funções, 6 vistas e 297 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt` e a linha de `ApplicationSettings` (com `TaxaIRS = 25`, `MesesCaucao = 1`, `ValidadeCertificadoEnergeticoEmAnos = 10`, `MarketProfile = PT`).
+
+Se a BD já contiver tabelas da aplicação, o script falha logo com erro explícito (não corre em BD não vazia). Os 3 avisos `maximum key length for a clustered index is 900 bytes` (`PK_UserLogins/UserRoles/UserTokens`) são esperados no esquema Identity.
 
 **Não contém dados operacionais nem dados de exemplo** — imóveis, fracções, inquilinos, arrendamentos, recibos, documentos, mensagens, notificações e logs ficam vazios. Criar dados de teste é da responsabilidade de quem faz o clone, com nomes fictícios; nunca reutilizar dados reais de inquilinos.
 
@@ -68,64 +67,25 @@ WHERE Id = 1;
 
 > Este `ApiKey` da BD **não** é o cabeçalho verificado pelo `ApiKeyMiddleware` — esse vem dos user-secrets (Development) ou dos GitHub Secrets (Production) e tem de ser igual na API e na UI. Os campos SMTP da BD ficam `NULL`; a UI lê `EmailConfiguration` da configuração. A conta `admin@propertymanager.pt` é genérica e a palavra-passe não é documentada: **não a reutilizar**; registar um utilizador próprio pela UI (com e-mail confirmado — ver [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §5).
 
-**Não é um passo adicional**: usar este script *substitui* a execução dos ficheiros individuais. Não executar ambos. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot foi regenerado a 2026-11-28 e está sincronizado com os scripts modulares, incluindo `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido` e a versão corrigida de `usp_Development_initializeRentPaymentTables`. Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
+**Não é um passo adicional**: é o único caminho de instalação fresca. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot foi regenerado a 2026-11-28 e inclui `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido`, a versão corrigida de `usp_Development_initializeRentPaymentTables` e as colunas do `MarketFields`. Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
 
 > **Não usar para criar ou atualizar Produção.** Aqui, “responsável da infraestrutura/DBA” significa simplesmente quem administra o SQL Server desse ambiente — num deploy no teu PC, és tu. O `cd.yml` publica API/UI e **não corre SQL**. Em `PropertyManagerDB_Production`, fazer backup e aplicar apenas as migrações necessárias da secção 4, com autorização; nunca os scripts completos.
 
-## 3. Instalação passo a passo (scripts individuais)
+## 3. Instalação de uma BD nova (snapshot)
 
-1. No SSMS (ou `sqlcmd`), criar uma base de dados vazia com o nome **`PropertyManagerDB`**. Nenhum dos scripts cria ou larga a BD:
-
-   ```sql
-   CREATE DATABASE [PropertyManagerDB];
-   GO
-   ```
-2. Criar o schema `[Identity]`, necessário antes de `WorkingTables.sql`:
-
-   ```sql
-   USE [PropertyManagerDB];
-   GO
-   IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = N'Identity')
-       EXEC(N'CREATE SCHEMA [Identity]');
-   GO
-   ```
-
-3. **Apenas se for usar IIS**: executar `Login_App.sql` e `Login_Api.sql` com a base de dados `master` selecionada. Estes scripts criam os logins Windows dos app pools. O nome `PropertyManagerAPI` (maiúsculas) é equivalente ao pool `PropertyManagerApi` do deploy — os nomes Windows não são sensíveis a maiúsculas/minúsculas.
-4. Executar `UsersAndSchemas.sql` na `PropertyManagerDB` (cria os users, dá `db_owner` e cria o schema `[Identity]`). Se o passo 2 já criou o schema, o `CREATE SCHEMA [Identity]` deste script vai falhar — nesse caso, remover apenas essa linha ou ignorar o erro. Em desenvolvimento **sem IIS**, os `CREATE USER [IIS APPPOOL\...]` também falham se as contas virtuais dos pools não existirem: ignorar essas linhas; a aplicação liga-se com a sua conta Windows através de `Integrated Security`.
-5. Executar, nesta ordem, na `PropertyManagerDB`:
-
-   | # | Script |
-   |---|---|
-   | 1 | `WorkingTables.sql` |
-   | 2 | `LookupTablesWithData.sql` |
-   | 3 | `UserDefinedFunctions.sql` |
-   | 4 | `StoredProcedures.sql` |
-   | 5 | `Views.sql` |
-
-   Por linha de comando (exemplo, ajustar a instância):
+1. Executar o script completo (cria `PropertyManagerDB` se não existir, cria o schema `[Identity]` e instala esquema + dados de referência):
 
    ```powershell
-   $scripts = @(
-     'PropertyManagerFL.Infrastructure/Database/WorkingTables.sql',
-     'PropertyManagerFL.Infrastructure/Database/LookupTablesWithData.sql',
-     'PropertyManagerFL.Infrastructure/Database/UserDefinedFunctions.sql',
-     'PropertyManagerFL.Infrastructure/Database/StoredProcedures.sql',
-     'PropertyManagerFL.Infrastructure/Database/Views.sql'
-   )
-   foreach ($s in $scripts) { sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB -i $s -b }
+   sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
    ```
 
-   `-b` faz o `sqlcmd` terminar com erro se o script falhar.
+   > Tem de ser uma BD nova/vazia: se já existirem tabelas da aplicação, o script pára com erro explícito. Para repetir do zero, largar e recriar a BD.
 
-### Script completo (`SqlData_Script/PropertyManagerDB.sql`)
+2. **Apenas se for usar IIS**: executar `Login_App.sql` e `Login_Api.sql` com a base de dados `master` selecionada (criam os logins Windows dos app pools) e depois `UsersAndSchemas.sql` na `PropertyManagerDB`. O `CREATE SCHEMA [Identity]` do `UsersAndSchemas.sql` já foi criado pelo snapshot — ignorar esse erro (ou remover a linha). Em desenvolvimento **sem IIS**, ignorar os `CREATE USER [IIS APPPOOL\...]` se as contas dos pools não existirem; a aplicação liga-se com a sua conta Windows através de `Integrated Security`. O nome `PropertyManagerAPI` (maiúsculas) é equivalente ao pool `PropertyManagerApi` — os nomes Windows não são sensíveis a maiúsculas/minúsculas.
 
-```powershell
-sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
-```
+3. Verificar com as queries da secção 5.
 
-O script começa com `USE [PropertyManagerDB]`, pelo que a base de dados já tem de existir. O schema `[Identity]` é criado pelo próprio script — não executar o passo 2 da secção 3 neste caminho.
-
-> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Foi regenerado a 2026-11-28 a partir do snapshot limpo anterior + `EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql` e `DevelopmentInitializeLoggingFix.sql`, e verificado num BD vazio (contagens de objetos e todas as 79 tabelas). Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
+> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Foi regenerado a 2026-11-28 a partir do snapshot limpo anterior + migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`) e verificado num BD vazio (contagens de objetos e todas as 79 tabelas). Foi depois ajustado para (a) criar a BD se faltar, (b) falhar cedo em BD não vazia e (c) usar UTF-16 LE com BOM (formato nativo do SMO), que preserva os acentos e evita o `Msg 102` da linha 1. A próxima regeneração SMO deve manter estes pontos. Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
 
 ## 4. Atenção: os scripts não são idempotentes
 
@@ -133,7 +93,7 @@ O script começa com `USE [PropertyManagerDB]`, pelo que a base de dados já tem
 
 - Usar **sempre numa base de dados nova/vazia**.
 - Para repetir a instalação, largar e recriar a base de dados.
-- Não executar em conjunto os scripts individuais e o script completo.
+- O snapshot não é idempotente; para BDs existentes use apenas as migrações da secção 4.
 
 ### Atualizar uma base de dados Dev/test já existente (fim de contrato)
 
@@ -152,7 +112,7 @@ O script:
 - cria `usp_Arrendamentos_EndLease`, que termina o contrato, liberta a fração, arquiva inquilino/fiador (apenas se não tiver outro contrato ativo), grava o histórico e calcula a dívida — tudo numa transação com `TRY/CATCH`/`ROLLBACK`;
 - cria `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` para o botão **Arquivar**: `Ativo=0`, nota com a data da decisão e bloqueio quando existe contrato ativo. Nunca apagam registos.
 
-Instalações frescas já incluem estas alterações nos scripts modulares e no snapshot regenerado; **não executar a migração após uma instalação fresca**. Em `PropertyManagerDB_Production`, só executar com autorização e backup prévio: o “responsável” é quem administra o SQL Server (num deploy local, o próprio utilizador). O CD não aplica esta migração.
+Instalações frescas já incluem estas alterações no snapshot; **não executar a migração após uma instalação fresca**. Em `PropertyManagerDB_Production`, só executar com autorização e backup prévio: o “responsável” é quem administra o SQL Server (num deploy local, o próprio utilizador). O CD não aplica esta migração.
 
 ### Atualizar uma base de dados Dev/test já criada (IRS e valor líquido)
 
@@ -210,6 +170,13 @@ SELECT name FROM sys.tables WHERE name = 'HistoricoArrendamentos';
 SELECT COL_LENGTH('dbo.Recebimentos','ID_Arrendamento')     AS RecebimentosID,
        COL_LENGTH('dbo.RecebimentosTemp','ID_Arrendamento') AS RecebimentosTempID; -- 4 e 4
 
+-- MarketFields (não nulos após a instalação fresca)
+SELECT COL_LENGTH('dbo.Proprietarios','IBAN')                              AS IBAN,          -- 68
+       COL_LENGTH('dbo.Fracoes','DataEmissaoCertificadoEnergetico')        AS DataCertificado, -- 8
+       COL_LENGTH('dbo.ApplicationSettings','MesesCaucao')                 AS MesesCaucao,   -- 1
+       COL_LENGTH('dbo.ApplicationSettings','ValidadeCertificadoEnergeticoEmAnos') AS Anos, -- 1
+       COL_LENGTH('dbo.ApplicationSettings','MarketProfile')               AS MarketProfile; -- 20
+
 SELECT COUNT(*) AS Notificacoes FROM dbo.Notifications; -- 0 numa BD nova
 ```
 
@@ -257,7 +224,7 @@ IF COL_LENGTH(N'dbo.Notifications', N'SuggestedAction') IS NULL
 GO
 ```
 
-Depois voltar a executar **apenas** `usp_Notifications_Insert` e `usp_Notifications_GetForUser` (estão em `StoredProcedures.sql` e no script completo). Não é necessário recriar a base de dados.
+Depois voltar a executar **apenas** `usp_Notifications_Insert` e `usp_Notifications_GetForUser` (estão no script completo `SqlData_Script/PropertyManagerDB.sql`). Não é necessário recriar a base de dados.
 
 Se usar IIS, confirmar também:
 
@@ -268,7 +235,7 @@ SELECT name FROM sys.database_principals WHERE name LIKE 'IIS APPPOOL\%';
 
 ## 6. Dados iniciais, idiomas e modelos de cartas
 
-- As tabelas de *lookup* vêm preenchidas em português. Para usar outra língua, adaptar os dados (`LookupTablesWithData.sql` ou diretamente na BD) — ver a secção de localização no README.
+- As tabelas de *lookup* vêm preenchidas em português. Para usar outra língua, adaptar os dados diretamente na BD (ou no `INSERT` correspondente do snapshot) — ver a secção de localização no README.
 - O script completo não inclui dados operacionais nem de demonstração. Cada utilizador deve criar os seus próprios dados de teste (imóveis, inquilinos, rendas, etc.) com nomes fictícios. Nunca copiar dados reais de inquilinos para um ambiente partilhado.
 - Os modelos de cartas (`.dotx`) estão em `PropertyManagerFL.Api/Reports/Docs`. Cada país pode ter regras/modelos diferentes; traduzir o texto com Winword, preservando os *placeholders* dos campos variáveis.
 - Cada uma das 5 famílias de documentos tem 4 versões: sufixos `_Portugues`, `_Ingles`, `_Frances` e `_Espanhol`. `ApplicationSettings.DefaultLanguage` escolhe o sufixo usado na geração **e** a cultura de formatação dos valores (moeda, decimais, mês e data), pelo que o corpo e os números saem no mesmo idioma. Ao editar modelos, alterar o ficheiro do idioma pretendido.

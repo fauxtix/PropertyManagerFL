@@ -1,4 +1,4 @@
-# PropertyManagerFL
+﻿# PropertyManagerFL
 
 <img width="800" height="600" alt="PropertyManagerFL_1" src="https://github.com/user-attachments/assets/e79fc29d-67ed-48d9-9aef-f3092665a49b" />
 
@@ -13,7 +13,7 @@ Application designed to assist landlords in managing their properties and rental
 - **What it is:** a localhost, single-user application with an **ASP.NET Core API** and a **Blazor Server UI** that must run **at the same time**. It manages properties, tenants, leases, rents, expenses, letters, messages and a **notification centre** (bell + inbox, SignalR with a 60-second polling fallback). Each alert can include a **suggested action** (open the tenant record, record a payment, generate a letter, etc.).
 - **Stack:** C#, .NET 10 LTS, Blazor, **Syncfusion 35.2.12**, Dapper, AutoMapper, FluentValidation, Serilog, SQL Server.
 - **Prerequisites:** .NET 10 SDK (`global.json`), **SQL Server Express or Developer** (both free) with the database created, SSMS/`sqlcmd`, a development HTTPS certificate and **your own Syncfusion licences**. Express is allowed in production (10 GB per database, 1 GB RAM, 4 cores); Developer is development/test only. Development does not need SMTP; Production needs real SMTP credentials.
-- **Database:** manual setup — EF migrations are disabled. **No script creates the database**: create an empty `PropertyManagerDB` first. Then choose **one** path: the modular scripts (`PropertyManagerFL.Infrastructure/Database/*.sql`, in the order in [DATABASE.md](docs/DATABASE.md)) **or** the generated snapshot `SqlData_Script/PropertyManagerDB.sql` (regenerated on 2026-11-28 and in sync with the modular scripts). Both contain only configuration/reference data; **test data is the user's responsibility**.
+- **Database:** manual setup - EF migrations are disabled. Fresh install uses the snapshot `SqlData_Script/PropertyManagerDB.sql` (creates `PropertyManagerDB` if missing and fails fast if the DB is not empty). Existing Dev/test databases: apply only the idempotent migrations in `PropertyManagerFL.Infrastructure/Database/` (see [DATABASE.md](docs/DATABASE.md)). It contains only reference/configuration data; **test data is the responsibility of each user**.
 - **Keys:** the UI and the API each register their own Syncfusion licence. In Development use `dotnet user-secrets set --project ...`; in Production use GitHub Secrets. **Choose a key for version 35.2.x with all editions** — see [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md).
 - **Run locally (Development, Kestrel):** API at `https://localhost:5001`, UI at `https://localhost:7181` — the original project ports, different from IIS (Production: 4300/4310), so both can run at the same time. Full commands in [LOCAL-SETUP.md](docs/LOCAL-SETUP.md).
 - **If you cloned this repo:** GitHub Secrets are **not copied by a clone**. Everyone creates their own database manually and needs their own credentials and licences. CD publishes the apps but **does not create or update databases**. Never reuse the maintainer's keys or commit any key.
@@ -108,7 +108,7 @@ A commented tour of the interface, grouped by area: daily operation, rents and I
 - The tenant/guarantor delete button is now **Archive**: it sets `Ativo=0`, appends a note and preserves leases, receipts, documents, history and notifications. Records with an active lease cannot be archived.
 - Monthly rent processing creates records only for active leases within their term; ended leases stay in history and generate no new rents.
 - `Data_Fim` is read-only in the lease form. Automatic renewal only raises a confirmation alert; it never changes the date silently. Use **Extend the contract term** to update it.
-- On existing Dev/test databases, run the idempotent migration `PropertyManagerFL.Infrastructure/Database/EndLeaseAndArchiving.sql` before using this feature; fresh installs already include it in the modular scripts and the snapshot (see [DATABASE.md](docs/DATABASE.md)). Never run it on Production without authorisation and a backup.
+- On existing Dev/test databases, run the idempotent migration `PropertyManagerFL.Infrastructure/Database/EndLeaseAndArchiving.sql` before using this feature; fresh installs already include it in the snapshot (see [DATABASE.md](docs/DATABASE.md)). Never run it on Production without authorisation and a backup.
 
 ## Localization, themes and documents
 
@@ -129,7 +129,7 @@ More details in [LOCAL-SETUP.md](docs/LOCAL-SETUP.md).
 
 ## Database
 
-The structure (tables, stored procedures, functions, views) is in the [database scripts folder](https://github.com/fauxtix/PropertyManagerFL/tree/master/PropertyManagerFL.Infrastructure/Database) and in the full script `SqlData_Script/PropertyManagerDB.sql`, regenerated on 2026-11-28 from the cleaned snapshot plus the end-lease/archiving, IRS/net-value (`TaxaIRSAndNetValues.sql`) and development-logging migrations. The notification centre and its procedures are part of those scripts — there is no separate script; the suggested-action column is already included. The full script contains only reference/configuration data (`ApiKey` and backup paths are placeholders); it has **no properties, tenants or other sample data** — each user creates their own with fictional names. EF migrations are disabled: create the empty database first, because no script contains `CREATE DATABASE`. **Never use these scripts to create or update the Production database** — CD only publishes the application; the database is managed by whoever administers SQL Server (for a local deploy, that is you). The execution order and the upgrade path for older databases are in [DATABASE.md](docs/DATABASE.md).
+Fresh install uses the single script `SqlData_Script/PropertyManagerDB.sql` (creates the DB if missing, installs the full schema + reference data; no properties/tenants/sample data). EF migrations are disabled. `PropertyManagerFL.Infrastructure/Database/` now contains only idempotent migrations for existing Dev/test databases (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `DevelopmentInitializeLoggingFix.sql`) plus optional IIS/login scripts. **Never use these scripts to create or update the Production database** - CD only publishes the application; the database is managed by whoever administers SQL Server. See [DATABASE.md](docs/DATABASE.md).
 
 ## Tests and deployment
 

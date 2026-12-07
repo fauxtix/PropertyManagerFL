@@ -53,24 +53,39 @@ Se for trabalhar num **fork**, ajustar todos os comandos `gh --repo fauxtix/Prop
 
 ## 3. Base de dados
 
-### 3.1 Criar a BD vazia
+**Regra rápida:** acabaste de fazer `git clone` (a BD `PropertyManagerDB` ainda não existe)? → faz **só 3.1**. Já tinhas uma `PropertyManagerDB` de uma versão anterior da app? → faz **só 3.2**. Nunca os dois.
 
-**Nenhum** script do repositório contém `CREATE DATABASE` ou `DROP DATABASE` — criar primeiro, no SSMS ou com `sqlcmd`:
+Em caso de dúvida, correr este diagnóstico antes de decidir:
 
 ```sql
-CREATE DATABASE [PropertyManagerDB];
-GO
+-- 1) A BD existe neste SQL Server?
+SELECT name FROM sys.databases WHERE name = 'PropertyManagerDB';
+
+-- 2) Se existir, já tem tabelas/colunas da aplicação?
+USE [PropertyManagerDB];
+SELECT OBJECT_ID(N'dbo.Arrendamentos', N'U')                AS TemApp,      -- NULL = BD vazia
+       COL_LENGTH('dbo.Proprietarios', 'IBAN')              AS TemIBAN,     -- NULL = falta MarketFields
+       COL_LENGTH('dbo.ApplicationSettings', 'MarketProfile') AS TemMarket;   -- NULL = falta MarketFields
 ```
 
-### 3.2 Instalar o esquema — escolher **um** caminho
+- Sem linha no passo 1, ou `TemApp` = `NULL` → BD nova/vazia: correr **3.1** (snapshot).
+- `TemApp` não nulo → já é uma instalação anterior: fazer backup e correr **3.2** (migrações). Se for uma BD de teste sem dados que interessem, pode largar-se e usar **3.1**.
 
-**Recomendado num PC novo: snapshot gerado.** É o mesmo esquema dos scripts modulares, já inclui as migrações de fim de contrato/arquivamento, `TaxaIRS`/valor líquido e a correção do reset de logs, além das notificações; não traz dados operacionais:
+> “BD de versão anterior” significa apenas: já existe uma `PropertyManagerDB` criada por uma instalação mais antiga desta app (esquema sem `HistoricoArrendamentos`, `TaxaIRS` ou `MarketFields`, por exemplo), possivelmente com dados teus. **Não** se refere a nenhum `.bak`, nem a uma BD de 2024, nem a uma BD de demonstração — não é preciso restaurar nada.
+
+### 3.1 Clone novo — correr **só** este script (1 comando)
+
+O snapshot `SqlData_Script/PropertyManagerDB.sql` cria a BD `PropertyManagerDB` (se não existir), cria o schema `[Identity]` e instala o esquema completo + dados de referência. **Tem de ser corrido numa BD nova/vazia** (falha logo com erro explícito se detetar tabelas da aplicação já existentes):
 
 ```powershell
 sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
 ```
 
-Alternativa: executar os scripts modulares pela ordem indicada em [DATABASE.md](DATABASE.md) (`WorkingTables.sql`, `LookupTablesWithData.sql`, `UserDefinedFunctions.sql`, `StoredProcedures.sql`, `Views.sql`). **Nunca executar ambos os caminhos na mesma BD.**
+> Não é preciso correr mais nada. Os ficheiros de `PropertyManagerFL.Infrastructure/Database/` **não** fazem parte da instalação de um clone (as suas alterações já estão dentro deste snapshot). Os 3 avisos `maximum key length for a clustered index is 900 bytes` (`PK_UserLogins/UserRoles/UserTokens`) são esperados no esquema Identity — não são erros. O ficheiro está em **UTF-16 LE** (formato nativo do SMO): preserva os acentos e não provoca o `Msg 102` da linha 1.
+
+### 3.2 Só para quem já tinha uma BD de uma versão anterior
+
+Se a `PropertyManagerDB` já existe (instalação antiga, com dados), **não** correr o snapshot. Fazer backup e aplicar uma vez as migrações idempotentes de `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, e opcionalmente `DevelopmentInitializeLoggingFix.sql`) — ver [DATABASE.md](DATABASE.md), secção 4.
 
 ### 3.3 Verificar
 

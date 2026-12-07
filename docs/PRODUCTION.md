@@ -10,9 +10,9 @@
 
 ## 0. Base de dados antes do deploy
 
-- As duas aplicações leem `PropertyManagerDB_Production` em `appsettings.Production.json`. Nenhum script do repositório contém `CREATE DATABASE`/`DROP DATABASE`; a BD tem de ser criada pelo administrador do SQL Server (num deploy local, pelo próprio utilizador).
-- **BD nova:** criar vazia e instalar com **um** dos caminhos de [DATABASE.md](DATABASE.md) — scripts modulares ou snapshot gerado. Não executar ambos.
-- **BD já existente:** fazer backup e aplicar uma vez `PropertyManagerFL.Infrastructure/Database/EndLeaseAndArchiving.sql` antes de publicar o código novo. Confirmar:
+- As duas aplicações leem `PropertyManagerDB_Production` em `appsettings.Production.json`. A BD tem de ser criada/gerida pelo administrador do SQL Server (num deploy local, pelo próprio utilizador); o CD não corre SQL. O snapshot `SqlData_Script/PropertyManagerDB.sql` cria a BD quando falta, mas **não** deve ser corrido em Produção sem autorização e backup.
+- **BD nova:** instalar com o snapshot `SqlData_Script/PropertyManagerDB.sql` (recomendado; cria a BD se não existir). Ver [DATABASE.md](DATABASE.md).
+- **BD já existente:** fazer backup e aplicar uma vez as migrações idempotentes necessárias de `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, e opcionalmente `DevelopmentInitializeLoggingFix.sql`) antes de publicar o código novo. Confirmar:
 
   ```sql
   SELECT name FROM sys.procedures
