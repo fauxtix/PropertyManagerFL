@@ -343,12 +343,13 @@ namespace PropertyManagerFL.Api.Controllers
         }
 
         /// <summary>
-        /// Check if a rent update was already made for an unit (current year)
+        /// Check if a rent update was already made for an unit in a given reference year
         /// </summary>
         /// <param name="tenantId">To check for the corresponding Unit Id, the one verified in this method</param>
+        /// <param name="year">Reference year of the rent update (coefficient year)</param>
         /// <returns></returns>
-        [HttpGet("CheckForPriorRentUpdates_ThisYear/{tenantId:int}")]
-        public async Task<IActionResult> CheckForPriorRentUpdates_ThisYear(int tenantId)
+        [HttpGet("CheckForPriorRentUpdates/{tenantId:int}/{year:int}")]
+        public async Task<IActionResult> CheckForPriorRentUpdates(int tenantId, int year)
         {
             var location = GetControllerActionNames();
             try
@@ -357,7 +358,7 @@ namespace PropertyManagerFL.Api.Controllers
                 var leaseStart = leaseData.Item1;
                 var unitId = leaseData.Item2;
 
-                var updateAlreadyMade = await _repoInquilinos.PriorRentUpdates_ThisYear(unitId);
+                var updateAlreadyMade = await _repoInquilinos.PriorRentUpdatesForYear(unitId, year);
                 return Ok(updateAlreadyMade);
             }
             catch (Exception e)
@@ -537,14 +538,15 @@ namespace PropertyManagerFL.Api.Controllers
         /// <param name="Id"></param>
         /// <param name="oldValue">Valor antes da atualização</param>
         /// <param name="newValue">Novo valor</param>
+        /// <param name="referenceYear">Ano de referência do coeficiente aplicado</param>
         /// <returns></returns>
-        [HttpGet("UpdateTenantRent_Manually/{Id:int}/{oldValue}/{newValue}")]
+        [HttpGet("UpdateTenantRent_Manually/{Id:int}/{oldValue}/{newValue}/{referenceYear:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
 
-        public async Task<IActionResult> UpdateTenantRent_Manually(int Id, string oldValue, string newValue)
+        public async Task<IActionResult> UpdateTenantRent_Manually(int Id, string oldValue, string newValue, int referenceYear)
         {
             var location = GetControllerActionNames();
             try
@@ -552,6 +554,13 @@ namespace PropertyManagerFL.Api.Controllers
                 if (Id < 0)
                 {
                     string msg = $"{location} - paràmetro incorreto.";
+                    _logger.LogWarning(msg);
+                    return BadRequest(msg);
+                }
+
+                if (referenceYear < 2000 || referenceYear > 2100)
+                {
+                    string msg = $"{location} - ano de referência inválido ({referenceYear}).";
                     _logger.LogWarning(msg);
                     return BadRequest(msg);
                 }
@@ -578,7 +587,7 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return BadRequest("Valor a atualizar inválido");
                 }
-                await _repoInquilinos.AtualizaRendaInquilino_Manual(unitId, leaseStart, oldValueParsed, newValueParsed);
+                await _repoInquilinos.AtualizaRendaInquilino_Manual(unitId, leaseStart, oldValueParsed, newValueParsed, referenceYear);
 
                 return Ok();
             }

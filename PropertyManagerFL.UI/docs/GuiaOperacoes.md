@@ -232,12 +232,16 @@ Em **Arrendamentos** há dois botões:
 Existem dois caminhos:
 
 1. **Manual, por inquilino:** em **Arrendamentos**, selecione o contrato e use **Atualizar valor da
-   renda**. O novo valor passa a ser usado no processamento seguinte.
+   renda**. No diálogo escolha o **ano do coeficiente** (por omissão, o ano corrente); o valor é
+   `renda × coeficiente`, arredondado ao cêntimo. O novo valor passa a ser usado no processamento seguinte.
 2. **Por carta, para o ano:** em **Arrendamentos → Atualização de rendas**
    (`/updaterentsletter`), a aplicação gera as cartas para os contratos elegíveis.
 
 > ℹ️ A carta anual usa o **coeficiente do ano** definido em **Coeficientes**
 > (`/updatecoefficients`). O coeficiente é introduzido manualmente.
+>
+> ℹ️ A carta do inquilino emitida a partir de **Arrendamentos** usa o aumento manual mais recente e o
+> respetivo **ano de referência**; o aviso "já atualizado" é verificado por esse ano.
 >
 > ℹ️ A carta só é gerada para contratos com pelo menos **um ano** de vigência. Se as cartas do ano
 > já foram emitidas, a aplicação bloqueia uma segunda emissão.

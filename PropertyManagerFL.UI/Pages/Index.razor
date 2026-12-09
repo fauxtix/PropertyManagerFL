@@ -49,8 +49,10 @@
 @code {
     private int _activeTab;
     private int _selectedYear = DateTime.Today.Year;
+    // Inclui o ano seguinte: o coeficiente publicado em outubro/dezembro permite preparar
+    // o aumento de 2027 ainda em 2026 (o dashboard filtra pelo ano de referência).
     private readonly IReadOnlyList<int> _availableYears = Enumerable
-        .Range(DateTime.Today.Year - 10, 11)
+        .Range(DateTime.Today.Year - 10, 12)
         .Reverse()
         .ToList();
 }

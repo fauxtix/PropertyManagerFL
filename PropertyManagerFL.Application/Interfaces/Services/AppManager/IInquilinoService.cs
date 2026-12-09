@@ -41,14 +41,14 @@ namespace PropertyManagerFL.Application.Interfaces.Services.AppManager
         Task<IEnumerable<CC_InquilinoVM>> GetTenantPaymentsHistory(int id);
         Task<IEnumerable<LookupTableVM>> GetInquilinos_SemContrato();
         Task<string> AtualizaRendaInquilino(int Id);
-        Task<string> AtualizaRendaInquilino_Manual(int Id, string oldValue, string newValue);
+        Task<string> AtualizaRendaInquilino_Manual(int Id, string oldValue, string newValue, int referenceYear);
         Task<decimal> GetTenantRent(int Id);
-        Task<bool> PriorRentUpdates_ThisYear(int unitId);
+        Task<bool> PriorRentUpdatesForYear(int unitId, int year);
         Task<IEnumerable<HistoricoAtualizacaoRendasVM>> GetAllRentUpdates();
         Task<IEnumerable<HistoricoAtualizacaoRendasVM>> GetRentUpdates_ByTenantId(int tenantId);
         Task<IEnumerable<RentAdjustmentsVM>?> GetRentAdjustments();
         Task<IEnumerable<LatePaymentLettersVM>> GetLatePaymentLetters();
-        Task<CartaAtualizacao> GetDadosCartaAtualizacaoInquilino(ArrendamentoVM DadosArrendamento, CoeficienteAtualizacaoRendas coefficientData);
+        Task<CartaAtualizacao> GetDadosCartaAtualizacaoInquilino(ArrendamentoVM DadosArrendamento, CoeficienteAtualizacaoRendas coefficientData, int referenceYear);
         Task<string> EmiteCartaAtualizacaoInquilino(CartaAtualizacao DadosAtualizacao);
         Task<bool> CriaCartaAtualizacaoInquilinoDocumentosInquilino(int tenantId, string docGerado);
         Task<IEnumerable<LatePaymentLettersVM>> GetRentUpdateLetters();

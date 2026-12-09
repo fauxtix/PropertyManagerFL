@@ -129,7 +129,7 @@ More details in [LOCAL-SETUP.md](docs/LOCAL-SETUP.md).
 
 ## Database
 
-Fresh install uses the single script `SqlData_Script/PropertyManagerDB.sql` (creates the DB if missing, installs the full schema + reference data; no properties/tenants/sample data). EF migrations are disabled. `PropertyManagerFL.Infrastructure/Database/` now contains only idempotent migrations for existing Dev/test databases (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `DevelopmentInitializeLoggingFix.sql`) plus optional IIS/login scripts. **Never use these scripts to create or update the Production database** - CD only publishes the application; the database is managed by whoever administers SQL Server. See [DATABASE.md](docs/DATABASE.md).
+Fresh install uses the single script `SqlData_Script/PropertyManagerDB.sql` (creates the DB if missing, installs the full schema + reference data; no properties/tenants/sample data). EF migrations are disabled. `PropertyManagerFL.Infrastructure/Database/` now contains only idempotent migrations for existing Dev/test databases (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `DevelopmentInitializeLoggingFix.sql`) plus optional IIS/login scripts. **Never use these scripts to create or update the Production database** - CD only publishes the application; the database is managed by whoever administers SQL Server. See [DATABASE.md](docs/DATABASE.md).
 
 ## Tests and deployment
 

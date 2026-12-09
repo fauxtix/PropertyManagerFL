@@ -496,7 +496,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 float ValorCoeficiente = coeffRecord.Coeficiente;
 
                 var ValorRenda = DadosFracao.ValorRenda;
-                var NovoValorRenda = ValorRenda * ((decimal)ValorCoeficiente);
+                var NovoValorRenda = RentIncreaseCalculator.Apply(ValorRenda, ValorCoeficiente);
                 var DiaAPartirDe = "01";
                 var MesAPartirDe = DadosArrendamento.Data_Inicio.ToString("MMMM", letterCulture).ToTitleCase(letterCulture);
                 var AnoAtualizacao = DateTime.Now.Year.ToString();

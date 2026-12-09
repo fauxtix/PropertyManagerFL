@@ -33,8 +33,15 @@ termination. Monthly payments are in [rents.md](rents.md); contracts in [contrac
 
 - `CoeficienteAtualizacaoRendas` stores the yearly coefficient, legal diploma and publication date;
   `/updatecoefficients` manages it.
-- `/updaterentvalue/{id}` applies the current-year coefficient. Without a coefficient for the current
-  year it shows a warning, returns `-1` and disables save — do not silently fall back to last year.
+- `/updaterentvalue/{id}` lets the user pick the coefficient year (default: current year) and
+  pre-fills `currentRent × coefficient` rounded to cents — never truncated to whole euros. The
+  coefficient is stored as `float`, so normalise it first (`RentIncreaseCalculator.Apply`). Without
+  a coefficient for the selected year it shows a warning and disables save — do not silently fall
+  back to another year.
+- The update history stores `ReferenceYear` (the coefficient year, not the processing date); the
+  "already updated" check and the per-tenant update letter use that year, so a 2027 increase can be
+  prepared in December 2026. Bulk `/updaterentsletter` keeps its own per-year control
+  (`ProcessamentoAtualizacaoRendas.Ano`).
 - `/updaterentsletter` issues the annual update letters, marks
   `EnvioCartaAtualizacaoRenda`/`DocumentoAtualizacaoGerado`, and registers the yearly processing so
   it is not repeated.

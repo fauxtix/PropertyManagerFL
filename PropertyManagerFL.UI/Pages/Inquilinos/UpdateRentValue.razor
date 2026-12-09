@@ -1,7 +1,10 @@
 @page "/updaterentvalue/{Id:int}"
 @using PropertyManagerFL.Application.Interfaces.Services.AppManager;
+@using PropertyManagerFL.Application.ViewModels.Inquilinos;
 @using PropertyManagerFL.Core.Entities
 @using PropertyManagerFL.UI.DirtyTracking
+@using PropertyManagerFLApplication.Utilities
+@using System.Globalization
 @using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 <div>
@@ -18,9 +21,21 @@
         *@
         </div>
         <hr style="color:var(--app-text-primary);" />
+        <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+            <SfDropDownList TValue="string" TItem="CoeficienteAtualizacaoRendas"
+                            DataSource="@AvailableCoefficients"
+                            Value="@SelectedCoefficientYear"
+                            Width="150px"
+                            FloatLabelType="FloatLabelType.Always"
+                            Placeholder="@L["TituloAno"]">
+                <DropDownListFieldSettings Value="Ano" Text="Ano"></DropDownListFieldSettings>
+                <DropDownListEvents TValue="string" TItem="CoeficienteAtualizacaoRendas"
+                                    ValueChange="OnCoefficientYearChanged"></DropDownListEvents>
+            </SfDropDownList>
+            <SfMessage CssClass="text-center" Severity="MessageSeverity.Info" Variant="MessageVariant.Text" ShowIcon="false">@L["Coeficiente {0} {1}%", SelectedCoefficientYear ?? "", CoefficientPercentText]</SfMessage>
+        </div>
         <div class="d-flex justify-content-between align-items-center gap-2">
             <SfMessage CssClass="text-center" Severity="MessageSeverity.Normal" Variant="MessageVariant.Outlined" ShowIcon="false">@L["Valor corrente {0}", CurrentRentValue.ToString("C")]</SfMessage>
-            <SfMessage CssClass="text-center" Severity="MessageSeverity.Info" Variant="MessageVariant.Text" ShowIcon="false">@L["Coeficiente {0} {1}%", DateTime.Now.Year.ToString(), coefficient ?? 0]</SfMessage>
             <SfMessage CssClass="text-center" Severity="MessageSeverity.Success" Variant="MessageVariant.Outlined" ShowIcon="false">@L["Valor esperado {0}", expecteRentValueAfterIncrease.ToString("C")]</SfMessage>
             <SfMessage CssClass="text-center" Severity="MessageSeverity.Warning" Variant="MessageVariant.Filled" ShowIcon="false">@L["Aumento {0}", (NewRentValue - CurrentRentValue).ToString("C")]</SfMessage>
         </div>
@@ -79,7 +94,7 @@
 
 
     [Parameter] public int Id { get; set; }
-    [Parameter] public EventCallback<decimal> OnTenantRentChange { get; set; }
+    [Parameter] public EventCallback<RentUpdateSelection> OnTenantRentChange { get; set; }
 
     protected decimal CurrentRentValue { get; set; }
     protected decimal NewRentValue { get; set; }
@@ -93,12 +108,20 @@
     protected string? WarningMessage { get; set; }
 
     decimal InputAmount = 0;
+    protected List<CoeficienteAtualizacaoRendas> AvailableCoefficients { get; set; } = new();
+    protected string? SelectedCoefficientYear { get; set; }
     protected float? coefficient;
     protected decimal expecteRentValueAfterIncrease;
     protected bool disableSaveButton = true;
     protected bool IsDirty = false;
     protected RentValueState? OriginalRentState;
     private int? initializedForTenantId;
+
+    /// <summary>Percentagem de aumento do coeficiente selecionado (ex.: "2,56").</summary>
+    protected string CoefficientPercentText =>
+        coefficient is null
+            ? "-"
+            : RentIncreaseCalculator.CoefficientPercent(coefficient.Value).ToString("N2", CultureInfo.CurrentCulture);
 
     private RentValueState CurrentRentState => new()
     {
@@ -125,38 +148,77 @@
         TenantName = await InquilinoService.GetNomeInquilino(Id);
         CurrentRentValue = await InquilinoService.GetTenantRent(Id);
         NewRentValue = CurrentRentValue;
-        coefficient = await GetRentncreasingCoefficient();
-        if (coefficient == -1)
-        {
-            AlertTitle = L["Aumento de renda"];
-            WarningMessage = L["Coeficiente para o ano corrente não foi indicado. Verifique, por favor"];
-            AlertVisibility = true;
-            disableSaveButton = true;
-        }
-        else
-        {
-            expecteRentValueAfterIncrease = Math.Round(decimal.Multiply(CurrentRentValue, (decimal)(coefficient ?? 0)), 2);
-            NewRentValue = Math.Floor(expecteRentValueAfterIncrease);
-            InputAmount = NewRentValue;
-            disableSaveButton = false;
-        }
+        AvailableCoefficients = (await GetRentIncreasingCoefficients())
+            .OrderByDescending(c => c.Ano)
+            .ToList();
+        SelectedCoefficientYear = DateTime.Now.Year.ToString();
+        ApplySelectedCoefficient();
 
         OriginalRentState = DirtyState.Snapshot(CurrentRentState);
     }
 
-    private async Task<float?> GetRentncreasingCoefficient()
+    private async Task<IEnumerable<CoeficienteAtualizacaoRendas>> GetRentIncreasingCoefficients()
     {
-        IEnumerable<CoeficienteAtualizacaoRendas> listOfCoefficients = (await ArrendamentoService!.GetRentUpdatingCoefficients()).ToList();
-        var currentYearCoefficient = listOfCoefficients
-            .FirstOrDefault(p => int.TryParse(p.Ano, out var ano) && ano == DateTime.Now.Year);
+        IEnumerable<CoeficienteAtualizacaoRendas>? listOfCoefficients =
+            await ArrendamentoService!.GetRentUpdatingCoefficients();
 
-        // Sem coeficiente para o ano corrente, devolve -1 para mostrar o aviso e desativar Gravar.
-        return currentYearCoefficient is null ? -1 : currentYearCoefficient.Coeficiente;
+        return listOfCoefficients ?? Enumerable.Empty<CoeficienteAtualizacaoRendas>();
+    }
+
+    /// <summary>
+    /// Recalcula o valor esperado com o coeficiente do ano selecionado.
+    /// Sem coeficiente para esse ano, mostra o aviso e desativa Gravar (sem fallback silencioso).
+    /// </summary>
+    private void ApplySelectedCoefficient()
+    {
+        var selectedCoefficient = AvailableCoefficients
+            .FirstOrDefault(c => string.Equals(c.Ano, SelectedCoefficientYear, StringComparison.Ordinal));
+
+        if (selectedCoefficient is null)
+        {
+            coefficient = null;
+            expecteRentValueAfterIncrease = 0;
+            AlertTitle = L["Aumento de renda"];
+            WarningMessage = L["Coeficiente para o ano corrente não foi indicado. Verifique, por favor"];
+            AlertVisibility = true;
+            disableSaveButton = true;
+            return;
+        }
+
+        coefficient = selectedCoefficient.Coeficiente;
+        expecteRentValueAfterIncrease = RentIncreaseCalculator.Apply(CurrentRentValue, selectedCoefficient.Coeficiente);
+        NewRentValue = expecteRentValueAfterIncrease;
+        InputAmount = NewRentValue;
+        AlertVisibility = false;
+        WarningMessage = "";
+        disableSaveButton = false;
+    }
+
+    protected void OnCoefficientYearChanged(Syncfusion.Blazor.DropDowns.ChangeEventArgs<string, CoeficienteAtualizacaoRendas> args)
+    {
+        SelectedCoefficientYear = args.Value;
+        ApplySelectedCoefficient();
+    }
+
+    private bool TryGetSelectedReferenceYear(out int referenceYear)
+    {
+        referenceYear = 0;
+        return coefficient is not null
+            && int.TryParse(SelectedCoefficientYear, NumberStyles.Integer, CultureInfo.InvariantCulture, out referenceYear);
     }
 
     private async Task InvokeSave()
     {
         AlertTitle = L["Alteração do valor da renda"];
+
+        if (!TryGetSelectedReferenceYear(out var referenceYear))
+        {
+            AlertVisibility = true;
+            WarningMessage = L["Coeficiente para o ano corrente não foi indicado. Verifique, por favor"];
+            StateHasChanged();
+            return;
+        }
+
         if (InputAmount == 0)
         {
             AlertVisibility = true;
@@ -183,7 +245,7 @@
 
         IsDirty = false;
         OriginalRentState = DirtyState.Snapshot(CurrentRentState);
-        await OnTenantRentChange.InvokeAsync(NewRentValue);
+        await OnTenantRentChange.InvokeAsync(new RentUpdateSelection(NewRentValue, referenceYear));
     }
 
     private void CheckIfRentValue_Changed()
@@ -195,7 +257,7 @@
     {
         CheckIfRentValue_Changed();
         if (!IsDirty)
-            await OnTenantRentChange.InvokeAsync(-1);
+            await OnTenantRentChange.InvokeAsync(new RentUpdateSelection(-1, 0));
     }
 
     protected void ContinueEdit()
@@ -210,7 +272,7 @@
         NewRentValue = restored?.NewRentValue ?? CurrentRentValue;
         InputAmount = NewRentValue;
         IsDirty = false;
-        await OnTenantRentChange.InvokeAsync(-1);
+        await OnTenantRentChange.InvokeAsync(new RentUpdateSelection(-1, 0));
     }
 
     protected void onAmountChanged(Syncfusion.Blazor.Inputs.ChangeEventArgs<decimal> args)

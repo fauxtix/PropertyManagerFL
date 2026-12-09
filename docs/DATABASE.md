@@ -4,7 +4,7 @@
 
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
-> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
+> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix, rent-update reference year); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
 ## 1. Pré-requisitos
 
@@ -43,9 +43,10 @@ Resumo para quem faz `clone` (uma pergunta decide tudo: **a BD `PropertyManagerD
 | `EndLeaseAndArchiving.sql` | **Migração idempotente** para bases de dados Dev/test já existentes: arquivamento de inquilino/fiador, `ID_Arrendamento` nos movimentos de renda, `HistoricoArrendamentos`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` |
 | `TaxaIRSAndNetValues.sql` | **Migração idempotente**: `TaxaIRS` em `ApplicationSettings` (percentagem, default 25) e em `ProcessamentoRendas` (com `ValorLiquido`), backfill dos meses processados e atualização das procedures de configuração, processamento de rendas, IRS e resumo de frações |
 | `MarketFields.sql` | **Migração idempotente**: `Proprietarios.IBAN`, `Fracoes.DataEmissaoCertificadoEnergetico`, `ApplicationSettings.MesesCaucao` (default 1), `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default 10) e `ApplicationSettings.MarketProfile` (default `PT`) — usados no contrato e no perfil de mercado |
+| `RentUpdateReferenceYear.sql` | **Migração idempotente**: `HistoricoAtualizacaoRendas.ReferenceYear` (ano do coeficiente aplicado, com *backfill* por `YEAR(DateProcessed)`) e atualização das procedures de inserção/consulta de aumentos de renda, para que "já atualizado" seja verificado por ano de referência |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 
-> Os 4 ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `DevelopmentInitializeLoggingFix`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
+> Os 5 ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `DevelopmentInitializeLoggingFix`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
 
 ### `SqlData_Script/PropertyManagerDB.sql`
 
@@ -67,7 +68,7 @@ WHERE Id = 1;
 
 > Este `ApiKey` da BD **não** é o cabeçalho verificado pelo `ApiKeyMiddleware` — esse vem dos user-secrets (Development) ou dos GitHub Secrets (Production) e tem de ser igual na API e na UI. Os campos SMTP da BD ficam `NULL`; a UI lê `EmailConfiguration` da configuração. A conta `admin@propertymanager.pt` é genérica e a palavra-passe não é documentada: **não a reutilizar**; registar um utilizador próprio pela UI (com e-mail confirmado — ver [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §5).
 
-**Não é um passo adicional**: é o único caminho de instalação fresca. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot foi regenerado a 2026-11-28 e inclui `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido`, a versão corrigida de `usp_Development_initializeRentPaymentTables` e as colunas do `MarketFields`. Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
+**Não é um passo adicional**: é o único caminho de instalação fresca. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot foi regenerado a 2026-11-28 e inclui `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido`, a versão corrigida de `usp_Development_initializeRentPaymentTables`, as colunas do `MarketFields` e o ano de referência dos aumentos de renda (`HistoricoAtualizacaoRendas.ReferenceYear`). Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
 
 > **Não usar para criar ou atualizar Produção.** Aqui, “responsável da infraestrutura/DBA” significa simplesmente quem administra o SQL Server desse ambiente — num deploy no teu PC, és tu. O `cd.yml` publica API/UI e **não corre SQL**. Em `PropertyManagerDB_Production`, fazer backup e aplicar apenas as migrações necessárias da secção 4, com autorização; nunca os scripts completos.
 
@@ -85,7 +86,7 @@ WHERE Id = 1;
 
 3. Verificar com as queries da secção 5.
 
-> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Foi regenerado a 2026-11-28 a partir do snapshot limpo anterior + migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`) e verificado num BD vazio (contagens de objetos e todas as 79 tabelas). Foi depois ajustado para (a) criar a BD se faltar, (b) falhar cedo em BD não vazia e (c) usar UTF-16 LE com BOM (formato nativo do SMO), que preserva os acentos e evita o `Msg 102` da linha 1. A próxima regeneração SMO deve manter estes pontos. Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
+> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Foi regenerado a 2026-11-28 a partir do snapshot limpo anterior + migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`) e verificado num BD vazio (contagens de objetos e todas as 79 tabelas). Foi depois ajustado para (a) criar a BD se faltar, (b) falhar cedo em BD não vazia, (c) usar UTF-16 LE com BOM (formato nativo do SMO), que preserva os acentos e evita o `Msg 102` da linha 1, e (d) incluir `HistoricoAtualizacaoRendas.ReferenceYear` e as procedures de aumentos de renda atualizadas. A próxima regeneração SMO deve manter estes pontos. Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
 
 ## 4. Atenção: os scripts não são idempotentes
 
@@ -148,6 +149,22 @@ O script:
 
 Os novos campos são editáveis em **Proprietários** (IBAN), **Fração** (data do certificado) e **Definições** (meses de caução e validade do certificado). O CD não aplica este script: em Produção, só com autorização e backup prévio.
 
+### Atualizar uma base de dados Dev/test já criada (ano de referência do aumento de renda)
+
+Para que os aumentos de renda guardem o **ano do coeficiente aplicado** e o aviso "já atualizado" passe a ser verificado por esse ano (e não pela data em que o aumento foi processado), aplicar a migração idempotente (após backup), **antes** de arrancar a aplicação com o código novo:
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB `
+  -i PropertyManagerFL.Infrastructure\Database\RentUpdateReferenceYear.sql -b
+```
+
+O script:
+- adiciona `HistoricoAtualizacaoRendas.ReferenceYear` e preenche as linhas existentes com `YEAR(DateProcessed)`;
+- atualiza `usp_Inquilinos_InsertRentUpdate` (passa a receber `@ReferenceYear`) e `usp_Inquilinos_CheckForPriorRentUpdates` (filtra por `ReferenceYear` em vez do ano de `DateProcessed`);
+- atualiza `usp_Inquilinos_GetAllRentUpdates` e `usp_Inquilinos_GetRentUpdates_ByTenantId` para devolverem `ReferenceYear`.
+
+Instalações frescas já incluem estas alterações no snapshot; o CD não aplica este script.
+
 ## 5. Verificação
 
 Depois da instalação, executar na `PropertyManagerDB`:
@@ -176,6 +193,9 @@ SELECT COL_LENGTH('dbo.Proprietarios','IBAN')                              AS IB
        COL_LENGTH('dbo.ApplicationSettings','MesesCaucao')                 AS MesesCaucao,   -- 1
        COL_LENGTH('dbo.ApplicationSettings','ValidadeCertificadoEnergeticoEmAnos') AS Anos, -- 1
        COL_LENGTH('dbo.ApplicationSettings','MarketProfile')               AS MarketProfile; -- 20
+
+-- Aumentos de renda (ano de referência do coeficiente)
+SELECT COL_LENGTH('dbo.HistoricoAtualizacaoRendas','ReferenceYear') AS ReferenceYear; -- 4
 
 SELECT COUNT(*) AS Notificacoes FROM dbo.Notifications; -- 0 numa BD nova
 ```

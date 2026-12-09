@@ -144,6 +144,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     protected bool ConfirmManualUpdateRentDialogVisibility { get; set; } = false;
     protected bool ConfirmManualUpdateRentVisibility { get; set; } = false;
     protected decimal NewRentUpdated { get; set; }
+    protected int NewRentReferenceYear { get; set; } = DateTime.Now.Year;
     protected bool AutomaticRentAdjustment { get; set; }
 
     protected SfGrid<ArrendamentoVM>? leasesGridObj { get; set; }
@@ -485,16 +486,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             return;
         }
 
-        var updateAlreadyMade = await inquilinosService!.PriorRentUpdates_ThisYear(SelectedLease.ID_Inquilino);
-        if (updateAlreadyMade)
-        {
-            alertTitle = L["TituloAtualizarValorRenda"];
-            WarningMessage = L["Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f."];
-            AlertVisibility = true;
-            await ClearLeaseSelectionAsync();
-            return;
-        }
-
+        // A verificação de "já atualizado" é feita ao gravar, com o ano escolhido no diálogo:
+        // o mesmo inquilino pode já ter o aumento do ano corrente e receber o do ano seguinte.
         ConfirmManualUpdateRentDialogVisibility = true;
     }
 
@@ -868,11 +861,12 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         await ClearLeaseSelectionAsync();
     }
 
-    protected void HandleRentChange(decimal updatedRent)
+    protected void HandleRentChange(RentUpdateSelection selection)
     {
-        NewRentUpdated = updatedRent;
+        NewRentUpdated = selection.NewValue;
+        NewRentReferenceYear = selection.ReferenceYear > 0 ? selection.ReferenceYear : DateTime.Now.Year;
         ConfirmManualUpdateRentDialogVisibility = false;
-        ConfirmManualUpdateRentVisibility = updatedRent > 0;
+        ConfirmManualUpdateRentVisibility = selection.NewValue > 0;
     }
 
     protected async Task UpdateTenantRent_Manually()
@@ -890,7 +884,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
         var tenantId = SelectedLease.ID_Inquilino;
         var oldRentValue = await inquilinosService!.GetTenantRent(tenantId);
-        var updateAlreadyMade = await inquilinosService.PriorRentUpdates_ThisYear(tenantId);
+        var updateAlreadyMade = await inquilinosService.PriorRentUpdatesForYear(tenantId, NewRentReferenceYear);
         if (updateAlreadyMade)
         {
             WarningMessage = L["Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f."];
@@ -902,7 +896,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         var result = await inquilinosService.AtualizaRendaInquilino_Manual(
             tenantId,
             oldRentValue.ToString("0.00", CultureInfo.InvariantCulture),
-            NewRentUpdated.ToString("0.00", CultureInfo.InvariantCulture));
+            NewRentUpdated.ToString("0.00", CultureInfo.InvariantCulture),
+            NewRentReferenceYear);
 
         if (string.IsNullOrEmpty(result))
         {
@@ -1891,9 +1886,13 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             var tenantId = lease.ID_Inquilino;
             var currentYear = DateTime.Today.Year;
 
-            // A carta usa os valores do aumento manual registado para este inquilino no ano corrente.
+            // A carta usa o aumento manual mais recente registado para este inquilino
+            // e o respetivo ano de referência (pode ser o ano seguinte ao processamento).
             var tenantRentUpdates = await inquilinosService!.GetRentUpdates_ByTenantId(tenantId);
-            var currentYearUpdateValues = tenantRentUpdates.FirstOrDefault(r => r.DateProcessed.Year == currentYear);
+            var currentYearUpdateValues = tenantRentUpdates?
+                .OrderByDescending(r => r.ReferenceYear)
+                .ThenByDescending(r => r.DateProcessed)
+                .FirstOrDefault();
             if (currentYearUpdateValues is null)
             {
                 AlertVisibility = true;
@@ -1902,9 +1901,13 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                 return;
             }
 
+            var referenceYear = currentYearUpdateValues.ReferenceYear > 0
+                ? currentYearUpdateValues.ReferenceYear
+                : currentYear;
+
             var rentUpdateCoefficientData = (await arrendamentosService!.GetRentUpdatingCoefficients()).ToList();
             var currentYearRentUpdateCoefficientData = rentUpdateCoefficientData
-                .FirstOrDefault(c => int.TryParse(c.Ano, out var ano) && ano == currentYear);
+                .FirstOrDefault(c => int.TryParse(c.Ano, out var ano) && ano == referenceYear);
             if (currentYearRentUpdateCoefficientData is null)
             {
                 AlertVisibility = true;
@@ -1917,7 +1920,8 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             var novoValorRenda = currentYearUpdateValues.UpdatedValue;
 
             var dadosInquilino = await inquilinosService.GetInquilino_ById(tenantId);
-            var rentUpdateData = await inquilinosService.GetDadosCartaAtualizacaoInquilino(lease, currentYearRentUpdateCoefficientData);
+            var rentUpdateData = await inquilinosService.GetDadosCartaAtualizacaoInquilino(
+                lease, currentYearRentUpdateCoefficientData, referenceYear);
             if (rentUpdateData is not null)
             {
                 rentUpdateData.ValorRenda = valorRenda;

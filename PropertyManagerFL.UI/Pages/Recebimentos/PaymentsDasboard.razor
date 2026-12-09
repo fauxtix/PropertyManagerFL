@@ -114,6 +114,8 @@ else
                                         TValue="HistoricoAtualizacaoRendasVM"
                                         GridLines="GridLine.Horizontal">
                                     <GridColumns>
+                                        <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.ReferenceYear) HeaderText="@L["TituloAno"]"
+                                                    TextAlign="TextAlign.Center" Width="70"></GridColumn>
                                         <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.DateProcessed) HeaderText="@L["TituloData"]"
                                                     TextAlign="TextAlign.Center" Format="d" Width="100"></GridColumn>
                                         <GridColumn Field=@nameof(HistoricoAtualizacaoRendasVM.NomeInquilino) HeaderText="@L["TituloInquilino"]"
@@ -139,7 +141,10 @@ else
                                             <Template>
                                                 @{
                                                     var ctx = (context as HistoricoAtualizacaoRendasVM);
-                                                    var rateIncrease = Math.Round(((float)(ctx!.UpdatedValue * 100) / (float)ctx.PriorValue) - 100, 2);
+                                                    // Decimal (não float) para não perder cêntimos na percentagem.
+                                                    var rateIncrease = ctx!.PriorValue == 0
+                                                        ? 0m
+                                                        : Math.Round((ctx.UpdatedValue / ctx.PriorValue - 1m) * 100m, 2);
                                                     <div>@rateIncrease</div>
                                                 }
                                             </Template>
@@ -346,7 +351,11 @@ else
         duePayments = paymentsThisYear!.Where(p => p.ValorRecebido == 0);
 
         rentsIncreased = (await tenantsService!.GetAllRentUpdates())
-            .Where(r => r.DateProcessed.Year == Year)
+            // O ano do aumento é o do coeficiente (ReferenceYear), não a data em que foi processado:
+            // um aumento de 2027 pode ser registado em dezembro de 2026.
+            .Where(r => (r.ReferenceYear > 0 ? r.ReferenceYear : r.DateProcessed.Year) == Year)
+            .OrderBy(r => r.ReferenceYear)
+            .ThenBy(r => r.DateProcessed)
             .ToList();
         rentsAdjustments = (await tenantsService.GetRentAdjustments())!
             .Where(r => r.DataMovimento.Year == Year)

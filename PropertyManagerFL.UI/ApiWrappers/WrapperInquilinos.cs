@@ -639,7 +639,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             }
         }
 
-        public async Task<string> AtualizaRendaInquilino_Manual(int Id, string oldValue, string newValue)
+        public async Task<string> AtualizaRendaInquilino_Manual(int Id, string oldValue, string newValue, int referenceYear)
         {
             try
             {
@@ -652,7 +652,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 var oldValueInvariant = DecimalFormat.ToInvariantString(oldValueParsed);
                 var newValueInvariant = DecimalFormat.ToInvariantString(newValueParsed);
 
-                using (HttpResponseMessage response = await _httpClient.GetAsync($"{_uri}/UpdateTenantRent_Manually/{Id}/{oldValueInvariant}/{newValueInvariant}"))
+                using (HttpResponseMessage response = await _httpClient.GetAsync($"{_uri}/UpdateTenantRent_Manually/{Id}/{oldValueInvariant}/{newValueInvariant}/{referenceYear}"))
                 {
                     var jsonData = await response.Content.ReadAsStringAsync();
 
@@ -692,12 +692,12 @@ namespace PropertyManagerFL.UI.ApiWrappers
             }
         }
 
-        public async Task<bool> PriorRentUpdates_ThisYear(int tenantId)
+        public async Task<bool> PriorRentUpdatesForYear(int tenantId, int year)
         {
             try
             {
 
-                using (HttpResponseMessage response = await _httpClient.GetAsync($"{_uri}/CheckForPriorRentUpdates_ThisYear/{tenantId}"))
+                using (HttpResponseMessage response = await _httpClient.GetAsync($"{_uri}/CheckForPriorRentUpdates/{tenantId}/{year}"))
                 {
                     if (response.IsSuccessStatusCode)
                     {
@@ -711,7 +711,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             }
             catch (Exception exc)
             {
-                _logger.LogError(exc, $"Erro ao pesquisar API (Inquilinos/PriorRentUpdates_ThisYear ({exc.Message})");
+                _logger.LogError(exc, $"Erro ao pesquisar API (Inquilinos/PriorRentUpdatesForYear ({exc.Message})");
                 return false;
             }
         }
@@ -822,7 +822,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
             }
         }
 
-        public async Task<CartaAtualizacao> GetDadosCartaAtualizacaoInquilino(ArrendamentoVM DadosArrendamento, CoeficienteAtualizacaoRendas coefficientData)
+        public async Task<CartaAtualizacao> GetDadosCartaAtualizacaoInquilino(ArrendamentoVM DadosArrendamento, CoeficienteAtualizacaoRendas coefficientData, int referenceYear)
         {
             _arrendamento = DadosArrendamento;
             var letterCulture = await GetLetterCultureAsync();
@@ -840,7 +840,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 var moradaInquilino = DadosInquilino.Morada;
                 var DiaAPartirDe = "01";
                 var MesAPartirDe = DadosArrendamento.Data_Inicio.AddMonths(1).ToString("MMMM", letterCulture).ToTitleCase(letterCulture);
-                var AnoAtualizacao = DateTime.Now.Year.ToString();
+                var AnoAtualizacao = referenceYear.ToString();
                 var diplomaLegal = coefficientData?.DiplomaLegal?.Trim();
                 var percAumento = string.Format(letterCulture, "{0:F2}%",
                     coefficientData?.Coeficiente * 100 - 100);

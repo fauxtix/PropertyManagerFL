@@ -242,10 +242,10 @@ La fiche regroupe :
 
 Deux possibilités :
 
-- **Manuellement** : dans **Baux**, sélectionnez le bail et choisissez **Mettre à jour le montant du loyer** dans la barre d’outils (ouvre `/updaterentvalue/{id}` pour le locataire du bail).
+- **Manuellement** : dans **Baux**, sélectionnez le bail et choisissez **Mettre à jour le montant du loyer** dans la barre d’outils (ouvre `/updaterentvalue/{id}` pour le locataire du bail). Dans la boîte de dialogue, vous pouvez choisir l’**année du coefficient** ; le nouveau montant est `loyer × coefficient`, arrondi au centime.
 - **Par lettre** : via **Baux → Mise à jour des loyers** (`/updaterentsletter`).
 
-> ℹ️ La lettre d’actualisation des loyers générée depuis **Baux** utilise l’augmentation manuelle du locataire pour l’année en cours et le coefficient de cette année. La période valide va de `Data_Fim - PrazoEnvioCartaAumento` jusqu’à `Data_Fim` (inclus) ; en dehors, un avertissement non bloquant s’affiche. Un délai de `0` désactive l’avertissement.
+> ℹ️ La lettre d’actualisation des loyers générée depuis **Baux** utilise l’augmentation manuelle la plus récente du locataire et le coefficient de son **année de référence**. La période valide va de `Data_Fim - PrazoEnvioCartaAumento` jusqu’à `Data_Fim` (inclus) ; en dehors, un avertissement non bloquant s’affiche. Un délai de `0` désactive l’avertissement.
 
 ### 6.4 Lettres rapides
 
@@ -344,6 +344,8 @@ Terminer est une opération **transactionnelle** : elle fixe la date de sortie, 
 Dans **Baux → Coefficients** (`/updatecoefficients`), vous pouvez gérer les coefficients utilisés pour calculer les mises à jour annuelles du loyer.
 
 > ℹ️ L’**année** comporte 4 chiffres et le coefficient doit être compris entre 0 et 10 (jusqu’à 5 décimales) ; le séparateur décimal accepté est `.` ou `,`. En cas d’échec de l’enregistrement, le message affiche le motif et un ID de corrélation : recherchez cet ID dans les journaux de l’application.
+
+> ℹ️ Dans **Mettre à jour le montant du loyer**, vous pouvez choisir l’**année du coefficient** (l’année en cours par défaut). Le montant proposé est `loyer × coefficient`, arrondi au centime (ex. : 400 € × 1,0256 = 410,24 €). L’avertissement « déjà mis à jour » est vérifié pour l’année de référence choisie.
 
 > 💡 Selon la configuration de l’installation, le menu *Baux* peut apparaître avec des sous-menus (Maintenance et Mise à jour des loyers) au lieu d’un seul élément.
 

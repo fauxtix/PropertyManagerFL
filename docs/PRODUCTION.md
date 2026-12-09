@@ -12,7 +12,7 @@
 
 - As duas aplicações leem `PropertyManagerDB_Production` em `appsettings.Production.json`. A BD tem de ser criada/gerida pelo administrador do SQL Server (num deploy local, pelo próprio utilizador); o CD não corre SQL. O snapshot `SqlData_Script/PropertyManagerDB.sql` cria a BD quando falta, mas **não** deve ser corrido em Produção sem autorização e backup.
 - **BD nova:** instalar com o snapshot `SqlData_Script/PropertyManagerDB.sql` (recomendado; cria a BD se não existir). Ver [DATABASE.md](DATABASE.md).
-- **BD já existente:** fazer backup e aplicar uma vez as migrações idempotentes necessárias de `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, e opcionalmente `DevelopmentInitializeLoggingFix.sql`) antes de publicar o código novo. Confirmar:
+- **BD já existente:** fazer backup e aplicar uma vez as migrações idempotentes necessárias de `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, e opcionalmente `DevelopmentInitializeLoggingFix.sql`) antes de publicar o código novo. Confirmar:
 
   ```sql
   SELECT name FROM sys.procedures

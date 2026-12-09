@@ -434,7 +434,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     }
 
 
-                    var currentYearUpdateValues = tenantRentUpdates.FirstOrDefault(r => r.DateProcessed.Year == DateTime.Now.Year);
+                    // Usa o aumento mais recente (ano de referência), não apenas o ano de processamento.
+                    var currentYearUpdateValues = tenantRentUpdates
+                        .OrderByDescending(r => r.ReferenceYear)
+                        .ThenByDescending(r => r.DateProcessed)
+                        .FirstOrDefault();
                     if (currentYearUpdateValues is null)
                     {
                         AlertVisibility = true;
@@ -1390,7 +1394,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     WarningMessage = L["Não foi feito qualquer aumento de renda para o Inquilino"];
                     return;
                 }
-                var currentYearUpdateValues = tenantRentUpdates.FirstOrDefault(r => r.DateProcessed.Year == DateTime.Now.Year);
+                // A carta usa o aumento mais recente e o seu ano de referência,
+                // que pode ser o ano seguinte ao processamento.
+                var currentYearUpdateValues = tenantRentUpdates
+                    .OrderByDescending(r => r.ReferenceYear)
+                    .ThenByDescending(r => r.DateProcessed)
+                    .FirstOrDefault();
                 if (currentYearUpdateValues is null)
                 {
                     AlertVisibility = true;
@@ -1399,13 +1408,23 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 }
 
                 InquilinoVM DadosInquilino = await inquilinoService.GetInquilino_ById(TenantId);
-                var currentYearAsString = DateTime.Now.Year.ToString();
+                var referenceYear = currentYearUpdateValues.ReferenceYear > 0
+                    ? currentYearUpdateValues.ReferenceYear
+                    : DateTime.Now.Year;
                 var ValorRenda = currentYearUpdateValues!.PriorValue;
                 var NovoValorRenda = currentYearUpdateValues.UpdatedValue;
                 var rentUpdateCoefficientData = (await arrendamentoService!.GetRentUpdatingCoefficients()).ToList();
-                var currentYearRentUpdateCoefficientData = rentUpdateCoefficientData.FirstOrDefault(c => c.Ano == DateTime.Now.Year.ToString());
+                var currentYearRentUpdateCoefficientData = rentUpdateCoefficientData
+                    .FirstOrDefault(c => int.TryParse(c.Ano, out var ano) && ano == referenceYear);
+                if (currentYearRentUpdateCoefficientData is null)
+                {
+                    AlertVisibility = true;
+                    WarningMessage = L["Não foram configurados dados dos aumentos para o ano corrente"];
+                    return;
+                }
 
-                var rentUpdateData = await inquilinoService!.GetDadosCartaAtualizacaoInquilino(Lease, currentYearRentUpdateCoefficientData!);
+                var rentUpdateData = await inquilinoService!.GetDadosCartaAtualizacaoInquilino(
+                    Lease, currentYearRentUpdateCoefficientData, referenceYear);
                 if (rentUpdateData is not null)
                 {
                     rentUpdateData.ValorRenda = ValorRenda;

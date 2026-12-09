@@ -127,7 +127,7 @@ Mais detalhes em [LOCAL-SETUP.md](docs/LOCAL-SETUP.md).
 
 ## Base de dados
 
-A instalação fresca faz-se com o script completo `SqlData_Script/PropertyManagerDB.sql` (cria a BD se não existir, instala esquema completo + dados de referência; não traz imóveis/inquilinos/dados de exemplo). As migrações EF estão desativadas. Em `PropertyManagerFL.Infrastructure/Database/` ficam apenas as migrações idempotentes para BDs Dev/test já existentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `DevelopmentInitializeLoggingFix.sql`) e os scripts opcionais de login/IIS. **Nunca usar estes scripts para criar ou atualizar a base de dados de Produção** — o CD só publica a aplicação; a BD é gerida por quem administra o SQL Server. Detalhes em [DATABASE.md](docs/DATABASE.md).
+A instalação fresca faz-se com o script completo `SqlData_Script/PropertyManagerDB.sql` (cria a BD se não existir, instala esquema completo + dados de referência; não traz imóveis/inquilinos/dados de exemplo). As migrações EF estão desativadas. Em `PropertyManagerFL.Infrastructure/Database/` ficam apenas as migrações idempotentes para BDs Dev/test já existentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `DevelopmentInitializeLoggingFix.sql`) e os scripts opcionais de login/IIS. **Nunca usar estes scripts para criar ou atualizar a base de dados de Produção** — o CD só publica a aplicação; a BD é gerida por quem administra o SQL Server. Detalhes em [DATABASE.md](docs/DATABASE.md).
 
 ## Testes e deploy
 

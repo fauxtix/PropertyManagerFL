@@ -242,10 +242,10 @@ La ficha reúne:
 
 Hay dos formas:
 
-- **Manualmente**: en **Arrendamientos**, seleccione el contrato y elija **Actualizar importe de la renta** en la barra de herramientas (abre `/updaterentvalue/{id}` para el inquilino del contrato).
+- **Manualmente**: en **Arrendamientos**, seleccione el contrato y elija **Actualizar importe de la renta** en la barra de herramientas (abre `/updaterentvalue/{id}` para el inquilino del contrato). En el diálogo puede elegir el **año del coeficiente**; el nuevo importe es `renta × coeficiente`, redondeado al céntimo.
 - **Mediante carta**: en **Arrendamientos → Actualización de rentas** (`/updaterentsletter`).
 
-> ℹ️ La carta de actualización de rentas generada desde **Arrendamientos** usa la subida manual del inquilino en el año en curso y el coeficiente de ese año. El plazo válido va de `Data_Fim - PrazoEnvioCartaAumento` hasta `Data_Fim` (inclusive); fuera de él se muestra un aviso no bloqueante. Un plazo de `0` desactiva el aviso.
+> ℹ️ La carta de actualización de rentas generada desde **Arrendamientos** usa la subida manual más reciente del inquilino y el coeficiente de su **año de referencia**. El plazo válido va de `Data_Fim - PrazoEnvioCartaAumento` hasta `Data_Fim` (inclusive); fuera de él se muestra un aviso no bloqueante. Un plazo de `0` desactiva el aviso.
 
 ### 6.4 Cartas rápidas
 
@@ -344,6 +344,8 @@ Terminar es una operación **transaccional**: establece la fecha de salida, libe
 En **Arrendamientos → Coeficientes** (`/updatecoefficients`) puede gestionar los coeficientes utilizados en el cálculo de las actualizaciones anuales de la renta.
 
 > ℹ️ El **año** tiene 4 dígitos y el coeficiente debe estar entre 0 y 10 (hasta 5 decimales); se aceptan `.` y `,` como separador decimal. Si el guardado falla, el aviso muestra el motivo y un ID de correlación: busque ese mismo ID en los registros de la aplicación.
+
+> ℹ️ En **Actualizar importe de la renta** puede elegir el **año del coeficiente** (por omisión, el año en curso). El importe propuesto es `renta × coeficiente`, redondeado al céntimo (p. ej. 400 € × 1,0256 = 410,24 €). El aviso "ya actualizado" se comprueba por el año de referencia elegido.
 
 > 💡 Según la configuración de la instalación, el menú *Arrendamientos* puede aparecer con submenús (Mantenimiento y Actualización de rentas) en lugar de un único elemento.
 

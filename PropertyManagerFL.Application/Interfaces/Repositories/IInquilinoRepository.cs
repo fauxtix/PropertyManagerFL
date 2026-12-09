@@ -40,9 +40,9 @@ namespace PropertyManagerFL.Application.Interfaces.Repositories
         Task<IEnumerable<LookupTableVM>> GetInquilinos_SemContrato();
         Task AtualizaRendaInquilino(int unitId, DateTime leaseStart, decimal currentRentValue);
         Task<(DateTime, int)> GetLeaseData_ByTenantId(int tenantId);
-        Task AtualizaRendaInquilino_Manual(int unitId, DateTime leaseStart, decimal oldValue, decimal newValue);
+        Task AtualizaRendaInquilino_Manual(int unitId, DateTime leaseStart, decimal oldValue, decimal newValue, int referenceYear);
         Task<decimal> GetTenantRent(int Id);
-        Task<bool> PriorRentUpdates_ThisYear(int unitId);
+        Task<bool> PriorRentUpdatesForYear(int unitId, int year);
         Task<IEnumerable<HistoricoAtualizacaoRendasVM>> GetAllRentUpdates();
         Task<IEnumerable<HistoricoAtualizacaoRendasVM>> GetRentUpdates_ByTenantId(int tenantId);
         Task<IEnumerable<RentAdjustmentsVM>> GetRentAdjustments();

@@ -243,10 +243,10 @@ A ficha reúne:
 
 Existem duas formas:
 
-- **Manual**: em **Arrendamentos**, selecione o contrato e escolha **Atualizar valor da renda** na barra de ferramentas (abre `/updaterentvalue/{id}` para o inquilino do contrato).
+- **Manual**: em **Arrendamentos**, selecione o contrato e escolha **Atualizar valor da renda** na barra de ferramentas (abre `/updaterentvalue/{id}` para o inquilino do contrato). No diálogo pode escolher o **ano do coeficiente**; o novo valor é `renda × coeficiente`, arredondado ao cêntimo.
 - **Por carta**: melalui **Arrendamentos → Atualização de rendas** (`/updaterentsletter`).
 
-> ℹ️ A carta de atualização de rendas gerada a partir de **Arrendamentos** usa o aumento manual do inquilino no ano corrente e o coeficiente do ano. A janela válida vai de `Data_Fim - PrazoEnvioCartaAumento` até `Data_Fim` (inclusive); fora dela aparece um aviso não bloqueante. Prazo `0` desativa o aviso.
+> ℹ️ A carta de atualização de rendas gerada a partir de **Arrendamentos** usa o aumento manual mais recente do inquilino e o coeficiente do respetivo **ano de referência**. A janela válida vai de `Data_Fim - PrazoEnvioCartaAumento` até `Data_Fim` (inclusive); fora dela aparece um aviso não bloqueante. Prazo `0` desativa o aviso.
 
 ### 6.4 Cartas rápidas
 
@@ -345,6 +345,8 @@ Terminar é uma operação **transacional**: marca a data de saída, liberta a f
 Em **Arrendamentos → Coeficientes** (`/updatecoefficients`) pode gerir os coeficientes usados no cálculo das atualizações anuais de renda.
 
 > ℹ️ O `Ano` tem 4 dígitos e o coeficiente deve estar entre 0 e 10 (até 5 casas decimais); são aceites tanto `.` como `,` como separador decimal. Se a gravação falhar, o toast apresenta o motivo e um ID de correlação — procure esse mesmo ID nos logs da aplicação.
+
+> ℹ️ Em **Atualizar valor da renda** pode escolher o **ano do coeficiente** (por omissão, o ano corrente). O valor proposto é `renda × coeficiente`, arredondado ao cêntimo (ex.: 400 € × 1,0256 = 410,24 €). O aviso "já atualizado" é verificado pelo ano de referência escolhido.
 
 > 💡 Consoante a configuração da instalação, o menu *Arrendamentos* pode aparecer com submenus (Manutenção e Atualização de rendas) em vez de um único item.
 

@@ -631,6 +631,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             UpdateRentHistoryParameters.Add("@UnitId", unitId);
             UpdateRentHistoryParameters.Add("@PriorValue", currentRentValue);
             UpdateRentHistoryParameters.Add("@UpdatedValue", newRentValue);
+            UpdateRentHistoryParameters.Add("@ReferenceYear", DateTime.Now.Year);
 
             if (newRentValue > 0)
             {
@@ -673,24 +674,25 @@ namespace PropertyManagerFL.Infrastructure.Repositories
         /// </summary>
         /// <param name="unitId">Unit Id</param>
         /// <returns>Check if a rent update was already made for an unit</returns>
-        public async Task<bool> PriorRentUpdates_ThisYear(int unitId)
+        public async Task<bool> PriorRentUpdatesForYear(int unitId, int year)
         {
             using (var connection = _context.CreateConnection())
             {
                 var result = await connection.QuerySingleOrDefaultAsync<int>("usp_Inquilinos_CheckForPriorRentUpdates",
-                    new { UnitId = unitId }, 
+                    new { UnitId = unitId, Year = year },
                     commandType: CommandType.StoredProcedure);
                 return result > 0;
             }
 
         }
 
-        public async Task AtualizaRendaInquilino_Manual(int unitId, DateTime leaseStart, decimal oldValue, decimal newValue)
+        public async Task AtualizaRendaInquilino_Manual(int unitId, DateTime leaseStart, decimal oldValue, decimal newValue, int referenceYear)
         {
             var UpdateRentHistoryParameters = new DynamicParameters();
             UpdateRentHistoryParameters.Add("@UnitId", unitId);
             UpdateRentHistoryParameters.Add("@PriorValue", oldValue);
             UpdateRentHistoryParameters.Add("@UpdatedValue", newValue);
+            UpdateRentHistoryParameters.Add("@ReferenceYear", referenceYear);
 
             if (newValue > 0)
             {
@@ -803,7 +805,8 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     param: new { Ano = DateTime.Now.Year },
                     commandType: CommandType.StoredProcedure);
 
-                return valorRenda *= (decimal)coefficient;
+                // Normaliza o float e arredonda ao cêntimo (não corta os decimais).
+                return RentIncreaseCalculator.Apply(valorRenda, coefficient);
             }
         }
 

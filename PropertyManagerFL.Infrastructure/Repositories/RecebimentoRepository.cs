@@ -8,6 +8,7 @@ using PropertyManagerFL.Application.ViewModels.Inquilinos;
 using PropertyManagerFL.Application.ViewModels.Recebimentos;
 using PropertyManagerFL.Core.Entities;
 using PropertyManagerFL.Infrastructure.Context;
+using PropertyManagerFLApplication.Utilities;
 using System.Data;
 using System.Data.SqlClient;
 using System.Text;
@@ -950,7 +951,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                             var coefficient = await connection.QueryFirstOrDefaultAsync<float>("usp_Arrendamentos_Get_CurrentRentCoefficient",
                                 param: new { Ano = DateTime.Now.Year }, commandType: CommandType.StoredProcedure);
 
-                            valorRenda *= (decimal)coefficient;
+                            valorRenda = RentIncreaseCalculator.Apply(valorRenda, coefficient);
                             needForAnUpdate = true;
                         }
                     }

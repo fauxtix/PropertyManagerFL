@@ -83,7 +83,7 @@ sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
 
 ### 3.2 Only if you already had a database from an older version
 
-If `PropertyManagerDB` already exists (old install, with data), do **not** run the snapshot. Make a backup and apply the idempotent migrations in `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) once — see [DATABASE.md](DATABASE.md), section 4.
+If `PropertyManagerDB` already exists (old install, with data), do **not** run the snapshot. Make a backup and apply the idempotent migrations in `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) once - see [DATABASE.md](DATABASE.md), section 4.
 
 ### 3.3 Verify
 

@@ -242,10 +242,10 @@ The record brings together:
 
 There are two ways:
 
-- **Manually**: in **Leases**, select the lease and choose **Update rent amount** in the toolbar (opens `/updaterentvalue/{id}` for the lease's tenant).
+- **Manually**: in **Leases**, select the lease and choose **Update rent amount** in the toolbar (opens `/updaterentvalue/{id}` for the lease's tenant). In the dialog you can choose the **coefficient year**; the new value is `rent × coefficient`, rounded to the cent.
 - **By letter**: via **Leases → Rent update** (`/updaterentsletter`).
 
-> ℹ️ The rent increase letter generated from **Leases** uses the tenant's manual increase for the current year and the coefficient for that year. The valid window runs from `Data_Fim - PrazoEnvioCartaAumento` to `Data_Fim` (inclusive); outside it, a non-blocking warning is shown. A deadline of `0` disables the warning.
+> ℹ️ The rent increase letter generated from **Leases** uses the tenant's latest manual increase and the coefficient of its **reference year**. The valid window runs from `Data_Fim - PrazoEnvioCartaAumento` to `Data_Fim` (inclusive); outside it, a non-blocking warning is shown. A deadline of `0` disables the warning.
 
 ### 6.4 Quick letters
 
@@ -344,6 +344,8 @@ Ending is **transactional**: it sets the leave date, frees the unit, writes hist
 In **Leases → Coefficients** (`/updatecoefficients`) you can manage the coefficients used to calculate annual rent updates.
 
 > ℹ️ `Year` must have 4 digits and the coefficient must be between 0 and 10 (up to 5 decimal places); both `.` and `,` are accepted as the decimal separator. If saving fails, the toast shows the reason and a correlation ID — look for the same ID in the application logs.
+
+> ℹ️ In **Update rent amount** you can choose the **coefficient year** (the current year by default). The proposed value is `rent × coefficient`, rounded to the cent (e.g. 400 € × 1.0256 = 410.24 €). The "already updated" warning is checked against the selected reference year.
 
 > 💡 Depending on the installation settings, the *Leases* menu may appear with submenus (Maintenance and Rent update) instead of a single item.
 
