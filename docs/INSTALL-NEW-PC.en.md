@@ -2,7 +2,11 @@
 
 > **Language:** this guide is in English. Portuguese original: [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md). The remaining detailed guides ([DATABASE.md](DATABASE.md), [LOCAL-SETUP.md](LOCAL-SETUP.md), [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md), [PRODUCTION.md](PRODUCTION.md)) are written in Portuguese and start with a short English `TL;DR`.
 
-This is the entry guide to **install the application on a clean PC and test it**. It is written in execution order; the more detailed guides are linked at the end of each section. The recommended path is **Development/Kestrel** (§1–§6). IIS/CD is optional (§7).
+This is the entry guide to **install the application on a clean PC (Windows 10 or 11) and test it**, step by step.
+
+> **Before you start (important):** there is **no one-click installer** (no MSI/EXE) and no ready-to-download release package. The app **can be published/installed**, but it requires some technical setup: installing IIS/SQL Server/.NET 10, creating the database, and providing your own keys/licences. You do not need Visual Studio or programming knowledge, but you do need to follow the steps carefully. If you are looking for "download and click to install", this project does not offer that yet.
+
+The recommended way to test is **Development/Kestrel** (§1-§6). To host it on IIS on your own PC (no GitHub Actions) follow §7.
 
 ## 0. What `git clone` does not bring
 
@@ -12,7 +16,7 @@ This is the entry guide to **install the application on a clean PC and test it**
 | API and UI user-secrets | Each person, with `dotnet user-secrets set --project ...` |
 | Database and its data | Each person, manually (there are no active EF migrations) |
 | Development HTTPS certificate | Each PC, with `dotnet dev-certs https --trust` |
-| Syncfusion licences | Each person, with their own account (Community/Enterprise) |
+| Syncfusion licences | Each person, with their own Syncfusion account (Community or commercial licence) |
 | IIS, app pools, SQL logins and deploy secrets | Each server; CD publishes files, it does not install or configure IIS |
 
 > The `ApiKey` in the `ApplicationSettings` row of the database is a **generic** sanitised value. The `ApiKey` header required by `ApiKeyMiddleware` comes from **user-secrets/Secrets** and must be the same in the API and the UI — see §4 and §3.
@@ -28,7 +32,7 @@ This is the entry guide to **install the application on a clean PC and test it**
 | **Your own Syncfusion account** | **35.2.x key with all editions**, for the UI **and** the API — [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) (PT) | Two GitHub Secrets, ideally with the same value |
 | **SMTP** | Not needed in Development — the e-mail is written to the log and confirmation uses the page link | `PM_EMAIL_*` in the Secrets (required for IIS/CD) |
 | **Git** / **GitHub CLI (`gh`)** | Required / recommended | `gh` to trigger the CD |
-| **IIS + .NET Hosting Bundle (ANCM)** | Not needed | Required **before** the first deploy: `deploy-iis.ps1` creates sites/pools, but does **not install** IIS or the Hosting Bundle. The current script does not use URL Rewrite. |
+| **IIS + .NET 10 Hosting Bundle (ANCM)** | Not needed | Only for IIS hosting (Production/local). Install the **.NET 10** Hosting Bundle (the app targets `net10.0`; the .NET 11 bundle does **not** replace 10, but they can coexist). [.NET 10.0 page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) → Windows → **Hosting Bundle** ([direct download 10.0.16](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-10.0.16-windows-hosting-bundle-installer)). Windows 10/11: run the `.exe` as admin, then `iisreset`. Enable IIS first via `optionalfeatures` (Internet Information Services). The script does not install IIS/Bundle. |
 | **Self-hosted Windows runner** | Not needed | Registered **in this repo/fork** with the label `iis-propertymanager`; `shell: powershell` (not `pwsh`) |
 
 Notes:
@@ -69,9 +73,11 @@ SELECT OBJECT_ID(N'dbo.Arrendamentos', N'U')                 AS HasApp,     -- N
 - No row in step 1, or `HasApp` = `NULL` → new/empty DB: run **3.1** (snapshot).
 - `HasApp` not null → this is an older install: make a backup and run **3.2** (migrations). If it is a test DB with no data you care about, you may drop it and use **3.1**.
 
-> “Database from an older version” simply means: a `PropertyManagerDB` already created by an older install of this app (schema without `HistoricoArrendamentos`, `TaxaIRS` or `MarketFields`, for example), possibly with your data. It does **not** mean any `.bak`, nor a 2024 database, nor a demo database — nothing needs to be restored.
+> "Database from an older version" simply means: a `PropertyManagerDB` already created by an older install of this app (schema without `HistoricoArrendamentos`, `TaxaIRS` or `MarketFields`, for example), possibly with your data. It does **not** mean any `.bak`, nor a 2024 database, nor a demo database - nothing needs to be restored.
 
-### 3.1 Fresh clone — run **only** this script (1 command)
+> **Important (database name / SQL instance):** the script below creates a database named `PropertyManagerDB` on the instance you pass to `sqlcmd`. For **Development testing** (§4-§6) that is exactly right. For **hosting on IIS/Production on your PC** (§7), the apps read the connection from `PropertyManagerFL.Api/appsettings.Production.json` and `PropertyManagerFL.UI/appsettings.Production.json` (`ConnectionStrings:PMConnection`), which by default point to `DESKTOP-SLIMNUD\SQLEXPRESS` / `PropertyManagerDB_Production`. **Before publishing to IIS**, align in these two files the `Data Source` (the real SQL instance on that PC, e.g. `.\SQLEXPRESS`) and the `Initial Catalog` (the database name you created). Simple option: run the script as-is (creates `PropertyManagerDB`) and change both files to `Data Source=.\SQLEXPRESS;Initial Catalog=PropertyManagerDB;...`. Do not hand-edit the generated snapshot.
+
+### 3.1 Fresh clone - run **only** this script (1 command)
 
 The snapshot `SqlData_Script/PropertyManagerDB.sql` creates the `PropertyManagerDB` database if missing, creates the `[Identity]` schema and installs the full schema + reference data. **It must run against a new/empty database** (it fails fast with an explicit error if application tables already exist):
 
@@ -204,22 +210,73 @@ Also include in the smoke test: generate a letter/contract and confirm that the 
 
 More details: [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) and [DATABASE.md](DATABASE.md) (PT).
 
-## 7. Optional: IIS/CD on the new PC
+## 7. Optional: host on IIS on the PC (Windows 10 or 11) — no runner
 
-1. **Install before deploying:** IIS, the **.NET Hosting Bundle/ANCM** (the published `web.config` uses `system.webServer/aspNetCore`) and the .NET 10 SDK on the runner. `deploy-iis.ps1` creates sites/pools if missing, but does not install IIS or the hosting bundle and does not use URL Rewrite.
-2. **Register the runner** in the same repo/fork with `[self-hosted, Windows, iis-propertymanager]`. The service runs as `SYSTEM` (or an equivalent account with permission for IIS and certificates in `LocalMachine\My`). It uses Windows PowerShell.
-3. **Configure the GitHub Secrets** listed in [PRODUCTION.md](PRODUCTION.md) (PT): `PM_API_KEY`, `PM_SYNCFUSION_LICENSE`, `PM_SYNCFUSION_LICENSE_API`, `PM_GOOGLE_MAPS_KEY`, `PM_PMCONNECTION`, `PM_JWT_*`, `PM_EMAIL_*` and, optionally, `PM_UI_CERT_THUMBPRINT`. `PM_PMCONNECTION` is only used by the deploy script for ACLs; the apps' connection string comes from `appsettings.Production.json` → `PropertyManagerDB_Production`.
-4. **Prepare the database before the code:** create an empty `PropertyManagerDB_Production` and install the schema from §3, **or** make a backup and apply only the idempotent migrations needed (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`) if the database already exists — always with authorisation and a prior backup. New pools have no SQL login: run `Login_App.sql`, `Login_Api.sql` and `UsersAndSchemas.sql` and grant `db_owner`, or use the already configured names `PropertyManagerApi` / `PropertyManagerFL`.
-5. **Trigger the CD** (on a fork, change `--repo`):
+> **No runner / don't want GitHub Actions?** You don't need them. You can run the app on your own PC manually with the `./.github/scripts/deploy-iis.ps1` script (recommended). No programming knowledge required, but follow the steps carefully. A runner/`gh workflow run` is only needed for automatic CD (advanced).
 
-   ```powershell
-   gh workflow run cd.yml --repo fauxtix/PropertyManagerFL --ref master
-   ```
+### 7.1 Install IIS + .NET 10 Hosting Bundle (Windows 10 or 11)
+1. **Enable IIS:** `Win+R` → type `optionalfeatures` → Enter → check **Internet Information Services (IIS)** (defaults are fine; *Web Management Tools* and *World Wide Web Services*) → OK.
+2. **Install the .NET 10 Hosting Bundle** (the app targets `net10.0` — the **.NET 11 bundle does not replace** 10; they can be installed side by side): open https://dotnet.microsoft.com/en-us/download/dotnet/10.0 → Windows → **Hosting Bundle** (recommended 10.0.16: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-10.0.16-windows-hosting-bundle-installer). Run the `.exe` as **Administrator**.
+3. Open PowerShell as **Administrator** and run `iisreset`. (The Hosting Bundle includes the ASP.NET Core Module/ANCM; URL Rewrite is not required.)
 
-   The order is always **database → CD → verification**. The CD never creates, drops or migrates databases.
-6. **Verify** with the commands in section 4 of [PRODUCTION.md](PRODUCTION.md) (PT): API `401` without a key and `200` with a key, `unread-count`/inbox `200` with `X-User-Id`, `302` on the UI, 5 `.dotx` templates, bindings `HTTP://*:4300/` and `HTTPS://*:4310/`. Do not run end-lease/archiving on real data without authorisation and a backup.
+### 7.2 Run the app (no runner) — recommended
+Before you start:
+- The database must exist (§3). The deploy **does not** create or migrate the DB.
+- You need your own keys/values (Syncfusion, Google Maps, SMTP, etc.). They are set **in this PowerShell session** — you do **not** need to create GitHub Secrets (Secrets are only for automatic CD).
+- .NET 10 and .NET 11 SDKs/Hosting Bundles can coexist on the same machine; this app uses .NET 10 (`global.json`).
 
-> First login in IIS/Production: the same flow as §5, but delivery is real — configure the `PM_EMAIL_*` Secrets so the confirmation e-mail reaches the user's inbox. The Production UI also requires a confirmed e-mail.
+**Where and how:** in the project folder (the one you downloaded/cloned — the folder that contains `PropertyManagerFL.sln`), open **PowerShell as Administrator**. Run **all steps in the same window** (do not close it: the values exist only in that session).
+
+**Step 1 — Align the database connection (before publishing)**
+Edit these two files and confirm `ConnectionStrings:PMConnection` matches the real **SQL instance** and **database name** on that PC:
+- `PropertyManagerFL.Api/appsettings.Production.json`
+- `PropertyManagerFL.UI/appsettings.Production.json`
+
+Example (if you ran the §3 script as-is, the DB is named `PropertyManagerDB`): `Data Source=.\SQLEXPRESS;Initial Catalog=PropertyManagerDB;Integrated Security=True;...` (adjust the instance if yours is not `.\SQLEXPRESS`).
+
+**Step 2 — Publish the API and UI** (builds and produces the files for IIS in temporary folders). The first time may take a few minutes:
+```powershell
+cd C:\path\to\PropertyManagerFL   # <- change to your project folder
+
+$apiOut = Join-Path $env:TEMP 'PM-Api'
+$uiOut  = Join-Path $env:TEMP 'PM-UI'
+dotnet publish PropertyManagerFL.Api/PropertyManagerFL.Api.csproj -c Release -o $apiOut
+dotnet publish PropertyManagerFL.UI/PropertyManagerFL.UI.csproj -c Release -o $uiOut
+```
+
+**Step 3 — Set the values (replace `<...>` with your real values; do not commit):**
+```powershell
+$env:PM_API_KEY               = '<value-you-choose>'               # must be the same for API and UI
+$env:PM_SYNCFUSION_LICENSE     = '<your-syncfusion-35.2.x-key>'
+$env:PM_SYNCFUSION_LICENSE_API = '<your-syncfusion-35.2.x-key>'    # can be the same
+$env:PM_JWT_SECRET            = '<secret-with-32-characters-or-more>'
+$env:PM_JWT_ISSUER            = 'https://localhost:5001/'
+$env:PM_JWT_AUDIENCE          = 'https://localhost:5001/'
+$env:PM_JWT_EXPIRA_EM_MINUTOS = '120'
+$env:PM_EMAIL_USERNAME = '<email>'; $env:PM_EMAIL_SMTPSERVER = '<smtp>'; $env:PM_EMAIL_PORT = '<port>'; $env:PM_EMAIL_PASSWORD = '<password>'; $env:PM_EMAIL_FROM = '<email>'
+$env:PM_GOOGLE_MAPS_KEY = '<your-google-maps-key>'
+# Only so the script can locate backup folders and set permissions (NOT the connection the app uses).
+# Use the SAME instance/DB you configured in Step 1:
+$env:PM_PMCONNECTION = 'Server=.\SQLEXPRESS;Database=PropertyManagerDB;Trusted_Connection=True;TrustServerCertificate=True;'
+```
+
+**Step 4 — Create and configure the IIS sites** (uses the folders from step 2):
+```powershell
+powershell -ExecutionPolicy Bypass -File .\.github\scripts\deploy-iis.ps1 -ApiPublishDir $apiOut -UiPublishDir $uiOut
+```
+The script creates sites/pools/bindings, copies files, applies permissions on runtime folders, and writes configuration into `web.config`. If something is missing, it prints a message telling you what.
+
+**Result:** API at `http://localhost:4300` and UI at `https://localhost:4310`. If the pools are new, grant a SQL login + `db_owner` to `IIS APPPOOL\PropertyManagerApi` and `IIS APPPOOL\PropertyManagerFL` on the DB (otherwise the app returns 500) — see [DATABASE.md](DATABASE.md).
+
+> **Alternative (more technical):** create the sites manually in IIS and copy the published folders; in that case you must set the same values in `web.config` and grant write permissions on the folders — see [PRODUCTION.md](PRODUCTION.md). The step-3 script does all of this for you.
+
+### 7.3 Alternative: automatic CD (only if you want it)
+Requires a self-hosted runner registered **in this repo/fork** with the `iis-propertymanager` label and the GitHub Secrets listed in [PRODUCTION.md](PRODUCTION.md). Order: **DB → deploy → verification**. Trigger with `gh workflow run cd.yml --repo fauxtix/PropertyManagerFL --ref master`.
+
+### 7.4 Verify
+Use the commands in section 4 of [PRODUCTION.md](PRODUCTION.md): API `401` without a key and `200` with a key, `unread-count`/inbox `200` with `X-User-Id`, `302` on the UI, 5 `.dotx` templates, bindings `HTTP://*:4300/` and `HTTPS://*:4310/`. Do not run end-lease/archiving on real data without authorisation and a backup.
+
+> First login on IIS/Production: same as §5, but e-mail delivery is real — configure `PM_EMAIL_*` for a valid SMTP. The Production UI requires a confirmed e-mail.
 
 ## 8. Checklist / common problems
 
@@ -243,8 +300,9 @@ More details: [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) and [DATABASE.md](DATABASE.m
 | `/Notifications/unread-count` → `400` | Missing `X-User-Id` | Use the `Id` from `dbo.AspNetUsers` (§6) |
 | Syncfusion warning/watermark | Invalid key, wrong version or only in one project | [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) (PT) |
 | `Failed to bind ... 4300` in Dev | Kestrel profile/BaseUrl with the IIS port | Check 5001/5000 and 7181/5152 and the Development `BaseUrl` |
-| `Login failed for user 'IIS APPPOOL\...'` | New pool without a SQL login | Run `Login_*.sql` + `UsersAndSchemas.sql` (§7) |
-| Deploy does not start / no runner | Runner not registered in this repo or wrong label | Register with `iis-propertymanager` in the correct repo/fork |
+| IIS site won't start / 500.31 “framework not found” | **.NET 10** Hosting Bundle missing (11 does not replace 10) | Install the .NET 10 Hosting Bundle ([link](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-10.0.16-windows-hosting-bundle-installer)) as admin and run `iisreset` (§7.1) |
+| `Login failed for user 'IIS APPPOOL\...'` | New pool without a SQL login | Run `Login_*.sql` + `UsersAndSchemas.sql` and grant `db_owner` (§7.2 / [DATABASE.md](DATABASE.md)) |
+| Deploy does not start / no runner | Runner not registered in this repo or wrong label | Register with `iis-propertymanager` in the correct repo/fork, or use the manual deploy §7.2 (no runner) |
 
 ## References
 

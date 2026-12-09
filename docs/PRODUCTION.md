@@ -95,15 +95,14 @@ O mesmo padrão serve para qualquer outro segredo. **Nunca** imprimir os valores
 
 ## 3. IIS
 
-### Servidor/PC novo
+### Servidor/PC novo (Windows 10 ou 11) — com ou sem runner
 
-O `deploy-iis.ps1` cria sites e app pools se faltarem, mas **não instala o IIS nem o .NET Hosting Bundle/ANCM** (necessário para o elemento `system.webServer/aspNetCore` do `web.config`). Antes do primeiro deploy:
+O `deploy-iis.ps1` cria sites e app pools se faltarem, mas **não instala o IIS nem o .NET Hosting Bundle/ANCM** (necessário para o `system.webServer/aspNetCore` do `web.config`).
 
-1. Instalar o **IIS** e o **.NET Hosting Bundle** (contém o ASP.NET Core Module) na máquina do runner. O script atual não usa URL Rewrite.
-2. Registar o runner self-hosted **neste repositório/fork** com `[self-hosted, Windows, iis-propertymanager]`; em `gh`, usar `--repo <owner>/<repo>` se for fork.
-3. Criar/configurar a BD antes do deploy (secção 0) e, se os pools forem novos, executar `Login_App.sql`, `Login_Api.sql` e `UsersAndSchemas.sql` com `db_owner` — ver [DATABASE.md](DATABASE.md).
-4. Criar os GitHub Secrets da secção 2 **no mesmo repo/fork**; num fork os valores não são herdados do repositório original.
-5. Manter as portas 4300/4310 livres; em Development/Kestrel usar 5001/7181 para não haver conflito.
+1. **Instalar IIS + .NET 10 Hosting Bundle** (a app é `net10.0`; o bundle .NET 11 **não** substitui o 10): `Win+R` → `optionalfeatures` → ativar **Serviços de Informação Internet (IIS)**. Depois instalar o Hosting Bundle .NET 10 (Windows): https://dotnet.microsoft.com/en-us/download/dotnet/10.0 → **Hosting Bundle** (recomendado 10.0.16: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-10.0.16-windows-hosting-bundle-installer) — executar o `.exe` como admin e correr `iisreset`. (O script não usa URL Rewrite.)
+2. **Criar/configurar a BD antes do deploy** (secção 0) e, se os pools forem novos, executar `Login_App.sql`, `Login_Api.sql` e `UsersAndSchemas.sql` com `db_owner` — ver [DATABASE.md](DATABASE.md).
+3. **Sem runner (deploy local/manual):** seguir a §7.2 de [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md) (publicar + correr `deploy-iis.ps1` localmente). **Com CD automático:** registar o runner self-hosted **neste repositório/fork** com `[self-hosted, Windows, iis-propertymanager]` e criar os GitHub Secrets da secção 2 **no mesmo repo/fork**.
+4. Manter as portas 4300/4310 livres; em Development/Kestrel usar 5001/7181 para não haver conflito.
 
 | Item | Valor |
 |---|---|
