@@ -195,14 +195,18 @@ curl.exe -k -s -o NUL -w '%{http_code}' -I https://localhost:7181/
 
 Expected: `200`, `200`, a list of `.dotx` files and `302` to `Identity/Account/Login`.
 
-The inbox and the notification counter require, besides the `ApiKey`, the `X-User-Id` header with the `Id` of a user in `dbo.AspNetUsers` (the UI sends it automatically; it is only needed in `curl` calls):
+This is a **single-user** app (one landlord). For manual `curl` calls, the inbox and the notification counter also require the `X-User-Id` header with that account's `Id` (the UI sends it automatically). To get it:
 
-```powershell
-curl.exe -k -s -o NUL -w '%{http_code}' -H "ApiKey: <local-api-key>" -H "X-User-Id: <user-id>" https://localhost:5001/api/Notifications/unread-count
-curl.exe -k -s -H "ApiKey: <local-api-key>" -H "X-User-Id: <user-id>" "https://localhost:5001/api/Notifications?take=1"
+```sql
+SELECT Id, Email FROM dbo.AspNetUsers;  -- returns 1 row (your account)
 ```
 
-To get the id from your test database: `SELECT Id, Email FROM dbo.AspNetUsers;`. Expected: `200` on both endpoints; without `X-User-Id` they return `400`.
+```powershell
+curl.exe -k -s -o NUL -w '%{http_code}' -H "ApiKey: <local-api-key>" -H "X-User-Id: <id>" https://localhost:5001/api/Notifications/unread-count
+curl.exe -k -s -H "ApiKey: <local-api-key>" -H "X-User-Id: <id>" "https://localhost:5001/api/Notifications?take=1"
+```
+
+Expected: `200` on both endpoints; without `X-User-Id` they return `400` (a technical requirement of that endpoint, not multi-user support).
 
 After logging in, do a non-destructive smoke test: bell and inbox, create a fictional property/unit/tenant, record a rent payment, generate a letter/PDF and upload a file. To test **End lease** and **Archive**, create disposable records: an active lease blocks archiving and debt does not block lease termination (it only raises an alert). On startup the API creates the pending alerts for all users — there is no need to populate notifications by hand. On an issued revocation letter, use **Register tenant's reply** in the lease edit form and confirm that the "revocation letter with no reply" alert disappears.
 

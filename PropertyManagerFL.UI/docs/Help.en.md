@@ -462,11 +462,11 @@ The **bell** in the top bar opens the notification centre. You can also open the
 
 - Notifications include operational alerts (appointments, rents, letters, contracts).
 - Each alert can include a **suggested action** — for example, open the tenant record, record a payment or generate the corresponding letter. The suggestion is a hint for the next step, not a complete explanation.
-- Alerts include: overdue rent, a missing overdue-rent letter, rent due soon, a revocation letter with no reply, a lease marked as issued without a generated document, and a lease terminated with outstanding rent. Alert messages are shown in the UI language.
+- Alerts include: overdue rent, a missing overdue-rent letter, rent due soon, a rent update due (lease anniversary), a revocation letter with no reply, a lease marked as issued without a generated document, and a lease terminated with outstanding rent. Alert messages are shown in the UI language.
 - Unread messages are highlighted.
 - Each alert behaves like a task: use **Mark done** to complete it and **Reopen** to make it pending again. Opening an alert only follows its suggested link — it does not complete it.
-- **Mark done does not fix the problem**: it only archives the alert for the current user. Fixing the debt or issuing the letter **does not close the alert automatically**; after resolving it, click **Mark done**. If you completed it by mistake, use **Reopen**.
-- Notifications are **per user**: each account has its own inbox and completing an alert in one account does not complete it in the others.
+- **Mark done does not fix the problem**: it only archives the alert. Fixing the debt or issuing the letter **does not close the alert automatically**; after resolving it, click **Mark done**. If you completed it by mistake, use **Reopen**.
+- This is a **single-user** app (one landlord): there is one notification inbox.
 - The **revocation letter with no reply** alert is closed by registering the tenant's reply: in the lease edit form, the **Register tenant's reply** button records the response date.
 - The **All** tab shows both pending and completed alerts; **To do** shows only pending ones. The bell counter shows pending alerts.
 - The panel footer has **Mark all as done** (asks for confirmation); the header icon opens the full list at `/notifications`, which has a button to close it.
@@ -482,6 +482,16 @@ Page: **Messages** (`/messages-modern`; the legacy version is at `/messages`). L
 ### 11.3 Calendar
 
 Page: **Calendar** (`/scheduler`). Lets you record appointments and view them in a calendar, with event search (`/scheduler/search-events`).
+
+Besides the appointments you create, the calendar automatically receives **`[PMFL]` reminders** (timed events, starting at 09:00) calculated from the deadlines in **Admin → Settings → General → Deadlines and values**:
+
+- sending the rent-update letter (lease anniversary minus the configured notice);
+- the effective date of the rent update;
+- reviewing the lease term (end date minus the configured notice);
+- reply deadlines for letters that were actually sent (revocation and late rent), with a new reminder when the reply does not arrive;
+- rent due in the next 10 days.
+
+Reminders are created when the API starts and when the bell/notifications are opened; they are not duplicated and are not deleted automatically (you can delete them in the calendar like any event).
 
 ---
 

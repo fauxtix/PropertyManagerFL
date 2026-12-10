@@ -118,9 +118,10 @@ Em `Production` os user-secrets **não** são carregados — ver [PRODUCTION.md]
 curl.exe -k -H "ApiKey: <api-key-local>" https://localhost:5001/api/Imoveis/TableHasData
 curl.exe -k -H "ApiKey: <api-key-local>" https://localhost:5001/api/Notifications/alerts
 
-# A caixa de entrada e o contador exigem também X-User-Id (a UI envia-o automaticamente)
-curl.exe -k -H "ApiKey: <api-key-local>" -H "X-User-Id: <id-utilizador>" https://localhost:5001/api/Notifications/unread-count
-curl.exe -k -H "ApiKey: <api-key-local>" -H "X-User-Id: <id-utilizador>" "https://localhost:5001/api/Notifications?take=1"
+# A app é de um único utilizador. A caixa de entrada/contador exigem também X-User-Id (a UI envia-o automaticamente);
+# para um curl manual use o Id da sua conta: SELECT Id, Email FROM dbo.AspNetUsers; (devolve 1 linha)
+curl.exe -k -H "ApiKey: <api-key-local>" -H "X-User-Id: <id-da-sua-conta>" https://localhost:5001/api/Notifications/unread-count
+curl.exe -k -H "ApiKey: <api-key-local>" -H "X-User-Id: <id-da-sua-conta>" "https://localhost:5001/api/Notifications?take=1"
 
 # Modelos de carta (devem devolver ficheiros .dotx, não uma lista vazia)
 curl.exe -k -H "ApiKey: <api-key-local>" https://localhost:5001/api/Templates/GetTemplatesFilenamesFromServer/pt-PT
@@ -129,7 +130,7 @@ curl.exe -k -H "ApiKey: <api-key-local>" https://localhost:5001/api/Templates/Ge
 curl.exe -k -I https://localhost:7181/
 ```
 
-Esperado: API `200` (com `true` no primeiro endpoint), `200`/`200` nos endpoints de notificações com `X-User-Id` e UI `302` para `Identity/Account/Login`. Sem `X-User-Id`, o contador e a caixa de entrada devolvem `400` — o `ApiKey` não basta. O `Id` vem de `SELECT Id, Email FROM dbo.AspNetUsers;` na BD de teste. O endpoint de modelos deve devolver nomes de ficheiros `.dotx`; uma lista vazia significa que a API não encontrou `Reports\Docs` no content root. Depois de autenticar, o sino de notificações aparece no layout e a caixa de entrada em `/notifications`: cada aviso pode incluir uma sugestão de ação e os alertas cobrem rendas em atraso, cartas em falta, rendas a vencer, cartas sem resposta, contratos sem documento e contratos terminados com rendas em dívida; os textos são apresentados no idioma da interface. A resposta do inquilino à carta de revogação pode ser registada na edição do contrato e fecha o alerta de cartas sem resposta.
+Esperado: API `200` (com `true` no primeiro endpoint), `200`/`200` nos endpoints de notificações com `X-User-Id` e UI `302` para `Identity/Account/Login`. Sem `X-User-Id`, o contador e a caixa de entrada devolvem `400` (requisito técnico desse endpoint; a app é de um único utilizador) - o `ApiKey` não basta. O endpoint de modelos deve devolver nomes de ficheiros `.dotx`; uma lista vazia significa que a API não encontrou `Reports\Docs` no content root. Depois de autenticar, o sino de notificações aparece no layout e a caixa de entrada em `/notifications`: cada aviso pode incluir uma sugestão de ação e os alertas cobrem rendas em atraso, cartas em falta, rendas a vencer, cartas sem resposta, contratos sem documento e contratos terminados com rendas em dívida; os textos são apresentados no idioma da interface. A resposta do inquilino à carta de revogação pode ser registada na edição do contrato e fecha o alerta de cartas sem resposta.
 
 Se a base de dados foi criada antes desta alteração, aplicar primeiro o pequeno `ALTER` da coluna `SuggestedAction` indicado em [DATABASE.md](DATABASE.md).
 

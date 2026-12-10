@@ -24,6 +24,9 @@ public class NotificationService : INotificationService
     private readonly IRecebimentoRepository _payments;
     private readonly ILogger<NotificationService> _logger;
 
+    // Serialises the agenda sync: the API startup seeding and the bell/inbox refresh can overlap.
+    private static readonly SemaphoreSlim CalendarSyncGate = new(1, 1);
+
     public NotificationService(
         INotificationRepository notifications,
         IAppointmentRepository appointments,
@@ -180,12 +183,19 @@ public class NotificationService : INotificationService
                 }
                 catch (Exception ex) { _logger.LogWarning(ex, "Alert rule 'rent letters' failed"); }
 
-                // BUG FIX: use AddMonths so December + 1 is January of the next year, never month 13.
-                var nextMonth = DateTime.Today.AddMonths(1);
-                var leasesToUpdate = leases.Where(l => l.Data_Inicio.Month == nextMonth.Month &&
-                                                       l.Data_Inicio.Year == nextMonth.Year).ToList();
-                foreach (var lease in leasesToUpdate)
+                // Rent updates are due on the lease anniversary (1 year after start / last update).
+                // Alert within 60 days before the anniversary so the 30-day legal notice can be sent.
+                // Uses month/day anniversary (any year) to avoid the old bug that only matched leases
+                // started in the next month of the same year.
+                var today = DateTime.Today;
+                var leasesToUpdate = leases
+                    .Where(l => l.Ativo)
+                    .Select(l => new { Lease = l, Anniversary = NextAnniversary(l.Data_Inicio, today), Days = DaysUntilNextAnniversary(l.Data_Inicio, today) })
+                    .Where(x => x.Days >= 0 && x.Days <= 60)
+                    .ToList();
+                foreach (var item in leasesToUpdate)
                 {
+                    var lease = item.Lease;
                     var suffix = lease.EnvioCartaAtualizacaoRenda ? "" : " - não foi enviada carta de atualização!";
                     alerts.Add(new NotificationAlertVM
                     {
@@ -238,7 +248,7 @@ public class NotificationService : INotificationService
                         Kind = "LeaseEnding",
                         Severity = "Warning",
                         Title = autoRenew
-                            ? $"Contrato do inquilino {subject} vai chegar ao fim — renovação prevista"
+                            ? $"Contrato do inquilino {subject} vai chegar ao fim - renovação prevista"
                             : $"Contrato do inquilino {subject} está prestes a terminar",
                         Body = autoRenew
                             ? "Renovação automática ativa; confirme o termo do contrato."
@@ -269,7 +279,7 @@ public class NotificationService : INotificationService
                     {
                         Kind = "RentDueSoon",
                         Severity = "Warning",
-                        Title = $"Renda a vencer — {lease.NomeInquilino} ({lease.Fracao})",
+                        Title = $"Renda a vencer - {lease.NomeInquilino} ({lease.Fracao})",
                         Body = $"Data de pagamento: {lease.Data_Pagamento:dd/MM/yyyy}.",
                         SuggestedAction = "Confirmar a data de pagamento e preparar o movimento de renda.",
                         Link = "/recebimentos/manutencao",
@@ -339,31 +349,32 @@ public class NotificationService : INotificationService
             }
             catch (Exception ex) { _logger.LogWarning(ex, "Alert rule 'late letter missing' failed"); }
 
-            // Revocation letters without an answer inside the configured deadline
-            // (the UI currently hardcodes 10 days when the setting is not usable).
+            // Revocation letters without an answer inside the configured deadline.
+            // The deadline comes only from ApplicationSettings; 0 disables the alert.
             try
             {
-                var responseDays = settings?.PrazoRespostaCartaRevogacao > 0
-                    ? settings.PrazoRespostaCartaRevogacao
-                    : (byte)10;
-                foreach (var lease in leases.Where(l => l.EnvioCartaRevogacao &&
-                                                        !l.RespostaCartaRevogacao &&
-                                                        l.DataEnvioCartaRevogacao != default &&
-                                                        l.DataEnvioCartaRevogacao.AddDays(responseDays).Date < DateTime.Today))
+                var responseDays = settings is null ? 0 : (int)settings.PrazoRespostaCartaRevogacao;
+                if (responseDays > 0)
                 {
-                    alerts.Add(new NotificationAlertVM
+                    foreach (var lease in leases.Where(l => l.EnvioCartaRevogacao &&
+                                                            !l.RespostaCartaRevogacao &&
+                                                            l.DataEnvioCartaRevogacao != default &&
+                                                            l.DataEnvioCartaRevogacao.AddDays(responseDays).Date < DateTime.Today))
                     {
-                        Kind = "LetterResponseOverdue",
-                        Severity = "Error",
-                        Title = $"Carta de revogação sem resposta — {lease.NomeInquilino} ({lease.Fracao})",
-                        Body = $"Enviada em {lease.DataEnvioCartaRevogacao:dd/MM/yyyy}; prazo de {responseDays} dias ultrapassado.",
-                        SuggestedAction = "Contactar o inquilino, registar a resposta ou avançar com a oposição à renovação.",
-                        Link = "/arrendamentos",
-                        ResourceType = "LeaseRevocationLetter",
-                        ResourceId = lease.Id,
-                        PrimaryText = lease.NomeInquilino,
-                        SecondaryText = lease.Fracao
-                    });
+                        alerts.Add(new NotificationAlertVM
+                        {
+                            Kind = "LetterResponseOverdue",
+                            Severity = "Error",
+                            Title = $"Carta de revogação sem resposta - {lease.NomeInquilino} ({lease.Fracao})",
+                            Body = $"Enviada em {lease.DataEnvioCartaRevogacao:dd/MM/yyyy}; prazo de {responseDays} dias ultrapassado.",
+                            SuggestedAction = "Contactar o inquilino, registar a resposta ou avançar com a oposição à renovação.",
+                            Link = "/arrendamentos",
+                            ResourceType = "LeaseRevocationLetter",
+                            ResourceId = lease.Id,
+                            PrimaryText = lease.NomeInquilino,
+                            SecondaryText = lease.Fracao
+                        });
+                    }
                 }
             }
             catch (Exception ex) { _logger.LogWarning(ex, "Alert rule 'letter response overdue' failed"); }
@@ -412,8 +423,273 @@ public class NotificationService : INotificationService
         return Math.Abs(12 * (today.Year - endDate.Year) + today.Month - endDate.Month);
     }
 
+    /// <summary>
+    /// Days until the next rent-update anniversary (month/day of lease start) on/after <paramref name="today"/>.
+    /// The first eligible anniversary is at least 1 year after the lease start.
+    /// </summary>
+    internal static int DaysUntilNextAnniversary(DateTime startDate, DateTime today)
+    {
+        var next = NextAnniversary(startDate, today);
+        if (next == DateTime.MaxValue.Date) return int.MaxValue;
+        return (next.Date - today.Date).Days;
+    }
+
+    /// <summary>
+    /// Next anniversary date (month/day of start) on/after <paramref name="today"/>, at least 1 year after start.
+    /// </summary>
+    internal static DateTime NextAnniversary(DateTime startDate, DateTime today)
+    {
+        if (startDate == default) return DateTime.MaxValue.Date;
+        var firstAnniversaryYear = startDate.Year + 1;
+        var year = Math.Max(firstAnniversaryYear, today.Year);
+        var candidate = SafeAnniversary(startDate, year);
+        if (candidate.Date < today.Date)
+            candidate = SafeAnniversary(startDate, year + 1);
+        if (candidate.Date < startDate.Date.AddYears(1))
+            candidate = SafeAnniversary(startDate, startDate.Year + 1);
+        return candidate.Date;
+    }
+
+    private static DateTime SafeAnniversary(DateTime startDate, int year)
+    {
+        var day = Math.Min(startDate.Day, DateTime.DaysInMonth(year, startDate.Month));
+        return new DateTime(year, startDate.Month, day);
+    }
+
     private static string AlertKey(string kind, string? resourceType, int? resourceId)
         => $"{kind}|{resourceType ?? string.Empty}|{resourceId?.ToString() ?? string.Empty}";
+
+    /// <summary>
+    /// Projects the operational dates into the agenda as ACTION reminders (never alert copies):
+    /// rent-update letter (anniversary minus the configured notice), effective rent update, lease
+    /// term review (end minus the configured revocation notice), response deadlines for letters that
+    /// were actually sent (plus an overdue record when the reply is late), sent rent-update letters
+    /// and the upcoming rent payment. Idempotent: an existing [PMFL] event with the same subject on
+    /// the same day is never recreated. Times start at 09:00 with 30-minute slots per day.
+    /// </summary>
+    private async Task SyncAlertsToCalendarAsync(IEnumerable<NotificationAlertVM> _)
+    {
+        // Startup seeding and bell/inbox refresh can overlap; only one sync at a time.
+        if (!CalendarSyncGate.Wait(0)) return;
+        try
+        {
+            var today = DateTime.Today;
+            var settings = await _appSettings.GetSettingsAsync();
+            var leases = (await _leases.GetAll() ?? Enumerable.Empty<ArrendamentoVM>())
+                .Where(l => l.Ativo && l.Data_Saida == default)
+                .ToList();
+            var existing = (await _appointments.GetAllAsync())?.ToList() ?? new List<Appointment>();
+
+            // Markers are agenda reminders (action dates), not alert copies.
+            // Order is used to assign deterministic times (09:00, 09:30, ...) per day.
+            var markers = new List<(DateTime Date, string Subject, string Description, string Severity, int Order)>();
+
+            // Prazos vêm exclusivamente de ApplicationSettings (edição em /admin/appsettings).
+            // 0 = prazo desativado, logo não se cria o marcador correspondente.
+            var envioAumentoDays = settings is null ? 0 : (int)settings.PrazoEnvioCartaAumento;
+            var envioRevogacaoDays = settings is null ? 0 : (int)settings.PrazoEnvioCartaRevogacao;
+            var respostaRevogacaoDays = settings is null ? 0 : (int)settings.PrazoRespostaCartaRevogacao;
+            var respostaAtrasoDays = settings is null ? 0 : (int)settings.PrazoRespostaCartaAtraso;
+
+            // 1) Rent update: the letter is due [PrazoEnvioCartaAumento] days before the anniversary
+            //    (Settings); the new rent is effective on the anniversary itself.
+            foreach (var lease in leases.Where(l => l.Data_Inicio != default))
+            {
+                var anniversary = NextAnniversary(lease.Data_Inicio, today);
+                if (anniversary == DateTime.MaxValue.Date) continue;
+                var who = $"{lease.NomeInquilino} ({lease.Fracao})";
+
+                if (envioAumentoDays > 0)
+                {
+                    markers.Add((anniversary.AddDays(-envioAumentoDays),
+                        $"[PMFL] Enviar carta de atualização de renda - {who}",
+                        $"Renda atualiza a {anniversary:dd/MM/yyyy} (anuidade do contrato). Enviar a carta {envioAumentoDays} dia(s) antes (prazo configurado).",
+                        "Warning", 10));
+                }
+
+                markers.Add((anniversary,
+                    $"[PMFL] Atualização de renda (nova renda em vigor) - {who}",
+                    $"Novo valor em vigor a partir de {anniversary:dd/MM/yyyy}.",
+                    "Info", 11));
+            }
+
+            // 2) Lease term: act [PrazoEnvioCartaRevogacao] days before the end date (Settings),
+            //    not on the end date itself. 0 disables the reminder.
+            if (envioRevogacaoDays > 0)
+            {
+                foreach (var lease in leases.Where(l => l.Data_Fim != default && l.Data_Fim.Date >= today))
+                {
+                    var who = $"{lease.NomeInquilino} ({lease.Fracao})";
+                    markers.Add((lease.Data_Fim.Date.AddDays(-envioRevogacaoDays),
+                        $"[PMFL] Rever termo do contrato - {who}",
+                        $"Contrato termina a {lease.Data_Fim.Date:dd/MM/yyyy}. Se não renovar, enviar a comunicação {envioRevogacaoDays} dia(s) antes (prazo configurado).",
+                        "Warning", 20));
+                }
+            }
+
+            // 3) Tenant communications: only for letters that were actually SENT (never hypothetical).
+            //    - response-deadline reminder (send date + the matching response prazo);
+            //    - when the reply is registered, a record on the reply date;
+            //    - when the deadline passed with no reply, a NEW overdue record.
+            foreach (var lease in leases.Where(l => l.EnvioCartaRevogacao && l.DataEnvioCartaRevogacao != default))
+            {
+                var who = $"{lease.NomeInquilino} ({lease.Fracao})";
+                if (lease.RespostaCartaRevogacao && lease.DataRespostaCartaRevogacao != default)
+                {
+                    markers.Add((lease.DataRespostaCartaRevogacao.Date,
+                        $"[PMFL] Resposta do inquilino (carta revogação) - {who}",
+                        $"Resposta registada a {lease.DataRespostaCartaRevogacao:dd/MM/yyyy} (carta enviada a {lease.DataEnvioCartaRevogacao:dd/MM/yyyy}).",
+                        "Success", 31));
+                }
+                else if (respostaRevogacaoDays > 0)
+                {
+                    var deadline = lease.DataEnvioCartaRevogacao.Date.AddDays(respostaRevogacaoDays);
+                    markers.Add((deadline,
+                        $"[PMFL] Prazo de resposta (carta revogação) - {who}",
+                        $"Carta enviada a {lease.DataEnvioCartaRevogacao:dd/MM/yyyy}; resposta esperada até {deadline:dd/MM/yyyy} ({respostaRevogacaoDays} dia(s), prazo configurado).",
+                        "Info", 30));
+
+                    if (today > deadline)
+                    {
+                        markers.Add((deadline,
+                            $"[PMFL] Resposta em falta (carta revogação) - {who}",
+                            $"O prazo terminou a {deadline:dd/MM/yyyy} sem resposta registada.",
+                            "Error", 5));
+                    }
+                }
+            }
+
+            foreach (var lease in leases.Where(l => l.EnvioCartaAtrasoRenda && l.DataEnvioCartaAtraso != default))
+            {
+                var who = $"{lease.NomeInquilino} ({lease.Fracao})";
+                if (lease.RespostaCartaAtrasoRenda && lease.DataRespostaCartaAtrasoRenda != default)
+                {
+                    markers.Add((lease.DataRespostaCartaAtrasoRenda.Date,
+                        $"[PMFL] Resposta do inquilino (carta atraso renda) - {who}",
+                        $"Resposta registada a {lease.DataRespostaCartaAtrasoRenda:dd/MM/yyyy} (carta enviada a {lease.DataEnvioCartaAtraso:dd/MM/yyyy}).",
+                        "Success", 31));
+                }
+                else if (respostaAtrasoDays > 0)
+                {
+                    var deadline = lease.DataEnvioCartaAtraso.Date.AddDays(respostaAtrasoDays);
+                    markers.Add((deadline,
+                        $"[PMFL] Prazo de resposta (carta atraso renda) - {who}",
+                        $"Carta enviada a {lease.DataEnvioCartaAtraso:dd/MM/yyyy}; resposta esperada até {deadline:dd/MM/yyyy} ({respostaAtrasoDays} dia(s), prazo configurado).",
+                        "Info", 30));
+
+                    if (today > deadline)
+                    {
+                        markers.Add((deadline,
+                            $"[PMFL] Resposta em falta (carta atraso renda) - {who}",
+                            $"O prazo terminou a {deadline:dd/MM/yyyy} sem resposta registada.",
+                            "Error", 5));
+                    }
+                }
+            }
+
+            // 4) Rent-update letters already sent (tenant document type 16 - the actual send record).
+            try
+            {
+                var documents = (await _tenants.GetDocumentos() ?? Enumerable.Empty<DocumentoInquilinoVM>())
+                    .Where(d => d.DocumentType == 16 && d.ReferralDate != default)
+                    .Where(d => (today - d.ReferralDate.Date).TotalDays <= 400)
+                    .GroupBy(d => d.TenantId)
+                    .Select(g => g.OrderByDescending(d => d.ReferralDate).First());
+
+                foreach (var document in documents)
+                {
+                    foreach (var lease in leases.Where(l => l.ID_Inquilino == document.TenantId))
+                    {
+                        var who = $"{lease.NomeInquilino} ({lease.Fracao})";
+                        markers.Add((document.ReferralDate.Date,
+                            $"[PMFL] Carta de atualização de renda enviada - {who}",
+                            $"Documento registado a {document.ReferralDate:dd/MM/yyyy}.",
+                            "Success", 12));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Alert calendar sync: tenant documents snapshot failed");
+            }
+
+            // 5) Rent due soon (informational, upcoming window) - kept as a short-horizon reminder.
+            foreach (var lease in leases.Where(l => l.Data_Pagamento != default))
+            {
+                var due = lease.Data_Pagamento.Date;
+                var days = (due - today).Days;
+                if (days < 0 || days > 10) continue;
+                markers.Add((due,
+                    $"[PMFL] Renda a vencer - {lease.NomeInquilino} ({lease.Fracao})",
+                    $"Data de pagamento: {due:dd/MM/yyyy}.",
+                    "Info", 40));
+            }
+
+            // Deduplicate (same subject+date) and assign deterministic times.
+            // Every situation type has its own 09:00-based slot; a second event of the same type on
+            // the same day moves to the next 30-minute step.
+            var occurrences = new Dictionary<(DateTime Day, int Order), int>();
+            foreach (var marker in markers
+                         .GroupBy(m => $"{m.Date:yyyyMMdd}|{m.Subject}", StringComparer.OrdinalIgnoreCase)
+                         .Select(g => g.First())
+                         .OrderBy(m => m.Date.Date).ThenBy(m => m.Order).ThenBy(m => m.Subject, StringComparer.OrdinalIgnoreCase))
+            {
+                var day = marker.Date.Date;
+                var alreadyExists = existing.Any(a =>
+                    a.StartTime.Date == day &&
+                    string.Equals(a.Subject, marker.Subject, StringComparison.OrdinalIgnoreCase));
+                if (alreadyExists) continue;
+
+                // 09:00 overdue, 09:30 rent-update letter, 10:00 effective update, 10:30 letter sent,
+                // 11:00 lease term, 11:30 response deadline, 12:00 reply received, 12:30 rent due.
+                var baseMinute = marker.Order switch
+                {
+                    5 => 0,
+                    10 => 30,
+                    11 => 60,
+                    12 => 90,
+                    20 => 120,
+                    30 => 150,
+                    31 => 180,
+                    _ => 210
+                };
+
+                var key = (day, marker.Order);
+                occurrences.TryGetValue(key, out var occurrence);
+                occurrences[key] = occurrence + 1;
+
+                var start = day.AddHours(9).AddMinutes(baseMinute + 30 * occurrence);
+
+                await _appointments.InsertAsync(new Appointment
+                {
+                    Subject = marker.Subject,
+                    Location = "PMFL",
+                    Description = marker.Description,
+                    StartTime = start,
+                    EndTime = start.AddMinutes(30),
+                    IsAllDay = false,
+                    CategoryColor = CategoryColorForSeverity(marker.Severity),
+                    ApptType = 5
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Alert calendar sync failed");
+        }
+        finally
+        {
+            CalendarSyncGate.Release();
+        }
+    }
+
+    private static string CategoryColorForSeverity(string severity) => (severity ?? string.Empty).ToLowerInvariant() switch
+    {
+        "error" or "danger" => "#dc3545",
+        "warning" => "#f57c00",
+        "success" => "#2e7d32",
+        _ => "#1a73e8"
+    };
 
     /// <summary>
     /// Computes current alerts and inserts only those not already in the user's inbox.
@@ -432,7 +708,8 @@ public class NotificationService : INotificationService
             var knownKeys = new HashSet<string>(existing.Select(n =>
                 AlertKey(n.Kind, n.ResourceType, n.ResourceId)), StringComparer.Ordinal);
 
-            foreach (var alert in await GetAlertsAsync())
+            var alerts = await GetAlertsAsync();
+            foreach (var alert in alerts)
             {
                 try
                 {
@@ -458,6 +735,8 @@ public class NotificationService : INotificationService
                     _logger.LogWarning(ex, "Failed to persist alert '{Kind}'", alert.Kind);
                 }
             }
+
+            await SyncAlertsToCalendarAsync(alerts);
         }
         catch (Exception ex)
         {

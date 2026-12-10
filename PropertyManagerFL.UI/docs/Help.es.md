@@ -463,11 +463,11 @@ La **campana** de la barra superior abre el centro de notificaciones. También p
 
 - Las notificaciones incluyen avisos operativos (citas, rentas, cartas, contratos).
 - Cada aviso puede incluir una **acción sugerida** — por ejemplo, abrir la ficha del inquilino, registrar un pago o generar la carta correspondiente. La sugerencia es una indicación del próximo paso, no una explicación completa.
-- Los avisos incluyen: rentas atrasadas, falta de carta de aviso, rentas próximas a vencer, carta de revocación sin respuesta, contrato marcado como emitido sin documento generado y contrato finalizado con rentas pendientes. Los mensajes de los avisos se muestran en el idioma de la interfaz.
+- Los avisos incluyen: rentas atrasadas, falta de carta de aviso, rentas próximas a vencer, actualización de renta próxima (aniversario del contrato), carta de revocación sin respuesta, contrato marcado como emitido sin documento generado y contrato finalizado con rentas pendientes. Los mensajes de los avisos se muestran en el idioma de la interfaz.
 - Los mensajes sin leer aparecen destacados.
 - Cada aviso funciona como una tarea: use **Marcar como hecho** para concluirlo y **Reabrir** para devolverlo a pendiente. Abrir el aviso solo navega a la página sugerida; no lo concluye.
-- **Marcar como hecho no resuelve el problema**: solo archiva el aviso para el usuario actual. Corregir la deuda o emitir la carta **no cierra el aviso automáticamente**; después de resolverlo, haga clic en **Marcar como hecho**. Si lo concluyó por error, use **Reabrir**.
-- Las notificaciones son **por usuario**: cada cuenta tiene su propia bandeja y concluir en una cuenta no lo concluye en las demás.
+- **Marcar como hecho no resuelve el problema**: solo archiva el aviso. Corregir la deuda o emitir la carta **no cierra el aviso automáticamente**; después de resolverlo, haga clic en **Marcar como hecho**. Si lo concluyó por error, use **Reabrir**.
+- La aplicación es de **usuario único** (el arrendador): existe una sola bandeja de notificaciones.
 - La alerta **carta de revocación sin respuesta** se cierra al registrar la respuesta del inquilino: en la edición del contrato, el botón **Registrar respuesta del inquilino** guarda la fecha de respuesta.
 - La pestaña **Todas** muestra pendientes y hechos; la pestaña **Pendientes** muestra solo los pendientes. El contador de la campana cuenta los pendientes.
 - El pie del panel tiene **Marcar todas como hechas** (pide confirmación); el icono del encabezado abre la lista completa en `/notifications`, que tiene un botón para cerrarla.
@@ -483,6 +483,16 @@ Página: **Mensajes** (`/messages-modern`; la versión anterior está en `/messa
 ### 11.3 Agenda
 
 Página: **Agenda** (`/scheduler`). Permite registrar citas y consultarlas en un calendario, con búsqueda de eventos (`/scheduler/search-events`).
+
+Además de las citas que cree, la agenda recibe automáticamente **recordatorios `[PMFL]`** (eventos con hora, a partir de las 09:00), calculados a partir de los plazos definidos en **Admin → Definiciones → General → Plazos y valores**:
+
+- envío de la carta de actualización de renta (aniversario del contrato menos el plazo de envío);
+- fecha efectiva de la actualización de renta;
+- revisión del término del contrato (fecha-fin menos el plazo de envío de la comunicación);
+- plazos de respuesta de cartas efectivamente enviadas (revocación y atraso), con un nuevo aviso cuando la respuesta no llega;
+- renta próxima a vencer en los próximos 10 días.
+
+Los recordatorios se crean al arrancar la API y al abrir la campana/notificaciones; no se duplican y no se eliminan automáticamente (puede eliminarlos en la agenda como cualquier evento).
 
 ---
 

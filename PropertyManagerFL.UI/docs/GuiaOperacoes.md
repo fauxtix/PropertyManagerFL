@@ -141,8 +141,7 @@ Na grelha **Pagamentos → Manutenção**, cada renda em dívida ou paga parcial
 
 - O **sino** na barra superior abre a caixa de notificações; a página completa está em
   `/notifications`.
-- As notificações são **por utilizador**: cada conta tem a sua caixa. Concluir numa conta não
-  conclui nas outras.
+- A aplicação é de **utilizador único** (o senhorio): existe uma só caixa de notificações.
 - Os alertas são gerados no **arranque da API** e quando a caixa/sino é aberto. Não são tempo real.
 - A **sugestão** apresentada em cada alerta é uma indicação do próximo passo, não uma explicação
   completa. Este guia detalha o que fazer em cada caso.
@@ -169,9 +168,8 @@ Na grelha **Pagamentos → Manutenção**, cada renda em dívida ou paga parcial
 
 ### 2.3 O que “Concluir” faz — e não faz
 
-- Marca o alerta como **concluído** para o utilizador atual.
+- Marca o alerta como **concluído**.
 - **Não** corrige a dívida, **não** envia cartas e **não** altera contratos.
-- **Não** fecha o alerta nas outras contas.
 - **Não** volta a aparecer automaticamente enquanto o problema persistir. Se foi concluído por
   engano, use **Reabrir**.
 - A aba **Por tratar** mostra os pendentes; **Todas** mostra pendentes e concluídos. O contador do
@@ -183,10 +181,28 @@ Na grelha **Pagamentos → Manutenção**, cada renda em dívida ou paga parcial
   atualização deixam de ser gerados no modo manual. A carta continua a ser gerada manualmente.
 - **Renovação automática**: só muda o texto do alerta de fim de contrato; **não** altera a
   data-fim.
-- **Prazo de resposta à carta de revogação**: se estiver a 0 ou inválido, a aplicação usa **10
-  dias**.
+- **Prazo de resposta à carta de revogação**: usa o valor de **Admin → Definições**; se estiver a
+  **0**, o alerta e o lembrete correspondentes **não são gerados**.
 - **Documentos**: os alertas de cartas só sabem o que foi gerado/registado **na aplicação**. Uma
   carta enviada por fora não é detetada.
+
+### 2.5 Agenda: lembretes automáticos
+
+A agenda (`/scheduler`) recebe automaticamente **lembretes `[PMFL]`** com hora (a partir das
+09:00), calculados a partir dos prazos de **Admin → Definições → Geral → Prazos e valores**:
+
+- **Enviar carta de atualização de renda** — anuidade do contrato menos `PrazoEnvioCartaAumento`.
+- **Atualização de renda (nova renda em vigor)** — data da anuidade.
+- **Rever termo do contrato** — data-fim menos `PrazoEnvioCartaRevogacao` (nunca a data de fim).
+- **Prazo de resposta** e **Resposta em falta** — só para cartas efetivamente enviadas
+  (revogação/atraso), usando o respetivo `PrazoRespostaCarta*`; há um novo registo quando a
+  resposta não chega.
+- **Carta de atualização de renda enviada** — data do documento registado no inquilino.
+- **Renda a vencer** — data de pagamento nos próximos 10 dias.
+
+Os lembretes são criados no arranque da API e ao abrir o sino/notificações; não são duplicados
+(não recria o mesmo assunto no mesmo dia) e não são apagados automaticamente. Pode eliminá-los na
+agenda como qualquer outro evento.
 
 ---
 

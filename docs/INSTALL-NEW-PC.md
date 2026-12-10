@@ -197,14 +197,18 @@ curl.exe -k -s -o NUL -w '%{http_code}' -I https://localhost:7181/
 
 Esperado: `200`, `200`, lista de ficheiros `.dotx` e `302` para `Identity/Account/Login`.
 
-A caixa de entrada e o contador de notificações exigem, além do `ApiKey`, o cabeçalho `X-User-Id` com o `Id` de um utilizador em `dbo.AspNetUsers` (a UI envia-o automaticamente; só é necessário em chamadas `curl`):
+A app é de **um único utilizador** (o senhorio). Nas chamadas manuais com `curl`, a caixa de entrada e o contador de notificações exigem também o cabeçalho `X-User-Id` com o `Id` dessa conta (a UI envia-o automaticamente). Para o obter:
 
-```powershell
-curl.exe -k -s -o NUL -w '%{http_code}' -H "ApiKey: <api-key-local>" -H "X-User-Id: <id-do-utilizador>" https://localhost:5001/api/Notifications/unread-count
-curl.exe -k -s -H "ApiKey: <api-key-local>" -H "X-User-Id: <id-do-utilizador>" "https://localhost:5001/api/Notifications?take=1"
+```sql
+SELECT Id, Email FROM dbo.AspNetUsers;  -- devolve 1 linha (a sua conta)
 ```
 
-Para obter o id na sua BD de teste: `SELECT Id, Email FROM dbo.AspNetUsers;`. Esperado: `200` nos dois endpoints; sem `X-User-Id` devolvem `400`.
+```powershell
+curl.exe -k -s -o NUL -w '%{http_code}' -H "ApiKey: <api-key-local>" -H "X-User-Id: <id>" https://localhost:5001/api/Notifications/unread-count
+curl.exe -k -s -H "ApiKey: <api-key-local>" -H "X-User-Id: <id>" "https://localhost:5001/api/Notifications?take=1"
+```
+
+Esperado: `200` nos dois endpoints; sem `X-User-Id` devolvem `400` (requisito técnico do endpoint, não suporte multi-utilizador).
 
 Depois do login, fazer um smoke não destrutivo: sino e caixa de entrada, criar um imóvel/fração/inquilino fictício, registar uma renda, gerar uma carta/PDF e carregar um ficheiro. Para testar **Terminar contrato** e **Arquivar**, criar registos descartáveis: o contrato ativo bloqueia o arquivamento e a dívida não bloqueia o fim do contrato (gera apenas alerta). Ao arrancar, a API cria os alertas pendentes de todos os utilizadores — não é preciso povoar notificações à mão. Numa carta de revogação emitida, usar **Registar resposta do inquilino** na edição do contrato e confirmar que o alerta «carta de revogação sem resposta» desaparece.
 

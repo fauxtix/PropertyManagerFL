@@ -463,11 +463,11 @@ O **sino** na barra superior abre o centro de notificações. Também pode abrir
 
 - As notificações incluem avisos operacionais (consultas, rendas, cartas, contratos).
 - Cada aviso pode trazer uma **sugestão de ação** — por exemplo, abrir a ficha do inquilino, registar um pagamento ou gerar a carta correspondente. A sugestão é uma indicação do próximo passo, não uma explicação completa.
-- Os alertas incluem: rendas em atraso, falta de carta de aviso, rendas a vencer em breve, carta de revogação sem resposta, contrato emitido sem documento gerado e contrato terminado com rendas em dívida. As mensagens dos alertas são apresentadas no idioma da interface.
+- Os alertas incluem: rendas em atraso, falta de carta de aviso, rendas a vencer em breve, atualização de renda a vencer (anuidade do contrato), carta de revogação sem resposta, contrato emitido sem documento gerado e contrato terminado com rendas em dívida. As mensagens dos alertas são apresentadas no idioma da interface.
 - As mensagens por ler aparecem assinaladas.
 - Cada aviso funciona como uma tarefa: use o botão **Concluir** para o marcar como concluído e **Reabrir** para o devolver a pendente. Abrir o aviso apenas navega para a página sugerida — não o conclui.
-- **Concluir não resolve o problema**: apenas arquiva o alerta para o utilizador atual. Corrigir a dívida ou emitir a carta **não fecha o alerta sozinho**; depois de resolver, clique **Concluir**. Se concluiu por engano, use **Reabrir**.
-- As notificações são **por utilizador**: cada conta tem a sua caixa e concluir numa conta não conclui nas outras.
+- **Concluir não resolve o problema**: apenas arquiva o alerta. Corrigir a dívida ou emitir a carta **não fecha o alerta sozinho**; depois de resolver, clique **Concluir**. Se concluiu por engano, use **Reabrir**.
+- A aplicação é de **utilizador único** (o senhorio): existe uma só caixa de notificações.
 - O alerta **carta de revogação sem resposta** fecha-se ao registar a resposta do inquilino: na edição do contrato, o botão **Registar resposta do inquilino** grava a data da resposta.
 - A aba **Todas** mostra pendentes e concluídos; a aba **Por tratar** mostra apenas os pendentes. O contador do sino conta os pendentes.
 - O rodapé do painel tem **Marcar todas como concluídas** (pede confirmação); o ícone no cabeçalho abre a lista completa em `/notifications`, que tem um botão para fechar.
@@ -483,6 +483,16 @@ Página: **Mensagens** (`/messages-modern`; a versão antiga está em `/messages
 ### 11.3 Agenda
 
 Página: **Agenda** (`/scheduler`). Permite registar compromissos e consultas, com vista de calendário e pesquisa de eventos (`/scheduler/search-events`).
+
+Além dos compromissos que criar, a agenda recebe automaticamente **lembretes `[PMFL]`** (eventos com hora, a partir das 09:00), calculados a partir dos prazos definidos em **Admin → Definições → Geral → Prazos e valores**:
+
+- envio da carta de atualização de renda (anuidade do contrato menos o prazo de envio);
+- data efetiva da atualização de renda;
+- revisão do termo do contrato (data-fim menos o prazo de envio da comunicação);
+- prazos de resposta de cartas efetivamente enviadas (revogação e atraso), com um novo aviso quando a resposta não chega;
+- renda a vencer nos próximos 10 dias.
+
+Os lembretes são criados no arranque da API e ao abrir o sino/notificações, não são duplicados e não são apagados automaticamente (pode eliminá-los na agenda, como qualquer evento).
 
 ---
 

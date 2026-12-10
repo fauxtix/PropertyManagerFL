@@ -24,6 +24,7 @@ PII in them.
 
 ## Repo shape
 
+- **Product is single-user (one landlord).** Do not design or describe flows as multi-user. ASP.NET Identity/`AspNetUsers` and the `X-User-Id` header exist only for technical reasons (the single login and manual API calls to the notifications endpoint) — they do not mean multi-user support.
 - `PropertyManagerFL.sln` is the build boundary: Core, Application, Infrastructure, Api, UI,
   EmailService. Five other `.csproj` files sit outside it (`Client.Infrastrucure` [sic], `Shared`,
   `Sql`, `Logging`, `Application/Shared/CommonLayer`); `Logging` is empty but referenced by Api.

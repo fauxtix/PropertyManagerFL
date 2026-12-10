@@ -463,11 +463,11 @@ La **cloche** dans la barre supérieure ouvre le centre de notifications. Vous p
 
 - Les notifications comprennent les alertes opérationnelles (rendez-vous, loyers, lettres, contrats).
 - Chaque alerte peut inclure une **action suggérée** — par exemple ouvrir la fiche du locataire, enregistrer un paiement ou générer la lettre correspondante. La suggestion est une indication de la prochaine étape, pas une explication complète.
-- Les alertes comprennent : loyers en retard, lettre de rappel manquante, loyer à échoir prochainement, lettre de révocation sans réponse, bail marqué comme émis sans document généré et bail terminé avec des loyers impayés. Les messages des alertes sont affichés dans la langue de l’interface.
+- Les alertes comprennent : loyers en retard, lettre de rappel manquante, loyer à échoir prochainement, mise à jour du loyer à venir (anniversaire du bail), lettre de révocation sans réponse, bail marqué comme émis sans document généré et bail terminé avec des loyers impayés. Les messages des alertes sont affichés dans la langue de l’interface.
 - Les messages non lus sont mis en évidence.
 - Chaque alerte fonctionne comme une tâche : utilisez **Marquer comme terminé** pour la terminer et **Rouvrir** pour la remettre en attente. Ouvrir l’alerte suit seulement le lien suggéré ; cela ne la termine pas.
-- **Marquer comme terminé ne résout pas le problème** : cela archive seulement l’alerte pour l’utilisateur actuel. Corriger la dette ou émettre la lettre **ne ferme pas l’alerte automatiquement** ; après résolution, cliquez sur **Marquer comme terminé**. Si vous l’avez terminée par erreur, utilisez **Rouvrir**.
-- Les notifications sont **par utilisateur** : chaque compte a sa propre boîte et terminer une alerte dans un compte ne la termine pas dans les autres.
+- **Marquer comme terminé ne résout pas le problème** : cela archive seulement l’alerte. Corriger la dette ou émettre la lettre **ne ferme pas l’alerte automatiquement** ; après résolution, cliquez sur **Marquer comme terminé**. Si vous l’avez terminée par erreur, utilisez **Rouvrir**.
+- L’application est **mono-utilisateur** (un seul bailleur) : il existe une seule boîte de notifications.
 - L'alerte **lettre de révocation sans réponse** se ferme en enregistrant la réponse du locataire : dans la modification du bail, le bouton **Enregistrer la réponse du locataire** enregistre la date de réponse.
 - L’onglet **Toutes** affiche les alertes en attente et terminées ; l’onglet **À traiter** affiche uniquement les alertes en attente. Le compteur de la cloche compte les alertes en attente.
 - Le pied du panneau contient **Tout marquer comme terminé** (avec confirmation) ; l’icône de l’en-tête ouvre la liste complète sur `/notifications`, qui dispose d’un bouton pour la fermer.
@@ -482,7 +482,17 @@ Page : **Messages** (`/messages-modern` ; l’ancienne version se trouve sur `/m
 
 ### 11.3 Agenda
 
-Page : **Agenda** (`/scheduler`). Permet d’enregistrer des rendez-vous et de les consulter dans un calendrier, avec recherche d’événements (`/scheduler/search-events`).
+Page : **Agenda** (`/scheduler`). Permet d'enregistrer des rendez-vous et de les consulter dans un calendrier, avec recherche d'événements (`/scheduler/search-events`).
+
+En plus des rendez-vous que vous créez, l’agenda reçoit automatiquement des **rappels `[PMFL]`** (événements horodatés, à partir de 09:00), calculés à partir des délais définis dans **Admin → Paramètres → Général → Délais et valeurs** :
+
+- envoi de la lettre de mise à jour du loyer (anniversaire du bail moins le délai d’envoi) ;
+- date effective de la mise à jour du loyer ;
+- révision du terme du bail (date de fin moins le délai d’envoi de la communication) ;
+- délais de réponse des lettres réellement envoyées (révocation et retard), avec un nouveau rappel lorsque la réponse n’arrive pas ;
+- loyer à échoir dans les 10 prochains jours.
+
+Les rappels sont créés au démarrage de l’API et à l’ouverture de la cloche/notifications ; ils ne sont pas dupliqués et ne sont pas supprimés automatiquement (vous pouvez les supprimer dans l’agenda comme tout autre événement).
 
 ---
 
