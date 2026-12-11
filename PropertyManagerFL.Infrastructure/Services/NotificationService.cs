@@ -116,10 +116,12 @@ public class NotificationService : INotificationService
         try
         {
             var settings = await _appSettings.GetSettingsAsync();
-            // Terminated leases stay in the database for history but must not keep producing
-            // operational alerts (rent due, renewal, revocation letters, etc.).
+            // Terminated/archived leases stay in the database for history but must not keep producing
+            // operational alerts (rent due, renewal, revocation letters, etc.). A lease is still
+            // active for operational purposes until its contract end date (Data_Fim); Data_Saida is
+            // only set on actual exit/revocation/archival and is handled separately.
             var leases = (await _leases.GetAll() ?? Enumerable.Empty<ArrendamentoVM>())
-                .Where(l => l.Ativo && l.Data_Saida == default)
+                .Where(l => l.Ativo && (l.Data_Fim == default || l.Data_Fim.Date >= DateTime.Today))
                 .ToList();
 
             // Shared snapshots. Each source is optional: a failure must not suppress unrelated rules.
@@ -476,7 +478,7 @@ public class NotificationService : INotificationService
             var today = DateTime.Today;
             var settings = await _appSettings.GetSettingsAsync();
             var leases = (await _leases.GetAll() ?? Enumerable.Empty<ArrendamentoVM>())
-                .Where(l => l.Ativo && l.Data_Saida == default)
+                .Where(l => l.Ativo && (l.Data_Fim == default || l.Data_Fim.Date >= today))
                 .ToList();
             var existing = (await _appointments.GetAllAsync())?.ToList() ?? new List<Appointment>();
 
@@ -628,6 +630,8 @@ public class NotificationService : INotificationService
             // Deduplicate (same subject+date) and assign deterministic times.
             // Every situation type has its own 09:00-based slot; a second event of the same type on
             // the same day moves to the next 30-minute step.
+            // Never create markers in the past (they would be invisible noise); skip only that date,
+            // not the other future markers for the same lease/situation.
             var occurrences = new Dictionary<(DateTime Day, int Order), int>();
             foreach (var marker in markers
                          .GroupBy(m => $"{m.Date:yyyyMMdd}|{m.Subject}", StringComparer.OrdinalIgnoreCase)
@@ -635,6 +639,8 @@ public class NotificationService : INotificationService
                          .OrderBy(m => m.Date.Date).ThenBy(m => m.Order).ThenBy(m => m.Subject, StringComparer.OrdinalIgnoreCase))
             {
                 var day = marker.Date.Date;
+                if (day < today) continue;
+
                 var alreadyExists = existing.Any(a =>
                     a.StartTime.Date == day &&
                     string.Equals(a.Subject, marker.Subject, StringComparison.OrdinalIgnoreCase));

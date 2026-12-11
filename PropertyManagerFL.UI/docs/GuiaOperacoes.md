@@ -240,6 +240,32 @@ Em **Arrendamentos** há dois botões:
   dívida**.
 - O fiador só é arquivado se não estiver noutro contrato ativo.
 - Não é possível arquivar um inquilino com contrato ativo: termine primeiro o contrato.
+- Na lista de **Inquilinos**, o filtro **Ativos** (por omissão) esconde os arquivados; use **Todos**
+  para os ver. No separador de fiadores do inquilino, cada linha mostra **Arquivar** ou **Reativar**
+  conforme o estado.
+- Um inquilino ou fiador arquivado pode ser **reativado** no filtro **Todos** (ícone de reativação).
+  Voltar a arquivar um registo já arquivado mostra apenas um aviso, sem alterar dados.
+
+### 3.3 Retirar uma fração do património
+
+Em **Imóveis**, a fração tem a ação **Retirar do património** (venda, doação, permuta ou outra
+transmissão). A operação **não apaga nada**: a fração fica em histórico, apenas de leitura, e o
+imóvel só desaparece do filtro normal quando não tiver outras frações ativas.
+
+- A fração apresenta o estado **Vendida**, **Doada**, **Permutada** ou **Transferida**, conforme o
+  motivo escolhido.
+- Só é permitido retirar sem contrato ativo, sem rendas em dívida e sem lote de rendas por
+  confirmar. Termine o contrato e regularize os valores primeiro.
+- As cartas e comunicações legais são tratadas fora da aplicação; a confirmação apenas pede
+  que assuma essa responsabilidade.
+- Contratos, inquilinos, fiadores, pagamentos, despesas, documentos, imagens, seguros e
+  condomínios mantêm-se na base de dados. Os pagamentos de renda continuam nas estatísticas.
+- A fração fora do património não pode ser reativada, editada, apagada, nem receber novos
+  contratos ou pagamentos.
+- O filtro **Alugados** mostra os imóveis com frações alugadas; **Mostrar todos** inclui imóveis
+  vagos, sem frações e históricos.
+- Em **Pagamentos**, o filtro **Atuais / Histórico** separa os pagamentos de frações fora do
+  património, que ficam apenas de leitura.
 
 ---
 

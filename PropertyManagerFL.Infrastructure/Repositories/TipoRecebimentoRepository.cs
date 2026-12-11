@@ -31,11 +31,26 @@ namespace PropertyManagerFL.Infrastructure.Repositories
 			}
 		}
 
+		public int GetID_ByCodigo(string codigo)
+		{
+			// IDs fixos dos tipos de recebimento usados pela lógica. As descrições
+			// continuam editáveis sem afetar estas operações.
+			return codigo?.Trim().ToUpperInvariant() switch
+			{
+				"PAGAMENTO_PARCIAL" => 1,
+				"RENDA_EM_ATRASO" => 4,
+				"PAGAMENTO_RENDA" => 11,
+				"ACERTO_RENDA" => 12,
+				"CAUCAO" => 14,
+				_ => 0
+			};
+		}
+
 		public IEnumerable<LookupTableVM> GetOutroTipoRecebimento()
 		{
 			StringBuilder sb = new StringBuilder();
 			sb.Append("SELECT Id, Descricao FROM TipoRecebimento ");
-			sb.Append("WHERE Descricao != 'Pagamento de renda'");
+			sb.Append("WHERE Id <> 11");
 
 			using (var connection = _context.CreateConnection())
 			{

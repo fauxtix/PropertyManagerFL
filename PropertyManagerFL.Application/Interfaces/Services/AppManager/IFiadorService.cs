@@ -9,6 +9,7 @@ namespace PropertyManagerFL.Application.Interfaces.Services.AppManager
 	{
         Task<bool> ApagaFiador(int id);
         Task<ArchiveResult> ArchiveFiador(int id);
+        Task<ArchiveResult> UnarchiveFiador(int id);
         Task<bool> AtualizaFiador(int id, FiadorVM Fiador);
         Task<IEnumerable<FiadorVM>> GetAll();
         Task<IEnumerable<LookupTableVM>> GetFiadoresDisponiveis();

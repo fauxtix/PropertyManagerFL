@@ -2937,6 +2937,42 @@ Cv: age coefficient (property age)</value>
   <data name="ArchiveFailed" xml:space="preserve">
     <value>Could not archive the record. Please check the log.</value>
   </data>
+  <data name="Reactivate" xml:space="preserve">
+    <value>Reactivate</value>
+  </data>
+  <data name="ReactivateTenantConfirmText" xml:space="preserve">
+    <value>Are you sure you want to reactivate the tenant</value>
+  </data>
+  <data name="ReactivateGuarantorConfirmText" xml:space="preserve">
+    <value>Are you sure you want to reactivate the guarantor</value>
+  </data>
+  <data name="ReactivateSuccessTenant" xml:space="preserve">
+    <value>Tenant reactivated successfully.</value>
+  </data>
+  <data name="ReactivateSuccessGuarantor" xml:space="preserve">
+    <value>Guarantor reactivated successfully.</value>
+  </data>
+  <data name="ArchiveAlreadyArchivedTenant" xml:space="preserve">
+    <value>This tenant is already archived.</value>
+  </data>
+  <data name="ArchiveAlreadyArchivedGuarantor" xml:space="preserve">
+    <value>This guarantor is already archived.</value>
+  </data>
+  <data name="ReactivateAlreadyActiveTenant" xml:space="preserve">
+    <value>This tenant is already active.</value>
+  </data>
+  <data name="ReactivateAlreadyActiveGuarantor" xml:space="preserve">
+    <value>This guarantor is already active.</value>
+  </data>
+  <data name="TenantFilterActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="TenantFilterAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="NenhumInquilinoAtivo" xml:space="preserve">
+    <value>No active tenants to show.</value>
+  </data>
   <data name="TituloTaxaIRS" xml:space="preserve">
     <value>IRS rate (%)</value>
   </data>
@@ -2964,4 +3000,53 @@ Cv: age coefficient (property age)</value>
   <data name="TituloValorRecebidoAlterado" xml:space="preserve">
     <value>Amount received changed</value>
   </data>
+  <data name="Alienar" xml:space="preserve"><value>Remove from portfolio</value></data>
+  <data name="Venda" xml:space="preserve"><value>Sale</value></data>
+  <data name="Doacao" xml:space="preserve"><value>Donation</value></data>
+  <data name="Permuta" xml:space="preserve"><value>Exchange</value></data>
+  <data name="Outro" xml:space="preserve"><value>Other</value></data>
+  <data name="DataAlienacao" xml:space="preserve"><value>Removal date</value></data>
+  <data name="TipoAlienacao" xml:space="preserve"><value>Removal type</value></data>
+  <data name="ValorAlienacao" xml:space="preserve"><value>Removal value</value></data>
+  <data name="Comprador" xml:space="preserve"><value>Buyer</value></data>
+  <data name="AlienacaoAviso" xml:space="preserve"><value>The fraction leaves your portfolio and becomes read-only history. Contracts, payments, documents and other records remain.</value></data>
+  <data name="AlienacaoCartasConfirmadas" xml:space="preserve"><value>I confirm the required legal letters/communications have already been handled by me.</value></data>
+  <data name="AlienacaoSemRetorno" xml:space="preserve"><value>I understand removal from the portfolio is final and cannot be reversed.</value></data>
+  <data name="AlienacaoUltimaFracao" xml:space="preserve"><value>This is the last active fraction of the property. The property will remain only in history.</value></data>
+  <data name="AlienacaoEscreverNome" xml:space="preserve"><value>Type the fraction name to confirm removal</value></data>
+  <data name="AlienacaoResumo" xml:space="preserve"><value>Summary</value></data>
+  <data name="AlienacaoSucesso" xml:space="preserve"><value>Fraction removed from the portfolio. History is preserved.</value></data>
+  <data name="AlienacaoContratoAtivo" xml:space="preserve"><value>There is an active lease. End it before removing the fraction from the portfolio.</value></data>
+  <data name="AlienacaoLoteTemporario" xml:space="preserve"><value>There is a pending rent batch. Resolve it before removing the fraction from the portfolio.</value></data>
+  <data name="AlienacaoComDivida" xml:space="preserve"><value>There is outstanding rent. Settle it before removing the fraction from the portfolio.</value></data>
+  <data name="AlienacaoDataInvalida" xml:space="preserve"><value>Invalid removal date.</value></data>
+  <data name="AlienacaoTipoInvalido" xml:space="preserve"><value>Invalid removal type.</value></data>
+  <data name="AlienacaoFalhou" xml:space="preserve"><value>Could not remove the fraction from the portfolio.</value></data>
+  <data name="FracaoNaoEncontrada" xml:space="preserve"><value>Fraction not found.</value></data>
+  <data name="FracaoAlienadaReadOnly" xml:space="preserve"><value>Fraction outside the portfolio. Read-only.</value></data>
+  <data name="ImovelHistoricoReadOnly" xml:space="preserve"><value>Property in history only. It cannot be changed.</value></data>
+  <data name="ImovelComFracoesNaoApagavel" xml:space="preserve"><value>The property has fractions. It cannot be deleted.</value></data>
+  <data name="FracaoComHistoricoNaoApagavel" xml:space="preserve"><value>The fraction has history. It cannot be deleted.</value></data>
+  <data name="NenhumImovelAlugado" xml:space="preserve"><value>No properties with rented fractions. Use Show all.</value></data>
+  <data name="ImoveisAlugados" xml:space="preserve"><value>Rented</value></data>
+  <data name="MostrarTodos" xml:space="preserve"><value>Show all</value></data>
+  <data name="FracaoAlugada" xml:space="preserve"><value>Rented</value></data>
+  <data name="FracoesAtivas" xml:space="preserve"><value>Active</value></data>
+  <data name="FracoesAlienadas" xml:space="preserve"><value>Outside portfolio</value></data>
+  <data name="Historico" xml:space="preserve"><value>History</value></data>
+  <data name="SemFracoes" xml:space="preserve"><value>No fractions</value></data>
+  <data name="Alugado" xml:space="preserve"><value>Rented</value></data>
+  <data name="Vago" xml:space="preserve"><value>Vacant</value></data>
+  <data name="SituacaoAlienada" xml:space="preserve"><value>Outside portfolio</value></data>
+  <data name="SituacaoLivreEmFalta" xml:space="preserve"><value>The Free status is not configured.</value></data>
+  <data name="PagamentosAtuais" xml:space="preserve"><value>Current</value></data>
+  <data name="PagamentoFracaoAlienadaReadOnly" xml:space="preserve"><value>Payment of a fraction outside the portfolio. Read-only.</value></data>
+  <data name="SituacaoFracaoSemNovosRegistos" xml:space="preserve"><value>Creating new fraction statuses is not allowed.</value></data>
+  <data name="SituacaoFracaoSemApagarRegistos" xml:space="preserve"><value>Deleting fraction statuses is not allowed.</value></data>
+  <data name="TipoRecebimentoSistemaSemApagar" xml:space="preserve"><value>This receipt type is used by the application and cannot be deleted.</value></data>
+  <data name="Vendida" xml:space="preserve"><value>Sold</value></data>
+  <data name="Doada" xml:space="preserve"><value>Donated</value></data>
+  <data name="Permutada" xml:space="preserve"><value>Exchanged</value></data>
+  <data name="Transferida" xml:space="preserve"><value>Transferred</value></data>
+  <data name="ForaDoPatrimonio" xml:space="preserve"><value>Outside portfolio</value></data>
 </root>

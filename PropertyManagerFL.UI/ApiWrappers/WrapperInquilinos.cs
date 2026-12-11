@@ -185,6 +185,29 @@ namespace PropertyManagerFL.UI.ApiWrappers
         }
 
         /// <summary>
+        /// Reativa o inquilino arquivado, sem apagar contratos, rendas, documentos ou histórico.
+        /// </summary>
+        public async Task<ArchiveResult> UnarchiveInquilino(int id)
+        {
+            try
+            {
+                using (HttpResponseMessage result = await _httpClient.PostAsync($"{_uri}/UnarchiveInquilino/{id}", null))
+                {
+                    var data = await result.Content.ReadAsStringAsync();
+                    var archiveResult = JsonConvert.DeserializeObject<ArchiveResult>(data)
+                                        ?? new ArchiveResult { Code = "ERROR", Message = "Empty API response." };
+                    archiveResult.Success = archiveResult.Success && result.IsSuccessStatusCode;
+                    return archiveResult;
+                }
+            }
+            catch (Exception exc)
+            {
+                _logger.LogError(exc, "Erro ao reativar Inquilino");
+                return new ArchiveResult { Success = false, Code = "ERROR", Message = exc.Message };
+            }
+        }
+
+        /// <summary>
         /// Delete tenant
         /// </summary>
         /// <param name="id"></param>

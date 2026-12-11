@@ -7,6 +7,7 @@ namespace PropertyManagerFL.Application.Interfaces.Repositories
 	public interface ITipoRecebimentoRepository : IBaseRepository<TipoRecebimento>
 	{
 		int GetID_ByDescription(string sDescricao);
+		int GetID_ByCodigo(string codigo);
 		IEnumerable<LookupTableVM> GetOutroTipoRecebimento();
 	}
 }

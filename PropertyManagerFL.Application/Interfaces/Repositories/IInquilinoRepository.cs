@@ -13,6 +13,7 @@ namespace PropertyManagerFL.Application.Interfaces.Repositories
         Task<Inquilino> AtualizaInquilino(AlteraInquilino inquilino);
         Task ApagaInquilino(int id);
         Task<ArchiveResult> ArchiveInquilino(int id);
+        Task<ArchiveResult> UnarchiveInquilino(int id);
         Task<string> GetNomeInquilino(int id);
         int GetFirstId_Inquilino();
         int GetFirstIdInquilino();

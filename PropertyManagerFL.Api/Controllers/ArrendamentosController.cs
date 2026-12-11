@@ -16,6 +16,7 @@ namespace PropertyManagerFL.Api.Controllers
     {
         private readonly IArrendamentoRepository _repoArrendamentos;
         private readonly IInquilinoRepository _repoInquilinos;
+        private readonly IFracaoRepository _repoFracoes;
         private readonly INotificationRepository _repoNotifications;
         private readonly IMapper _mapper;
         private readonly ILogger<ArrendamentosController> _logger;
@@ -36,7 +37,8 @@ namespace PropertyManagerFL.Api.Controllers
                                        ILogger<ArrendamentosController> logger,
                                        IInquilinoRepository repoInquilinos,
                                        IWebHostEnvironment environment,
-                                       INotificationRepository repoNotifications)
+                                       INotificationRepository repoNotifications,
+                                       IFracaoRepository repoFracoes)
         {
             _repoArrendamentos = repoArrendamentos;
             _mapper = mapper;
@@ -44,6 +46,7 @@ namespace PropertyManagerFL.Api.Controllers
             _repoInquilinos = repoInquilinos;
             _environment = environment;
             _repoNotifications = repoNotifications;
+            _repoFracoes = repoFracoes;
         }
 
         [HttpPost("InsertArrendamento")]
@@ -59,6 +62,12 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return BadRequest();
                 }
+
+                var fraction = await _repoFracoes.GetFracao_ById(novoArrendamento.ID_Fracao);
+                if (fraction is null)
+                    return NotFound(new { Code = "FRACTION_NOT_FOUND", Message = "Fraction not found." });
+                if (fraction.IsAlienada)
+                    return Conflict(new { Code = "FRACTION_ALIENATED", Message = "A fração fora do património não aceita novos contratos." });
 
                 int insertedId = await _repoArrendamentos.InsertArrendamento(novoArrendamento);
                 if (insertedId == -1)
@@ -109,6 +118,10 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound($"O Arrendamento com o Id {id} não foi encontrado");
                 }
 
+                var leaseGuard = await EnsureLeaseFractionEditable(leaseToUpdate);
+                if (leaseGuard is not null)
+                    return leaseGuard;
+
                 var updateOk = await _repoArrendamentos.UpdateArrendamento(alteraArrendamento);
                 if (!updateOk)
                 {
@@ -145,6 +158,10 @@ namespace PropertyManagerFL.Api.Controllers
                     _logger.LogError($"Arrendamento com o Id {id} não encontrado");
                     return NotFound($"Arrendamento com o Id {id} não encontrado");
                 }
+
+                var leaseGuard = await EnsureLeaseFractionEditable(leaseToDelete);
+                if (leaseGuard is not null)
+                    return leaseGuard;
 
                 await _repoArrendamentos.DeleteArrendamento(id);
                 _logger.LogInformation("Arrendamento apagado com sucesso");
@@ -1286,6 +1303,18 @@ namespace PropertyManagerFL.Api.Controllers
                 return InternalError($"{location}: {e.Message} - {e.InnerException}");
             }
 
+        }
+
+        private async Task<IActionResult?> EnsureLeaseFractionEditable(ArrendamentoVM lease)
+        {
+            var fraction = await _repoFracoes.GetFracao_ById(lease.ID_Fracao);
+            if (fraction is null)
+                return NotFound(new { Code = "FRACTION_NOT_FOUND", Message = "Fraction not found." });
+
+            if (fraction.IsAlienada)
+                return Conflict(new { Code = "FRACTION_ALIENATED", Message = "O histórico de uma fração fora do património é apenas de leitura." });
+
+            return null;
         }
 
         private string GetControllerActionNames()

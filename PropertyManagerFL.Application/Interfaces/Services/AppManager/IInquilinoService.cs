@@ -26,6 +26,7 @@ namespace PropertyManagerFL.Application.Interfaces.Services.AppManager
         Task<bool> AtualizaInquilino(int id, InquilinoVM inquilino);
         Task<bool> ApagaInquilino(int id);
         Task<ArchiveResult> ArchiveInquilino(int id);
+        Task<ArchiveResult> UnarchiveInquilino(int id);
 
         Task<int> CriaDocumentoInquilino(DocumentoInquilinoVM documento);
         Task<bool> AtualizaDocumentoInquilino(int id, DocumentoInquilinoVM document);

@@ -51,7 +51,7 @@
     <hr />
 
     <div class="container-fluid">
-        @if (AllowManagement)
+        @if (AllowManagement && AllowInsert)
         {
             <SfButton CssClass="e-success e-round-corner"
                   IconCss="fas fa-plus" @onclick="@onAddRecord"
@@ -90,15 +90,18 @@
                                                                            IconPosition = @IconPosition.Right
                                                                        })">
                                     </GridCommandColumn>
-                                    <GridCommandColumn Type=CommandButtonType.Delete Title="@L["DeleteMsg"]"
-                                                   ButtonOption="@(new CommandButtonOptions()
-                                                                       {
-                                                                           Content = "",
-                                                                           CssClass = "e-outline e-danger e-round-corner",
-                                                                           IconCss = "fa fa-trash",
-                                                                           IconPosition = @IconPosition.Right
-                                                                       })">
-                                    </GridCommandColumn>
+                                    @if (AllowDelete)
+                                    {
+                                        <GridCommandColumn Type=CommandButtonType.Delete Title="@L["DeleteMsg"]"
+                                                       ButtonOption="@(new CommandButtonOptions()
+                                                                           {
+                                                                               Content = "",
+                                                                               CssClass = "e-outline e-danger e-round-corner",
+                                                                               IconCss = "fa fa-trash",
+                                                                               IconPosition = @IconPosition.Right
+                                                                           })">
+                                        </GridCommandColumn>
+                                    }
                                 }
                             </GridCommandColumns>
                         </GridColumn>
@@ -339,6 +342,10 @@
     public Func<TItem, bool>? ValidateDelete { get; set; }
     [Parameter]
     public bool AllowManagement { get; set; } = true; // new => 12/2021
+    [Parameter]
+    public bool AllowInsert { get; set; } = true;
+    [Parameter]
+    public bool AllowDelete { get; set; } = true;
 
     private Stack<string> navigationHistory = new Stack<string>();
 

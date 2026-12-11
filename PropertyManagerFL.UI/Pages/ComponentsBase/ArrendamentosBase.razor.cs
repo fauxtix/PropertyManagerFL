@@ -31,6 +31,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
     [Inject] public IContratoService contratosService { get; set; } = default!;
     [Inject] public IInquilinoService inquilinosService { get; set; } = default!;
     [Inject] public IRecebimentoService recebimentosService { get; set; } = default!;
+    [Inject] public IFracaoService fracoesService { get; set; } = default!;
     [Inject] protected IValidationService validatorService { get; set; } = default!;
     [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
     [Inject] protected IAppSettingsService appSettingsService { get; set; } = default!;
@@ -680,6 +681,14 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         LeaseId = args!.RowData!.Id;
         selectedRowData = args.RowData;
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
+
+        if (await IsLeaseFractionAlienated(SelectedLease))
+        {
+            AlertVisibility = true;
+            WarningMessage = L["FracaoAlienadaReadOnly"];
+            return;
+        }
+
         OriginalLeaseData = DirtyState.Snapshot(SelectedLease);
 
         AddEditLeaseVisibility = true;
@@ -698,6 +707,13 @@ public class ArrendamentosBase : ComponentBase, IDisposable
 
         SelectedLease = await arrendamentosService!.GetArrendamento_ById(LeaseId);
 
+        if (await IsLeaseFractionAlienated(SelectedLease))
+        {
+            AlertVisibility = true;
+            WarningMessage = L["FracaoAlienadaReadOnly"];
+            return;
+        }
+
         DeleteLeaseCaption = SelectedLease?.NomeInquilino;
 
         OriginalLeaseData = DirtyState.Snapshot(SelectedLease);
@@ -714,6 +730,15 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             DeleteLeaseVisibility = true;
             StateHasChanged();
         }
+    }
+
+    private async Task<bool> IsLeaseFractionAlienated(ArrendamentoVM? lease)
+    {
+        if (lease is null || lease.ID_Fracao <= 0)
+            return false;
+
+        var fraction = await fracoesService.GetFracao_ById(lease.ID_Fracao);
+        return fraction?.IsAlienada == true;
     }
 
     protected async Task OnCoefficientCommandClicked(CommandClickEventArgs<CoeficienteAtualizacaoRendas> args)
@@ -1495,7 +1520,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             Data_Inicio = FirstDayOfNextMonth(DateTime.Now),
             Data_Fim = FirstDayOfNextMonth(DateTime.Now.AddYears(DefaultLeaseTermInYears)),
             Data_Pagamento = DateTime.Now,
-            Data_Saida = DateTime.Now.AddYears(DefaultLeaseTermInYears),
+            Data_Saida = default, // só preenchida em revogação/saída/arquivo
             Prazo = DefaultLeaseTermInYears,
             DocumentoGerado = "",
             Doc_IRS = AppSettings!.ComprovativoIRS,
@@ -1526,7 +1551,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         NewCaption = L["NewMsg"] + " " + L["TituloArrendamento"] + " - " + L["TituloContratoExistente"];
 
         // O prazo do contrato existente tem de usar a mesma fonte que o fluxo "Novo":
-        // Data_Fim/Data_Saida e Prazo/Prazo_Meses têm de contar a mesma história.
+        // Data_Fim e Prazo/Prazo_Meses têm de contar a mesma história. Data_Saida só na saída/revogação.
         int leaseTermInYears = Math.Max(1, (int)(AppSettings?.PrazoContratoEmAnos ?? DefaultLeaseTermInYears));
 
         SelectedLease = new ArrendamentoVM()
@@ -1537,7 +1562,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             Data_Inicio = FirstDayOfNextMonth(DateTime.Now),
             Data_Fim = FirstDayOfNextMonth(DateTime.Now.AddYears(leaseTermInYears)),
             Data_Pagamento = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1),
-            Data_Saida = DateTime.Now.AddYears(leaseTermInYears),
+            Data_Saida = default, // só preenchida em revogação/saída/arquivo
             DocumentoGerado = "",
             Doc_IRS = true,
             Doc_Vencimento = true,

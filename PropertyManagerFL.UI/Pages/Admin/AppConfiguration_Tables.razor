@@ -29,6 +29,8 @@
                          OnRefresh="HandleRefreshData"
                          PageTitle="@PageTitle"
                          ValidateDelete="IsDescriptionInUse"
+                         AllowInsert="@(!IsSituacaoFracao)"
+                         AllowDelete="@(!IsSituacaoFracao)"
                          TextPropertyName="Descricao"
                          ValuePropertyName="Codigo">
 </ConfigurationTablesView>
@@ -53,6 +55,9 @@
 
     [Parameter] public List<TModel>? ItemsList { get; set; } = default!;
 
+    private bool IsSituacaoFracao =>
+        string.Equals(WorkTableName, "SituacaoFracao", StringComparison.OrdinalIgnoreCase);
+
     protected bool AlertVisibility = false;
     protected string alertMessage = "";
     AppDefinitions.AlertMessageType messageType;
@@ -66,6 +71,15 @@
 
     protected async Task InsertRecord(TModel record)
     {
+        if (IsSituacaoFracao)
+        {
+            AlertVisibility = true;
+            alertMessage = L["SituacaoFracaoSemNovosRegistos"];
+            messageType = AppDefinitions.AlertMessageType.Warning;
+            StateHasChanged();
+            return;
+        }
+
         Descricao = ItemText(record);
         var entryExists = await lookupTablesService.CheckIfRecordExist(Descricao, WorkTableName!);
         if (!entryExists)
@@ -115,7 +129,27 @@
 
     protected async Task DeleteRecord(TModel model)
     {
+        if (IsSituacaoFracao)
+        {
+            AlertVisibility = true;
+            alertMessage = L["SituacaoFracaoSemApagarRegistos"];
+            messageType = AppDefinitions.AlertMessageType.Warning;
+            StateHasChanged();
+            return;
+        }
+
         Id = ItemValue(model);
+
+        // Tipos de recebimento usados pela lógica (renda, caução, acerto/atraso).
+        if (string.Equals(WorkTableName, "TipoRecebimento", StringComparison.OrdinalIgnoreCase)
+            && Id is 1 or 4 or 11 or 12 or 14)
+        {
+            AlertVisibility = true;
+            alertMessage = L["TipoRecebimentoSistemaSemApagar"];
+            messageType = AppDefinitions.AlertMessageType.Warning;
+            StateHasChanged();
+            return;
+        }
         var deleteOk = await lookupTablesService.DeleteRegisto(Id, WorkTableName!); // Generic Delete operation
         if (deleteOk)
         {

@@ -2935,6 +2935,42 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
   <data name="ArchiveFailed" xml:space="preserve">
     <value>No se pudo archivar el registro. Consulte el log, por favor.</value>
   </data>
+  <data name="Reactivate" xml:space="preserve">
+    <value>Reactivar</value>
+  </data>
+  <data name="ReactivateTenantConfirmText" xml:space="preserve">
+    <value>¿Seguro que desea reactivar al inquilino</value>
+  </data>
+  <data name="ReactivateGuarantorConfirmText" xml:space="preserve">
+    <value>¿Seguro que desea reactivar al fiador</value>
+  </data>
+  <data name="ReactivateSuccessTenant" xml:space="preserve">
+    <value>Inquilino reactivado correctamente.</value>
+  </data>
+  <data name="ReactivateSuccessGuarantor" xml:space="preserve">
+    <value>Fiador reactivado correctamente.</value>
+  </data>
+  <data name="ArchiveAlreadyArchivedTenant" xml:space="preserve">
+    <value>Este inquilino ya está archivado.</value>
+  </data>
+  <data name="ArchiveAlreadyArchivedGuarantor" xml:space="preserve">
+    <value>Este fiador ya está archivado.</value>
+  </data>
+  <data name="ReactivateAlreadyActiveTenant" xml:space="preserve">
+    <value>Este inquilino ya está activo.</value>
+  </data>
+  <data name="ReactivateAlreadyActiveGuarantor" xml:space="preserve">
+    <value>Este fiador ya está activo.</value>
+  </data>
+  <data name="TenantFilterActive" xml:space="preserve">
+    <value>Activos</value>
+  </data>
+  <data name="TenantFilterAll" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="NenhumInquilinoAtivo" xml:space="preserve">
+    <value>No hay inquilinos activos para mostrar.</value>
+  </data>
   <data name="TituloTaxaIRS" xml:space="preserve">
     <value>Tasa del IRS (%)</value>
   </data>
@@ -2965,4 +3001,53 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
   <data name="TituloValorRecebidoAlterado" xml:space="preserve">
     <value>Importe recibido modificado</value>
   </data>
+  <data name="Alienar" xml:space="preserve"><value>Retirar del patrimonio</value></data>
+  <data name="Venda" xml:space="preserve"><value>Venta</value></data>
+  <data name="Doacao" xml:space="preserve"><value>Donación</value></data>
+  <data name="Permuta" xml:space="preserve"><value>Permuta</value></data>
+  <data name="Outro" xml:space="preserve"><value>Otro</value></data>
+  <data name="DataAlienacao" xml:space="preserve"><value>Fecha de retirada</value></data>
+  <data name="TipoAlienacao" xml:space="preserve"><value>Tipo de retirada</value></data>
+  <data name="ValorAlienacao" xml:space="preserve"><value>Valor de la retirada</value></data>
+  <data name="Comprador" xml:space="preserve"><value>Comprador</value></data>
+  <data name="AlienacaoAviso" xml:space="preserve"><value>La fracción sale de su patrimonio y pasa a historial, solo lectura. Contratos, pagos, documentos y demás registros se mantienen.</value></data>
+  <data name="AlienacaoCartasConfirmadas" xml:space="preserve"><value>Confirmo que las cartas/comunicaciones legales ya han sido tratadas por mí.</value></data>
+  <data name="AlienacaoSemRetorno" xml:space="preserve"><value>Comprendo que la retirada del patrimonio es definitiva y no puede revertirse.</value></data>
+  <data name="AlienacaoUltimaFracao" xml:space="preserve"><value>Esta es la última fracción activa del inmueble. El inmueble quedará solo en historial.</value></data>
+  <data name="AlienacaoEscreverNome" xml:space="preserve"><value>Escriba el nombre de la fracción para confirmar la retirada</value></data>
+  <data name="AlienacaoResumo" xml:space="preserve"><value>Resumen</value></data>
+  <data name="AlienacaoSucesso" xml:space="preserve"><value>Fracción retirada del patrimonio. El historial se mantiene.</value></data>
+  <data name="AlienacaoContratoAtivo" xml:space="preserve"><value>Existe un contrato activo. Termínelo antes de retirar la fracción del patrimonio.</value></data>
+  <data name="AlienacaoLoteTemporario" xml:space="preserve"><value>Existe un lote de rentas pendiente. Resuélvalo antes de retirar la fracción del patrimonio.</value></data>
+  <data name="AlienacaoComDivida" xml:space="preserve"><value>Existen rentas pendientes. Regularícelas antes de retirar la fracción del patrimonio.</value></data>
+  <data name="AlienacaoDataInvalida" xml:space="preserve"><value>Fecha de retirada inválida.</value></data>
+  <data name="AlienacaoTipoInvalido" xml:space="preserve"><value>Tipo de retirada inválido.</value></data>
+  <data name="AlienacaoFalhou" xml:space="preserve"><value>No se pudo retirar la fracción del patrimonio.</value></data>
+  <data name="FracaoNaoEncontrada" xml:space="preserve"><value>Fracción no encontrada.</value></data>
+  <data name="FracaoAlienadaReadOnly" xml:space="preserve"><value>Fracción fuera del patrimonio. Solo lectura.</value></data>
+  <data name="ImovelHistoricoReadOnly" xml:space="preserve"><value>Inmueble solo en historial. No puede modificarse.</value></data>
+  <data name="ImovelComFracoesNaoApagavel" xml:space="preserve"><value>El inmueble tiene fracciones. No puede eliminarse.</value></data>
+  <data name="FracaoComHistoricoNaoApagavel" xml:space="preserve"><value>La fracción tiene historial. No puede eliminarse.</value></data>
+  <data name="NenhumImovelAlugado" xml:space="preserve"><value>No hay inmuebles con fracciones alquiladas. Use Mostrar todos.</value></data>
+  <data name="ImoveisAlugados" xml:space="preserve"><value>Alquilados</value></data>
+  <data name="MostrarTodos" xml:space="preserve"><value>Mostrar todos</value></data>
+  <data name="FracaoAlugada" xml:space="preserve"><value>Alquiladas</value></data>
+  <data name="FracoesAtivas" xml:space="preserve"><value>Activas</value></data>
+  <data name="FracoesAlienadas" xml:space="preserve"><value>Fuera del patrimonio</value></data>
+  <data name="Historico" xml:space="preserve"><value>Historial</value></data>
+  <data name="SemFracoes" xml:space="preserve"><value>Sin fracciones</value></data>
+  <data name="Alugado" xml:space="preserve"><value>Alquilado</value></data>
+  <data name="Vago" xml:space="preserve"><value>Vacío</value></data>
+  <data name="SituacaoAlienada" xml:space="preserve"><value>Fuera del patrimonio</value></data>
+  <data name="SituacaoLivreEmFalta" xml:space="preserve"><value>El estado Libre no está configurado.</value></data>
+  <data name="PagamentosAtuais" xml:space="preserve"><value>Actuales</value></data>
+  <data name="PagamentoFracaoAlienadaReadOnly" xml:space="preserve"><value>Pago de fracción fuera del patrimonio. Solo lectura.</value></data>
+  <data name="SituacaoFracaoSemNovosRegistos" xml:space="preserve"><value>No se permite crear nuevos estados de fracción.</value></data>
+  <data name="SituacaoFracaoSemApagarRegistos" xml:space="preserve"><value>No se permite eliminar estados de fracción.</value></data>
+  <data name="TipoRecebimentoSistemaSemApagar" xml:space="preserve"><value>Este tipo de recibo lo usa la aplicación y no puede eliminarse.</value></data>
+  <data name="Vendida" xml:space="preserve"><value>Vendida</value></data>
+  <data name="Doada" xml:space="preserve"><value>Donada</value></data>
+  <data name="Permutada" xml:space="preserve"><value>Permutada</value></data>
+  <data name="Transferida" xml:space="preserve"><value>Transferida</value></data>
+  <data name="ForaDoPatrimonio" xml:space="preserve"><value>Fuera del patrimonio</value></data>
 </root>

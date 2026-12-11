@@ -9,6 +9,7 @@ namespace PropertyManagerFL.Application.Interfaces.Repositories
     {
         Task ApagaFiador(int id);
         Task<ArchiveResult> ArchiveFiador(int id);
+        Task<ArchiveResult> UnarchiveFiador(int id);
         Task<Fiador> AtualizaFiador(AlteraFiador Fiador);
         Task AtualizaSaldo(int id, decimal saldoCorrente);
         Task<bool> CanFiadorBeDeleted(int id);

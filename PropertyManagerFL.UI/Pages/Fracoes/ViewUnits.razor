@@ -96,7 +96,9 @@ else
     {
 
         HideUnitDiv = true;
-        Units = await UnitsService!.GetAll() ?? Enumerable.Empty<FracaoVM>();
+        Units = (await UnitsService!.GetAll() ?? Enumerable.Empty<FracaoVM>())
+            .Where(u => !u.IsAlienada)
+            .ToList();
     }
 
     private async Task ShowUnit(int Id)

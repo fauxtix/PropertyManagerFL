@@ -4,6 +4,7 @@ using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.ViewModels.Fracoes;
 using PropertyManagerFL.Application.ViewModels.Imoveis;
+using PropertyManagerFL.Application.ViewModels.LookupTables;
 using PropertyManagerFL.UI.DirtyTracking;
 using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Notifications;
@@ -28,7 +29,30 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
         protected IEnumerable<ImovelVM>? properties { get; set; }
+        protected IEnumerable<ImovelVM>? allProperties { get; set; }
         protected IEnumerable<FracaoVM>? units { get; set; }
+        protected IEnumerable<FracaoVM>? allUnits { get; set; }
+
+        /// <summary>
+        /// Mostra também frações alienadas no detalhe.
+        /// </summary>
+        protected bool ShowAllProperties { get; set; } = true;
+
+        protected bool AlienationDialogVisibility { get; set; }
+        protected AlienacaoPreflightVM? AlienationPreflight { get; set; }
+        protected AlienarFracaoRequest AlienationRequest { get; set; } = new();
+        protected bool AlienationLegalConfirmed { get; set; }
+        protected bool AlienationNoUndoConfirmed { get; set; }
+        protected string? AlienationTypedName { get; set; }
+        protected bool AlienationBusy { get; set; }
+
+        protected IEnumerable<LookupTableVM> AlienationTypes => new List<LookupTableVM>
+        {
+            new() { Id = 1, Descricao = L["Venda"] },
+            new() { Id = 2, Descricao = L["Doacao"] },
+            new() { Id = 3, Descricao = L["Permuta"] },
+            new() { Id = 4, Descricao = L["Outro"] }
+        };
         protected ImovelVM? SelectedProperty { get; set; }
         protected FracaoVM? SelectedUnit { get; set; }
         protected SeguroVM? SelectedPolicy { get; set; }
@@ -103,12 +127,38 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             IsDirty = false;
 
-            properties = await GetAllProperties();
-            if (!properties.Any())
+            await RefreshData();
+        }
+
+        protected async Task RefreshData()
+        {
+            allProperties = (await GetAllProperties()).ToList();
+            allUnits = (await unitsService!.GetAll() ?? Enumerable.Empty<FracaoVM>()).ToList();
+            ApplyPropertyFilter();
+
+            if (!properties!.Any())
             {
                 WarningMessage = L["TituloSemDadosParaMostrar"];
                 WarningVisibility = true;
             }
+            else
+            {
+                WarningVisibility = false;
+            }
+        }
+
+        protected void SetShowAllProperties(bool showAll)
+        {
+            ShowAllProperties = showAll;
+            ApplyPropertyFilter();
+            StateHasChanged();
+        }
+
+        protected void ApplyPropertyFilter()
+        {
+            // Imóvel não é unidade de aluguer: mostrar todos (Ativo/Histórico vem da fração/património).
+            var source = allProperties ?? Enumerable.Empty<ImovelVM>();
+            properties = source.OrderBy(p => p.Id).ToList();
         }
 
         /// <summary>
@@ -130,16 +180,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         /// <returns></returns>
         public IEnumerable<FracaoVM> GetProperty_Units(int id)
         {
-            try
-            {
-                IEnumerable<FracaoVM> propertyUnitsList = Task.Run(async () => await unitsService!.GetFracoes_Imovel(PropertyId)).Result;
-                propertyUnitsList.OrderByDescending(p => p.Id).ToList();
-                return propertyUnitsList;
-            }
-            catch (Exception)
-            {
-                throw;
-            }
+            var source = allUnits ?? Enumerable.Empty<FracaoVM>();
+            return source
+                .Where(u => u.Id_Imovel == id && (ShowAllProperties || !u.IsAlienada))
+                .OrderBy(u => u.Id)
+                .ToList();
         }
 
         protected async Task PropertyDoubleClickHandler(RecordDoubleClickEventArgs<ImovelVM> args)
@@ -148,6 +193,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             PropertyId = args!.RowData!.Id;
             modulo = Modules.Imoveis;
             SelectedProperty = await propertiesService!.GetImovel_ById(PropertyId);
+
+            if (args.RowData.IsHistorical)
+            {
+                ShowInfoAlert(L["TituloImovel"], L["ImovelHistoricoReadOnly"]);
+                return;
+            }
+
             OriginalPropertyData = DirtyState.Snapshot(SelectedProperty);
 
             AddEditPropertyVisibility = true;
@@ -399,6 +451,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             DeletePropertyCaption = SelectedProperty.Descricao;
 
+            if (args!.RowData!.IsHistorical)
+            {
+                ShowInfoAlert(L["TituloImovel"], L["ImovelHistoricoReadOnly"]);
+                return;
+            }
+
             if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 AddEditPropertyVisibility = true;
@@ -421,6 +479,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             modulo = Modules.Fracoes;
             SelectedUnit = await unitsService!.GetFracao_ById(UnitId);
             SelectedUnit.Apolice = await unitsService.GetApoliceFracao_ById(UnitId);
+
+            if (SelectedUnit.IsAlienada)
+            {
+                ShowInfoAlert(L["TituloFracao"], L["FracaoAlienadaReadOnly"]);
+                return;
+            }
 
             OriginalUnitData = DirtyState.Snapshot(SelectedUnit);
             EditCaption = L["EditMsg"] + " " + L["TituloFracao"];
@@ -445,6 +509,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             DeleteUnitCaption = SelectedUnit.Descricao;
 
+            if (SelectedUnit.IsAlienada)
+            {
+                ShowInfoAlert(L["TituloFracao"], L["FracaoAlienadaReadOnly"]);
+                return;
+            }
+
             if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 EditCaption = L["EditMsg"] + " " + L["TituloFracao"];
@@ -459,7 +529,219 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
         }
 
+        // ---- Ações por template (a alienação não usa command columns) ----
 
+        public async Task OnEditPropertyClicked(ImovelVM property)
+        {
+            if (property.IsHistorical)
+            {
+                ShowInfoAlert(L["TituloImovel"], L["ImovelHistoricoReadOnly"]);
+                return;
+            }
+
+            IsDirty = false;
+            PropertyId = property.Id;
+            modulo = Modules.Imoveis;
+            SelectedProperty = await propertiesService!.GetImovel_ById(PropertyId);
+            OriginalPropertyData = DirtyState.Snapshot(SelectedProperty);
+            EditCaption = L["EditMsg"] + " " + L["TituloImovel"];
+            RecordMode = OpcoesRegisto.Gravar;
+            units = await unitsService!.GetFracoes_Imovel(PropertyId);
+            AddEditPropertyVisibility = true;
+        }
+
+        public void OnDeletePropertyClicked(ImovelVM property)
+        {
+            if (!property.CanDelete)
+            {
+                ShowInfoAlert(L["TituloImovel"], L["ImovelComFracoesNaoApagavel"]);
+                return;
+            }
+
+            IsDirty = false;
+            PropertyId = property.Id;
+            modulo = Modules.Imoveis;
+            SelectedProperty = property;
+            DeletePropertyCaption = property.Descricao;
+            DeleteCaption = L["DeleteMsg"] + " " + L["TituloImovel"];
+            DeletePropertyVisibility = true;
+        }
+
+        public async Task OnEditUnitClicked(FracaoVM unit)
+        {
+            if (unit.IsAlienada)
+            {
+                ShowInfoAlert(L["TituloFracao"], L["FracaoAlienadaReadOnly"]);
+                return;
+            }
+
+            IsDirty = false;
+            UnitId = unit.Id;
+            modulo = Modules.Fracoes;
+            SelectedUnit = await unitsService!.GetFracao_ById(UnitId);
+            SelectedUnit.Apolice = await unitsService.GetApoliceFracao_ById(UnitId);
+            OriginalUnitData = DirtyState.Snapshot(SelectedUnit);
+            EditCaption = L["EditMsg"] + " " + L["TituloFracao"];
+            RecordMode = OpcoesRegisto.Gravar;
+            AddEditUnitVisibility = true;
+        }
+
+        public void OnDeleteUnitClicked(FracaoVM unit)
+        {
+            if (!unit.CanDelete)
+            {
+                ShowInfoAlert(L["TituloFracao"], L["FracaoComHistoricoNaoApagavel"]);
+                return;
+            }
+
+            IsDirty = false;
+            UnitId = unit.Id;
+            modulo = Modules.Fracoes;
+            SelectedUnit = unit;
+            DeleteUnitCaption = unit.Descricao;
+            DeleteCaption = L["DeleteMsg"] + " " + L["TituloFracao"];
+            DeleteUnitVisibility = true;
+        }
+
+        public async Task OnAlienateUnitClicked(FracaoVM unit)
+        {
+            IsDirty = false;
+            UnitId = unit.Id;
+            modulo = Modules.Fracoes;
+            SelectedUnit = await unitsService!.GetFracao_ById(UnitId);
+
+            AlienationPreflight = await unitsService.GetAlienacaoPreflight(UnitId);
+            AlienationRequest = new AlienarFracaoRequest
+            {
+                Id = UnitId,
+                DataAlienacao = DateTime.Today,
+                TipoAlienacao = (int)TipoAlienacao.Venda
+            };
+            AlienationLegalConfirmed = false;
+            AlienationNoUndoConfirmed = false;
+            AlienationTypedName = string.Empty;
+
+            if (AlienationPreflight is null)
+            {
+                ShowInfoAlert(L["Alienar"], L["FracaoNaoEncontrada"]);
+                return;
+            }
+
+            if (AlienationPreflight.HasActiveLease)
+            {
+                ShowWarningAlert(L["Alienar"], L["AlienacaoContratoAtivo"]);
+                return;
+            }
+
+            if (AlienationPreflight.HasPendingRents)
+            {
+                ShowWarningAlert(L["Alienar"], L["AlienacaoLoteTemporario"]);
+                return;
+            }
+
+            if (AlienationPreflight.HasDebt)
+            {
+                ShowWarningAlert(L["Alienar"], L["AlienacaoComDivida"]);
+                return;
+            }
+
+            AlienationDialogVisibility = true;
+        }
+
+        protected string AlienationTypeLabel(int? tipo) => tipo switch
+        {
+            1 => L["Venda"],
+            2 => L["Doacao"],
+            3 => L["Permuta"],
+            4 => L["Outro"],
+            _ => string.Empty
+        };
+
+        protected string AlienationStateLabel(int? tipo) => tipo switch
+        {
+            1 => L["Vendida"],
+            2 => L["Doada"],
+            3 => L["Permutada"],
+            4 => L["Transferida"],
+            _ => L["ForaDoPatrimonio"]
+        };
+
+        protected bool CanConfirmAlienation =>
+            AlienationPreflight is not null
+            && AlienationPreflight.CanAlienate
+            && AlienationLegalConfirmed
+            && AlienationNoUndoConfirmed
+            && !string.IsNullOrWhiteSpace(AlienationTypedName)
+            && string.Equals(AlienationTypedName.Trim(), SelectedUnit?.Descricao?.Trim(), StringComparison.OrdinalIgnoreCase);
+
+        public async Task ConfirmAlienation()
+        {
+            if (!CanConfirmAlienation || AlienationBusy)
+                return;
+
+            AlienationBusy = true;
+            try
+            {
+                var result = await unitsService!.AlienarFracao(AlienationRequest);
+                AlienationDialogVisibility = false;
+
+                if (result.Success)
+                {
+                    ToastTitle = L["Alienar"];
+                    ToastCss = "e-toast-success";
+                    ToastIcon = "fas fa-check";
+                    ToastMessage = L["AlienacaoSucesso"];
+                    await RefreshData();
+
+                    StateHasChanged();
+                    await Task.Delay(100);
+                    await ToastObj!.ShowAsync();
+                    return;
+                }
+
+                ShowWarningAlert(L["Alienar"], AlienationErrorMessage(result.Code, result.Message));
+                StateHasChanged();
+            }
+            finally
+            {
+                AlienationBusy = false;
+            }
+        }
+
+        public void CancelAlienation()
+        {
+            AlienationDialogVisibility = false;
+            AlienationPreflight = null;
+            AlienationTypedName = string.Empty;
+            AlienationLegalConfirmed = false;
+            AlienationNoUndoConfirmed = false;
+        }
+
+        private string AlienationErrorMessage(string code, string fallback)
+        {
+            return code switch
+            {
+                "ACTIVE_LEASE" => L["AlienacaoContratoAtivo"],
+                "HAS_DEBT" => L["AlienacaoComDivida"],
+                "PENDING_RENTS" => L["AlienacaoLoteTemporario"],
+                "ALREADY_ALIENATED" => L["FracaoAlienadaReadOnly"],
+                "INVALID_DATE" => L["AlienacaoDataInvalida"],
+                "INVALID_TYPE" => L["AlienacaoTipoInvalido"],
+                _ => string.IsNullOrWhiteSpace(fallback) ? L["AlienacaoFalhou"] : fallback
+            };
+        }
+
+        private void ShowInfoAlert(string title, string message)
+        {
+            WarningMessage = $"{title}: {message}";
+            WarningVisibility = true;
+        }
+
+        private void ShowWarningAlert(string title, string message)
+        {
+            WarningMessage = $"{title}: {message}";
+            WarningVisibility = true;
+        }
 
         /// <summary>
         /// Validate and update selected property in the grid (if changed)
@@ -471,6 +753,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             ErrorVisibility = false;
             WarningMessage = string.Empty;
             WarningVisibility = false;
+
+            if (allProperties?.FirstOrDefault(p => p.Id == SelectedProperty?.Id)?.IsHistorical == true)
+            {
+                ShowInfoAlert(L["TituloImovel"], L["ImovelHistoricoReadOnly"]);
+                return;
+            }
 
             ValidationsMessages = validatorService!.ValidatePropertyEntries(SelectedProperty!);
 
@@ -533,7 +821,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 await Task.Delay(100);
                 await ToastObj!.ShowAsync();
 
-                properties = await GetAllProperties();
+                await RefreshData();
                 await propertiesGridObj!.Refresh();
             }
             else
@@ -555,15 +843,23 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             WarningMessage = string.Empty;
             WarningVisibility = false;
 
+            if (SelectedUnit?.IsAlienada == true)
+            {
+                ShowInfoAlert(L["TituloFracao"], L["FracaoAlienadaReadOnly"]);
+                return;
+            }
+
             ValidationsMessages = validatorService!.ValidateUnitEntries(SelectedUnit!);
 
             if (ValidationsMessages == null)
             {
+                bool success = false;
                 if (RecordMode == OpcoesRegisto.Gravar)
                 {
                     ToastTitle = L["EditMsg"] + " " + L["TituloFracao"];
 
                     var unitUpdated = await unitsService!.AtualizaFracao(SelectedUnit!.Id, SelectedUnit);
+                    success = unitUpdated;
                     if (unitUpdated)
                     {
                         ToastCss = "e-toast-success";
@@ -583,6 +879,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     ToastTitle = L["NewMsg"] + " " + L["TituloFracao"];
 
                     var unitInserted = await unitsService!.InsereFracao(SelectedUnit!);
+                    success = unitInserted;
                     if (unitInserted)
                     {
                         ToastCss = "e-toast-success";
@@ -595,20 +892,20 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         ToastMessage = L["FalhaCriacaoRegisto"];
                         ToastIcon = "fas fa-exclamation";
                     }
+                }
 
-                    IsDirty = true;
+                AddEditUnitVisibility = false;
+                if (success)
+                {
+                    await RefreshData();
                 }
 
                 StateHasChanged();
                 await Task.Delay(100);
                 await ToastObj!.ShowAsync();
 
-                AddEditUnitVisibility = false;
-
-                if (IsDirty)
+                if (success)
                 {
-                    IsDirty = false;
-                    properties = await GetAllProperties();
                     await propertiesGridObj!.Refresh();
                 }
             }
@@ -637,8 +934,22 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         ///  Prepare data to create unit
         /// </summary>
         /// <param name="args"></param>
-        public void onAddUnit(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
+        public async Task onAddUnit(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
         {
+            var property = allProperties?.FirstOrDefault(p => p.Id == PropertyId);
+            if (property?.IsHistorical == true)
+            {
+                ShowInfoAlert(L["TituloImovel"], L["ImovelHistoricoReadOnly"]);
+                return;
+            }
+
+            var livreId = await unitsService!.GetIDSituacao_ByCodigo("LIVRE");
+            if (livreId <= 0)
+            {
+                ShowWarningAlert(L["TituloSituacao"], L["SituacaoLivreEmFalta"]);
+                return;
+            }
+
             RecordMode = OpcoesRegisto.Inserir;
             IsDirty = false;
             modulo = Modules.Fracoes;
@@ -671,7 +982,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 ValorRenda = 0,
                 Id_TipoPropriedade = 1,
                 Id_Imovel = PropertyId,
-                Situacao = 2, // Livre (Free to rent / reserved) - not to be used!
+                Situacao = livreId,
                 Conservacao = 1,
                 Apolice = new()
                 {
@@ -787,7 +1098,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         var resultOk = await propertiesService!.ApagaImovel(SelectedProperty!.Id);
                         if (resultOk)
                         {
-                            properties = await GetAllProperties();
+                            await RefreshData();
                             await propertiesGridObj!.Refresh();
                             ToastCss = "e-toast-success";
                             ToastMessage = L["SuccessUpdate"];
@@ -808,7 +1119,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                             // todo - delete images references, insurance and condominium data
                             await unitsService!.ApagaFracao(SelectedUnit!.Id);
                             DeleteUnitVisibility = false;
-                            properties = await GetAllProperties();
+                            await RefreshData();
                             await propertiesGridObj!.Refresh();
                             ToastCss = "e-toast-success";
                             ToastMessage = L["SuccessUpdate"];

@@ -884,6 +884,31 @@ namespace PropertyManagerFL.Api.Controllers
         }
 
         /// <summary>
+        /// Reativa o inquilino arquivado (Ativo = 1), sem alterar contratos, rendas ou histórico.
+        /// </summary>
+        [HttpPost("UnarchiveInquilino/{id:int}")]
+        [ProducesResponseType(typeof(ArchiveResult), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ArchiveResult), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> UnarchiveInquilino(int id)
+        {
+            var location = GetControllerActionNames();
+            try
+            {
+                if (id < 1)
+                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "Invalid tenant id." });
+
+                var result = await _repoInquilinos.UnarchiveInquilino(id);
+                return result.Success ? Ok(result) : BadRequest(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "{Location}: Operation failed", location);
+                return InternalError($"{location}: {ex.Message} - {ex.InnerException}");
+            }
+        }
+
+        /// <summary>
         /// Cria novo documento de um inquilino
         /// </summary>
         /// <param name="novoDocumento">Dados do documento</param>

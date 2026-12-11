@@ -18,5 +18,16 @@
 		public int Conservacao { get; set; }
         public string? EstadoConservacao { get; set; }
 
+        public int TotalUnits { get; set; }
+        public int OwnedUnits { get; set; }
+        public int AlienatedUnits { get; set; }
+        public int RentedUnits { get; set; }
+
+        public bool IsHistorical => AlienatedUnits > 0 && OwnedUnits == 0;
+        public bool IsEmpty => TotalUnits == 0;
+        public bool HasRentedUnits => RentedUnits > 0;
+        public bool CanEdit => !IsHistorical;
+        public bool CanAddUnit => !IsHistorical;
+        public bool CanDelete => TotalUnits == 0;
     }
 }

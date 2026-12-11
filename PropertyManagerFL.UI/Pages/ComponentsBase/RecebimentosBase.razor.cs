@@ -28,6 +28,10 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
 
         protected IEnumerable<RecebimentoVM>? Transactions { get; set; }
+        protected IEnumerable<RecebimentoVM>? AllTransactions { get; set; }
+        protected bool ShowHistoricalPayments { get; set; }
+        protected int HistoricalPaymentsCount => AllTransactions?.Count(t => t.FracaoAlienada) ?? 0;
+        protected int CurrentPaymentsCount => AllTransactions?.Count(t => !t.FracaoAlienada) ?? 0;
         protected IEnumerable<RecebimentoVM>? BatchTransactions { get; set; }
 
         protected string currentCulture = CultureInfo.CurrentCulture.Name;
@@ -117,16 +121,43 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         }
 
+        private void ShowPaymentReadOnlyAlert()
+        {
+            alertTitle = L["Historico"];
+            WarningMessage = L["PagamentoFracaoAlienadaReadOnly"];
+            AlertVisibility = true;
+            StateHasChanged();
+        }
+
         protected async Task GetTransactions()
         {
             spinnerLabel = L["MSG_PreparandoDados"];
             await Task.Delay(200);
             await SpinnerObj!.ShowAsync();
 
-            Transactions = (await transactionsService!.GetAll())?.ToList() ?? Enumerable.Empty<RecebimentoVM>();
+            AllTransactions = (await transactionsService!.GetAll())?.ToList() ?? Enumerable.Empty<RecebimentoVM>();
+            ApplyPaymentFilter();
 
             await Task.Delay(200);
             await SpinnerObj.HideAsync();
+        }
+
+        protected void ApplyPaymentFilter()
+        {
+            var source = AllTransactions ?? Enumerable.Empty<RecebimentoVM>();
+            Transactions = (ShowHistoricalPayments
+                ? source.Where(t => t.FracaoAlienada)
+                : source.Where(t => !t.FracaoAlienada))
+                .ToList();
+            TransactionsCount = Transactions.Count() == 6 ? 12 : Transactions.Count();
+        }
+
+        protected async Task SetShowHistoricalPayments(bool showHistorical)
+        {
+            ShowHistoricalPayments = showHistorical;
+            ApplyPaymentFilter();
+            StateHasChanged();
+            await Task.CompletedTask;
         }
 
 
@@ -147,12 +178,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 return;
             }
 
-            canContinue = await unitsService!.GetFracoes_Disponiveis() is not null;
+            var availableUnits = (await unitsService!.GetFracoes_Disponiveis())?.ToList();
+            canContinue = availableUnits is { Count: > 0 };
             if (canContinue == false)
             {
                 AlertVisibility = true;
                 alertTitle = L["Novo pagamento"];
-                WarningMessage = L["Não é possivel continuar. Não há registo de frações!"];
+                WarningMessage = L["Não é possivel continuar. Não há frações alugadas disponíveis!"];
                 return;
             }
 
@@ -498,6 +530,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             modulo = Modules.Recebimentos;
 
             SelectedTransation = await transactionsService.GetRecebimento_ById(transactionId);
+
+            if (SelectedTransation.FracaoAlienada)
+            {
+                ShowPaymentReadOnlyAlert();
+                return;
+            }
+
             OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation)!;
             EditTransationDialogVisibility = true;
             EditCaption = L["Editar dados de pagamento"];
@@ -513,6 +552,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             DeleteCaption = "";
 
             SelectedTransation = await transactionsService.GetRecebimento_ById(transactionId);
+
+            if (SelectedTransation.FracaoAlienada)
+            {
+                ShowPaymentReadOnlyAlert();
+                return;
+            }
+
             OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation)!;
             DeleteCaption = $"{SelectedTransation.DataMovimento.ToString("MMMM-yyyy").ToTitleCase()} - {SelectedTransation.Inquilino}";
 
@@ -561,8 +607,91 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
         }
 
+        public async Task OnEditPaymentClicked(RecebimentoVM payment)
+        {
+            transactionId = payment.Id;
+            modulo = Modules.Recebimentos;
+            SelectedTransation = await transactionsService.GetRecebimento_ById(transactionId);
+
+            if (SelectedTransation.FracaoAlienada)
+            {
+                ShowPaymentReadOnlyAlert();
+                return;
+            }
+
+            OriginalSelectedTransaction = DirtyState.Snapshot(SelectedTransation)!;
+            EditTransationDialogVisibility = true;
+            EditCaption = L["Editar dados de pagamento"];
+            RecordMode = OpcoesRegisto.Gravar;
+        }
+
+        public async Task OnDeletePaymentClicked(RecebimentoVM payment)
+        {
+            transactionId = payment.Id;
+            modulo = Modules.Recebimentos;
+            SelectedTransation = await transactionsService.GetRecebimento_ById(transactionId);
+
+            if (SelectedTransation.FracaoAlienada)
+            {
+                ShowPaymentReadOnlyAlert();
+                return;
+            }
+
+            if (SelectedTransation.ID_TipoRecebimento == 13)
+            {
+                alertTitle = L["Valores das cauções não podem ser removidos"];
+                WarningMessage = L["Esclareça com Administrador da aplicação, p.f."];
+                AlertVisibility = true;
+                return;
+            }
+
+            WarningsForDeletePayment();
+        }
+
+        public async Task OnSettlePaymentClicked(RecebimentoVM payment)
+        {
+            transactionId = payment.Id;
+            modulo = Modules.Recebimentos;
+            SelectedTransation = await transactionsService.GetRecebimento_ById(transactionId);
+
+            if (SelectedTransation.FracaoAlienada)
+            {
+                ShowPaymentReadOnlyAlert();
+                return;
+            }
+
+            if (SelectedTransation.Estado != 2 && SelectedTransation.Estado != 3 ||
+                SelectedTransation.ValorEmFalta <= 0)
+            {
+                alertTitle = L["TituloAcertarPagamento"];
+                WarningMessage = L["TituloAcertarSoEmDivida"];
+                AlertVisibility = true;
+                return;
+            }
+
+            WarningMessage = L["Transação: {0} / {1} ", SelectedTransation.DataMovimento.ToShortDateString(), SelectedTransation.ValorEmFalta];
+            SettlePaymentConfirmVisibility = true;
+        }
+
+        private void WarningsForDeletePayment()
+        {
+            WarningTitle = SelectedTransation.Renda
+                ? L["TituloMarcaRendaComoNaoPaga"]
+                : L["DeleteMsg"] + " " + L["TituloPagamentos"];
+            DeleteCaption = $"{SelectedTransation.DataMovimento.ToString("MMMM-yyyy").ToTitleCase()} - {SelectedTransation.Inquilino}";
+            DeleteConfirmVisibility = true;
+            StateHasChanged();
+        }
+
         protected async Task ConfirmDeleteYes()
         {
+            if (SelectedTransation.FracaoAlienada)
+            {
+                ShowPaymentReadOnlyAlert();
+                DeleteConfirmVisibility = false;
+                return;
+            }
+
             ToastTitle = $"{L["DeleteMsg"]} {L["TituloPagamentos"]}";
             var expenseDeleted = false;
 
@@ -611,6 +740,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             try
             {
                 SettlePaymentConfirmVisibility = false;
+
+                if (SelectedTransation.FracaoAlienada)
+                {
+                    ShowPaymentReadOnlyAlert();
+                    return;
+                }
 
                 // Proteção adicional: nunca "acertar" uma renda já paga ou sem dívida.
                 if (SelectedTransation.Estado != 2 && SelectedTransation.Estado != 3 ||

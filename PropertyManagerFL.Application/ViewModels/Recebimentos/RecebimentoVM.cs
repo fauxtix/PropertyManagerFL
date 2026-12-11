@@ -20,5 +20,8 @@ namespace PropertyManagerFL.Application.ViewModels.Recebimentos
         public string? Imovel { get; set; }
         public string? TipoRecebimento { get; set; }
         public string?  Inquilino { get; set; }
+        public bool FracaoAlienada { get; set; }
+        public int? TipoAlienacao { get; set; }
+        public bool CanEdit => !FracaoAlienada;
     }
 }

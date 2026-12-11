@@ -44,6 +44,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected IEnumerable<CC_InquilinoVM>? TenantPaymentsHistory { get; set; }
         protected IEnumerable<InquilinoVM>? Tenants { get; set; }
+        /// <summary>
+        /// Lista completa devolvida pela API; <see cref="Tenants"/> é a vista filtrada.
+        /// </summary>
+        protected IEnumerable<InquilinoVM>? AllTenants { get; set; }
+        protected TenantListFilter TenantFilter { get; set; } = TenantListFilter.Ativos;
+        protected int ActiveTenantsCount => AllTenants?.Count(t => t.Ativo) ?? 0;
+        protected int AllTenantsCount => AllTenants?.Count() ?? 0;
         protected IEnumerable<HistoricoAtualizacaoRendasVM>? TenantUpdatedRents { get; set; }
         protected IEnumerable<FiadorVM>? Guarantors { get; set; }
 
@@ -72,6 +79,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected bool AddEditDocumentVisibility { get; set; }
         protected bool ArchiveTenantVisibility { get; set; }
         protected bool ArchiveGuarantorVisibility { get; set; }
+        protected bool ReactivateTenantVisibility { get; set; }
+        protected bool ReactivateGuarantorVisibility { get; set; }
         protected bool DeleteDocumentVisibility { get; set; }
         protected bool WarningVisibility { get; set; }
         protected bool ErrorVisibility { get; set; } = false;
@@ -88,6 +97,15 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             PDF,
             WINWORD
+        }
+
+        /// <summary>
+        /// Filtro de visualização da grelha de inquilinos. "Arquivado" é representado por Ativo = 0.
+        /// </summary>
+        public enum TenantListFilter
+        {
+            Ativos,
+            Todos
         }
 
 
@@ -141,6 +159,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             ArchiveTenantVisibility = false;
             ArchiveGuarantorVisibility = false;
+            ReactivateTenantVisibility = false;
+            ReactivateGuarantorVisibility = false;
             DeleteDocumentVisibility = false;
 
             ErrorVisibility = false;
@@ -169,7 +189,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             FiadorId = 0;
             TenantDocumentId = 0;
 
-            Tenants = await GetAllTenants();
+            AllTenants = await GetAllTenants();
+            ApplyTenantFilter();
             TenantUpdatedRents = GetTenantRentUpdates();
             //if (!Tenants.Any())
             //{
@@ -188,6 +209,23 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             IEnumerable<InquilinoVM>? tenantsList = await inquilinoService!.GetAll();
             // tenantsList.OrderByDescending(p => p.Id).ToList();
             return tenantsList.ToList();
+        }
+
+        /// <summary>
+        /// Aplica o filtro Ativos/Todos sem chamadas extra à API.
+        /// </summary>
+        protected void ApplyTenantFilter()
+        {
+            var source = AllTenants ?? Enumerable.Empty<InquilinoVM>();
+            Tenants = TenantFilter == TenantListFilter.Todos
+                ? source.ToList()
+                : source.Where(t => t.Ativo).ToList();
+        }
+
+        protected void SetTenantFilter(TenantListFilter filter)
+        {
+            TenantFilter = filter;
+            ApplyTenantFilter();
         }
 
         protected IEnumerable<HistoricoAtualizacaoRendasVM> GetTenantRentUpdates()
@@ -257,9 +295,52 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             if (args.CommandColumn.Type == CommandButtonType.Delete)
             {
-                ArchiveTenantVisibility = true;
-                DeleteCaption = SelectedTenant?.Nome;
+                await TryOpenArchiveTenantDialog();
             }
+        }
+
+        /// <summary>
+        /// Arquivar: nunca abre confirmação quando não há mudança de estado (já arquivado
+        /// ou com contrato ativo). Evita o toast de sucesso num no-op.
+        /// </summary>
+        public async Task OnArchiveTenantClicked(InquilinoVM tenant)
+        {
+            IsDirty = false;
+            modulo = Modules.Inquilinos;
+            SelectedTenant = DirtyState.Snapshot(tenant) ?? new InquilinoVM();
+            await TryOpenArchiveTenantDialog();
+        }
+
+        private async Task TryOpenArchiveTenantDialog()
+        {
+            if (SelectedTenant is null)
+                return;
+
+            var title = L["ArchiveMsg"] + " " + L["TituloInquilino"];
+
+            if (!SelectedTenant.Ativo)
+            {
+                ShowInfoAlert(title, L["ArchiveAlreadyArchivedTenant"]);
+                return;
+            }
+
+            if (await TenantHasLease())
+            {
+                ShowWarningAlert(title, L["ArchiveActiveLeaseTenant"]);
+                return;
+            }
+
+            DeleteCaption = SelectedTenant.Nome;
+            ArchiveTenantVisibility = true;
+        }
+
+        public void OnReactivateTenantClicked(InquilinoVM tenant)
+        {
+            IsDirty = false;
+            modulo = Modules.Inquilinos;
+            SelectedTenant = DirtyState.Snapshot(tenant) ?? new InquilinoVM();
+            DeleteCaption = SelectedTenant.Nome;
+            ReactivateTenantVisibility = true;
         }
 
         public async Task OnGuarantorCommandClicked(CommandClickEventArgs<FiadorVM> args)
@@ -284,9 +365,65 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             if (args.CommandColumn.Type == CommandButtonType.Delete)
             {
-                ArchiveGuarantorVisibility = true;
-                DeleteCaption = SelectedGuarantor.Nome;
+                await TryOpenArchiveGuarantorDialog();
             }
+        }
+
+        public async Task OnArchiveGuarantorClicked(FiadorVM guarantor)
+        {
+            IsDirty = false;
+            modulo = Modules.Fiadores;
+            SelectedGuarantor = DirtyState.Snapshot(guarantor) ?? new FiadorVM();
+            await TryOpenArchiveGuarantorDialog();
+        }
+
+        private async Task TryOpenArchiveGuarantorDialog()
+        {
+            if (SelectedGuarantor is null)
+                return;
+
+            var title = L["ArchiveMsg"] + " " + L["TituloFiador"];
+
+            if (!SelectedGuarantor.Ativo)
+            {
+                ShowInfoAlert(title, L["ArchiveAlreadyArchivedGuarantor"]);
+                return;
+            }
+
+            var available = (await FiadorService.GetFiadoresDisponiveis()).ToList();
+            if (available.Any() && !available.Any(f => f.Id == SelectedGuarantor.Id))
+            {
+                ShowWarningAlert(title, L["ArchiveActiveLeaseGuarantor"]);
+                return;
+            }
+
+            DeleteCaption = SelectedGuarantor.Nome;
+            ArchiveGuarantorVisibility = true;
+        }
+
+        public void OnReactivateGuarantorClicked(FiadorVM guarantor)
+        {
+            IsDirty = false;
+            modulo = Modules.Fiadores;
+            SelectedGuarantor = DirtyState.Snapshot(guarantor) ?? new FiadorVM();
+            DeleteCaption = SelectedGuarantor.Nome;
+            ReactivateGuarantorVisibility = true;
+        }
+
+        private void ShowInfoAlert(string title, string message)
+        {
+            alertMessageType = AlertMessageType.Info;
+            alertTitle = title;
+            WarningMessage = message;
+            AlertVisibility = true;
+        }
+
+        private void ShowWarningAlert(string title, string message)
+        {
+            alertMessageType = AlertMessageType.Warning;
+            alertTitle = title;
+            WarningMessage = message;
+            AlertVisibility = true;
         }
 
         protected async Task OnGuarantorDoubleClickHandler(RecordDoubleClickEventArgs<FiadorVM> args)
@@ -612,7 +749,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
 
             AddEditTenantVisibility = false;
-            Tenants = await GetAllTenants();
+            await RefreshTenantLists();
             StateHasChanged();
 
             await Task.Delay(100);
@@ -924,6 +1061,16 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                 ToastTitle = alertTitle = title;
 
+                // O SP devolve Success = 1 para compatibilidade, mas nada mudou.
+                if (result.Code == "ALREADY_ARCHIVED")
+                {
+                    ShowInfoAlert(title, modulo == Modules.Inquilinos
+                        ? L["ArchiveAlreadyArchivedTenant"]
+                        : L["ArchiveAlreadyArchivedGuarantor"]);
+                    StateHasChanged();
+                    return;
+                }
+
                 if (result.Success)
                 {
                     ToastCss = "e-toast-success";
@@ -932,7 +1079,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         ? L["ArchiveSuccessTenant"]
                         : L["ArchiveSuccessGuarantor"];
 
-                    Tenants = await GetAllTenants();
+                    await RefreshTenantLists();
                     Guarantors = await FiadorService!.GetAll();
 
                     StateHasChanged();
@@ -956,12 +1103,100 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             StateHasChanged();
         }
 
+        public async Task ConfirmReactivateYes()
+        {
+            WarningVisibility = false;
+            WarningMessage = "";
+
+            try
+            {
+                ArchiveResult result;
+                string title;
+
+                if (modulo == Modules.Inquilinos)
+                {
+                    if (SelectedTenant is null)
+                        return;
+
+                    title = L["Reactivate"] + " " + L["TituloInquilino"];
+                    result = await inquilinoService!.UnarchiveInquilino(SelectedTenant.Id);
+                    ReactivateTenantVisibility = false;
+                }
+                else
+                {
+                    if (SelectedGuarantor is null)
+                        return;
+
+                    title = L["Reactivate"] + " " + L["TituloFiador"];
+                    result = await FiadorService!.UnarchiveFiador(SelectedGuarantor.Id);
+                    ReactivateGuarantorVisibility = false;
+                }
+
+                ToastTitle = alertTitle = title;
+
+                if (result.Code == "ALREADY_ACTIVE")
+                {
+                    ShowInfoAlert(title, modulo == Modules.Inquilinos
+                        ? L["ReactivateAlreadyActiveTenant"]
+                        : L["ReactivateAlreadyActiveGuarantor"]);
+                    StateHasChanged();
+                    return;
+                }
+
+                if (result.Success)
+                {
+                    ToastCss = "e-toast-success";
+                    ToastIcon = "fas fa-check";
+                    ToastMessage = modulo == Modules.Inquilinos
+                        ? L["ReactivateSuccessTenant"]
+                        : L["ReactivateSuccessGuarantor"];
+
+                    await RefreshTenantLists();
+                    Guarantors = await FiadorService!.GetAll();
+
+                    StateHasChanged();
+                    await Task.Delay(100);
+                    await ToastObj!.ShowAsync();
+                    return;
+                }
+
+                WarningMessage = ArchiveFailureMessage(result);
+                AlertVisibility = true;
+            }
+            catch (Exception exc)
+            {
+                AlertVisibility = true;
+                alertTitle = modulo == Modules.Inquilinos
+                    ? L["Reactivate"] + " " + L["TituloInquilino"]
+                    : L["Reactivate"] + " " + L["TituloFiador"];
+                WarningMessage = $"{L["FalhaAnulacaoRegisto"]}. {exc.Message}";
+            }
+
+            StateHasChanged();
+        }
+
+        private async Task RefreshTenantLists()
+        {
+            AllTenants = await GetAllTenants();
+            ApplyTenantFilter();
+        }
+
         private string ArchiveFailureMessage(ArchiveResult result)
         {
             if (result.Code == "ACTIVE_LEASE")
                 return modulo == Modules.Inquilinos
                     ? L["ArchiveActiveLeaseTenant"]
                     : L["ArchiveActiveLeaseGuarantor"];
+
+            if (result.Code == "ALREADY_ARCHIVED")
+                return modulo == Modules.Inquilinos
+                    ? L["ArchiveAlreadyArchivedTenant"]
+                    : L["ArchiveAlreadyArchivedGuarantor"];
+
+            if (result.Code == "ALREADY_ACTIVE")
+                return modulo == Modules.Inquilinos
+                    ? L["ReactivateAlreadyActiveTenant"]
+                    : L["ReactivateAlreadyActiveGuarantor"];
 
             if (result.Code == "NOT_FOUND")
                 return L["ArchiveNotFound"];
@@ -982,6 +1217,19 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     break;
                 case Modules.Fiadores:
                     ArchiveGuarantorVisibility = false;
+                    break;
+            }
+        }
+
+        public void ConfirmReactivateNo()
+        {
+            switch (modulo)
+            {
+                case Modules.Inquilinos:
+                    ReactivateTenantVisibility = false;
+                    break;
+                case Modules.Fiadores:
+                    ReactivateGuarantorVisibility = false;
                     break;
             }
         }

@@ -105,6 +105,72 @@ public class AcronymLocalizationTests
         }
     }
 
+    [Fact]
+    public void ArchiveReactivateDialogKeys_ExistInEveryCulture()
+    {
+        var files = new[] { "App.resx", "App.en.resx", "App.es.resx", "App.fr.resx" };
+        var keys = new[]
+        {
+            "Reactivate",
+            "ReactivateTenantConfirmText",
+            "ReactivateGuarantorConfirmText",
+            "ReactivateSuccessTenant",
+            "ReactivateSuccessGuarantor",
+            "ArchiveAlreadyArchivedTenant",
+            "ArchiveAlreadyArchivedGuarantor",
+            "ReactivateAlreadyActiveTenant",
+            "ReactivateAlreadyActiveGuarantor",
+            "TenantFilterActive",
+            "TenantFilterAll",
+            "NenhumInquilinoAtivo"
+        };
+
+        foreach (var file in files)
+        {
+            var resources = Load(file);
+            foreach (var key in keys)
+            {
+                Assert.True(resources.ContainsKey(key), $"{file}: missing key '{key}'");
+                Assert.False(string.IsNullOrWhiteSpace(resources[key]), $"{file}: empty key '{key}'");
+            }
+        }
+    }
+
+    [Fact]
+    public void AlienationKeys_ExistInEveryCulture()
+    {
+        var files = new[] { "App.resx", "App.en.resx", "App.es.resx", "App.fr.resx" };
+        var keys = new[]
+        {
+            "Alienar", "Venda", "Doacao", "Permuta", "Outro",
+            "DataAlienacao", "TipoAlienacao", "ValorAlienacao", "Comprador",
+            "AlienacaoAviso", "AlienacaoCartasConfirmadas", "AlienacaoSemRetorno",
+            "AlienacaoUltimaFracao", "AlienacaoEscreverNome", "AlienacaoResumo",
+            "AlienacaoSucesso", "AlienacaoContratoAtivo", "AlienacaoLoteTemporario",
+            "AlienacaoComDivida", "AlienacaoDataInvalida", "AlienacaoTipoInvalido",
+            "AlienacaoFalhou", "FracaoNaoEncontrada", "FracaoAlienadaReadOnly",
+            "ImovelHistoricoReadOnly", "ImovelComFracoesNaoApagavel",
+            "FracaoComHistoricoNaoApagavel", "NenhumImovelAlugado",
+            "ImoveisAlugados", "MostrarTodos", "FracaoAlugada", "FracoesAtivas",
+            "FracoesAlienadas", "Historico", "SemFracoes", "Alugado", "Vago",
+            "SituacaoAlienada", "SituacaoLivreEmFalta", "PagamentosAtuais",
+            "PagamentoFracaoAlienadaReadOnly", "SituacaoFracaoSemNovosRegistos",
+            "SituacaoFracaoSemApagarRegistos",
+            "TipoRecebimentoSistemaSemApagar",
+            "Vendida", "Doada", "Permutada", "Transferida", "ForaDoPatrimonio"
+        };
+
+        foreach (var file in files)
+        {
+            var resources = Load(file);
+            foreach (var key in keys)
+            {
+                Assert.True(resources.ContainsKey(key), $"{file}: missing key '{key}'");
+                Assert.False(string.IsNullOrWhiteSpace(resources[key]), $"{file}: empty key '{key}'");
+            }
+        }
+    }
+
     private static string AllValues(Dictionary<string, string> resources)
         => string.Join("\n", resources.Values);
 

@@ -26,6 +26,11 @@ Read this before touching monthly processing, payment status, `Acertar`, or rent
   full = "Ok".
 - The "Rendas em atraso" alert considers any rent with `Estado=3` or `ValorEmFalta>0` and has **no
   due-date filter**. Do not mark a future month unpaid early.
+- Payments of **fractions outside the portfolio** are history: the grid hides them by default and
+  shows them read-only under **Histórico**. They still count in financial totals. Do not allow
+  edit, delete, `Acertar` or `marcar não paga` on those rows; the API returns
+  `FRACTION_ALIENATED` (technical code). New payments are only allowed for fractions with an
+  active lease and no `Alienacoes` row.
 - `GuiaOperacoes.md` explains the user-facing flow; update it when the behavior changes.
 
 ## Key files

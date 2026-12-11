@@ -339,13 +339,19 @@ else
             idxTypologyState = PropertyUnit!.Tipologia;
             idxUnitType = PropertyUnit!.Id_TipoPropriedade;
 
-            if (PropertyUnit.Ativa)
+            if (PropertyUnit.IsAlienada)
+            {
+                // Alienada é definitiva: preservar a situação e não a converter em Reservada.
+                idxSituationState = PropertyUnit.Situacao;
+            }
+            else if (PropertyUnit.Ativa)
                 idxSituationState = PropertyUnit!.Situacao;
             else
             {
                 // Uma fração inativa não pode continuar "Alugada".
-                idxSituationState = await UnitsService!.GetIDSituacao_ByDescription("Reservada");
-                PropertyUnit.Situacao = idxSituationState;
+                idxSituationState = await UnitsService!.GetIDSituacao_ByCodigo("RESERVADA");
+                if (idxSituationState > 0)
+                    PropertyUnit.Situacao = idxSituationState;
             }
 
             idxConservationState = PropertyUnit!.Conservacao;
@@ -374,13 +380,19 @@ else
                 }
             }
 
-            UnitStatus = await LookupTablesService!.GetDescription(PropertyUnit.Situacao, "SituacaoFracao");
+            UnitStatus = PropertyUnit.IsAlienada
+                ? L["SituacaoAlienada"].Value
+                : await LookupTablesService!.GetDescription(PropertyUnit.Situacao, "SituacaoFracao");
 
             Properties = (await PropertiesService!.GetPropertiesAsLookupTables()).ToList();
 
             UnitTypes = (await LookupTablesService!.GetLookupTableData("TipoPropriedade")).ToList();
             TypologiesStates = (await LookupTablesService!.GetLookupTableData("TipologiaFracao")).ToList();
-            SituationStates = (await LookupTablesService!.GetLookupTableData("SituacaoFracao")).ToList();
+            // A tabela mantém exatamente os 5 estados; "Vendida" (Id 4) não é
+            // selecionável porque a alienação é feita pela ação própria.
+            SituationStates = (await LookupTablesService!.GetLookupTableData("SituacaoFracao"))
+                .Where(s => s.Id != 4)
+                .ToList();
             ConservationStates = (await LookupTablesService!.GetLookupTableData("EstadoConservacao")).ToList();
             Certifications = (await LookupTablesService!.GetLookupTableData("TipoCertificadoEnergetico")).ToList();
             idxCertificate = PropertyUnit!.ID_CertificadoEnergetico;
@@ -421,10 +433,11 @@ else
         PropertyUnit!.Id_TipoPropriedade = idxUnitType;
     }
 
-    protected void onChangeUnitStatus(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, LookupTableVM> args)
+    protected async Task onChangeUnitStatus(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, LookupTableVM> args)
     {
         idxSituationState = args.Value;
         PropertyUnit!.Situacao = idxSituationState;
+        UnitStatus = await LookupTablesService!.GetDescription(idxSituationState, "SituacaoFracao");
     }
 
     /// <summary>
@@ -433,9 +446,12 @@ else
     protected async Task OnAtivaChanged(Syncfusion.Blazor.Buttons.ChangeEventArgs<bool> args)
     {
         PropertyUnit!.Ativa = args.Checked;
-        idxSituationState = await UnitsService!.GetIDSituacao_ByDescription(args.Checked ? "Livre" : "Reservada");
-        PropertyUnit.Situacao = idxSituationState;
-        UnitStatus = await LookupTablesService!.GetDescription(idxSituationState, "SituacaoFracao");
+        idxSituationState = await UnitsService!.GetIDSituacao_ByCodigo(args.Checked ? "LIVRE" : "RESERVADA");
+        if (idxSituationState > 0)
+            PropertyUnit.Situacao = idxSituationState;
+        UnitStatus = idxSituationState > 0
+            ? await LookupTablesService!.GetDescription(idxSituationState, "SituacaoFracao")
+            : string.Empty;
         StateHasChanged();
     }
 

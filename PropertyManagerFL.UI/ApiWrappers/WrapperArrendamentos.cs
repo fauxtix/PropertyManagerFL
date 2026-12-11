@@ -606,7 +606,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
                 var moradaFracao = $"{DadosImovel.Morada}, {DadosImovel.Numero}  {DadosFracao.Andar}  {DadosFracao.Lado}";
 
-                CartaOposicaoRenovacaoContrato dadosCartaOposicao = new CartaOposicaoRenovacaoContrato()
+                CartaOposicaoRenovacaoContrato dadosCartaOposicao = new()
                 {
                     Id = _arrendamento.Id,
                     MoradaFracao = moradaFracao,
@@ -617,7 +617,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     Nome = DadosProprietario.Nome!,
                     Morada = DadosProprietario.Morada!,
                     InicioContrato = _arrendamento.Data_Inicio,
-                    FimContrato = _arrendamento.Data_Saida
+                    FimContrato = _arrendamento.Data_Fim
                 };
 
                 return dadosCartaOposicao;

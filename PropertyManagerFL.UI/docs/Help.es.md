@@ -266,6 +266,11 @@ El men煤 contextual del inquilino permite generar directamente:
 - El bot贸n de la rejilla con el icono de caja cambi贸 de **Eliminar** a **Archivar**. La operaci贸n marca `Ativo=0` y a帽ade una nota con la fecha de la decisi贸n; no elimina registros.
 - Los contratos, recibos, documentos, historial y notificaciones siguen disponibles, incluidos los contratos antiguos.
 - No se puede archivar un inquilino o garante con contrato activo: termine primero el contrato. El registro permanece en la rejilla con el campo **Activo** desmarcado.
+- La lista de **Inquilinos** muestra solo los **Activos** de forma predeterminada; use **Todos** para ver los archivados y **Reactivar** (icono de flecha) para devolverlos al estado activo. Archivar un registro ya archivado solo muestra un aviso y no cambia nada.
+
+### 6.6 Retirar una fracci贸n del patrimonio
+
+En **Inmuebles**, use **Retirar del patrimonio** en la fracci贸n. La fracci贸n pasa a historial, solo lectura; no se elimina nada. Contratos, inquilinos, pagos, gastos y documentos se mantienen, y las rentas recibidas siguen contando en las estad铆sticas. Solo se permite sin contrato activo, deuda o lote pendiente. Es definitivo y no se puede revertir. La cuadr韈ula de Inmuebles muestra todos los inmuebles e indica si est醤 **Activos** o en **Hist髍ico** (patrimonio); la ocupaci髇 se indica a nivel de la fracci髇. Las fracciones fuera del patrimonio quedan solo de lectura.
 
 ---
 

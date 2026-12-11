@@ -284,17 +284,77 @@ namespace PropertyManagerFL.UI.ApiWrappers
             }
         }
 
+        public async Task<int> GetIDSituacao_ByCodigo(string codigo)
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_uri}/GetIDSituacao_ByCodigo/{Uri.EscapeDataString(codigo)}");
+                if (response.IsSuccessStatusCode)
+                {
+                    var data = await response.Content.ReadAsStringAsync();
+                    return JsonConvert.DeserializeObject<int>(data);
+                }
+
+                return 0;
+            }
+            catch (Exception exc)
+            {
+                _logger.LogError(exc, "Erro ao pesquisar API (Fracoes/GetIDSituacao_ByCodigo)");
+                return 0;
+            }
+        }
+
+        public async Task<List<SituacaoFracaoVM>> GetSituacaoFracao()
+        {
+            try
+            {
+                return await _httpClient.GetFromJsonAsync<List<SituacaoFracaoVM>>($"{_uri}/GetSituacaoFracao")
+                       ?? new List<SituacaoFracaoVM>();
+            }
+            catch (Exception exc)
+            {
+                _logger.LogError(exc, "Erro ao pesquisar API (Fracoes/GetSituacaoFracao)");
+                return new List<SituacaoFracaoVM>();
+            }
+        }
+
+        public async Task<AlienacaoPreflightVM?> GetAlienacaoPreflight(int id)
+        {
+            try
+            {
+                return await _httpClient.GetFromJsonAsync<AlienacaoPreflightVM>($"{_uri}/GetAlienacaoPreflight/{id}");
+            }
+            catch (Exception exc)
+            {
+                _logger.LogError(exc, "Erro ao pesquisar API (Fracoes/GetAlienacaoPreflight)");
+                return null;
+            }
+        }
+
+        public async Task<AlienacaoResult> AlienarFracao(AlienarFracaoRequest request)
+        {
+            try
+            {
+                using var response = await _httpClient.PostAsJsonAsync($"{_uri}/AlienarFracao/{request.Id}", request);
+                var data = await response.Content.ReadAsStringAsync();
+                var result = JsonConvert.DeserializeObject<AlienacaoResult>(data)
+                             ?? new AlienacaoResult { Code = "ERROR", Message = "Empty API response." };
+                result.Success = result.Success && response.IsSuccessStatusCode;
+                return result;
+            }
+            catch (Exception exc)
+            {
+                _logger.LogError(exc, "Erro ao alienar Fração");
+                return new AlienacaoResult { Success = false, Code = "ERROR", Message = exc.Message };
+            }
+        }
+
         public Task<string> GetNomeFracao(int Id)
         {
             throw new NotImplementedException();
         }
 
         public Task<List<FracaoVM>> GetResumedData()
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<List<SituacaoFracaoVM>> GetSituacaoFracao()
         {
             throw new NotImplementedException();
         }

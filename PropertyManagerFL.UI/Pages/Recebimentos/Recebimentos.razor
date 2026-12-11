@@ -53,10 +53,17 @@ else
             <SfButton CssClass="e-success e-round-corner" IconCss="fas fa-plus" Content="@L["NewMsg"]"
                       @onclick="@onAddTransaction" IsPrimary="true">
             </SfButton>
+            <SfButton CssClass="@(ShowHistoricalPayments ? "e-outline e-round-corner" : "e-primary e-round-corner")"
+                      IconCss="fa fa-money-bill" Content="@($"{L["PagamentosAtuais"]} ({CurrentPaymentsCount})")"
+                      @onclick="() => SetShowHistoricalPayments(false)"></SfButton>
+            <SfButton CssClass="@(ShowHistoricalPayments ? "e-primary e-round-corner" : "e-outline e-round-corner")"
+                      IconCss="fa fa-history" Content="@($"{L["Historico"]} ({HistoricalPaymentsCount})")"
+                      @onclick="() => SetShowHistoricalPayments(true)"></SfButton>
         </div>
         <div class="container-fluid">
             <div class="table table-striped">
                 <SfGrid ID="Payments_Grid" @ref="gridObj"
+                        @key="ShowHistoricalPayments"
                         Toolbar="@Tool"
                         DataSource="@Transactions"
                         AllowPaging="true"
@@ -252,37 +259,35 @@ else
                     Width="250">
                     </GridColumn>
                     *@
-                        <GridColumn HeaderText="" AllowFiltering="false" AllowSorting="false" Width="200">
-                            <GridCommandColumns>
-                                <GridCommandColumn Type=CommandButtonType.Edit Title="@L["EditMsg"]"
-                                                   ButtonOption="@(new CommandButtonOptions()
-                                                                   {
-                                                                       Content = "", /* L["EditMsg"],*/
-                                                                       CssClass = "e-outline e-primary e-round-corner",
-                                                                       IconCss = "fa fa-edit",
-                                                                        IsToggle = true,
-                                                                       IconPosition = @IconPosition.Left
-                                                                   })">
-                                </GridCommandColumn>
-                                <GridCommandColumn Type=CommandButtonType.Delete Title="@L["DeleteMsg"]"
-                                                   ButtonOption="@(new CommandButtonOptions()
-                                                                   {
-                                                                       Content = "", /*L["DeleteMsg"]*/
-                                                                       CssClass = "e-outline e-danger e-round-corner",
-                                                                       IconCss = "fa fa-trash",
-                                                                       IconPosition = @IconPosition.Left
-                                                                   })">
-                                </GridCommandColumn>
-                                <GridCommandColumn Type=CommandButtonType.None Title="@L["Acertar"]"
-                                                   ButtonOption="@(new CommandButtonOptions()
-                                                                   {
-                                                                       Content = L["TituloPagamentosAcertar"],
-                                                                       CssClass = "e-outline e-success",
-                                                                       IconCss = "fa fa-check",
-                                                                       IconPosition = @IconPosition.Left
-                                                                   })">
-                                </GridCommandColumn>
-                            </GridCommandColumns>
+                        <GridColumn HeaderText="" AllowFiltering="false" AllowSorting="false" Width="220">
+                            <Template Context="paymentActionCtx">
+                                @{
+                                    var actionPayment = paymentActionCtx as RecebimentoVM;
+                                    if (actionPayment is not null)
+                                    {
+                                        if (actionPayment.FracaoAlienada)
+                                        {
+                                            <SfButton CssClass="e-btn e-outline e-round" IconCss="fa fa-lock"
+                                                      Title="@L["PagamentoFracaoAlienadaReadOnly"]" Disabled="true"></SfButton>
+                                        }
+                                        else
+                                        {
+                                            <SfButton CssClass="e-btn e-outline e-primary e-round-corner" IconCss="fa fa-edit"
+                                                      Title="@L["EditMsg"]"
+                                                      @onclick="() => OnEditPaymentClicked(actionPayment)"></SfButton>
+                                            <SfButton CssClass="e-btn e-outline e-danger e-round-corner ms-1" IconCss="fa fa-trash"
+                                                      Title="@L["DeleteMsg"]"
+                                                      @onclick="() => OnDeletePaymentClicked(actionPayment)"></SfButton>
+                                            if (actionPayment.Estado is 2 or 3 && actionPayment.ValorEmFalta > 0)
+                                            {
+                                                <SfButton CssClass="e-btn e-outline e-success ms-1" IconCss="fa fa-check"
+                                                          Title="@L["TituloPagamentosAcertar"]"
+                                                          @onclick="() => OnSettlePaymentClicked(actionPayment)"></SfButton>
+                                            }
+                                        }
+                                    }
+                                }
+                            </Template>
                         </GridColumn>
                     </GridColumns>
                     <GridAggregates>

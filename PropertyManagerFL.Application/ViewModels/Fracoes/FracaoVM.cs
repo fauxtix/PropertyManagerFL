@@ -31,6 +31,15 @@
         public string? DescricaoImovel { get; set; }
         public int Situacao { get; set; }
         public string? SituacaoFracao { get; set; }
+        public bool IsAlienada { get; set; }
+        public DateTime? DataAlienacao { get; set; }
+        public int? TipoAlienacao { get; set; }
+        public decimal? AlienacaoValor { get; set; }
+        public string? AlienacaoComprador { get; set; }
+        public string? AlienacaoNotas { get; set; }
+        public bool HasHistory { get; set; }
+        public bool CanEdit => !IsAlienada;
+        public bool CanDelete => !IsAlienada && !HasHistory;
         public int Conservacao { get; set; }
         public string? EstadoConservacao { get; set; }
         public int Id_TipoPropriedade { get; set; }

@@ -23,6 +23,9 @@ termination. Monthly payments are in [rents.md](rents.md); contracts in [contrac
 - **Ending a lease** must use `POST api/Arrendamentos/EndLease/{id}` with leave date, reason and
   notes. It frees the unit, archives tenant/guarantor, writes history and, when rent is outstanding,
   raises the `LeaseEndedWithDebt` notification. Do not use `DeleteArrendamento` to terminate.
+- Leases of **fractions outside the portfolio** are history: read-only in the grid and blocked in
+  `UpdateArrendamento`, `DeleteArrendamento` and the insertion of new leases. The removal itself is
+  recorded in `Alienacoes`; the lease rows are never deleted.
 - Automatic renewal is exposed by `RenovacaoAutomatica` (`usp_Arrendamentos_AutoRenewed`). Lease
   extension uses `ExtendLeaseTerm` (`GET api/Arrendamentos/ExtendLeaseTerm/{id}`), which extends
   active leases whose `Data_Fim` falls in the previous month. Verify the month arithmetic before

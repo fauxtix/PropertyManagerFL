@@ -71,7 +71,32 @@
             Zip,
             Warning,
             Info,
-            Error
+            Error,
+            Arquivar,
+            Reativar,
+            Alienar
+        }
+
+        /// <summary>
+        /// Motivo da alienação de uma fração. Valores persistidos em Alienacoes.TipoAlienacao.
+        /// </summary>
+        public enum TipoAlienacao
+        {
+            Venda = 1,
+            Doacao = 2,
+            Permuta = 3,
+            Outro = 4
+        }
+
+        /// <summary>
+        /// Semântica da confirmação: apagar (destrutivo) vs arquivar/reativar (reversível).
+        /// </summary>
+        public enum ConfirmationKind
+        {
+            Delete,
+            Archive,
+            Reactivate,
+            Alienate
         }
 
         public enum Modules

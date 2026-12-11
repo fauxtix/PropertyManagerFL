@@ -174,6 +174,36 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             }
         }
 
+        public async Task<ArchiveResult> UnarchiveInquilino(int id)
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Id", id);
+            parameters.Add("@Success", dbType: DbType.Boolean, direction: ParameterDirection.Output);
+            parameters.Add("@Code", dbType: DbType.String, size: 32, direction: ParameterDirection.Output);
+            parameters.Add("@Message", dbType: DbType.String, size: 512, direction: ParameterDirection.Output);
+
+            try
+            {
+                using (var connection = _context.CreateConnection())
+                {
+                    await connection.ExecuteAsync("usp_Inquilinos_Unarchive",
+                        param: parameters, commandType: CommandType.StoredProcedure);
+                }
+
+                return new ArchiveResult
+                {
+                    Success = parameters.Get<bool>("@Success"),
+                    Code = parameters.Get<string>("@Code") ?? string.Empty,
+                    Message = parameters.Get<string>("@Message") ?? string.Empty
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Operation failed");
+                return new ArchiveResult { Success = false, Code = "ERROR", Message = ex.Message };
+            }
+        }
+
         public async Task<IEnumerable<InquilinoVM>> GetAll()
         {
             try

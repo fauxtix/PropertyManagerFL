@@ -13,5 +13,6 @@ namespace PropertyManagerFL.Application.Interfaces.Services.AppManager
         bool TableHasData();
         void Update(TipoRecebimento entity);
         int GetID_ByDescription(string sDescricao);
+        int GetID_ByCodigo(string codigo);
     }
 }

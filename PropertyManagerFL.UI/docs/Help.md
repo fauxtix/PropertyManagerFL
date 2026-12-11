@@ -1,4 +1,4 @@
-# Manual de Utilização — Property Manager
+﻿# Manual de Utilização — Property Manager
 
 > Guia prático da aplicação **Property Manager**: imóveis, frações, inquilinos, contratos de arrendamento, rendas, pagamentos, despesas, documentos, mensagens, agenda e administração.
 >
@@ -267,6 +267,11 @@ O menu de contexto do inquilino permite gerar diretamente:
 - O botão da grelha com o ícone de caixa mudou de **Eliminar** para **Arquivar**. A operação marca `Ativo=0` e anexa uma nota com a data da decisão; não apaga registos.
 - Contratos, recibos, documentos, histórico e notificações continuam consultáveis, incluindo os contratos antigos.
 - Não é possível arquivar um inquilino ou fiador com contrato ativo: termine primeiro o contrato. O registo mantém-se na grelha com o campo **Ativo** desmarcado.
+- A lista de **Inquilinos** mostra apenas os **Ativos** por omissão; use **Todos** para ver os arquivados e **Reativar** (ícone de seta) para os devolver ao estado ativo. Arquivar um registo já arquivado mostra apenas um aviso e não altera dados.
+
+### 6.6 Retirar uma fração do património
+
+Em **Imóveis**, use **Retirar do património** na fração. A fração passa a histórico, apenas de leitura; nada é apagado. Contratos, inquilinos, pagamentos, despesas e documentos mantêm-se, e as rendas recebidas continuam nas estatísticas. Só é possível retirar sem contrato ativo, sem dívida e sem lote temporário. A retirada é definitiva e não pode ser revertida. A grelha de Imóveis mostra todos os imóveis e indica se estão **Ativos** ou em **Histórico** (património); a ocupação é indicada ao nível da fração. As frações fora do património ficam apenas de leitura.
 
 ---
 

@@ -160,7 +160,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                                     Notas = descricaoMovimento,
                                     GeradoPeloPrograma = true,
                                     ID_Propriedade = unitId,
-                                    ID_TipoRecebimento = _repoTipoRecebimentos.GetID_ByDescription("Caução"),
+                                    ID_TipoRecebimento = _repoTipoRecebimentos.GetID_ByCodigo("CAUCAO"),
                                     ID_Inquilino = arrendamento.ID_Inquilino
                                 };
 
@@ -451,7 +451,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     DataMovimento = arrendamento.Data_Inicio,
                     ValorRecebido = arrendamento.Valor_Renda,
                     ID_Propriedade = IdFracao,
-                    ID_TipoRecebimento = _repoTipoRecebimentos.GetID_ByDescription("Pagamento de Renda"),
+                    ID_TipoRecebimento = _repoTipoRecebimentos.GetID_ByCodigo("PAGAMENTO_RENDA"),
                     ValorEmFalta = 0,
                     Notas = "Pagamento da renda na celebração do contrato",
                     GeradoPeloPrograma = true,
@@ -466,7 +466,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     DataMovimento = dPagCaucao,
                     ValorRecebido = arrendamento.Valor_Renda,
                     ID_Propriedade = IdFracao,
-                    ID_TipoRecebimento = _repoTipoRecebimentos.GetID_ByDescription("Caução"),
+                    ID_TipoRecebimento = _repoTipoRecebimentos.GetID_ByCodigo("CAUCAO"),
                     ValorEmFalta = 0,
                     Notas = "Pagamento do valor da caução na celebração do contrato",
                     GeradoPeloPrograma = true,

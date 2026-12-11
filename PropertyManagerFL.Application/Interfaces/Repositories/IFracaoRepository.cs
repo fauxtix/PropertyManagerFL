@@ -18,6 +18,9 @@ namespace PropertyManagerFL.Application.Interfaces.Repositories
 		Task<bool> FracaoEstaLivre(int Id);
 		Task<List<SituacaoFracaoVM>> GetSituacaoFracao();
 		Task<int> GetIDSituacao_ByDescription(string sDescricao);
+		Task<int> GetIDSituacao_ByCodigo(string codigo);
+		Task<AlienacaoPreflightVM?> GetAlienacaoPreflight(int id);
+		Task<AlienacaoResult> AlienarFracao(AlienarFracaoRequest request);
 		Task<string> GetNomeFracao(int IdFracao);
 		Task<IEnumerable<LookupTableVM>> GetFracoes_ComArrendamentoCriado();
 		Task<IEnumerable<LookupTableVM>> GetFracoes_Disponiveis(int IdImovel = 0);

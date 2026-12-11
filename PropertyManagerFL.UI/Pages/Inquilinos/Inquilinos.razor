@@ -67,17 +67,40 @@ else
         @if (!Tenants.Any())
         {
             <div class="mb-2">
-                <SfMessage Severity="MessageSeverity.Warning">@L["TituloSemDadosParaMostrar"]</SfMessage>
+                @if (TenantFilter == TenantListFilter.Ativos && AllTenantsCount > 0)
+                {
+                    <SfMessage Severity="MessageSeverity.Info">
+                        <span class="mr-2">@L["NenhumInquilinoAtivo"]</span>
+                        <SfButton CssClass="e-link e-flat" Content="@L["TenantFilterAll"]"
+                                  @onclick="() => SetTenantFilter(TenantListFilter.Todos)"></SfButton>
+                    </SfMessage>
+                }
+                else
+                {
+                    <SfMessage Severity="MessageSeverity.Warning">@L["TituloSemDadosParaMostrar"]</SfMessage>
+                }
             </div>
         }
         <div class="source-options">
             <SfButton CssClass="e-success e-round-corner" IconCss="fa fa-plus" Content="@L["btnNovo"]"
                       @onclick="@onAddTenant" IsPrimary="true">
             </SfButton>
+            <div class="ms-auto d-flex gap-2">
+                <SfButton CssClass="@(TenantFilter == TenantListFilter.Ativos ? "e-primary e-round-corner" : "e-outline e-round-corner")"
+                          IconCss="fa fa-user-check"
+                          Content="@($"{L["TenantFilterActive"]} ({ActiveTenantsCount})")"
+                          @onclick="() => SetTenantFilter(TenantListFilter.Ativos)">
+                </SfButton>
+                <SfButton CssClass="@(TenantFilter == TenantListFilter.Todos ? "e-primary e-round-corner" : "e-outline e-round-corner")"
+                          IconCss="fa fa-users"
+                          Content="@($"{L["TenantFilterAll"]} ({AllTenantsCount})")"
+                          @onclick="() => SetTenantFilter(TenantListFilter.Todos)">
+                </SfButton>
+            </div>
         </div>
         <hr class="divider" />
         <div class="table table-stripped table-hover">
-            <SfGrid ID="Tenants_Grid" Height="100%" @ref="tenantsGridObj"
+            <SfGrid ID="Tenants_Grid" Height="100%" @ref="tenantsGridObj" @key="TenantFilter"
                     EnableStickyHeader="true"
                     EnableAltRow="true"
                     EnableHover="true"
@@ -208,14 +231,29 @@ else
                                                                            IconCss = "fa fa-edit"
                                                                        })">
                                                             </GridCommandColumn>
-                                                            <GridCommandColumn Type=CommandButtonType.Delete Title="@L["ArchiveMsg"]"
-                                                                               ButtonOption="@(new CommandButtonOptions()
-                                                                       {
-                                                                           CssClass = "e-btn e-danger e-round",
-                                                                           IconCss = "fa fa-archive"
-                                                                       })">
-                                                            </GridCommandColumn>
                                                         </GridCommandColumns>
+                                                    </GridColumn>
+                                                    <GridColumn HeaderText="" AllowFiltering="false" AllowSorting="false" Width="90">
+                                                        <Template Context="guarantorCtx">
+                                                            @{
+                                                                var fiador = guarantorCtx as FiadorVM;
+                                                                if (fiador is not null)
+                                                                {
+                                                                    if (fiador.Ativo)
+                                                                    {
+                                                                        <SfButton CssClass="e-btn e-warning e-round" IconCss="fa fa-archive"
+                                                                                  Title="@L["ArchiveMsg"]"
+                                                                                  @onclick="() => OnArchiveGuarantorClicked(fiador)"></SfButton>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <SfButton CssClass="e-btn e-success e-round" IconCss="fa fa-undo"
+                                                                                  Title="@L["Reactivate"]"
+                                                                                  @onclick="() => OnReactivateGuarantorClicked(fiador)"></SfButton>
+                                                                    }
+                                                                }
+                                                            }
+                                                        </Template>
                                                     </GridColumn>
                                                 </GridColumns>
                                             </SfGrid>
@@ -395,14 +433,29 @@ else
                                                                            IconCss = "fa fa-edit"
                                                                        })">
                             </GridCommandColumn>
-                            <GridCommandColumn Type=CommandButtonType.Delete Title="@L["ArchiveMsg"]"
-                                               ButtonOption="@(new CommandButtonOptions()
-                                                                       {
-                                                                           CssClass = "e-btn e-danger e-round",
-                                                                           IconCss = "fa fa-archive"
-                                                                       })">
-                            </GridCommandColumn>
                         </GridCommandColumns>
+                    </GridColumn>
+                    <GridColumn HeaderText="" AllowFiltering="false" AllowSorting="false" Width="90">
+                        <Template Context="tenantCtx">
+                            @{
+                                var inquilino = tenantCtx as InquilinoVM;
+                                if (inquilino is not null)
+                                {
+                                    if (inquilino.Ativo)
+                                    {
+                                        <SfButton CssClass="e-btn e-warning e-round" IconCss="fa fa-archive"
+                                                  Title="@L["ArchiveMsg"]"
+                                                  @onclick="() => OnArchiveTenantClicked(inquilino)"></SfButton>
+                                    }
+                                    else
+                                    {
+                                        <SfButton CssClass="e-btn e-success e-round" IconCss="fa fa-undo"
+                                                  Title="@L["Reactivate"]"
+                                                  @onclick="() => OnReactivateTenantClicked(inquilino)"></SfButton>
+                                    }
+                                }
+                            }
+                        </Template>
                     </GridColumn>
                 </GridColumns>
             </SfGrid>
@@ -571,6 +624,8 @@ else
                         Message="@DeleteCaption"
                         ConfirmationText="@L["ArchiveTenantConfirmText"]"
                         Visible="@ArchiveTenantVisibility"
+                        ConfirmKind="ConfirmationKind.Archive"
+                        ConfirmButtonText="@L["ArchiveMsg"]"
                         DialogWidth="20%"
                         DialogHeight="auto"
                         OnConfirmationYes="ConfirmArchiveYes"
@@ -581,10 +636,36 @@ else
                         Message="@DeleteCaption"
                         ConfirmationText="@L["ArchiveGuarantorConfirmText"]"
                         Visible="@ArchiveGuarantorVisibility"
+                        ConfirmKind="ConfirmationKind.Archive"
+                        ConfirmButtonText="@L["ArchiveMsg"]"
                         DialogWidth="20%"
                         DialogHeight="auto"
                         OnConfirmationYes="ConfirmArchiveYes"
                         OnConfirmationNo="ConfirmArchiveNo" />
+
+<ConfirmDeleteComponent AlertMessageType="AlertMessageType.Info"
+                        DialogTitle="@(L["Reactivate"] + " " + L["TituloInquilino"])"
+                        Message="@DeleteCaption"
+                        ConfirmationText="@L["ReactivateTenantConfirmText"]"
+                        Visible="@ReactivateTenantVisibility"
+                        ConfirmKind="ConfirmationKind.Reactivate"
+                        ConfirmButtonText="@L["Reactivate"]"
+                        DialogWidth="20%"
+                        DialogHeight="auto"
+                        OnConfirmationYes="ConfirmReactivateYes"
+                        OnConfirmationNo="ConfirmReactivateNo" />
+
+<ConfirmDeleteComponent AlertMessageType="AlertMessageType.Info"
+                        DialogTitle="@(L["Reactivate"] + " " + L["TituloFiador"])"
+                        Message="@DeleteCaption"
+                        ConfirmationText="@L["ReactivateGuarantorConfirmText"]"
+                        Visible="@ReactivateGuarantorVisibility"
+                        ConfirmKind="ConfirmationKind.Reactivate"
+                        ConfirmButtonText="@L["Reactivate"]"
+                        DialogWidth="20%"
+                        DialogHeight="auto"
+                        OnConfirmationYes="ConfirmReactivateYes"
+                        OnConfirmationNo="ConfirmReactivateNo" />
 
 <ConfirmDeleteComponent AlertMessageType="AlertMessageType.Warning"
                         DialogTitle="@(TenantDocument is not null? TenantDocument.Descricao:"")"
@@ -607,7 +688,7 @@ else
 
 <AlertUserComponent AlertMessageType="@alertMessageType"
                     Title="@alertTitle"
-                    OperationType="OpcoesRegisto.Warning"
+                    OperationType="@(alertMessageType == AlertMessageType.Info ? OpcoesRegisto.Info : OpcoesRegisto.Warning)"
                     Visibility="@AlertVisibility"
                     Message="@WarningMessage"
                     MessageNote="@SelectedTenant?.Nome"

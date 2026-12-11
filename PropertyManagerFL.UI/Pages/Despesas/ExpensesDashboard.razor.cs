@@ -98,7 +98,9 @@ public partial class ExpensesDashboard
         }
         try
         {
-            AllUnits = (await fracoesService!.GetAll()).ToList();
+            AllUnits = (await fracoesService!.GetAll())
+                .Where(u => !u.IsAlienada)
+                .ToList();
             foreach (var unit in AllUnits)
             {
                 var coeficienteIMI = await DistritosConcelhosService!.GetCoeficiente_ByUnitId(unit.Id);

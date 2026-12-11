@@ -1,4 +1,4 @@
-# Manuel utilisateur — Property Manager
+﻿# Manuel utilisateur — Property Manager
 
 > Guide pratique de l’application **Property Manager** : immeubles, unités, locataires, baux, loyers, paiements, dépenses, documents, messages, agenda et administration.
 >
@@ -266,6 +266,11 @@ Le menu contextuel du locataire permet de générer directement :
 - Le bouton de la grille à l’icône de boîte est passé de **Supprimer** à **Archiver**. L’opération met `Ativo=0` et ajoute une note avec la date de la décision ; elle ne supprime aucun enregistrement.
 - Les baux, reçus, documents, historique et notifications restent consultables, y compris les anciens contrats.
 - Un locataire ou un garant ayant un bail actif ne peut pas être archivé : terminez d’abord le bail. L’enregistrement reste dans la grille avec le champ **Actif** décoché.
+- La liste **Locataires** n’affiche que les **Actifs** par défaut ; utilisez **Tous** pour voir les archivés et **Réactiver** (icône de flèche) pour les remettre en actif. Archiver un enregistrement déjà archivé affiche seulement un avis et ne modifie rien.
+
+### 6.6 Retirer une fraction du patrimoine
+
+Dans **Biens**, utilisez **Retirer du patrimoine** sur la fraction. La fraction passe en historique, en lecture seule ; rien n’est supprimé. Les baux, locataires, paiements, dépenses et documents sont conservés, et les loyers reçus restent dans les statistiques. Le retrait n’est permis qu’en l’absence de bail actif, de dette ou de lot en attente. Il est définitif et irréversible. La grille des Biens affiche tous les biens et indique s'ils sont **Actifs** ou en **Historique** (patrimoine) ; l'occupation est indiquée au niveau de la fraction. Les fractions hors patrimoine sont en lecture seule.
 
 ---
 

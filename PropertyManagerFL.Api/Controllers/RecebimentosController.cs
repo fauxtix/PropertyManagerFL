@@ -15,6 +15,7 @@ namespace PropertyManagerFL.Api.Controllers
         private readonly IRecebimentoRepository _repoRecebimentos;
         private readonly IArrendamentoRepository _repoArrendamentos;
         private readonly IInquilinoRepository _repoInquilinos;
+        private readonly IFracaoRepository _repoFracoes;
         private readonly IMapper _mapper;
         private readonly ILogger<RecebimentosController> _logger;
 
@@ -22,12 +23,14 @@ namespace PropertyManagerFL.Api.Controllers
                                       IMapper mapper,
                                       ILogger<RecebimentosController> logger,
                                       IInquilinoRepository repoInquilinos,
-                                      IArrendamentoRepository repoArrendamentos)
+                                      IArrendamentoRepository repoArrendamentos,
+                                      IFracaoRepository repoFracoes)
         {
             _repoRecebimentos = repoRecebimentos;
             _mapper = mapper;
             _logger = logger;
             _repoInquilinos = repoInquilinos;
+            _repoFracoes = repoFracoes;
             _repoArrendamentos = repoArrendamentos;
         }
 
@@ -45,6 +48,11 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return BadRequest();
                 }
+
+                var guard = await EnsureFractionNotAlienated(recebimento.ID_Propriedade);
+                if (guard is not null)
+                    return guard;
+
                 var recebimentoToInsert = _mapper.Map<NovoRecebimento>(recebimento);
                 int insertedId = await _repoRecebimentos.InsertRecebimento(recebimentoToInsert, isBatchProcessing);
 
@@ -77,6 +85,11 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return BadRequest();
                 }
+
+                var guard = await EnsureFractionNotAlienated(recebimento.ID_Propriedade);
+                if (guard is not null)
+                    return guard;
+
                 var recebimentoToInsert = _mapper.Map<NovoRecebimento>(recebimento);
                 int insertedId = await _repoRecebimentos.InsertRecebimentoTemp(recebimentoToInsert);
 
@@ -152,6 +165,11 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound($"O Recebimento com o Id {id} não foi encontrado");
                 }
 
+                if (recebimentoToUpdate.FracaoAlienada)
+                {
+                    return Conflict(new { Code = "FRACTION_ALIENATED", Message = "Pagamento historico e apenas de leitura." });
+                }
+
                 var alteraRecebimento = _mapper.Map<AlteraRecebimento>(recebimento);
                 var updatedRecebimentoOk = await _repoRecebimentos.UpdateRecebimento(alteraRecebimento);
                 if (!updatedRecebimentoOk)
@@ -198,6 +216,11 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound($"O Recebimento com o Id {id} não foi encontrado");
                 }
 
+                if (recebimentoToUpdate.FracaoAlienada)
+                {
+                    return Conflict(new { Code = "FRACTION_ALIENATED", Message = "Pagamento historico e apenas de leitura." });
+                }
+
                 var alteraRecebimento = _mapper.Map<AlteraRecebimento>(recebimento);
                 var updateOk = await _repoRecebimentos.UpdateRecebimentoTemp(alteraRecebimento);
 
@@ -229,6 +252,11 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     _logger.LogError($"Recebimento com o Id {id} não encontrado");
                     return NotFound($"Recebimento com o Id {id} não encontrado");
+                }
+
+                if (recebimentoToDelete.FracaoAlienada)
+                {
+                    return Conflict(new { Code = "FRACTION_ALIENATED", Message = "Pagamento historico e apenas de leitura." });
                 }
 
                 var deleteOk = await _repoRecebimentos.DeleteRecebimento(id);
@@ -561,6 +589,11 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound("Id não encontrado");
                 }
 
+                if (rec.FracaoAlienada)
+                {
+                    return Conflict(new { Code = "FRACTION_ALIENATED", Message = "Pagamento historico e apenas de leitura." });
+                }
+
                 if (!DecimalFormat.TryParseDecimal(valueToUpdate, out var parsedValue))
                 {
                     return BadRequest("Valor a acertar inválido");
@@ -591,6 +624,21 @@ namespace PropertyManagerFL.Api.Controllers
             {
                 return InternalError($"{location}: {e.Message} - {e.InnerException}");
             }
+        }
+
+        private async Task<IActionResult?> EnsureFractionNotAlienated(int fractionId)
+        {
+            if (fractionId < 1)
+                return BadRequest(new { Code = "INVALID_FRACTION", Message = "Invalid fraction id." });
+
+            var fraction = await _repoFracoes.GetFracao_ById(fractionId);
+            if (fraction is null)
+                return NotFound(new { Code = "FRACTION_NOT_FOUND", Message = "Fraction not found." });
+
+            if (fraction.IsAlienada)
+                return Conflict(new { Code = "FRACTION_ALIENATED", Message = "A fração fora do património não aceita pagamentos." });
+
+            return null;
         }
 
         private string GetControllerActionNames()

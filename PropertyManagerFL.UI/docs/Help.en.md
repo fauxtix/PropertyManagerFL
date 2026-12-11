@@ -266,6 +266,11 @@ The tenant context menu can generate directly:
 - The grid button with the box icon changed from **Delete** to **Archive**. It sets `Ativo=0` and appends a note with the decision date; it does not delete records.
 - Leases, receipts, documents, history and notifications remain queryable, including old contracts.
 - A tenant or guarantor with an active lease cannot be archived: end the lease first. The record stays in the grid with **Active** unchecked.
+- The **Tenants** list shows only **Active** records by default; use **All** to see archived ones and **Reactivate** (arrow icon) to make them active again. Archiving an already archived record only shows a notice and changes nothing.
+
+### 6.6 Removing a fraction from the portfolio
+
+In **Properties**, use **Remove from portfolio** on the fraction. The fraction becomes read-only history; nothing is deleted. Leases, tenants, payments, expenses and documents remain, and received rent still counts in statistics. Removal is only allowed without an active lease, debt or pending batch. It is final and cannot be reversed. The Properties grid shows all properties and indicates whether they are **Active** or in **History** (portfolio); occupancy is shown at the fraction level. Fractions outside the portfolio are read-only.
 
 ---
 

@@ -20,6 +20,11 @@ namespace PropertyManagerFL.UI.ApiWrappers
             throw new NotImplementedException();
         }
 
+        public int GetID_ByCodigo(string codigo)
+        {
+            throw new NotImplementedException();
+        }
+
         public long Insert(TipoRecebimento entity)
         {
             throw new NotImplementedException();

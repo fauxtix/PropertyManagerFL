@@ -685,7 +685,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     var result = await connection.ExecuteAsync("usp_Fracoes_SetAsRented",
                         new { Id = id },
                         commandType: CommandType.StoredProcedure);
-                    return true;
+                    return result > 0;
                 }
 
             }
@@ -707,7 +707,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     var result = await connection.ExecuteAsync("usp_Fracoes_SetAsFree",
                         new { Id = id },
                         commandType: CommandType.StoredProcedure);
-                    return true;
+                    return result > 0;
                 }
 
             }
@@ -819,7 +819,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     var result = await connection.ExecuteAsync("usp_Fracoes_SetAsFree",
                         new { Id = id },
                         commandType: CommandType.StoredProcedure);
-                    return true;
+                    return result > 0;
                 }
 
             }
@@ -950,6 +950,78 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                 return 999;
             }
         }
+        public Task<int> GetIDSituacao_ByCodigo(string codigo)
+        {
+            // IDs fixos dos 5 estados existentes. A tabela não é alterada e o admin
+            // bloqueia Novo/Apagar, pelo que os IDs 1..5 são estáveis.
+            var id = codigo?.Trim().ToUpperInvariant() switch
+            {
+                "ALUGADA" => 1,
+                "LIVRE" => 2,
+                "RESERVADA" => 3,
+                "VENDIDA" => 4,
+                "CONTENCIOSO" => 5,
+                _ => 0
+            };
+            return Task.FromResult(id);
+        }
+
+        public async Task<AlienacaoPreflightVM?> GetAlienacaoPreflight(int id)
+        {
+            try
+            {
+                using (var connection = _context.CreateConnection())
+                {
+                    return await connection.QueryFirstOrDefaultAsync<AlienacaoPreflightVM>(
+                        "usp_Fracoes_GetAlienacaoPreflight",
+                        new { Id = id },
+                        commandType: CommandType.StoredProcedure);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Operation failed");
+                return null;
+            }
+        }
+
+        public async Task<AlienacaoResult> AlienarFracao(AlienarFracaoRequest request)
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Id", request.Id);
+            parameters.Add("@DataAlienacao", request.DataAlienacao.Date);
+            parameters.Add("@TipoAlienacao", request.TipoAlienacao);
+            parameters.Add("@Valor", request.Valor);
+            parameters.Add("@Comprador", request.Comprador);
+            parameters.Add("@Notas", request.Notas);
+            parameters.Add("@Success", dbType: DbType.Boolean, direction: ParameterDirection.Output);
+            parameters.Add("@Code", dbType: DbType.String, size: 32, direction: ParameterDirection.Output);
+            parameters.Add("@Message", dbType: DbType.String, size: 512, direction: ParameterDirection.Output);
+            parameters.Add("@AlienacaoId", dbType: DbType.Int32, direction: ParameterDirection.Output);
+
+            try
+            {
+                using (var connection = _context.CreateConnection())
+                {
+                    await connection.ExecuteAsync("usp_Fracoes_Alienar",
+                        param: parameters, commandType: CommandType.StoredProcedure);
+                }
+
+                return new AlienacaoResult
+                {
+                    Success = parameters.Get<bool>("@Success"),
+                    Code = parameters.Get<string>("@Code") ?? string.Empty,
+                    Message = parameters.Get<string>("@Message") ?? string.Empty,
+                    AlienacaoId = parameters.Get<int>("@AlienacaoId")
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Operation failed");
+                return new AlienacaoResult { Success = false, Code = "ERROR", Message = ex.Message };
+            }
+        }
+
         public async Task<bool> TableHasData()
         {
             StringBuilder sb = new StringBuilder();

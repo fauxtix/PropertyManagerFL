@@ -135,6 +135,29 @@ namespace PropertyManagerFL.UI.ApiWrappers
         }
 
         /// <summary>
+        /// Reativa o fiador arquivado, sem apagar contratos, rendas, documentos ou histórico.
+        /// </summary>
+        public async Task<ArchiveResult> UnarchiveFiador(int id)
+        {
+            try
+            {
+                using (HttpResponseMessage result = await _httpClient.PostAsync($"{_uri}/UnarchiveFiador/{id}", null))
+                {
+                    var data = await result.Content.ReadAsStringAsync();
+                    var archiveResult = JsonConvert.DeserializeObject<ArchiveResult>(data)
+                                        ?? new ArchiveResult { Code = "ERROR", Message = "Empty API response." };
+                    archiveResult.Success = archiveResult.Success && result.IsSuccessStatusCode;
+                    return archiveResult;
+                }
+            }
+            catch (Exception exc)
+            {
+                _logger.LogError(exc, "Erro ao reativar Fiador");
+                return new ArchiveResult { Success = false, Code = "ERROR", Message = exc.Message };
+            }
+        }
+
+        /// <summary>
         /// Get all Fiadores
         /// </summary>
         /// <returns></returns>

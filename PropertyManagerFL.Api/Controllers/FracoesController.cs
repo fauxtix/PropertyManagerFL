@@ -54,6 +54,13 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return BadRequest();
                 }
+
+                var existingUnits = (await _repoFracoes.GetFracoes_Imovel(fracao.Id_Imovel)).ToList();
+                if (existingUnits.Any() && existingUnits.All(u => u.IsAlienada))
+                {
+                    return Conflict(new { Code = "HISTORICAL_PROPERTY", Message = "O imóvel está apenas em histórico." });
+                }
+
                 var imagensFracao = fracao.Imagens;
 
                 var novaFracao = _mapper.Map<NovaFracao>(fracao);
@@ -90,6 +97,10 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return BadRequest();
                 }
+
+                var guard = await EnsureUnitEditable(imagem.Id_Fracao);
+                if (guard is not null)
+                    return guard;
 
                 int idUnitCreated = await _repoFracoes.InsereImagemFracao(imagem);
                 if (idUnitCreated > 0)
@@ -128,6 +139,10 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return BadRequest();
                 }
+
+                var guard = await EnsureUnitEditable(apolice.IdFracao);
+                if (guard is not null)
+                    return guard;
 
                 var novaApolice = _mapper.Map<Seguro>(apolice);
 
@@ -188,6 +203,11 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound($"A fração com o Id {id} não foi encontrada");
                 }
 
+                if (dbUnit.IsAlienada)
+                {
+                    return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
+                }
+
                 var imagensFracao = updatedUnit.Imagens;
 
                 var unitToUpdate = _mapper.Map<AlteraFracao>(updatedUnit);
@@ -231,6 +251,10 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound($"A imagem com o Id {id} não foi encontrada");
                 }
 
+                var guard = await EnsureUnitEditable(dbImage.Id_Fracao);
+                if (guard is not null)
+                    return guard;
+
                 var fracaoAlterada = await _repoFracoes.AtualizaImagemFracao(updatedImage);
                 return NoContent();
             }
@@ -268,6 +292,11 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound($"Fração com o Id {id} não encontrada");
                 }
 
+                if (fracaoToDelete.IsAlienada)
+                {
+                    return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
+                }
+
                 await _repoFracoes.ApagaFracao(id);
                 return NoContent();
 
@@ -293,12 +322,16 @@ namespace PropertyManagerFL.Api.Controllers
                     return BadRequest();
                 }
 
-                var imagemToDelete = await _repoFracoes.GetImages_ByUnitId(id);
-                if (imagemToDelete == null)
+                var image = await _repoFracoes.GetImage_ByUnitId(id);
+                if (image is null)
                 {
                     _logger.LogError($"Imagem com o Id {id} não encontrada");
                     return NotFound($"Imagem com o Id {id} não encontrada");
                 }
+
+                var guard = await EnsureUnitEditable(image.Id_Fracao);
+                if (guard is not null)
+                    return guard;
 
                 await _repoFracoes.ApagaImagemFracao(id);
                 return NoContent();
@@ -637,6 +670,92 @@ namespace PropertyManagerFL.Api.Controllers
             }
         }
 
+        [HttpGet("GetIDSituacao_ByCodigo/{codigo}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetIDSituacao_ByCodigo(string codigo)
+        {
+            var location = GetControllerActionNames();
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    return BadRequest();
+
+                var id = await _repoFracoes.GetIDSituacao_ByCodigo(codigo);
+                return id > 0 ? Ok(id) : NotFound();
+            }
+            catch (Exception e)
+            {
+                return InternalError($"{location}: {e.Message} - {e.InnerException}");
+            }
+        }
+
+        [HttpGet("GetSituacaoFracao")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetSituacaoFracao()
+        {
+            var location = GetControllerActionNames();
+            try
+            {
+                var output = await _repoFracoes.GetSituacaoFracao();
+                return Ok(output);
+            }
+            catch (Exception e)
+            {
+                return InternalError($"{location}: {e.Message} - {e.InnerException}");
+            }
+        }
+
+        [HttpGet("GetAlienacaoPreflight/{id:int}")]
+        [ProducesResponseType(typeof(AlienacaoPreflightVM), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetAlienacaoPreflight(int id)
+        {
+            var location = GetControllerActionNames();
+            try
+            {
+                if (id < 1)
+                    return BadRequest();
+
+                var output = await _repoFracoes.GetAlienacaoPreflight(id);
+                return output is null ? NotFound() : Ok(output);
+            }
+            catch (Exception e)
+            {
+                return InternalError($"{location}: {e.Message} - {e.InnerException}");
+            }
+        }
+
+        [HttpPost("AlienarFracao/{id:int}")]
+        [ProducesResponseType(typeof(AlienacaoResult), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(AlienacaoResult), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(AlienacaoResult), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> AlienarFracao(int id, [FromBody] AlienarFracaoRequest request)
+        {
+            var location = GetControllerActionNames();
+            try
+            {
+                if (request is null || id != request.Id || id < 1)
+                    return BadRequest(new AlienacaoResult { Code = "INVALID_ID", Message = "Invalid fraction id." });
+
+                var result = await _repoFracoes.AlienarFracao(request);
+                if (result.Success)
+                    return Ok(result);
+
+                return result.Code is "ACTIVE_LEASE" or "HAS_DEBT" or "PENDING_RENTS" or "ALREADY_ALIENATED"
+                    ? Conflict(result)
+                    : BadRequest(result);
+            }
+            catch (Exception e)
+            {
+                return InternalError($"{location}: {e.Message} - {e.InnerException}");
+            }
+        }
+
         [HttpGet("GetImages_ByUnitId/{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -778,6 +897,10 @@ namespace PropertyManagerFL.Api.Controllers
                     return BadRequest();
                 }
 
+                var guard = await EnsureUnitEditable(id);
+                if (guard is not null)
+                    return guard;
+
                 var freeUnit = await _repoFracoes.MarcaFracaoComoAlugada(id);
                 return Ok(freeUnit);
             }
@@ -809,6 +932,11 @@ namespace PropertyManagerFL.Api.Controllers
                     return NotFound("Id não encontrado");
                 }
 
+                if (rec.IsAlienada)
+                {
+                    return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
+                }
+
                 if (!DecimalFormat.TryParseDecimal(newRentValue, out var parsedValue))
                 {
                     return BadRequest("Valor a atualizar inválido");
@@ -821,6 +949,21 @@ namespace PropertyManagerFL.Api.Controllers
             {
                 return InternalError($"{location}: {e.Message} - {e.InnerException}");
             }
+        }
+
+        private async Task<IActionResult?> EnsureUnitEditable(int unitId)
+        {
+            if (unitId < 1)
+                return BadRequest(new { Code = "INVALID_ID", Message = "Invalid fraction id." });
+
+            var unit = await _repoFracoes.GetFracao_ById(unitId);
+            if (unit is null)
+                return NotFound(new { Code = "NOT_FOUND", Message = "Fraction not found." });
+
+            if (unit.IsAlienada)
+                return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
+
+            return null;
         }
 
         private string GetControllerActionNames()

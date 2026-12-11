@@ -21,17 +21,17 @@
             <div class="row">
                 <div class="col-9">
                     <div>
-                        <SfMessage ShowIcon="true" Severity="MessageSeverity.Error">@(Localizer[ConfirmationText])</SfMessage>
+                        <SfMessage ShowIcon="true" Severity="@SeverityLevel">@(Localizer[ConfirmationText])</SfMessage>
                     </div>
                 </div>
-                <RightSideImageComponent Operation="@(AppDefinitions.OpcoesRegisto.Apagar)" />
+                <RightSideImageComponent Operation="@ImageOperation" />
             </div>
         </Content>
         <FooterTemplate>
             <hr />
             <div>
-                <SfButton CssClass="e-danger e-round-corner" IconCss="fas fa-trash"
-                          @onclick="OnConfirmYes" Content="@(Localizer["Sim"].Value)">
+                <SfButton CssClass="@($"{ConfirmButtonCss} e-round-corner")" IconCss="@ConfirmIcon"
+                          @onclick="OnConfirmYes" Content="@ConfirmButtonLabel">
                 </SfButton>
                 <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
                           @onclick="OnConfirmNo" Content="@(Localizer["Nao"].Value)">
@@ -57,12 +57,53 @@
     [Parameter] public string DialogWidth { get; set; } = "auto";
     [Parameter] public string DialogHeight { get; set; } = "35%";
     [Parameter] public bool Visible { get; set; } = false;
+    /// <summary>
+    /// Semântica da confirmação. Delete (default) mantém o diálogo destrutivo original;
+    /// Archive/Reactivate usam cores, ícones e imagens próprias.
+    /// </summary>
+    [Parameter] public ConfirmationKind ConfirmKind { get; set; } = ConfirmationKind.Delete;
+    /// <summary>
+    /// Texto do botão de confirmação. Quando vazio usa o recurso "Sim".
+    /// </summary>
+    [Parameter] public string? ConfirmButtonText { get; set; }
 
     private string TitleColor { get; set; } = "var(--app-info-text)";
 
     private string? moduleDescription;
 
     private DialogEffect Effects = DialogEffect.SlideBottom;
+
+    private MessageSeverity SeverityLevel => ConfirmKind switch
+    {
+        ConfirmationKind.Archive => MessageSeverity.Warning,
+        ConfirmationKind.Reactivate => MessageSeverity.Info,
+        _ => MessageSeverity.Error
+    };
+
+    private AppDefinitions.OpcoesRegisto ImageOperation => ConfirmKind switch
+    {
+        ConfirmationKind.Archive => AppDefinitions.OpcoesRegisto.Arquivar,
+        ConfirmationKind.Reactivate => AppDefinitions.OpcoesRegisto.Reativar,
+        _ => AppDefinitions.OpcoesRegisto.Apagar
+    };
+
+    private string ConfirmButtonCss => ConfirmKind switch
+    {
+        ConfirmationKind.Archive => "e-warning",
+        ConfirmationKind.Reactivate => "e-success",
+        _ => "e-danger"
+    };
+
+    private string ConfirmIcon => ConfirmKind switch
+    {
+        ConfirmationKind.Archive => "fas fa-archive",
+        ConfirmationKind.Reactivate => "fas fa-undo",
+        _ => "fas fa-trash"
+    };
+
+    private string ConfirmButtonLabel => string.IsNullOrWhiteSpace(ConfirmButtonText)
+        ? Localizer["Sim"].Value
+        : ConfirmButtonText!;
 
     private Dictionary<string, object> ErrorTextBox_Rows = new Dictionary<string, object>()
 {
@@ -78,6 +119,18 @@
     protected override void OnParametersSet()
     {
         moduleDescription = GetModuleDescription(Module);
+
+        if (ConfirmKind == ConfirmationKind.Archive)
+        {
+            TitleColor = "var(--app-warning-text)";
+            return;
+        }
+
+        if (ConfirmKind == ConfirmationKind.Reactivate)
+        {
+            TitleColor = "var(--app-info-text)";
+            return;
+        }
 
         switch (AlertMessageType)
         {

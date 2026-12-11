@@ -4,6 +4,7 @@
 @using PropertyManagerFL.Application.ViewModels.Fracoes
 @using PropertyManagerFL.UI.Pages.ComponentsBase
 @using PropertyManagerFL.Application.ViewModels.Imoveis
+@using PropertyManagerFL.Application.ViewModels.LookupTables
 @using Syncfusion.Blazor.Spinner
 @using PropertyManagerFL.UI.Pages.Fracoes
 @using System.Globalization
@@ -113,27 +114,66 @@ else
                                                     <GridColumn Field=@nameof(FracaoVM.Lado) HeaderText="@L["TituloLado"]" Width="90" TextAlign="TextAlign.Center"></GridColumn>
                                                     <GridColumn Field=@nameof(FracaoVM.ValorRenda) HeaderText="@L["TituloRenda"]" Width="110" Format="C2" TextAlign="TextAlign.Right"></GridColumn>
                                                     <GridColumn Field=@nameof(FracaoVM.EstadoConservacao) HeaderText="@L["TituloConservacao"]" Width="130"></GridColumn>
-                                                    <GridColumn Field=@nameof(FracaoVM.SituacaoFracao) HeaderText="@L["TituloSituacao"]" Width="130">
+                                                    <GridColumn HeaderText="@L["TituloSituacao"]" Width="140">
+                                                        <Template Context="unitStatusCtx">
+                                                            @{
+                                                                var statusUnit = unitStatusCtx as FracaoVM;
+                                                                if (statusUnit is not null)
+                                                                {
+                                                                    var statusUnitText = statusUnit.IsAlienada
+                                                                        ? AlienationStateLabel(statusUnit.TipoAlienacao)
+                                                                        : statusUnit.SituacaoFracao;
+                                                                    var statusUnitCss = statusUnit.IsAlienada ? "e-outline" : "e-info";
+                                                                    <SfChip><ChipItems><ChipItem Text="@statusUnitText" CssClass="@statusUnitCss"></ChipItem></ChipItems></SfChip>
+                                                                }
+                                                            }
+                                                        </Template>
                                                     </GridColumn>
-                                                    <GridColumn Field=@nameof(FracaoVM.TipologiaFracao) HeaderText="@L["TituloTipologia"]" Width="130" TextAlign="TextAlign.Center"></GridColumn>
-                                                    <GridColumn Field=@nameof(FracaoVM.TipoPropriedade) HeaderText="@L["TituloTipo"]" Width="130"></GridColumn>
-                                                    <GridColumn HeaderText="" AllowFiltering="false" AllowSorting="false" Width="100">
-                                                        <GridCommandColumns>
-                                                            <GridCommandColumn Type=CommandButtonType.Edit
-                                                                               ButtonOption="@(new CommandButtonOptions()
-                                                                       {
-                                                                           CssClass = "e-btn e-primary e-round",
-                                                                           IconCss = "fa fa-edit"
-                                                                       })">
-                                                            </GridCommandColumn>
-                                                            <GridCommandColumn Type=CommandButtonType.Delete
-                                                                               ButtonOption="@(new CommandButtonOptions()
-                                                                       {
-                                                                           CssClass = "e-btn e-danger e-round",
-                                                                           IconCss = "fa fa-trash"
-                                                                       })">
-                                                            </GridCommandColumn>
-                                                        </GridCommandColumns>
+                                                    <GridColumn HeaderText="@L["DataAlienacao"]" Width="120" Visible="@ShowAllProperties" TextAlign="TextAlign.Center">
+                                                        <Template Context="unitAlienationDateCtx">
+                                                            @{
+                                                                var dateUnit = unitAlienationDateCtx as FracaoVM;
+                                                                <span>@(dateUnit?.DataAlienacao?.ToShortDateString())</span>
+                                                            }
+                                                        </Template>
+                                                    </GridColumn>
+                                                    <GridColumn HeaderText="@L["TipoAlienacao"]" Width="120" Visible="@ShowAllProperties">
+                                                        <Template Context="unitAlienationTypeCtx">
+                                                            @{
+                                                                var typeUnit = unitAlienationTypeCtx as FracaoVM;
+                                                                <span>@AlienationTypeLabel(typeUnit?.TipoAlienacao)</span>
+                                                            }
+                                                        </Template>
+                                                    </GridColumn>
+                                                    <GridColumn HeaderText="" AllowFiltering="false" AllowSorting="false" Width="150">
+                                                        <Template Context="unitCtx">
+                                                            @{
+                                                                var actionUnit = unitCtx as FracaoVM;
+                                                                if (actionUnit is not null)
+                                                                {
+                                                                    if (actionUnit.IsAlienada)
+                                                                    {
+                                                                        <SfButton CssClass="e-btn e-outline e-round" IconCss="fa fa-lock"
+                                                                                  Title="@L["FracaoAlienadaReadOnly"]" Disabled="true"></SfButton>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <SfButton CssClass="e-btn e-primary e-round" IconCss="fa fa-edit"
+                                                                                  Title="@L["EditMsg"]"
+                                                                                  @onclick="() => OnEditUnitClicked(actionUnit)"></SfButton>
+                                                                        <SfButton CssClass="e-btn e-warning e-round ms-1" IconCss="fa fa-archive"
+                                                                                  Title="@L["Alienar"]"
+                                                                                  @onclick="() => OnAlienateUnitClicked(actionUnit)"></SfButton>
+                                                                        if (actionUnit.CanDelete)
+                                                                        {
+                                                                            <SfButton CssClass="e-btn e-danger e-round ms-1" IconCss="fa fa-trash"
+                                                                                      Title="@L["DeleteMsg"]"
+                                                                                      @onclick="() => OnDeleteUnitClicked(actionUnit)"></SfButton>
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        </Template>
                                                     </GridColumn>
                                                 </GridColumns>
                                             </SfGrid>
@@ -173,23 +213,37 @@ else
                     <GridColumn Field=@nameof(ImovelVM.ConcelhoImovel) HeaderText="@L["TituloConcelho"]" HideAtMedia="(min-width: 900px)" Width="150"></GridColumn>
                     <GridColumn Field=@nameof(ImovelVM.AnoConstrucao) HeaderText="@L["TituloAnoConstrucao"]" HideAtMedia="(min-width: 900px)" Width="150" TextAlign="TextAlign.Center"></GridColumn>
                     <GridColumn Field=@nameof(ImovelVM.EstadoConservacao) HeaderText="@L["TituloConservacao"]" HideAtMedia="(min-width: 900px)" Width="210"></GridColumn>
-                    <GridColumn HeaderText="" AllowFiltering="false" AllowSorting="false" Width="100">
-                        <GridCommandColumns>
-                            <GridCommandColumn Type=CommandButtonType.Edit
-                                               ButtonOption="@(new CommandButtonOptions()
-                                                                       {
-                                                                           CssClass = "e-btn e-primary e-round",
-                                                                           IconCss = "fa fa-edit"
-                                                                       })">
-                            </GridCommandColumn>
-                            <GridCommandColumn Type=CommandButtonType.Delete
-                                               ButtonOption="@(new CommandButtonOptions()
-                                                                       {
-                                                                           CssClass = "e-btn e-danger e-round",
-                                                                           IconCss = "fa fa-trash"
-                                                                       })">
-                            </GridCommandColumn>
-                        </GridCommandColumns>
+                    <GridColumn HeaderText="@L["TituloSituacao"]" Width="130" TextAlign="TextAlign.Center">
+                        <Template Context="propertyStatusCtx">
+                            @{
+                                var statusProperty = propertyStatusCtx as ImovelVM;
+                                if (statusProperty is not null)
+                                {
+                                    var statusText = statusProperty.IsHistorical ? L["Historico"] : L["Ativo"];
+                                    var statusCss = statusProperty.IsHistorical ? "e-outline" : "e-success";
+                                    <SfChip><ChipItems><ChipItem Text="@statusText" CssClass="@statusCss"></ChipItem></ChipItems></SfChip>
+                                }
+                            }
+                        </Template>
+                    </GridColumn>
+                    <GridColumn HeaderText="" AllowFiltering="false" AllowSorting="false" Width="110">
+                        <Template Context="propertyActionCtx">
+                            @{
+                                var actionProperty = propertyActionCtx as ImovelVM;
+                                if (actionProperty is not null && !actionProperty.IsHistorical)
+                                {
+                                    <SfButton CssClass="e-btn e-primary e-round" IconCss="fa fa-edit"
+                                              Title="@L["EditMsg"]"
+                                              @onclick="() => OnEditPropertyClicked(actionProperty)"></SfButton>
+                                    if (actionProperty.CanDelete)
+                                    {
+                                        <SfButton CssClass="e-btn e-danger e-round ms-1" IconCss="fa fa-trash"
+                                                  Title="@L["DeleteMsg"]"
+                                                  @onclick="() => OnDeletePropertyClicked(actionProperty)"></SfButton>
+                                    }
+                                }
+                            }
+                        </Template>
                     </GridColumn>
 
                 </GridColumns>
@@ -238,6 +292,7 @@ else
             <FooterTemplate>
                 <div>
                     <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                              Disabled="@(SelectedUnit?.IsAlienada == true)"
                               @onclick="SaveUnitData" Content="@L["btnSalvar"]">
                     </SfButton>
                     <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
@@ -275,6 +330,97 @@ else
                             DialogHeight="auto"
                             OnConfirmationYes="ConfirmDeleteYes"
                             OnConfirmationNo="ConfirmDeleteNo"></ConfirmDeleteComponent>
+
+    <SfDialog CssClass="responsive-dialog-40"
+              IsModal="true"
+              ShowCloseIcon="false"
+              CloseOnEscape="false"
+              @bind-Visible="AlienationDialogVisibility">
+        <DialogTemplates>
+            <Header>
+                <div class="fw-bold">@L["Alienar"] @SelectedUnit?.Descricao</div>
+            </Header>
+            <Content>
+                @if (AlienationPreflight is not null)
+                {
+                    <SfMessage Severity="MessageSeverity.Warning" ShowIcon="true">
+                        @L["AlienacaoAviso"]
+                    </SfMessage>
+
+                    <div class="mt-2">
+                        <strong>@AlienationPreflight.PropertyDescricao</strong> / @AlienationPreflight.UnitDescricao
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <SfDatePicker TValue="DateTime" @bind-Value="AlienationRequest.DataAlienacao"
+                                          Placeholder="@L["DataAlienacao"]" FloatLabelType="FloatLabelType.Always"
+                                          Max="DateTime.Today"></SfDatePicker>
+                        </div>
+                        <div class="col-md-6">
+                            <SfDropDownList TValue="int" TItem="LookupTableVM" DataSource="@AlienationTypes"
+                                            @bind-Value="AlienationRequest.TipoAlienacao"
+                                            Placeholder="@L["TipoAlienacao"]" FloatLabelType="FloatLabelType.Always">
+                                <DropDownListFieldSettings Value="Id" Text="Descricao"></DropDownListFieldSettings>
+                            </SfDropDownList>
+                        </div>
+                    </div>
+
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            <SfNumericTextBox TValue="decimal?" @bind-Value="AlienationRequest.Valor"
+                                              Placeholder="@L["ValorAlienacao"]" FloatLabelType="FloatLabelType.Always"
+                                              ShowSpinButton="false" Currency="EUR"></SfNumericTextBox>
+                        </div>
+                        <div class="col-md-6">
+                            <SfTextBox @bind-Value="AlienationRequest.Comprador"
+                                       Placeholder="@L["Comprador"]" FloatLabelType="FloatLabelType.Always"></SfTextBox>
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <SfTextBox Multiline="true" @bind-Value="AlienationRequest.Notas"
+                                   Placeholder="@L["TituloNotas"]" FloatLabelType="FloatLabelType.Always"></SfTextBox>
+                    </div>
+
+                    <div class="mt-3">
+                        <SfCheckBox TChecked="bool" @bind-Checked="AlienationLegalConfirmed"
+                                    Label="@L["AlienacaoCartasConfirmadas"]"></SfCheckBox>
+                        <SfCheckBox TChecked="bool" @bind-Checked="AlienationNoUndoConfirmed"
+                                    Label="@L["AlienacaoSemRetorno"]"></SfCheckBox>
+                    </div>
+
+                    @if (AlienationPreflight.IsLastOwnedFraction)
+                    {
+                        <SfMessage Severity="MessageSeverity.Info" ShowIcon="true" CssClass="mt-2">
+                            @L["AlienacaoUltimaFracao"]
+                        </SfMessage>
+                    }
+
+                    <div class="mt-2">
+                        <SfTextBox @bind-Value="AlienationTypedName"
+                                   Placeholder="@L["AlienacaoEscreverNome"]" FloatLabelType="FloatLabelType.Always"></SfTextBox>
+                    </div>
+
+                    <div class="mt-2 small text-muted">
+                        @L["AlienacaoResumo"]: @AlienationPreflight.ReceiptsCount @L["TituloPagamentos"]
+                        · @AlienationPreflight.ContractsCount @L["TituloArrendamentos"]
+                        · @AlienationPreflight.DocumentsCount @L["Documentos"]
+                        · @AlienationPreflight.ImagesCount @L["TituloImagens"]
+                    </div>
+                }
+            </Content>
+            <FooterTemplate>
+                <div>
+                    <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
+                              @onclick="CancelAlienation" Content="@L["BtnSalir"]"></SfButton>
+                    <SfButton CssClass="e-warning e-round-corner" IconCss="fa fa-archive"
+                              Disabled="@(!CanConfirmAlienation || AlienationBusy)"
+                              @onclick="ConfirmAlienation" Content="@L["Alienar"]"></SfButton>
+                </div>
+            </FooterTemplate>
+        </DialogTemplates>
+    </SfDialog>
 
     <ValidateErrorComponent Visible="@ErrorVisibility"
                             ValidationMessages="@ValidationsMessages"

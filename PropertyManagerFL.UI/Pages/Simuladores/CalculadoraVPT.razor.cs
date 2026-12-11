@@ -101,7 +101,9 @@ public partial class CalculadoraVPT
             await ddlUnits.ClearAsync();
         }
 
-        Units = (await FracoesService!.GetFracoes_Imovel(idxProperty)).ToList();
+        Units = (await FracoesService!.GetFracoes_Imovel(idxProperty))
+            .Where(u => !u.IsAlienada)
+            .ToList();
         foreach (var unit in Units)
         {
             UnitsLookup!.Add(
