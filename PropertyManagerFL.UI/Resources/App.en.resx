@@ -1098,6 +1098,12 @@
   <data name="MsgRegistandoContrato" xml:space="preserve">
     <value>Registering the lease...</value>
   </data>
+  <data name="TituloVisualizarImovel" xml:space="preserve">
+    <value>View property</value>
+  </data>
+  <data name="TituloVisualizarFracao" xml:space="preserve">
+    <value>View unit</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>View lease agreement</value>
   </data>
@@ -3049,4 +3055,61 @@ Cv: age coefficient (property age)</value>
   <data name="Permutada" xml:space="preserve"><value>Exchanged</value></data>
   <data name="Transferida" xml:space="preserve"><value>Transferred</value></data>
   <data name="ForaDoPatrimonio" xml:space="preserve"><value>Outside portfolio</value></data>
+  <data name="TituloMenuLitigios" xml:space="preserve"><value>Disputes</value></data>
+  <data name="TituloLitigios" xml:space="preserve"><value>Disputes</value></data>
+  <data name="NovoLitigio" xml:space="preserve"><value>New dispute</value></data>
+  <data name="LitigioAberto" xml:space="preserve"><value>In dispute</value></data>
+  <data name="LitigioResolvido" xml:space="preserve"><value>Resolved</value></data>
+  <data name="EmLitigio" xml:space="preserve"><value>In dispute</value></data>
+  <data name="FracaoEmLitigioReadOnly" xml:space="preserve"><value>Unit in dispute. Changes are blocked until resolution.</value></data>
+  <data name="ResolverLitigio" xml:space="preserve"><value>Resolve dispute</value></data>
+  <data name="ResultadoLitigio" xml:space="preserve"><value>Outcome</value></data>
+  <data name="MantemAlugada" xml:space="preserve"><value>Remains rented</value></data>
+  <data name="FicouLivre" xml:space="preserve"><value>Unit became available</value></data>
+  <data name="DataInicio" xml:space="preserve"><value>Start date</value></data>
+  <data name="DataResolucao" xml:space="preserve"><value>Resolution date</value></data>
+  <data name="Motivo" xml:space="preserve"><value>Reason</value></data>
+  <data name="Passos" xml:space="preserve"><value>Steps / history</value></data>
+  <data name="AdicionarPasso" xml:space="preserve"><value>Add step</value></data>
+  <data name="SemLitigios" xml:space="preserve"><value>No disputes.</value></data>
+  <data name="ConfirmarResolucao" xml:space="preserve"><value>Confirm resolution</value></data>
+  <data name="LitigioCriadoSucesso" xml:space="preserve"><value>Dispute created successfully.</value></data>
+  <data name="LitigioResolvidoSucesso" xml:space="preserve"><value>Dispute resolved.</value></data>
+  <data name="SelecioneFracaoAlugada" xml:space="preserve"><value>Select a rented unit.</value></data>
+  <data name="JaExisteLitigioAberto" xml:space="preserve"><value>There is already an open dispute for this unit.</value></data>  <data name="Atualizar" xml:space="preserve"><value>Refresh</value></data>
+  <data name="DescricaoPasso" xml:space="preserve"><value>Description</value></data>
+  <data name="EditarLitigio" xml:space="preserve"><value>Edit dispute</value></data>
+  <data name="EditarPasso" xml:space="preserve"><value>Edit step</value></data>
+  <data name="LitigioFechadoPassosReadOnly" xml:space="preserve"><value>Dispute resolved: steps are read-only.</value></data>
+  <data name="LitigioGuardadoSucesso" xml:space="preserve"><value>Dispute updated successfully.</value></data>
+  <data name="PassoGuardado" xml:space="preserve"><value>Step saved successfully.</value></data>
+  <data name="SemPassos" xml:space="preserve"><value>No steps recorded.</value></data>
+  <data name="VerLitigio" xml:space="preserve"><value>View dispute</value></data>
+  <data name="ValLitigioFracaoObrigatoria" xml:space="preserve"><value>Select the dispute unit.</value></data>
+  <data name="ValLitigioArrendamentoObrigatorio" xml:space="preserve"><value>Select the lease linked to the dispute.</value></data>
+  <data name="ValLitigioMotivoObrigatorio" xml:space="preserve"><value>Enter the dispute reason.</value></data>
+  <data name="ValLitigioMotivoMaximo" xml:space="preserve"><value>The reason cannot exceed 200 characters.</value></data>
+  <data name="ValLitigioNotasMaximo" xml:space="preserve"><value>Notes cannot exceed 2000 characters.</value></data>
+  <data name="ValLitigioDataObrigatoria" xml:space="preserve"><value>Enter the dispute start date.</value></data>
+  <data name="ValLitigioDataFutura" xml:space="preserve"><value>The dispute start date cannot be in the future.</value></data>
+  <data name="ValLitigioDataAntesArrendamento" xml:space="preserve"><value>The dispute start date cannot be earlier than the lease start.</value></data>
+  <data name="ValLitigioDepoisPrimeiroPasso" xml:space="preserve"><value>The dispute start date cannot be later than the earliest recorded step.</value></data>
+  <data name="ValPassoDisputaObrigatoria" xml:space="preserve"><value>Step without a linked dispute.</value></data>
+  <data name="ValPassoDescricaoObrigatoria" xml:space="preserve"><value>Enter the step description.</value></data>
+  <data name="ValPassoDescricaoMaximo" xml:space="preserve"><value>The step description cannot exceed 1000 characters.</value></data>
+  <data name="ValPassoDataObrigatoria" xml:space="preserve"><value>Enter the step date.</value></data>
+  <data name="ValPassoDataAntesInicio" xml:space="preserve"><value>The step date cannot be earlier than the dispute start date.</value></data>
+  <data name="ValResolucaoDataObrigatoria" xml:space="preserve"><value>Enter the resolution date.</value></data>
+  <data name="ValResolucaoDataFutura" xml:space="preserve"><value>The resolution date cannot be in the future.</value></data>
+  <data name="ValResolucaoAntesInicio" xml:space="preserve"><value>The resolution date cannot be earlier than the dispute start date.</value></data>
+  <data name="ValResolucaoAntesUltimoPasso" xml:space="preserve"><value>The resolution date cannot be earlier than the last recorded step.</value></data>
+  <data name="AvisoCartasLitigio" xml:space="preserve"><value>If the dispute arose from overdue rent or from termination of the contract, the letters sent to the tenant — and the respective replies — must be part of the process. Record them as steps, with the sending and reply dates.</value></data>
+  <data name="CartasDoArrendamento" xml:space="preserve"><value>Lease letters</value></data>
+  <data name="CartaEnviadaEm" xml:space="preserve"><value>Sent on</value></data>
+  <data name="CartaRespondidaEm" xml:space="preserve"><value>Reply on</value></data>
+  <data name="CartaSemResposta" xml:space="preserve"><value>No reply recorded</value></data>
+  <data name="CartaNaoEnviada" xml:space="preserve"><value>Not sent</value></data>
+  <data name="SemCartasArrendamento" xml:space="preserve"><value>No overdue-rent or termination letters recorded for this lease.</value></data>
+  <data name="LitigioSemArrendamento" xml:space="preserve"><value>Dispute without a linked lease: no letters to show.</value></data>
+  <data name="AvisoFicouLivre" xml:space="preserve"><value>The unit will become free and the linked lease will be terminated (normal termination flow).</value></data>
 </root>

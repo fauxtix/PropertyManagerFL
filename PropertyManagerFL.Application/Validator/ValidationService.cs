@@ -3,6 +3,7 @@ using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.ViewModels.Arrendamentos;
 using PropertyManagerFL.Application.ViewModels.Contactos;
 using PropertyManagerFL.Application.ViewModels.Despesas;
+using PropertyManagerFL.Application.ViewModels.Disputas;
 using PropertyManagerFL.Application.ViewModels.Documentos;
 using PropertyManagerFL.Application.ViewModels.Fiadores;
 using PropertyManagerFL.Application.ViewModels.Fracoes;
@@ -29,6 +30,9 @@ namespace PropertyManagerFL.Application.Validator
         private readonly RecebimentoValidator _transactionsValidator;
         private readonly ApointmentValidator _apptsValidator;
         private readonly ProprietarioValidator _landlordService;
+        private readonly DisputaValidator _disputasValidator;
+        private readonly DisputaPassoValidator _passosValidator;
+        private readonly DisputaResolucaoValidator _resolucaoValidator;
 
         public ValidationService(InquilinoValidator tenantsValidator,
                                  ImovelValidator propertiesValidator,
@@ -42,7 +46,10 @@ namespace PropertyManagerFL.Application.Validator
                                  FiadorValidator fiadoresValidator,
                                  ProprietarioValidator proprietarioService,
                                  ProprietarioValidator landlordService,
-                                 ApointmentValidator apptsValidator)
+                                 ApointmentValidator apptsValidator,
+                                 DisputaValidator disputasValidator,
+                                 DisputaPassoValidator passosValidator,
+                                 DisputaResolucaoValidator resolucaoValidator)
         {
             _tenantsValidator = tenantsValidator;
             _propertiesValidator = propertiesValidator;
@@ -56,6 +63,9 @@ namespace PropertyManagerFL.Application.Validator
             _fiadoresValidator = fiadoresValidator;
             _landlordService = landlordService;
             _apptsValidator = apptsValidator;
+            _disputasValidator = disputasValidator;
+            _passosValidator = passosValidator;
+            _resolucaoValidator = resolucaoValidator;
         }
         public List<string> ValidateTenantEntries(InquilinoVMEx SelectedTenant)
         {
@@ -281,6 +291,29 @@ namespace PropertyManagerFL.Application.Validator
             }
             else
                 return null!;
+        }
+
+        public List<string> ValidateDisputeEntries(DisputaVM disputeToValidate)
+        {
+            return Collect(_disputasValidator.Validate(disputeToValidate));
+        }
+
+        public List<string> ValidatePassoEntries(DisputaPassoVM passoToValidate)
+        {
+            return Collect(_passosValidator.Validate(passoToValidate));
+        }
+
+        public List<string> ValidateResolutionEntries(DisputaVM disputeToValidate)
+        {
+            return Collect(_resolucaoValidator.Validate(disputeToValidate));
+        }
+
+        private static List<string> Collect(ValidationResult results)
+        {
+            if (results.IsValid)
+                return null!;
+
+            return results.Errors.Select(failure => failure.ErrorMessage).ToList();
         }
     }
 }

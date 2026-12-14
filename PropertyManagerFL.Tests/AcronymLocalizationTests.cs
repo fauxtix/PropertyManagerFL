@@ -171,9 +171,54 @@ public class AcronymLocalizationTests
         }
     }
 
+    [Fact]
+    public void LitigiosKeys_ExistInEveryCulture()
+    {
+        var files = new[] { "App.resx", "App.en.resx", "App.es.resx", "App.fr.resx" };
+        var keys = new[]
+        {
+            "ValLitigioFracaoObrigatoria",
+            "ValLitigioArrendamentoObrigatorio",
+            "ValLitigioMotivoObrigatorio",
+            "ValLitigioMotivoMaximo",
+            "ValLitigioNotasMaximo",
+            "ValLitigioDataObrigatoria",
+            "ValLitigioDataFutura",
+            "ValLitigioDataAntesArrendamento",
+            "ValLitigioDepoisPrimeiroPasso",
+            "ValPassoDisputaObrigatoria",
+            "ValPassoDescricaoObrigatoria",
+            "ValPassoDescricaoMaximo",
+            "ValPassoDataObrigatoria",
+            "ValPassoDataAntesInicio",
+            "ValResolucaoDataObrigatoria",
+            "ValResolucaoDataFutura",
+            "ValResolucaoAntesInicio",
+            "ValResolucaoAntesUltimoPasso",
+            "AvisoCartasLitigio",
+            "CartasDoArrendamento",
+            "CartaEnviadaEm",
+            "CartaRespondidaEm",
+            "CartaSemResposta",
+            "CartaNaoEnviada",
+            "SemCartasArrendamento",
+            "LitigioSemArrendamento",
+            "AvisoFicouLivre"
+        };
+
+        foreach (var file in files)
+        {
+            var resources = Load(file);
+            foreach (var key in keys)
+            {
+                Assert.True(resources.ContainsKey(key), $"{file}: missing key '{key}'");
+                Assert.False(string.IsNullOrWhiteSpace(resources[key]), $"{file}: empty key '{key}'");
+            }
+        }
+    }
+
     private static string AllValues(Dictionary<string, string> resources)
         => string.Join("\n", resources.Values);
-
     private static Dictionary<string, string> Load(string fileName)
     {
         var path = FindResource(fileName);

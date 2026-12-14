@@ -74,7 +74,8 @@
             Error,
             Arquivar,
             Reativar,
-            Alienar
+            Alienar,
+            Consultar
         }
 
         /// <summary>

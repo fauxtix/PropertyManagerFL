@@ -26,13 +26,14 @@ namespace PropertyManagerFL.Application.ViewModels.Arrendamentos
         public string? DocumentoAtualizacaoGerado { get; set; }
         public bool EnvioCartaRevogacao { get; set; }
         public bool RespostaCartaRevogacao { get; set; }
-        public string? DocumentoRevogacaoGerado { get; set; } // Atraso no pagamento de renda / Revogação
+        public string? DocumentoRevogacaoGerado { get; set; } // Atraso no pagamento de renda / Revogaï¿½ï¿½o
         public DateTime DataEnvioCartaRevogacao { get; set; }
         public DateTime DataRespostaCartaRevogacao { get; set; }
 
         public bool EnvioCartaAtrasoRenda { get; set; }
         public string? DocumentoAtrasoRendaGerado { get; set; }
         public DateTime DataEnvioCartaAtraso { get; set; }
+        public DateTime DataEnvioCartaAtrasoRenda { get; set; }
         public bool RespostaCartaAtrasoRenda { get; set; }
         public DateTime DataRespostaCartaAtrasoRenda { get; set; }
 

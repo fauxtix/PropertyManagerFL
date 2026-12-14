@@ -28,6 +28,7 @@ public static class AutoMapperConfig
             typeof(DocumentosMappingProfile),
             typeof(TipoDespesaMappingProfile),
             typeof(HistoricoEnvioCartasMappingProfile),
+            typeof(DisputaMappingProfile),
             typeof(ImovelMappingProfile));
     }
 }

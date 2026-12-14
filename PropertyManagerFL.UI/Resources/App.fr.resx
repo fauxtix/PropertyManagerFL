@@ -1098,6 +1098,12 @@
   <data name="MsgRegistandoContrato" xml:space="preserve">
     <value>Enregistrement du contrat...</value>
   </data>
+  <data name="TituloVisualizarImovel" xml:space="preserve">
+    <value>Voir le bien</value>
+  </data>
+  <data name="TituloVisualizarFracao" xml:space="preserve">
+    <value>Voir la fraction</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>Voir le contrat de bail</value>
   </data>
@@ -3049,4 +3055,61 @@ Cv : coefficient de vétusté (âge du bien)</value>
   <data name="Permutada" xml:space="preserve"><value>Échangée</value></data>
   <data name="Transferida" xml:space="preserve"><value>Transférée</value></data>
   <data name="ForaDoPatrimonio" xml:space="preserve"><value>Hors patrimoine</value></data>
+  <data name="TituloMenuLitigios" xml:space="preserve"><value>Litiges</value></data>
+  <data name="TituloLitigios" xml:space="preserve"><value>Litiges</value></data>
+  <data name="NovoLitigio" xml:space="preserve"><value>Nouveau litige</value></data>
+  <data name="LitigioAberto" xml:space="preserve"><value>En litige</value></data>
+  <data name="LitigioResolvido" xml:space="preserve"><value>Résolu</value></data>
+  <data name="EmLitigio" xml:space="preserve"><value>En litige</value></data>
+  <data name="FracaoEmLitigioReadOnly" xml:space="preserve"><value>Lot en litige. Modifications bloquées jusqu''à la résolution.</value></data>
+  <data name="ResolverLitigio" xml:space="preserve"><value>Résoudre le litige</value></data>
+  <data name="ResultadoLitigio" xml:space="preserve"><value>Résultat</value></data>
+  <data name="MantemAlugada" xml:space="preserve"><value>Reste loué</value></data>
+  <data name="FicouLivre" xml:space="preserve"><value>Le lot est devenu libre</value></data>
+  <data name="DataInicio" xml:space="preserve"><value>Date de début</value></data>
+  <data name="DataResolucao" xml:space="preserve"><value>Date de résolution</value></data>
+  <data name="Motivo" xml:space="preserve"><value>Motif</value></data>
+  <data name="Passos" xml:space="preserve"><value>Étapes / historique</value></data>
+  <data name="AdicionarPasso" xml:space="preserve"><value>Ajouter une étape</value></data>
+  <data name="SemLitigios" xml:space="preserve"><value>Aucun litige.</value></data>
+  <data name="ConfirmarResolucao" xml:space="preserve"><value>Confirmer la résolution</value></data>
+  <data name="LitigioCriadoSucesso" xml:space="preserve"><value>Litige créé avec succès.</value></data>
+  <data name="LitigioResolvidoSucesso" xml:space="preserve"><value>Litige résolu.</value></data>
+  <data name="SelecioneFracaoAlugada" xml:space="preserve"><value>Sélectionnez un lot loué.</value></data>
+  <data name="JaExisteLitigioAberto" xml:space="preserve"><value>Il existe déjà un litige ouvert pour ce lot.</value></data>  <data name="Atualizar" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="DescricaoPasso" xml:space="preserve"><value>Description</value></data>
+  <data name="EditarLitigio" xml:space="preserve"><value>Modifier le litige</value></data>
+  <data name="EditarPasso" xml:space="preserve"><value>Modifier l'étape</value></data>
+  <data name="LitigioFechadoPassosReadOnly" xml:space="preserve"><value>Litige résolu : les étapes sont en lecture seule.</value></data>
+  <data name="LitigioGuardadoSucesso" xml:space="preserve"><value>Litige mis à jour.</value></data>
+  <data name="PassoGuardado" xml:space="preserve"><value>Étape enregistrée.</value></data>
+  <data name="SemPassos" xml:space="preserve"><value>Aucune étape enregistrée.</value></data>
+  <data name="VerLitigio" xml:space="preserve"><value>Voir le litige</value></data>
+  <data name="ValLitigioFracaoObrigatoria" xml:space="preserve"><value>Sélectionnez le lot du litige.</value></data>
+  <data name="ValLitigioArrendamentoObrigatorio" xml:space="preserve"><value>Sélectionnez le bail associé au litige.</value></data>
+  <data name="ValLitigioMotivoObrigatorio" xml:space="preserve"><value>Indiquez le motif du litige.</value></data>
+  <data name="ValLitigioMotivoMaximo" xml:space="preserve"><value>Le motif ne peut pas dépasser 200 caractères.</value></data>
+  <data name="ValLitigioNotasMaximo" xml:space="preserve"><value>Les observations ne peuvent pas dépasser 2000 caractères.</value></data>
+  <data name="ValLitigioDataObrigatoria" xml:space="preserve"><value>Indiquez la date de début du litige.</value></data>
+  <data name="ValLitigioDataFutura" xml:space="preserve"><value>La date de début du litige ne peut pas être future.</value></data>
+  <data name="ValLitigioDataAntesArrendamento" xml:space="preserve"><value>La date de début du litige ne peut pas être antérieure au début du bail.</value></data>
+  <data name="ValLitigioDepoisPrimeiroPasso" xml:space="preserve"><value>La date de début du litige ne peut pas être postérieure à l'étape la plus ancienne déjà enregistrée.</value></data>
+  <data name="ValPassoDisputaObrigatoria" xml:space="preserve"><value>Étape sans litige associé.</value></data>
+  <data name="ValPassoDescricaoObrigatoria" xml:space="preserve"><value>Indiquez la description de l'étape.</value></data>
+  <data name="ValPassoDescricaoMaximo" xml:space="preserve"><value>La description de l'étape ne peut pas dépasser 1000 caractères.</value></data>
+  <data name="ValPassoDataObrigatoria" xml:space="preserve"><value>Indiquez la date de l'étape.</value></data>
+  <data name="ValPassoDataAntesInicio" xml:space="preserve"><value>La date de l'étape ne peut pas être antérieure à la date de début du litige.</value></data>
+  <data name="ValResolucaoDataObrigatoria" xml:space="preserve"><value>Indiquez la date de résolution.</value></data>
+  <data name="ValResolucaoDataFutura" xml:space="preserve"><value>La date de résolution ne peut pas être future.</value></data>
+  <data name="ValResolucaoAntesInicio" xml:space="preserve"><value>La date de résolution ne peut pas être antérieure à la date de début du litige.</value></data>
+  <data name="ValResolucaoAntesUltimoPasso" xml:space="preserve"><value>La date de résolution ne peut pas être antérieure à la dernière étape enregistrée.</value></data>
+  <data name="AvisoCartasLitigio" xml:space="preserve"><value>Si le litige découle de loyers impayés ou de la résiliation du contrat, les lettres envoyées au locataire — et les réponses correspondantes — doivent faire partie du dossier. Enregistrez-les comme étapes, avec les dates d'envoi et de réponse.</value></data>
+  <data name="CartasDoArrendamento" xml:space="preserve"><value>Lettres du bail</value></data>
+  <data name="CartaEnviadaEm" xml:space="preserve"><value>Envoyée le</value></data>
+  <data name="CartaRespondidaEm" xml:space="preserve"><value>Réponse le</value></data>
+  <data name="CartaSemResposta" xml:space="preserve"><value>Aucune réponse enregistrée</value></data>
+  <data name="CartaNaoEnviada" xml:space="preserve"><value>Non envoyée</value></data>
+  <data name="SemCartasArrendamento" xml:space="preserve"><value>Aucune lettre de loyers impayés ou de résiliation enregistrée pour ce bail.</value></data>
+  <data name="LitigioSemArrendamento" xml:space="preserve"><value>Litige sans bail associé : aucune lettre à afficher.</value></data>
+  <data name="AvisoFicouLivre" xml:space="preserve"><value>Le lot deviendra libre et le bail associé sera résilié (flux normal de résiliation).</value></data>
 </root>

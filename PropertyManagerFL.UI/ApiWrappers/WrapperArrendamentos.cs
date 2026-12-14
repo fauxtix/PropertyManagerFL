@@ -303,7 +303,22 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
         public async Task<List<ArrendamentoVM>> GetResumedData()
         {
-            throw new NotImplementedException();
+            try
+            {
+                using (HttpResponseMessage result = await _httpClient.GetAsync($"{_uri}/GetResumedData"))
+                {
+                    if (!result.IsSuccessStatusCode)
+                        return new List<ArrendamentoVM>();
+
+                    var data = await result.Content.ReadAsStringAsync();
+                    return JsonConvert.DeserializeObject<List<ArrendamentoVM>>(data) ?? new List<ArrendamentoVM>();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GetResumedData failed");
+                return new List<ArrendamentoVM>();
+            }
         }
 
         public async Task MarcaContratoComoEmitido(int Id, string docGerado)

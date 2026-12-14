@@ -19,6 +19,7 @@ public static class AutoMapperConfig
             typeof(AppLogMappingProfile),
             typeof(InquilinoMappingProfile),
             typeof(ProprietarioMappingProfile),
+            typeof(DisputaMappingProfile),
             typeof(FracaoMappingProfile));
     }
 }

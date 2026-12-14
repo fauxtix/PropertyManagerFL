@@ -2,6 +2,7 @@
 using PropertyManagerFL.Application.ViewModels.Arrendamentos;
 using PropertyManagerFL.Application.ViewModels.Contactos;
 using PropertyManagerFL.Application.ViewModels.Despesas;
+using PropertyManagerFL.Application.ViewModels.Disputas;
 using PropertyManagerFL.Application.ViewModels.Documentos;
 using PropertyManagerFL.Application.ViewModels.Fiadores;
 using PropertyManagerFL.Application.ViewModels.Fracoes;
@@ -28,5 +29,8 @@ namespace PropertyManagerFL.Application.Interfaces.Services.Validation
         List<string> ValidateDocumentEntries(DocumentoVM documentToValidate);
         List<string> ValidateAppointmentEntries(AppointmentVM apptToValidate);
         List<string> ValidateLandlordEntry(ProprietarioVM landlordToValidate);
+        List<string> ValidateDisputeEntries(DisputaVM disputeToValidate);
+        List<string> ValidatePassoEntries(DisputaPassoVM passoToValidate);
+        List<string> ValidateResolutionEntries(DisputaVM disputeToValidate);
     }
 }

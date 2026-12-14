@@ -1,0 +1,125 @@
+@using PropertyManagerFL.Application.ViewModels.Arrendamentos
+@using PropertyManagerFL.Application.ViewModels.Disputas
+
+<div>
+    <HeaderDialogComponent HeaderCaption="@HeaderCaption" ImageName="payment"></HeaderDialogComponent>
+    <hr />
+</div>
+
+@if (Disputa is null)
+{
+    <LoadingData />
+}
+else
+{
+    <div class="container">
+        <EditForm Model="Disputa">
+            @if (ReadOnly)
+            {
+                <div class="row my-2 fs-6">
+                    <div class="col-md-5"><strong>@L["TituloImovel"]:</strong> @Disputa.ImovelDescricao</div>
+                    <div class="col-md-4"><strong>@L["TituloFracao"]:</strong> @Disputa.FracaoDescricao</div>
+                    <div class="col-md-3"><strong>@L["DataInicio"]:</strong> @Disputa.DataInicio.ToString("d")</div>
+                </div>
+                <div class="mb-2"><strong>@L["TituloInquilino"]:</strong> @Disputa.NomeInquilino</div>
+                <div class="mb-2"><strong>@L["Motivo"]:</strong> @Disputa.Motivo</div>
+                <div class="mb-2">
+                    <strong>@L["TituloNotas"]:</strong>
+                    <div class="text-muted">@Disputa.Notas</div>
+                </div>
+            }
+            else
+            {
+                <div class="row my-2">
+                    <div class="col-md-7">
+                        <SfDropDownList TValue="int" TItem="LeaseOption" DataSource="@LeaseItems"
+                                        Value="@(Disputa.Id_Arrendamento ?? 0)"
+                                        Enabled="@IsNew"
+                                        Placeholder="@L["SelecioneFracaoAlugada"]"
+                                        FloatLabelType="FloatLabelType.Always"
+                                        CssClass="e-field e-corner">
+                            <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                            <DropDownListEvents TValue="int" TItem="LeaseOption" ValueChange="OnLeaseChanged"></DropDownListEvents>
+                        </SfDropDownList>
+                    </div>
+                    <div class="col-md-5">
+                        <SfDatePicker TValue="DateTime" @bind-Value="Disputa.DataInicio"
+                                      Min="@MinDataInicio"
+                                      Max="@MaxDataInicio"
+                                      Placeholder="@L["DataInicio"]"
+                                      FloatLabelType="FloatLabelType.Always"
+                                      CssClass="e-field e-corner"></SfDatePicker>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <SfTextBox @bind-Value="Disputa.Motivo"
+                               Placeholder="@L["Motivo"]"
+                               FloatLabelType="FloatLabelType.Always"
+                               CssClass="e-field e-corner"></SfTextBox>
+                </div>
+                <div class="mt-2">
+                    <SfTextBox @bind-Value="Disputa.Notas"
+                               Multiline="true"
+                               HtmlAttributes="@RowsAttribute"
+                               Placeholder="@L["TituloNotas"]"
+                               FloatLabelType="FloatLabelType.Always"
+                               CssClass="e-field e-corner"></SfTextBox>
+                </div>
+            }
+        </EditForm>
+    </div>
+}
+
+@code {
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+
+    [Parameter] public DisputaVM? Disputa { get; set; }
+    [Parameter] public List<ArrendamentoVM>? Leases { get; set; }
+    [Parameter] public bool IsNew { get; set; }
+    [Parameter] public bool ReadOnly { get; set; }
+    [Parameter] public string? HeaderCaption { get; set; }
+
+    private Dictionary<string, object> RowsAttribute = new() { { "rows", "4" } };
+    private List<LeaseOption> LeaseItems = new();
+
+    private DateTime MinDataInicio
+    {
+        get
+        {
+            var lease = Leases?.FirstOrDefault(l => l.Id == Disputa?.Id_Arrendamento);
+            return lease is null ? new DateTime(1900, 1, 1) : lease.Data_Inicio.Date;
+        }
+    }
+
+    private DateTime MaxDataInicio => DateTime.Today;
+
+    private class LeaseOption
+    {
+        public int Id { get; set; }
+        public int IdFracao { get; set; }
+        public string Text { get; set; } = string.Empty;
+    }
+
+    protected override void OnParametersSet()
+    {
+        LeaseItems = Leases?
+            .Where(l => l.Ativo)
+            .OrderBy(l => l.Fracao)
+            .Select(l => new LeaseOption
+            {
+                Id = l.Id,
+                IdFracao = l.ID_Fracao,
+                Text = $"{l.Fracao} - {l.NomeInquilino}"
+            })
+            .ToList() ?? new();
+    }
+
+    private void OnLeaseChanged(ChangeEventArgs<int, LeaseOption> args)
+    {
+        var lease = LeaseItems.FirstOrDefault(l => l.Id == args.Value);
+        if (lease is null || Disputa is null) return;
+
+        Disputa.Id_Arrendamento = lease.Id;
+        Disputa.Id_Fracao = lease.IdFracao;
+    }
+}

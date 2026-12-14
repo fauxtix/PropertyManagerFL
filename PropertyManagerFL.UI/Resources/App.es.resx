@@ -1099,6 +1099,12 @@ Puede copiar el detalle o informar del problema a través de correo electrónico
   <data name="MsgRegistandoContrato" xml:space="preserve">
     <value>Registrando el contrato...</value>
   </data>
+  <data name="TituloVisualizarImovel" xml:space="preserve">
+    <value>Ver inmueble</value>
+  </data>
+  <data name="TituloVisualizarFracao" xml:space="preserve">
+    <value>Ver fracción</value>
+  </data>
   <data name="TituloVisualizarContrato" xml:space="preserve">
     <value>Ver contrato de alquiler</value>
   </data>
@@ -3050,4 +3056,61 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
   <data name="Permutada" xml:space="preserve"><value>Permutada</value></data>
   <data name="Transferida" xml:space="preserve"><value>Transferida</value></data>
   <data name="ForaDoPatrimonio" xml:space="preserve"><value>Fuera del patrimonio</value></data>
+  <data name="TituloMenuLitigios" xml:space="preserve"><value>Litigios</value></data>
+  <data name="TituloLitigios" xml:space="preserve"><value>Litigios</value></data>
+  <data name="NovoLitigio" xml:space="preserve"><value>Nuevo litigio</value></data>
+  <data name="LitigioAberto" xml:space="preserve"><value>En litigio</value></data>
+  <data name="LitigioResolvido" xml:space="preserve"><value>Resuelto</value></data>
+  <data name="EmLitigio" xml:space="preserve"><value>En litigio</value></data>
+  <data name="FracaoEmLitigioReadOnly" xml:space="preserve"><value>Fracción en litigio. Cambios bloqueados hasta la resolución.</value></data>
+  <data name="ResolverLitigio" xml:space="preserve"><value>Resolver litigio</value></data>
+  <data name="ResultadoLitigio" xml:space="preserve"><value>Resultado</value></data>
+  <data name="MantemAlugada" xml:space="preserve"><value>Se mantiene alquilada</value></data>
+  <data name="FicouLivre" xml:space="preserve"><value>La fracción quedó libre</value></data>
+  <data name="DataInicio" xml:space="preserve"><value>Fecha inicio</value></data>
+  <data name="DataResolucao" xml:space="preserve"><value>Fecha resolución</value></data>
+  <data name="Motivo" xml:space="preserve"><value>Motivo</value></data>
+  <data name="Passos" xml:space="preserve"><value>Pasos / historial</value></data>
+  <data name="AdicionarPasso" xml:space="preserve"><value>Añadir paso</value></data>
+  <data name="SemLitigios" xml:space="preserve"><value>Sin litigios.</value></data>
+  <data name="ConfirmarResolucao" xml:space="preserve"><value>Confirmar resolución</value></data>
+  <data name="LitigioCriadoSucesso" xml:space="preserve"><value>Litigio creado con éxito.</value></data>
+  <data name="LitigioResolvidoSucesso" xml:space="preserve"><value>Litigio resuelto.</value></data>
+  <data name="SelecioneFracaoAlugada" xml:space="preserve"><value>Seleccione una fracción alquilada.</value></data>
+  <data name="JaExisteLitigioAberto" xml:space="preserve"><value>Ya existe un litigio abierto para esta fracción.</value></data>  <data name="Atualizar" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="DescricaoPasso" xml:space="preserve"><value>Descripción</value></data>
+  <data name="EditarLitigio" xml:space="preserve"><value>Editar litigio</value></data>
+  <data name="EditarPasso" xml:space="preserve"><value>Editar paso</value></data>
+  <data name="LitigioFechadoPassosReadOnly" xml:space="preserve"><value>Litigio resuelto: los pasos son de solo lectura.</value></data>
+  <data name="LitigioGuardadoSucesso" xml:space="preserve"><value>Litigio actualizado correctamente.</value></data>
+  <data name="PassoGuardado" xml:space="preserve"><value>Paso guardado correctamente.</value></data>
+  <data name="SemPassos" xml:space="preserve"><value>No hay pasos registrados.</value></data>
+  <data name="VerLitigio" xml:space="preserve"><value>Ver litigio</value></data>
+  <data name="ValLitigioFracaoObrigatoria" xml:space="preserve"><value>Seleccione la fracción del litigio.</value></data>
+  <data name="ValLitigioArrendamentoObrigatorio" xml:space="preserve"><value>Seleccione el arrendamiento asociado al litigio.</value></data>
+  <data name="ValLitigioMotivoObrigatorio" xml:space="preserve"><value>Indique el motivo del litigio.</value></data>
+  <data name="ValLitigioMotivoMaximo" xml:space="preserve"><value>El motivo no puede superar los 200 caracteres.</value></data>
+  <data name="ValLitigioNotasMaximo" xml:space="preserve"><value>Las observaciones no pueden superar los 2000 caracteres.</value></data>
+  <data name="ValLitigioDataObrigatoria" xml:space="preserve"><value>Indique la fecha de inicio del litigio.</value></data>
+  <data name="ValLitigioDataFutura" xml:space="preserve"><value>La fecha de inicio del litigio no puede ser futura.</value></data>
+  <data name="ValLitigioDataAntesArrendamento" xml:space="preserve"><value>La fecha de inicio del litigio no puede ser anterior al inicio del arrendamiento.</value></data>
+  <data name="ValLitigioDepoisPrimeiroPasso" xml:space="preserve"><value>La fecha de inicio del litigio no puede ser posterior al paso registado más antiguo.</value></data>
+  <data name="ValPassoDisputaObrigatoria" xml:space="preserve"><value>Paso sin litigio asociado.</value></data>
+  <data name="ValPassoDescricaoObrigatoria" xml:space="preserve"><value>Indique la descripción del paso.</value></data>
+  <data name="ValPassoDescricaoMaximo" xml:space="preserve"><value>La descripción del paso no puede superar los 1000 caracteres.</value></data>
+  <data name="ValPassoDataObrigatoria" xml:space="preserve"><value>Indique la fecha del paso.</value></data>
+  <data name="ValPassoDataAntesInicio" xml:space="preserve"><value>La fecha del paso no puede ser anterior a la fecha de inicio del litigio.</value></data>
+  <data name="ValResolucaoDataObrigatoria" xml:space="preserve"><value>Indique la fecha de resolución.</value></data>
+  <data name="ValResolucaoDataFutura" xml:space="preserve"><value>La fecha de resolución no puede ser futura.</value></data>
+  <data name="ValResolucaoAntesInicio" xml:space="preserve"><value>La fecha de resolución no puede ser anterior a la fecha de inicio del litigio.</value></data>
+  <data name="ValResolucaoAntesUltimoPasso" xml:space="preserve"><value>La fecha de resolución no puede ser anterior al último paso registado.</value></data>
+  <data name="AvisoCartasLitigio" xml:space="preserve"><value>Si el litigio se debió a rentas impagadas o a la revocación del contrato, las cartas enviadas al inquilino — y sus respuestas — deben formar parte del proceso. Regístrelas como pasos, con las fechas de envío y de respuesta.</value></data>
+  <data name="CartasDoArrendamento" xml:space="preserve"><value>Cartas del arrendamiento</value></data>
+  <data name="CartaEnviadaEm" xml:space="preserve"><value>Enviada el</value></data>
+  <data name="CartaRespondidaEm" xml:space="preserve"><value>Respuesta el</value></data>
+  <data name="CartaSemResposta" xml:space="preserve"><value>Sin respuesta registrada</value></data>
+  <data name="CartaNaoEnviada" xml:space="preserve"><value>No enviada</value></data>
+  <data name="SemCartasArrendamento" xml:space="preserve"><value>Sin cartas de rentas impagadas o de revocación registradas en este arrendamiento.</value></data>
+  <data name="LitigioSemArrendamento" xml:space="preserve"><value>Litigio sin arrendamiento asociado: no hay cartas que mostrar.</value></data>
+  <data name="AvisoFicouLivre" xml:space="preserve"><value>La fracción quedará libre y el arrendamiento asociado se dará por terminado (flujo normal de terminación).</value></data>
 </root>

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.Interfaces.Repositories;
@@ -18,6 +18,7 @@ namespace PropertyManagerFL.Api.Controllers
     {
 
         private readonly IFracaoRepository _repoFracoes;
+        private readonly IDisputaRepository _repoDisputas;
         private readonly IMapper _mapper;
         private readonly ILogger<FracoesController> _logger;
 
@@ -27,9 +28,10 @@ namespace PropertyManagerFL.Api.Controllers
         /// <param name="repoFracoes"></param>
         /// <param name="logger"></param>
         /// <param name="mapper"></param>
-        public FracoesController(IFracaoRepository repoFracoes, ILogger<FracoesController> logger, IMapper mapper)
+        public FracoesController(IFracaoRepository repoFracoes, IDisputaRepository repoDisputas, ILogger<FracoesController> logger, IMapper mapper)
         {
             _repoFracoes = repoFracoes;
+            _repoDisputas = repoDisputas;
             _logger = logger;
             _mapper = mapper;
         }
@@ -207,6 +209,11 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
                 }
+                var disputaAtivaDb = await _repoDisputas.GetAtivaByFracaoAsync(id);
+                if (disputaAtivaDb is not null)
+                {
+                    return Conflict(new { Code = "UNIT_IN_DISPUTE", Message = "Fração em litígio. Alterações bloqueadas até resolução." });
+                }
 
                 var imagensFracao = updatedUnit.Imagens;
 
@@ -295,6 +302,11 @@ namespace PropertyManagerFL.Api.Controllers
                 if (fracaoToDelete.IsAlienada)
                 {
                     return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
+                }
+                var disputaAtivaDel = await _repoDisputas.GetAtivaByFracaoAsync(id);
+                if (disputaAtivaDel is not null)
+                {
+                    return Conflict(new { Code = "UNIT_IN_DISPUTE", Message = "Fração em litígio. Alterações bloqueadas até resolução." });
                 }
 
                 await _repoFracoes.ApagaFracao(id);
@@ -742,6 +754,10 @@ namespace PropertyManagerFL.Api.Controllers
                 if (request is null || id != request.Id || id < 1)
                     return BadRequest(new AlienacaoResult { Code = "INVALID_ID", Message = "Invalid fraction id." });
 
+                var disputaAtiva = await _repoDisputas.GetAtivaByFracaoAsync(id);
+                if (disputaAtiva is not null)
+                    return Conflict(new AlienacaoResult { Success = false, Code = "UNIT_IN_DISPUTE", Message = "Fração em litígio. Alterações bloqueadas até resolução." });
+
                 var result = await _repoFracoes.AlienarFracao(request);
                 if (result.Success)
                     return Ok(result);
@@ -962,6 +978,10 @@ namespace PropertyManagerFL.Api.Controllers
 
             if (unit.IsAlienada)
                 return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
+
+            var disputaAtiva = await _repoDisputas.GetAtivaByFracaoAsync(unitId);
+            if (disputaAtiva is not null)
+                return Conflict(new { Code = "UNIT_IN_DISPUTE", Message = "Fração em litígio. Alterações bloqueadas até resolução." });
 
             return null;
         }

@@ -41,6 +41,7 @@ public static class DependencyInjectionConfig
         services.AddScoped<IHelpManagerRepository, HelpManagerRepository>();
         services.AddScoped<IHistoricoAtualizacaoRendaRepository, HistoricoAtualizacaoRendaRepository>();
         services.AddScoped<IHistoricoEnvioCartasRepository, HistoricoEnvioCartasRepository>(); // 01-2024
+        services.AddScoped<IDisputaRepository, DisputaRepository>();
         services.AddScoped<IMediadorRepository, MediadorRepository>();
         services.AddScoped<IRecebimentoRepository, RecebimentoRepository>();
         services.AddScoped<ITipoContactoRepository, TipoContactoRepository>();
@@ -66,6 +67,7 @@ public static class DependencyInjectionConfig
         services.AddScoped<IAppointmentRepository, AppointmentRepository>();
         services.AddScoped<INotificationRepository, NotificationRepository>();
         services.AddScoped<INotificationService, PropertyManagerFL.Infrastructure.Services.NotificationService>();
+        services.AddScoped<IDisputaService, PropertyManagerFL.Application.Services.AppManager.DisputaService>();
 
     }
 }

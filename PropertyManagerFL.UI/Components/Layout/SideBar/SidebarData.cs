@@ -26,6 +26,7 @@ public sealed class SidebarData
             new(href: "imoveis", title: T("TituloMenuImoveis"), icon: "fa fa-building"),
             new(href: "inquilinos", title: T("TituloMenuInquilinos"), icon: "fa fa-users"),
             GetRentalsItem(),
+            new(href: "litigios", title: T("TituloMenuLitigios"), icon: "fa fa-gavel"),
             new(title: T("TituloDespesas"), icon: "fas fa-euro", childMenuItems: new List<MenuItem>
             {
                 new(href: "/despesas/manutencao", title: T("lblManutencao"), icon: "fas fa-table-cells-large"),

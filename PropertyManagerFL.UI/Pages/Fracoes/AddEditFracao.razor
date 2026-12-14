@@ -1,4 +1,4 @@
-﻿@using PropertyManagerFL.Application.Interfaces.Services.AppManager;
+@using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 @using PropertyManagerFL.Application.Interfaces.Services.Common;
 @using PropertyManagerFL.Application.Validator
 @using PropertyManagerFL.Core.Entities;
@@ -25,6 +25,8 @@
 else
 {
     <div class="d-flex justify-content-center align-items-center container">
+        @{ var isView = EditMode == OpcoesRegisto.Consultar; }
+        <fieldset disabled="@isView" style="border:0;padding:0;margin:0;min-width:0;width:100%;">
         <SfTab>
             <TabItems>
                 <TabItem>
@@ -145,7 +147,7 @@ else
                                 <div class="col-md-5">
                                     <div class="group-ckeckbox">
                                         <SfCheckBox CssClass="e-customsize" Label="@L["TituloAtiva"]" TChecked="bool" @bind-Checked=@PropertyUnit.Ativa
-                                                    ValueChange="OnAtivaChanged"
+                                                    Disabled="true"
                                                     LabelPosition="Syncfusion.Blazor.Buttons.LabelPosition.Before"></SfCheckBox>
                                     </div>
 
@@ -264,6 +266,7 @@ else
                 </TabItem>
             </TabItems>
         </SfTab>
+        </fieldset>
     </div>
 }
 
@@ -280,6 +283,7 @@ else
     [Parameter] public OpcoesRegisto EditMode { get; set; }
     [Parameter] public string? HeaderCaption { get; set; }
     [Parameter] public EventCallback<List<NovaImagemFracao>> OnImagesAdded { get; set; }
+    [Parameter] public EventCallback OnModelInitialized { get; set; }
 
 
     protected int idxProperty;
@@ -293,6 +297,11 @@ else
 
     protected bool OkToLease;
     protected string? UnitStatus;
+
+    private FracaoVM? _initializedUnitRef;
+    private OpcoesRegisto? _initializedEditMode;
+    private bool _isInitializingUnit;
+    private bool? _lastAtiva;
 
     protected SfTextBox? txtLicHabitacao { get; set; }
     protected SfTextBox? txtDescription { get; set; }
@@ -327,6 +336,17 @@ else
     {
         try
         {
+            if (PropertyUnit is null)
+                return;
+
+            // O diálogo mantém-se montado; só inicializa quando abre outra fração/modo.
+            // Evita re-aplicar defaults/normalizações (que sujavam o dirty) em re-renders.
+            if (ReferenceEquals(_initializedUnitRef, PropertyUnit) && _initializedEditMode == EditMode)
+                return;
+
+            _isInitializingUnit = true;
+            _initializedUnitRef = PropertyUnit;
+            _initializedEditMode = EditMode;
 
             var unitProperty = await PropertiesService!.GetImovel_ById(PropertyUnit!.Id_Imovel);
             DescricaoImovel = unitProperty.Descricao;
@@ -341,7 +361,7 @@ else
 
             if (PropertyUnit.IsAlienada)
             {
-                // Alienada é definitiva: preservar a situação e não a converter em Reservada.
+                // Alienada: preservar a situação.
                 idxSituationState = PropertyUnit.Situacao;
             }
             else if (PropertyUnit.Ativa)
@@ -357,7 +377,7 @@ else
             idxConservationState = PropertyUnit!.Conservacao;
             idxProperty = PropertyUnit!.Id_Imovel;
 
-            if (EditMode == OpcoesRegisto.Gravar)
+            if (EditMode == OpcoesRegisto.Gravar || EditMode == OpcoesRegisto.Consultar)
                 OkToLease = await UnitsService!.FracaoEstaLivre(PropertyUnit.Id);
             else
             {
@@ -397,11 +417,17 @@ else
             Certifications = (await LookupTablesService!.GetLookupTableData("TipoCertificadoEnergetico")).ToList();
             idxCertificate = PropertyUnit!.ID_CertificadoEnergetico;
 
-            await Task.Delay(100);
+            _lastAtiva = PropertyUnit.Ativa;
+
+            if (OnModelInitialized.HasDelegate)
+                await OnModelInitialized.InvokeAsync();
+
+            _isInitializingUnit = false;
             StateHasChanged();
         }
         catch
         {
+            _isInitializingUnit = false;
             throw;
         }
     }
@@ -442,9 +468,25 @@ else
 
     /// <summary>
     /// Desativar a fração também altera a situação: uma fração inativa nunca deve ficar "Alugada".
+    /// O toggle só é permitido em nova fração ou em fração livre (não arrendada/alienada).
     /// </summary>
     protected async Task OnAtivaChanged(Syncfusion.Blazor.Buttons.ChangeEventArgs<bool> args)
     {
+        // Ignora disparos espúrios do ciclo de vida/binding (causavam dirty falso e podiam mudar "Alugada").
+        if (_isInitializingUnit || PropertyUnit is null)
+            return;
+
+        if (_lastAtiva == args.Checked && PropertyUnit.Ativa == args.Checked)
+            return;
+
+        if (EditMode != OpcoesRegisto.Inserir && !OkToLease)
+        {
+            // Fração ocupada/arrendada: não permitir forçar Livre/Reservada por cima de "Alugada".
+            _lastAtiva = PropertyUnit.Ativa;
+            return;
+        }
+
+        _lastAtiva = args.Checked;
         PropertyUnit!.Ativa = args.Checked;
         idxSituationState = await UnitsService!.GetIDSituacao_ByCodigo(args.Checked ? "LIVRE" : "RESERVADA");
         if (idxSituationState > 0)

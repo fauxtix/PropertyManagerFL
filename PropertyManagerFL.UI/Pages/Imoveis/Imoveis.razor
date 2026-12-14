@@ -151,10 +151,12 @@ else
                                                                 var actionUnit = unitCtx as FracaoVM;
                                                                 if (actionUnit is not null)
                                                                 {
-                                                                    if (actionUnit.IsAlienada)
+                                                                    @* Fração alienada ou em litígio: apenas consulta (e, em litígio, atalho para o litígio). *@
+                                                                    if (actionUnit.IsAlienada || actionUnit.EmLitigio)
                                                                     {
-                                                                        <SfButton CssClass="e-btn e-outline e-round" IconCss="fa fa-lock"
-                                                                                  Title="@L["FracaoAlienadaReadOnly"]" Disabled="true"></SfButton>
+                                                                        <SfButton CssClass="e-btn e-outline e-info e-round" IconCss="fas fa-eye"
+                                                                                  Title="@L["TituloVisualizarFracao"]"
+                                                                                  @onclick="() => OnViewUnitClicked(actionUnit)"></SfButton>
                                                                     }
                                                                     else
                                                                     {
@@ -170,6 +172,12 @@ else
                                                                                       Title="@L["DeleteMsg"]"
                                                                                       @onclick="() => OnDeleteUnitClicked(actionUnit)"></SfButton>
                                                                         }
+                                                                    }
+                                                                    if (actionUnit.EmLitigio)
+                                                                    {
+                                                                        <SfButton CssClass="e-btn e-outline e-danger e-round ms-1" IconCss="fas fa-gavel"
+                                                                                  Title="@L["EmLitigio"]"
+                                                                                  @onclick="() => OnViewDisputeForUnit(actionUnit)"></SfButton>
                                                                     }
                                                                 }
                                                             }
@@ -230,16 +238,25 @@ else
                         <Template Context="propertyActionCtx">
                             @{
                                 var actionProperty = propertyActionCtx as ImovelVM;
-                                if (actionProperty is not null && !actionProperty.IsHistorical)
+                                if (actionProperty is not null)
                                 {
-                                    <SfButton CssClass="e-btn e-primary e-round" IconCss="fa fa-edit"
-                                              Title="@L["EditMsg"]"
-                                              @onclick="() => OnEditPropertyClicked(actionProperty)"></SfButton>
-                                    if (actionProperty.CanDelete)
+                                    if (actionProperty.IsHistorical)
                                     {
-                                        <SfButton CssClass="e-btn e-danger e-round ms-1" IconCss="fa fa-trash"
-                                                  Title="@L["DeleteMsg"]"
-                                                  @onclick="() => OnDeletePropertyClicked(actionProperty)"></SfButton>
+                                        <SfButton CssClass="e-btn e-outline e-info e-round" IconCss="fas fa-eye"
+                                                  Title="@L["TituloVisualizarImovel"]"
+                                                  @onclick="() => OnViewPropertyClicked(actionProperty)"></SfButton>
+                                    }
+                                    else
+                                    {
+                                        <SfButton CssClass="e-btn e-primary e-round" IconCss="fa fa-edit"
+                                                  Title="@L["EditMsg"]"
+                                                  @onclick="() => OnEditPropertyClicked(actionProperty)"></SfButton>
+                                        if (actionProperty.CanDelete)
+                                        {
+                                            <SfButton CssClass="e-btn e-danger e-round ms-1" IconCss="fa fa-trash"
+                                                      Title="@L["DeleteMsg"]"
+                                                      @onclick="() => OnDeletePropertyClicked(actionProperty)"></SfButton>
+                                        }
                                     }
                                 }
                             }
@@ -261,13 +278,16 @@ else
             <Content>
                 <AddEditImovel Property="@SelectedProperty"
                                EditMode="@RecordMode"
-                               HeaderCaption="@(RecordMode == AppDefinitions.OpcoesRegisto.Gravar? EditCaption : NewCaption)" />
+                               HeaderCaption="@(RecordMode == AppDefinitions.OpcoesRegisto.Inserir ? NewCaption : EditCaption)" />
             </Content>
             <FooterTemplate>
                 <div>
-                    <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
-                              @onclick="SavePropertytData" Content="@L["btnSalvar"]">
-                    </SfButton>
+                    @if (RecordMode != AppDefinitions.OpcoesRegisto.Consultar)
+                    {
+                        <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                                  @onclick="SavePropertytData" Content="@L["btnSalvar"]">
+                        </SfButton>
+                    }
                     <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
                               @onclick="@(()=>CloseEditDialog())" Content="@L["BtnSalir"]">
                     </SfButton>
@@ -287,14 +307,18 @@ else
                 <AddEditFracao PropertyUnit="SelectedUnit"
                                EditMode="RecordMode"
                                OnImagesAdded="HandleImagesAdded"
-                               HeaderCaption="@(RecordMode == AppDefinitions.OpcoesRegisto.Gravar? EditCaption : NewCaption)" />
+                               OnModelInitialized="HandleUnitModelInitialized"
+                               HeaderCaption="@(RecordMode == AppDefinitions.OpcoesRegisto.Inserir ? NewCaption : EditCaption)" />
             </Content>
             <FooterTemplate>
                 <div>
-                    <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
-                              Disabled="@(SelectedUnit?.IsAlienada == true)"
-                              @onclick="SaveUnitData" Content="@L["btnSalvar"]">
-                    </SfButton>
+                    @if (RecordMode != AppDefinitions.OpcoesRegisto.Consultar)
+                    {
+                        <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                                  Disabled="@(SelectedUnit?.IsAlienada == true)"
+                                  @onclick="SaveUnitData" Content="@L["btnSalvar"]">
+                        </SfButton>
+                    }
                     <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
                               @onclick="@(()=>CloseEditDialog())" Content="@L["BtnSalir"]">
                     </SfButton>

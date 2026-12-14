@@ -51,6 +51,42 @@ termination. Monthly payments are in [rents.md](rents.md); contracts in [contrac
 - `/saldocorrenteinquilino` compares the expected rent total with the last payment date; keep it
   read-only.
 
+## Litigios (contencioso)
+
+- `/litigios` lists disputes in a hierarchical grid: one row per dispute and its `Passos` in the
+  detail template. A fraction has at most one open dispute (`UX_Disputas_Fracao_Ativa`).
+- While a dispute is open `FracaoVM.EmLitigio` is true and the fraction is read-only in
+  Imoveis/Fracoes (API returns `409 UNIT_IN_DISPUTE`); rents, payments and receipts stay allowed.
+- `Passos` support create/update/delete (`DisputasController.InsertPasso`, `UpdatePasso`,
+  `DeletePasso`). The API and the stored procedures only accept changes while the dispute is open,
+  so resolved history is immutable.
+- Resolve with `MantemAlugada` closes the dispute and keeps the lease. `FicouLivre` first calls
+  `IArrendamentoRepository.EndLeaseAsync` (same flow as ending a lease) and only then closes the
+  dispute; never flip the fraction status directly.
+- Validation (UI + API + SPs, same rules): dispute start cannot be in the future, earlier than the
+  lease start, or later than the earliest step; a step date cannot be earlier than the dispute start;
+  the resolution date must be `>=` dispute start, `>=` the last step and `<=` today. `Notas`
+  (Observações) is the only free-text field with no business rule (column limit only).
+- Validators: `DisputaValidator`, `DisputaPassoValidator`, `DisputaResolucaoValidator`
+  (`Application/Validator`), exposed through `IValidationService.ValidateDisputeEntries`,
+  `ValidatePassoEntries`, `ValidateResolutionEntries`. They return **resource keys**, not text: the
+  Application project cannot reach `UI/Resources/App*.resx`, so the UI resolves them with
+  `IStringLocalizer<App>` before showing `ValidateErrorComponent`. Keep new rules as keys in all four
+  `App*.resx` (guarded by `AcronymLocalizationTests.LitigiosKeys_ExistInEveryCulture`).
+- Server context for the cross-field rules is not persisted: `DisputaVM.DataInicioArrendamento`,
+  `DataPrimeiroPasso`, `DataUltimoPasso` and `DisputaPassoVM.DataInicioDisputa` are filled by the
+  UI/API just before validating.
+- `/litigios` shows a permanent warning: when the dispute came from overdue rent or from the lease
+  termination letters, those letters and replies must be part of the process. The dispute detail also
+  lists the lease letters (`EnvioCartaAtrasoRenda`, `EnvioCartaRevogacao` + reply flags/dates). Read
+  them from the new `ArrendamentoVM.DataEnvioCartaAtrasoRenda`; the older `DataEnvioCartaAtraso`
+  property never maps (column name mismatch) and is kept untouched.
+- Dialogs use the app dirty-state pattern (`DirtyState` snapshots + `ConfirmAppWarning` +
+  `UnsavedChangesGuard`): closing a dispute/step/resolution dialog with changes asks for confirmation,
+  and internal navigation is blocked while a dialog is dirty.
+- Tables/SPs: `Disputas`, `DisputaPassos`; migration `Infrastructure/Database/FractionDisputes.sql`.
+  UI: `Pages/Disputas/*`, `Pages/ComponentsBase/DisputasBase.razor.cs`.
+
 ## Key files
 
 - `PropertyManagerFL.Core/Entities/{Arrendamento,CoeficienteAtualizacaoRendas,CartaAtualizacao}.cs`

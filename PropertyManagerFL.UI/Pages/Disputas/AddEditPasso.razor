@@ -1,0 +1,46 @@
+@using PropertyManagerFL.Application.ViewModels.Disputas
+
+<div>
+    <HeaderDialogComponent HeaderCaption="@HeaderCaption" ImageName="payment"></HeaderDialogComponent>
+    <hr />
+</div>
+
+@if (Passo is null)
+{
+    <LoadingData />
+}
+else
+{
+    <div class="container">
+        <EditForm Model="Passo">
+            <div class="row my-2">
+                <div class="col-md-4">
+                    <SfDatePicker TValue="DateTime" @bind-Value="Passo.Data"
+                                  Min="@MinData"
+                                  Placeholder="@L["TituloData"]"
+                                  FloatLabelType="FloatLabelType.Always"
+                                  CssClass="e-field e-corner"></SfDatePicker>
+                </div>
+            </div>
+            <div class="mt-2">
+                <SfTextBox @bind-Value="Passo.Descricao"
+                           Multiline="true"
+                           HtmlAttributes="@RowsAttribute"
+                           Placeholder="@L["DescricaoPasso"]"
+                           FloatLabelType="FloatLabelType.Always"
+                           CssClass="e-field e-corner"></SfTextBox>
+            </div>
+        </EditForm>
+    </div>
+}
+
+@code {
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+
+    [Parameter] public DisputaPassoVM? Passo { get; set; }
+    [Parameter] public string? HeaderCaption { get; set; }
+
+    private Dictionary<string, object> RowsAttribute = new() { { "rows", "5" } };
+
+    private DateTime MinData => Passo?.DataInicioDisputa?.Date ?? new DateTime(1900, 1, 1);
+}

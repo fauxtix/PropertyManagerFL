@@ -65,9 +65,11 @@ public class FracaoValidator : AbstractValidator<FracaoVM>
         // insurance data
             RuleFor(p => p!.Apolice!.Apolice)
                 .NotEmpty()
-                .NotNull().NotEmpty().WithMessage("Preencha número da apólice");
+                .NotNull().NotEmpty().WithMessage("Preencha número da apólice")
+                .When(p => p.Apolice is not null);
             RuleFor(p => p!.Apolice!.Premio)
-                .GreaterThan(0).WithMessage("Valor do prémio da apólice requerido");
+                .GreaterThan(0).WithMessage("Valor do prémio da apólice requerido")
+                .When(p => p.Apolice is not null);
     }
 
 

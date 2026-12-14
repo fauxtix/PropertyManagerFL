@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
@@ -27,6 +27,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         [Inject] protected IValidationService validatorService { get; set; } = default!;
         [Inject] public IWebHostEnvironment hostingEnvironment { get; set; } = default!;
         [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+        [Inject] public NavigationManager Nav { get; set; } = default!;
 
         protected IEnumerable<ImovelVM>? properties { get; set; }
         protected IEnumerable<ImovelVM>? allProperties { get; set; }
@@ -189,17 +190,16 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected async Task PropertyDoubleClickHandler(RecordDoubleClickEventArgs<ImovelVM> args)
         {
+            if (args.RowData.IsHistorical)
+            {
+                await OnViewPropertyClicked(args.RowData);
+                return;
+            }
+
             IsDirty = false;
             PropertyId = args!.RowData!.Id;
             modulo = Modules.Imoveis;
             SelectedProperty = await propertiesService!.GetImovel_ById(PropertyId);
-
-            if (args.RowData.IsHistorical)
-            {
-                ShowInfoAlert(L["TituloImovel"], L["ImovelHistoricoReadOnly"]);
-                return;
-            }
-
             OriginalPropertyData = DirtyState.Snapshot(SelectedProperty);
 
             AddEditPropertyVisibility = true;
@@ -474,18 +474,20 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected async Task UnitDoubleClickHandler(RecordDoubleClickEventArgs<FracaoVM> args)
         {
+            if (args.RowData.IsAlienada || args.RowData.EmLitigio)
+            {
+                if (args.RowData.EmLitigio)
+                    ShowInfoAlert(L["TituloFracao"], L["FracaoEmLitigioReadOnly"]);
+
+                await OnViewUnitClicked(args.RowData);
+                return;
+            }
+
             IsDirty = false;
             UnitId = args!.RowData!.Id;
             modulo = Modules.Fracoes;
             SelectedUnit = await unitsService!.GetFracao_ById(UnitId);
             SelectedUnit.Apolice = await unitsService.GetApoliceFracao_ById(UnitId);
-
-            if (SelectedUnit.IsAlienada)
-            {
-                ShowInfoAlert(L["TituloFracao"], L["FracaoAlienadaReadOnly"]);
-                return;
-            }
-
             OriginalUnitData = DirtyState.Snapshot(SelectedUnit);
             EditCaption = L["EditMsg"] + " " + L["TituloFracao"];
             RecordMode = OpcoesRegisto.Gravar;
@@ -514,6 +516,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 ShowInfoAlert(L["TituloFracao"], L["FracaoAlienadaReadOnly"]);
                 return;
             }
+            if (SelectedUnit.EmLitigio)
+            {
+                ShowInfoAlert(L["TituloFracao"], L["FracaoEmLitigioReadOnly"]);
+                return;
+            }
 
             if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
@@ -535,7 +542,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             if (property.IsHistorical)
             {
-                ShowInfoAlert(L["TituloImovel"], L["ImovelHistoricoReadOnly"]);
+                await OnViewPropertyClicked(property);
                 return;
             }
 
@@ -546,6 +553,19 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             OriginalPropertyData = DirtyState.Snapshot(SelectedProperty);
             EditCaption = L["EditMsg"] + " " + L["TituloImovel"];
             RecordMode = OpcoesRegisto.Gravar;
+            units = await unitsService!.GetFracoes_Imovel(PropertyId);
+            AddEditPropertyVisibility = true;
+        }
+
+        public async Task OnViewPropertyClicked(ImovelVM property)
+        {
+            IsDirty = false;
+            PropertyId = property.Id;
+            modulo = Modules.Imoveis;
+            SelectedProperty = await propertiesService!.GetImovel_ById(PropertyId);
+            OriginalPropertyData = DirtyState.Snapshot(SelectedProperty);
+            EditCaption = L["TituloVisualizarImovel"];
+            RecordMode = OpcoesRegisto.Consultar;
             units = await unitsService!.GetFracoes_Imovel(PropertyId);
             AddEditPropertyVisibility = true;
         }
@@ -567,11 +587,31 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             DeletePropertyVisibility = true;
         }
 
+        public async Task OnViewUnitClicked(FracaoVM unit)
+        {
+            IsDirty = false;
+            UnitId = unit.Id;
+            modulo = Modules.Fracoes;
+            SelectedUnit = await unitsService!.GetFracao_ById(UnitId);
+            SelectedUnit.Apolice = await unitsService.GetApoliceFracao_ById(UnitId);
+            OriginalUnitData = DirtyState.Snapshot(SelectedUnit);
+            EditCaption = L["TituloVisualizarFracao"];
+            RecordMode = OpcoesRegisto.Consultar;
+            AddEditUnitVisibility = true;
+        }
+
+        public void OnViewDisputeForUnit(FracaoVM unit)
+        {
+            Nav.NavigateTo($"/litigios?fracaoId={unit.Id}");
+        }
+
         public async Task OnEditUnitClicked(FracaoVM unit)
         {
-            if (unit.IsAlienada)
+            if (unit.IsAlienada || unit.EmLitigio)
             {
-                ShowInfoAlert(L["TituloFracao"], L["FracaoAlienadaReadOnly"]);
+                if (unit.EmLitigio)
+                    ShowInfoAlert(L["TituloFracao"], L["FracaoEmLitigioReadOnly"]);
+                await OnViewUnitClicked(unit);
                 return;
             }
 
@@ -588,6 +628,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         public void OnDeleteUnitClicked(FracaoVM unit)
         {
+            if (unit.EmLitigio)
+            {
+                ShowInfoAlert(L["TituloFracao"], L["FracaoEmLitigioReadOnly"]);
+                return;
+            }
             if (!unit.CanDelete)
             {
                 ShowInfoAlert(L["TituloFracao"], L["FracaoComHistoricoNaoApagavel"]);
@@ -605,6 +650,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         public async Task OnAlienateUnitClicked(FracaoVM unit)
         {
+            if (unit.EmLitigio)
+            {
+                ShowInfoAlert(L["TituloFracao"], L["FracaoEmLitigioReadOnly"]);
+                return;
+            }
             IsDirty = false;
             UnitId = unit.Id;
             modulo = Modules.Fracoes;
@@ -749,6 +799,9 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         /// <returns></returns>
         public async Task SavePropertytData()
         {
+            if (RecordMode == OpcoesRegisto.Consultar)
+                return;
+
             IsDirty = false;
             ErrorVisibility = false;
             WarningMessage = string.Empty;
@@ -839,6 +892,9 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         /// <returns></returns>
         public async Task SaveUnitData()
         {
+            if (RecordMode == OpcoesRegisto.Consultar)
+                return;
+
             IsDirty = false;
             WarningMessage = string.Empty;
             WarningVisibility = false;
@@ -1190,6 +1246,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             UnitImages = unitImages;
             SelectedUnit!.Imagens = UnitImages;
+        }
+
+        protected void HandleUnitModelInitialized()
+        {
+            // O AddEditFracao normaliza/defaults na abertura; o snapshot do dirty deve refletir o estado pós-init.
+            OriginalUnitData = DirtyState.Snapshot(SelectedUnit);
+            IsDirty = false;
         }
 
         public byte[] ImageToByteArray(System.Drawing.Image imageIn)

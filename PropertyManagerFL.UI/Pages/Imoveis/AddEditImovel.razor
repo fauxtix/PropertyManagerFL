@@ -20,6 +20,8 @@
 </div>
 
 <div class="d-flex justify-content-center align-items-center container">
+    @{ var isView = EditMode == OpcoesRegisto.Consultar; }
+    <fieldset disabled="@isView" style="border:0;padding:0;margin:0;min-width:0;">
     <SfTab>
         <TabItems>
             <TabItem>
@@ -207,6 +209,7 @@
             </TabItem>
         </TabItems>
     </SfTab>
+    </fieldset>
 </div>
 
 
@@ -252,7 +255,7 @@
         ConservationStates = (await LookupTablesService!.GetLookupTableData("EstadoConservacao")).ToList();
         idxConservationState = Property!.Conservacao;
 
-        if (EditMode == OpcoesRegisto.Gravar)
+        if (EditMode == OpcoesRegisto.Gravar || EditMode == OpcoesRegisto.Consultar)
         {
             var _pstEx = Property.CodPstEx;
             var _pst = Property!.CodPst;

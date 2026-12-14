@@ -1,0 +1,407 @@
+@page "/litigios"
+@using PropertyManagerFL.Application.ViewModels.Disputas
+@using PropertyManagerFL.Application.ViewModels.Arrendamentos
+@using PropertyManagerFL.Application.ViewModels.LookupTables
+@using PropertyManagerFL.UI.Pages.Disputas
+@using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions
+@using Syncfusion.Blazor.Notifications
+@inherits PropertyManagerFL.UI.Pages.ComponentsBase.DisputasBase
+
+<PageTitle>@L["TituloLitigios"]</PageTitle>
+<PageTitleComponent PageTitle="@L["TituloLitigios"]"></PageTitleComponent>
+
+<SfToast @ref="ToastObj" />
+
+@{
+    var Tool = (new List<object>() {
+        "Search",
+        "PdfExport",
+        new ItemModel()
+        {
+            Text = L["TituloExpandir"],
+            TooltipText = L["Expandir tudo"],
+            PrefixIcon = "e-expand"
+        },
+        new ItemModel()
+        {
+            Text = L["TituloRecolher"],
+            TooltipText = L["Recolher tudo"],
+            PrefixIcon = "e-collapse"
+        }
+    });
+}
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">@ErrorMessage</div>
+}
+
+<div class="px-2 mb-2">
+    <SfMessage Severity="MessageSeverity.Info" ShowIcon="true" ShowCloseIcon="false">
+        @L["AvisoCartasLitigio"]
+    </SfMessage>
+</div>
+
+<div class="container-fluid px-2">
+    <div class="source-options">
+        <SfButton CssClass="e-success e-round-corner mx-3" IconCss="fa fa-plus" Content="@L["NovoLitigio"]"
+                  @onclick="NewDispute" IsPrimary="true"></SfButton>
+        <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-sync-alt" Content="@L["Atualizar"]"
+                  @onclick="LoadAsync"></SfButton>
+    </div>
+    <hr class="divider" />
+
+    @if (Disputas is null)
+    {
+        <LoadingData />
+    }
+    else if (Disputas.Count == 0)
+    {
+        <SfMessage Severity="MessageSeverity.Warning" ShowCloseIcon="true">@L["SemLitigios"]</SfMessage>
+    }
+    else
+    {
+        <div class="table table-striped">
+            <SfGrid ID="Disputes_Grid"
+                    @ref="DisputesGrid"
+                    DataSource="@Disputas"
+                    Toolbar="@Tool"
+                    Width="100%"
+                    AllowPaging="true"
+                    AllowSorting="true"
+                    AllowSelection="true"
+                    AllowTextWrap="true"
+                    AllowPdfExport="true"
+                    EnableHover="true">
+                <GridPageSettings PageSize="12" PageCount="12" PageSizes="true"></GridPageSettings>
+                <GridTextWrapSettings WrapMode="WrapMode.Both"></GridTextWrapSettings>
+                <GridEvents OnToolbarClick="ToolbarClickHandler"
+                            OnRecordDoubleClick="DisputeDoubleClickHandler"
+                            TValue="DisputaVM" />
+                <GridTemplates>
+                    <DetailTemplate>
+                        @{
+                            var detalhe = (context as DisputaVM)!;
+                            var passos = GetPassos(detalhe.Id);
+                            var aberto = detalhe.Estado == 1;
+                        }
+                        <div class="p-2">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <span class="badge @(aberto ? "bg-danger" : "bg-success")">@EstadoText(detalhe)</span>
+                                    <span class="ms-2">
+                                        <i class="fa fa-user me-1"></i>@L["TituloInquilino"]:
+                                        <strong>@detalhe.NomeInquilino</strong>
+                                    </span>
+                                    @if (!string.IsNullOrWhiteSpace(detalhe.Notas))
+                                    {
+                                        <div class="small text-muted mt-1">@detalhe.Notas</div>
+                                    }
+                                </div>
+                                <div>
+                                    @if (aberto)
+                                    {
+                                        <SfButton CssClass="e-success e-round-corner" IconCss="fa fa-plus"
+                                                  Content="@L["AdicionarPasso"]"
+                                                  @onclick="() => OpenNewPasso(detalhe)"></SfButton>
+                                    }
+                                    else
+                                    {
+                                        <span class="small text-muted">@L["LitigioFechadoPassosReadOnly"]</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <SfGrid ID="@($"Passos_Grid_{detalhe.Id}")"
+                                    TValue="DisputaPassoVM"
+                                    DataSource="@passos"
+                                    Width="100%"
+                                    AllowSorting="true"
+                                    AllowTextWrap="true">
+                                <GridTextWrapSettings WrapMode="WrapMode.Both"></GridTextWrapSettings>
+                                <GridColumns>
+                                    <GridColumn Field=@nameof(DisputaPassoVM.Data) HeaderText="@L["TituloData"]"
+                                                Format="d" Width="110" TextAlign="TextAlign.Center"></GridColumn>
+                                    <GridColumn Field=@nameof(DisputaPassoVM.Descricao) HeaderText="@L["DescricaoPasso"]"></GridColumn>
+                                    <GridColumn HeaderText="" Width="110" TextAlign="TextAlign.Center"
+                                                AllowFiltering="false" AllowSorting="false">
+                                        <Template Context="passoCtx">
+                                            @{
+                                                var passo = passoCtx as DisputaPassoVM;
+                                                if (aberto && passo is not null)
+                                                {
+                                                    <SfButton CssClass="e-btn e-outline e-primary e-round" IconCss="fa fa-edit"
+                                                              Title="@L["EditarPasso"]"
+                                                              @onclick="() => OpenEditPasso(detalhe, passo)"></SfButton>
+                                                    <SfButton CssClass="e-btn e-outline e-danger e-round ms-1" IconCss="fa fa-trash"
+                                                              Title="@L["DeleteMsg"]"
+                                                              @onclick="() => AskDeletePasso(detalhe, passo)"></SfButton>
+                                                }
+                                            }
+                                        </Template>
+                                    </GridColumn>
+                                </GridColumns>
+                            </SfGrid>
+
+                            @if (passos.Count == 0)
+                            {
+                                <div class="small text-muted mt-1">@L["SemPassos"]</div>
+                            }
+
+                            @{
+                                var lease = LeaseOf(detalhe.Id_Arrendamento);
+                            }
+                            <div class="mt-3">
+                                <div class="fw-bold mb-1"><i class="fa fa-envelope me-1"></i>@L["CartasDoArrendamento"]</div>
+                                @if (lease is null)
+                                {
+                                    <div class="small text-muted">@L["LitigioSemArrendamento"]</div>
+                                }
+                                else if (!HasLeaseLetters(lease))
+                                {
+                                    <div class="small text-muted">@L["SemCartasArrendamento"]</div>
+                                }
+                                else
+                                {
+                                    <div class="row g-2">
+                                        <div class="col-md-6">
+                                            <div class="small text-muted">@L["TituloCartaAtrasoPagamento"]</div>
+                                            <div class="small">
+                                                @if (lease.EnvioCartaAtrasoRenda)
+                                                {
+                                                    <span class="badge bg-secondary me-1">@L["CartaEnviadaEm"] @DateText(lease.DataEnvioCartaAtrasoRenda)</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-light text-dark me-1">@L["CartaNaoEnviada"]</span>
+                                                }
+                                                @if (lease.RespostaCartaAtrasoRenda)
+                                                {
+                                                    <span class="badge bg-secondary">@L["CartaRespondidaEm"] @DateText(lease.DataRespostaCartaAtrasoRenda)</span>
+                                                }
+                                                else if (lease.EnvioCartaAtrasoRenda)
+                                                {
+                                                    <span class="badge bg-warning text-dark">@L["CartaSemResposta"]</span>
+                                                }
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="small text-muted">@L["TituloCartaRevogacao"]</div>
+                                            <div class="small">
+                                                @if (lease.EnvioCartaRevogacao)
+                                                {
+                                                    <span class="badge bg-secondary me-1">@L["CartaEnviadaEm"] @DateText(lease.DataEnvioCartaRevogacao)</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-light text-dark me-1">@L["CartaNaoEnviada"]</span>
+                                                }
+                                                @if (lease.RespostaCartaRevogacao)
+                                                {
+                                                    <span class="badge bg-secondary">@L["CartaRespondidaEm"] @DateText(lease.DataRespostaCartaRevogacao)</span>
+                                                }
+                                                else if (lease.EnvioCartaRevogacao)
+                                                {
+                                                    <span class="badge bg-warning text-dark">@L["CartaSemResposta"]</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </DetailTemplate>
+                </GridTemplates>
+                <GridColumns>
+                    <GridColumn Field=@nameof(DisputaVM.ImovelDescricao) HeaderText="@L["TituloImovel"]" Width="170"></GridColumn>
+                    <GridColumn Field=@nameof(DisputaVM.FracaoDescricao) HeaderText="@L["TituloFracao"]" Width="120"></GridColumn>
+                    <GridColumn Field=@nameof(DisputaVM.Motivo) HeaderText="@L["Motivo"]" Width="280"></GridColumn>
+                    <GridColumn Field=@nameof(DisputaVM.DataInicio) HeaderText="@L["DataInicio"]" Format="d"
+                                Width="105" TextAlign="TextAlign.Center"></GridColumn>
+                    <GridColumn HeaderText="@L["TituloEstado"]" Width="110" TextAlign="TextAlign.Center">
+                        <Template Context="estadoCtx">
+                            @{
+                                var estadoDisputa = estadoCtx as DisputaVM;
+                                if (estadoDisputa is not null)
+                                {
+                                    <span class="badge @(estadoDisputa.Estado == 1 ? "bg-danger" : "bg-success")">@EstadoText(estadoDisputa)</span>
+                                }
+                            }
+                        </Template>
+                    </GridColumn>
+                    <GridColumn HeaderText="@L["TituloResultado"]" Width="150">
+                        <Template Context="resultadoCtx">
+                            @{
+                                var resultadoDisputa = resultadoCtx as DisputaVM;
+                                <span>@(resultadoDisputa is null ? "" : ResultadoText(resultadoDisputa))</span>
+                            }
+                        </Template>
+                    </GridColumn>
+                    <GridColumn HeaderText="" Width="150" TextAlign="TextAlign.Center"
+                                AllowFiltering="false" AllowSorting="false">
+                        <Template Context="acoesCtx">
+                            @{
+                                var acaoDisputa = acoesCtx as DisputaVM;
+                                if (acaoDisputa is not null)
+                                {
+                                    <SfButton CssClass="e-btn e-outline e-info e-round" IconCss="fas fa-eye"
+                                              Title="@L["VerLitigio"]"
+                                              @onclick="() => ViewDispute(acaoDisputa)"></SfButton>
+                                    if (acaoDisputa.Estado == 1)
+                                    {
+                                        <SfButton CssClass="e-btn e-primary e-round ms-1" IconCss="fa fa-edit"
+                                                  Title="@L["EditMsg"]"
+                                                  @onclick="() => EditDispute(acaoDisputa)"></SfButton>
+                                        <SfButton CssClass="e-btn e-success e-round ms-1" IconCss="fa fa-check"
+                                                  Title="@L["ResolverLitigio"]"
+                                                  @onclick="() => OpenResolve(acaoDisputa)"></SfButton>
+                                    }
+                                }
+                            }
+                        </Template>
+                    </GridColumn>
+                </GridColumns>
+            </SfGrid>
+        </div>
+    }
+</div>
+
+<SfDialog CssClass="responsive-dialog-40"
+          IsModal="true"
+          ShowCloseIcon="false"
+          CloseOnEscape="false"
+          @bind-Visible="ShowDialog">
+    <DialogTemplates>
+        <Content>
+            @if (!string.IsNullOrEmpty(ErrorMessage))
+            {
+                <div class="alert alert-danger">@ErrorMessage</div>
+            }
+            <AddEditDisputa Disputa="EditModel"
+                            Leases="Leases"
+                            IsNew="IsNew"
+                            ReadOnly="IsReadOnlyDispute"
+                            HeaderCaption="@(IsReadOnlyDispute ? L["TituloLitigios"] : IsNew ? L["NovoLitigio"] : L["EditarLitigio"])" />
+        </Content>
+        <FooterTemplate>
+            <div>
+                @if (!IsReadOnlyDispute)
+                {
+                    <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                              @onclick="SaveAsync" Content="@L["btnSalvar"]"></SfButton>
+                }
+                <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
+                          @onclick="CloseDialog" Content="@L["BtnSalir"]"></SfButton>
+            </div>
+        </FooterTemplate>
+    </DialogTemplates>
+</SfDialog>
+
+<SfDialog CssClass="responsive-dialog-40"
+          IsModal="true"
+          ShowCloseIcon="false"
+          CloseOnEscape="false"
+          @bind-Visible="ShowPassoDialog">
+    <DialogTemplates>
+        <Content>
+            @if (!string.IsNullOrEmpty(ErrorMessage))
+            {
+                <div class="alert alert-danger">@ErrorMessage</div>
+            }
+            <AddEditPasso Passo="EditPasso"
+                          HeaderCaption="@(IsNewPasso ? L["AdicionarPasso"] : L["EditarPasso"])" />
+        </Content>
+        <FooterTemplate>
+            <div>
+                <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                          @onclick="SavePassoAsync" Content="@L["btnSalvar"]"></SfButton>
+                <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
+                          @onclick="ClosePassoDialog" Content="@L["BtnSalir"]"></SfButton>
+            </div>
+        </FooterTemplate>
+    </DialogTemplates>
+</SfDialog>
+
+<SfDialog CssClass="responsive-dialog-40"
+          IsModal="true"
+          ShowCloseIcon="false"
+          CloseOnEscape="false"
+          @bind-Visible="ShowResolveDialog">
+    <DialogTemplates>
+        <Header>
+            <div class="fw-bold"><i class="fa fa-gavel me-2"></i>@L["ResolverLitigio"]</div>
+        </Header>
+        <Content>
+            @if (!string.IsNullOrEmpty(ErrorMessage))
+            {
+                <div class="alert alert-danger">@ErrorMessage</div>
+            }
+            @if (Selected is not null)
+            {
+                <div class="mb-2"><strong>@Selected.ImovelDescricao</strong> — @Selected.FracaoDescricao</div>
+                <div class="mb-2 text-muted">@Selected.NomeInquilino</div>
+            }
+            <div class="mb-2">
+                <label class="form-label">@L["DataResolucao"]</label>
+                <SfDatePicker TValue="DateTime" @bind-Value="ResolveDate"
+                              Min="@ResolveMinDate"
+                              Max="@ResolveMaxDate"
+                              FloatLabelType="FloatLabelType.Always"
+                              CssClass="e-field e-corner"></SfDatePicker>
+            </div>
+            <div class="mb-2">
+                <label class="form-label">@L["ResultadoLitigio"]</label>
+                <SfDropDownList TValue="byte" TItem="OutcomeOpt" DataSource="@OutcomeOptions"
+                                @bind-Value="ResolveResultado" Placeholder="@L["ResultadoLitigio"]">
+                    <DropDownListFieldSettings Text="Text" Value="Value" />
+                </SfDropDownList>
+            </div>
+            @if (ResolveResultado == 2)
+            {
+                <div class="alert alert-warning">@L["AvisoFicouLivre"]</div>
+            }
+        </Content>
+        <FooterTemplate>
+            <div>
+                <SfButton CssClass="e-success e-round-corner" IconCss="fa fa-check"
+                          @onclick="ConfirmResolveAsync" Content="@L["ConfirmarResolucao"]"></SfButton>
+                <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
+                          @onclick="CloseResolve" Content="@L["BtnSalir"]"></SfButton>
+            </div>
+        </FooterTemplate>
+    </DialogTemplates>
+</SfDialog>
+
+<ConfirmDeleteComponent AlertMessageType="AlertMessageType.Warning"
+                        DialogTitle="@L["DeleteMsg"]"
+                        Message="@PassoToDelete?.Descricao"
+                        ConfirmationText="@L["MSG_ConfirmarOperacao"]"
+                        Visible="@ShowDeletePassoDialog"
+                        DialogWidth="30%"
+                        DialogHeight="auto"
+                        OnConfirmationYes="ConfirmDeletePasso"
+                        OnConfirmationNo="CancelDeletePasso"></ConfirmDeleteComponent>
+
+<ValidateErrorComponent Visible="@ShowValidationDialog"
+                        DialogTitle="@L["MSG_DadosEmFaltaOuInvalidos"]"
+                        ValidationMessages="@ValidationErrors"
+                        OnCloseDialog="CloseValidationDialog" />
+
+<ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                   DialogTitle="TituloDadosAlterados"
+                   AlertMessage="@L["MSG_ConfirmarOperacao"]"
+                   Visible="@ShowDirtyWarning"
+                   OnConfirmationYes="DiscardChangesAndClose"
+                   OnConfirmationNo="ContinueEditing" />
+
+<UnsavedChangesGuard CheckDirty="@CheckDirtyForNavigation" />
+
+
+@code {
+    private class OutcomeOpt { public byte Value { get; set; } public string Text { get; set; } = ""; }
+    private List<OutcomeOpt> OutcomeOptions => new()
+    {
+        new OutcomeOpt{ Value = 1, Text = L["MantemAlugada"] },
+        new OutcomeOpt{ Value = 2, Text = L["FicouLivre"] }
+    };
+}

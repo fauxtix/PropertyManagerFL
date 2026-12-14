@@ -72,18 +72,22 @@ public class AddEditImovelBase : ComponentBase
         ConservationStates = (await LookupTablesService!.GetLookupTableData("EstadoConservacao")).ToList();
         idxConservationState = Property!.Conservacao;
 
-        if (EditMode == OpcoesRegisto.Gravar)
+        if (EditMode != OpcoesRegisto.Inserir)
         {
             var _pstEx = Property.CodPstEx;
             var _pst = Property!.CodPst;
             var result = await imovelService!.GetFreguesiaConcelho(_pst, _pstEx);
-            if (result.centro is not null)
+            if (result?.centro is not null && result.centro.Length >= 2)
             {
-                latitude = result.centro![0];
-                longitude = result.centro![1];
+                latitude = result.centro[0];
+                longitude = result.centro[1];
             }
 
-            idxFreguesia = Freguesias!.SingleOrDefault(f => f.Descricao == Property.FreguesiaImovel)!.CodConcelho;
+            var freguesia = Freguesias?.FirstOrDefault(f => f.Descricao == Property.FreguesiaImovel);
+            if (freguesia is not null)
+            {
+                idxFreguesia = freguesia.CodConcelho;
+            }
         }
         CalcDataProxInspecao();
     }

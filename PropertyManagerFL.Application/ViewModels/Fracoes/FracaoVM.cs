@@ -38,8 +38,9 @@
         public string? AlienacaoComprador { get; set; }
         public string? AlienacaoNotas { get; set; }
         public bool HasHistory { get; set; }
-        public bool CanEdit => !IsAlienada;
-        public bool CanDelete => !IsAlienada && !HasHistory;
+        public bool EmLitigio { get; set; }
+        public bool CanEdit => !IsAlienada && !EmLitigio;
+        public bool CanDelete => !IsAlienada && !HasHistory && !EmLitigio;
         public int Conservacao { get; set; }
         public string? EstadoConservacao { get; set; }
         public int Id_TipoPropriedade { get; set; }
