@@ -1,0 +1,16 @@
+<div class="litigio-dialog-header">
+    <span class="litigio-dialog-header__icon" aria-hidden="true">
+        <i class="@EffectiveIconCss"></i>
+    </span>
+    @if (!string.IsNullOrWhiteSpace(HeaderCaption))
+    {
+        <h5 class="litigio-dialog-header__title">@HeaderCaption</h5>
+    }
+</div>
+
+@code {
+    [Parameter] public string? HeaderCaption { get; set; }
+    [Parameter] public string IconCss { get; set; } = "fas fa-gavel";
+
+    private string EffectiveIconCss => string.IsNullOrWhiteSpace(IconCss) ? "fas fa-gavel" : IconCss;
+}

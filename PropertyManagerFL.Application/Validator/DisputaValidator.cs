@@ -11,7 +11,8 @@ namespace PropertyManagerFL.Application.Validator
     /// não referencia o UI, por isso a tradução é feita na camada que consome
     /// <c>IValidationService</c> (ver <see cref="DisputaPassoValidator"/> e
     /// <see cref="DisputaResolucaoValidator"/>). No litígio, <c>Notas</c> (Observações) é
-    /// opcional: só o limite técnico da coluna é validado.
+    /// opcional: só o limite técnico da coluna é validado. O arrendamento é opcional
+    /// (dossier pós-contrato); a fração e a categoria são obrigatórias.
     /// </remarks>
     public class DisputaValidator : AbstractValidator<DisputaVM>
     {
@@ -20,9 +21,10 @@ namespace PropertyManagerFL.Application.Validator
             RuleFor(p => p.Id_Fracao)
                 .GreaterThan(0).WithMessage("ValLitigioFracaoObrigatoria");
 
-            RuleFor(p => p.Id_Arrendamento)
-                .NotNull().WithMessage("ValLitigioArrendamentoObrigatorio")
-                .GreaterThan(0).WithMessage("ValLitigioArrendamentoObrigatorio");
+            RuleFor(p => p.Id_Categoria)
+                .NotNull().WithMessage("ValLitigioCategoriaObrigatoria")
+                .GreaterThan(0).WithMessage("ValLitigioCategoriaObrigatoria")
+                .When(p => p.Id == 0);
 
             RuleFor(p => p.Motivo)
                 .NotEmpty().WithMessage("ValLitigioMotivoObrigatorio")
@@ -48,6 +50,9 @@ namespace PropertyManagerFL.Application.Validator
                 .LessThanOrEqualTo(p => p.DataPrimeiroPasso!.Value)
                 .WithMessage("ValLitigioDepoisPrimeiroPasso")
                 .When(p => p.DataPrimeiroPasso.HasValue && p.DataInicio != default);
+
+            RuleFor(p => p.Estado)
+                .InclusiveBetween((byte)1, (byte)4).WithMessage("ValLitigioEstadoInvalido");
         }
     }
 }

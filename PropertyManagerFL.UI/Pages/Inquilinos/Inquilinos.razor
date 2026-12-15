@@ -1,6 +1,7 @@
 @page "/inquilinos"
 @using PropertyManagerFL.Application.Shared.Enums
 @using PropertyManagerFL.Application.ViewModels.Fiadores
+@using PropertyManagerFL.Application.ViewModels.Disputas
 @using PropertyManagerFL.UI.Pages.ComponentsBase
 @using PropertyManagerFL.Application.ViewModels.Inquilinos
 @using System.Globalization
@@ -379,6 +380,55 @@ else
                                                     </GridColumn>
                                                 </GridColumns>
                                             </SfGrid>
+                                        }
+                                    </ContentTemplate>
+                                </TabItem>
+                                <TabItem>
+                                    <ChildContent>
+                                        <TabHeader Text="@L["TituloLitigios"]"></TabHeader>
+                                    </ChildContent>
+                                    <ContentTemplate>
+                                        @{
+                                            TenantId = (context as InquilinoVM)!.Id;
+                                            var disputes = GetTenantDisputes(TenantId).ToList();
+                                            <div class="d-flex justify-content-end my-2">
+                                                <SfButton CssClass="e-outline e-info e-round-corner" IconCss="fa fa-gavel"
+                                                          Content="@L["TituloLitigios"]"
+                                                          @onclick="() => OnViewDisputesForTenant(TenantId)"></SfButton>
+                                            </div>
+                                            @if (disputes.Count == 0)
+                                            {
+                                                <SfMessage Severity="MessageSeverity.Info">@L["SemLitigios"]</SfMessage>
+                                            }
+                                            else
+                                            {
+                                                <SfGrid TValue="DisputaVM"
+                                                        DataSource="disputes"
+                                                        AllowFiltering="false"
+                                                        AllowGrouping="false"
+                                                        Width="80%"
+                                                        AllowPaging="true"
+                                                        AllowSorting="true"
+                                                        RowHeight="32"
+                                                        AllowTextWrap="true">
+                                                    <GridPageSettings PageSize="5" PageCount="5" PageSizes="true"></GridPageSettings>
+                                                    <GridColumns>
+                                                        <GridColumn Field=@nameof(DisputaVM.Referencia) HeaderText="@L["Referencia"]" Width="130"></GridColumn>
+                                                        <GridColumn Field=@nameof(DisputaVM.FracaoDescricao) HeaderText="@L["TituloFracao"]" Width="180"></GridColumn>
+                                                        <GridColumn Field=@nameof(DisputaVM.CategoriaDescricao) HeaderText="@L["Categoria"]" Width="180"></GridColumn>
+                                                        <GridColumn Field=@nameof(DisputaVM.Estado) HeaderText="@L["TituloEstado"]" Width="140">
+                                                            <Template Context="disputeEstadoCtx">
+                                                                @{
+                                                                    var dispute = (disputeEstadoCtx as DisputaVM);
+                                                                    <span>@DisputaEstadoText(dispute?.Estado ?? 0)</span>
+                                                                }
+                                                            </Template>
+                                                        </GridColumn>
+                                                        <GridColumn Field=@nameof(DisputaVM.DataInicio) HeaderText="@L["DataInicio"]" Width="110" Format="d"></GridColumn>
+                                                        <GridColumn Field=@nameof(DisputaVM.DataResolucao) HeaderText="@L["DataFecho"]" Width="110" Format="d"></GridColumn>
+                                                    </GridColumns>
+                                                </SfGrid>
+                                            }
                                         }
                                     </ContentTemplate>
                                 </TabItem>

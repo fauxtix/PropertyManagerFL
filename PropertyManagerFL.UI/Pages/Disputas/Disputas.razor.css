@@ -1,0 +1,275 @@
+/* Litígios — estilos locais da página.
+   Não usar .card: wwwroot/css/businesscard.css define .card { height: 250px; width: 350px; }
+   para os cartões de visita e é carregado globalmente em _Layout.cshtml. */
+
+/* ---------- KPIs ---------- */
+
+.litigio-kpis {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .5rem;
+    margin-bottom: .75rem;
+}
+
+@media (max-width: 1100px) {
+    .litigio-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .litigio-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.litigio-kpi {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-left: 3px solid var(--app-border);
+    border-radius: 6px;
+    padding: .35rem .55rem;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.litigio-kpi--danger {
+    border-left-color: #dc3545;
+}
+
+.litigio-kpi--warning {
+    border-left-color: #f0ad4e;
+}
+
+.litigio-kpi--info {
+    border-left-color: #0dcaf0;
+}
+
+.litigio-kpi--primary {
+    border-left-color: var(--app-primary);
+}
+
+.litigio-kpi--pending {
+    border-left-color: #6c757d;
+}
+
+.litigio-kpi--success {
+    border-left-color: #198754;
+}
+
+.litigio-kpi-label {
+    font-size: .75rem;
+    color: var(--app-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.litigio-kpi-value {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--app-text-primary);
+}
+
+.litigio-kpi-value .badge {
+    font-size: .68rem;
+}
+
+.litigio-toolbar {
+    margin-bottom: .35rem;
+}
+
+/* ---------- Detalhe ---------- */
+
+.litigio-detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .6rem;
+}
+
+.litigio-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: .5rem .75rem;
+    margin-bottom: .65rem;
+}
+
+.litigio-info-item {
+    min-width: 0;
+    background-color: var(--app-surface-alt);
+    border: 1px solid var(--app-border);
+    border-radius: 5px;
+    padding: .3rem .5rem;
+}
+
+.litigio-info-item--full {
+    grid-column: 1 / -1;
+}
+
+.litigio-info-label {
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--app-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    margin-bottom: .1rem;
+}
+
+.litigio-info-value {
+    color: var(--app-text-primary);
+    overflow-wrap: anywhere;
+}
+
+.litigio-preline {
+    white-space: pre-line;
+}
+
+.litigio-state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+}
+
+.litigio-state-label {
+    font-size: .85rem;
+    color: var(--app-text-secondary);
+    margin-right: .15rem;
+}
+
+/* ---------- Secções do detalhe ---------- */
+
+.litigio-section {
+    margin-top: .75rem;
+}
+
+.litigio-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .35rem;
+}
+
+.litigio-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    background-color: var(--app-surface);
+}
+
+.litigio-detail-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    color: var(--app-text-primary);
+    font-size: .9rem;
+}
+
+/* O tema Syncfusion aplica .e-grid.sf-grid.e-default table th { border-width: 0 0 0 1px }
+   com prioridade alta; !important garante a linha do cabeçalho dentro do detalhe. */
+.litigio-detail-table th {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--app-text-secondary);
+    text-align: left;
+    padding: .4rem .55rem;
+    border-bottom: 1px solid var(--app-border) !important;
+    background-color: var(--app-surface-alt) !important;
+    height: auto !important;
+    white-space: nowrap;
+}
+
+.litigio-detail-table td {
+    padding: .4rem .55rem;
+    border-bottom: 1px solid var(--app-border);
+    vertical-align: middle;
+    background-color: transparent;
+    color: var(--app-text-primary);
+}
+
+.litigio-detail-table tbody tr:nth-child(even) td {
+    background-color: var(--app-surface-alt);
+}
+
+.litigio-detail-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.litigio-detail-table tbody tr:hover td {
+    background-color: var(--app-surface-hover);
+}
+
+.litigio-col-date {
+    width: 100px;
+    white-space: nowrap;
+}
+
+.litigio-col-type {
+    width: 150px;
+    white-space: nowrap;
+}
+
+.litigio-col-status {
+    width: 125px;
+    white-space: nowrap;
+}
+
+.litigio-col-actions {
+    width: 105px;
+    white-space: nowrap;
+    text-align: right !important;
+}
+
+.litigio-cell-wrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.litigio-cell-desc {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.litigio-row-overdue td {
+    background-color: var(--app-danger-bg) !important;
+    color: var(--app-danger-text);
+}
+
+.litigio-row-annulled td {
+    color: var(--app-text-secondary);
+}
+
+.litigio-annulled-reason {
+    color: var(--app-danger-text);
+    font-size: .8rem;
+    margin-top: .1rem;
+}
+
+/* ---------- Documentos ---------- */
+
+.litigio-doc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.litigio-doc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    border-bottom: 1px solid var(--app-border);
+    padding: .3rem 0;
+}
+
+.litigio-doc-meta {
+    overflow-wrap: anywhere;
+}

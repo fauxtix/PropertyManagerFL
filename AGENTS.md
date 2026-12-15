@@ -9,7 +9,7 @@ Keep it short. Before editing an area, read its playbook and use the matching pr
 |---|---|---|
 | Orientation: architecture, routes, data model | `docs/agents/project-map.md` | — |
 | Properties, units, tenants, guarantors | `docs/agents/core-data.md` | — |
-| Lease lifecycle, rent updates, termination | `docs/agents/leases.md` | — |
+| Lease lifecycle, rent updates, termination, litigation dossier | `docs/agents/leases.md` | — |
 | Rents, payments, monthly processing | `docs/agents/rents.md` | — |
 | Contracts, guarantor, contract documents | `docs/agents/contracts.md` | `contracts-smoke` |
 | Expenses, IRS/IMI/VPT, dashboards | `docs/agents/finance.md` | — |

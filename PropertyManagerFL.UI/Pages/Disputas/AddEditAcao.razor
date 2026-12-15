@@ -1,0 +1,123 @@
+@using PropertyManagerFL.Application.ViewModels.Disputas
+@using PropertyManagerFL.UI.Pages.Disputas
+@using Syncfusion.Blazor.Calendars
+@using Syncfusion.Blazor.DropDowns
+
+<div class="p-3">
+    <div>
+        <LitigioDialogHeader HeaderCaption="@HeaderCaption" IconCss="fas fa-tasks"></LitigioDialogHeader>
+        <hr />
+    </div>
+
+@if (Acao is null)
+{
+    <LoadingData />
+}
+else
+{
+    <div>
+        <EditForm Model="Acao">
+            <div class="mt-2">
+                <SfTextBox @bind-Value="Acao.Descricao"
+                           Multiline="true"
+                           HtmlAttributes="@RowsAttribute"
+                           Placeholder="@L["DescricaoAcao"]"
+                           FloatLabelType="FloatLabelType.Always"
+                           CssClass="e-field e-corner"></SfTextBox>
+            </div>
+            <div class="row my-2">
+                <div class="col-md-5">
+                    <SfDatePicker TValue="DateTime" Value="@DueDate"
+                                  Min="@MinDueDate"
+                                  ValueChange="OnDateChanged"
+                                  Placeholder="@L["DataLimite"]"
+                                  FloatLabelType="FloatLabelType.Always"
+                                  CssClass="e-field e-corner"></SfDatePicker>
+                </div>
+                <div class="col-md-7">
+                    <SfDropDownList TValue="int" TItem="StepOption" DataSource="@StepItems"
+                                    Value="@(Acao.Id_Passo ?? 0)"
+                                    Placeholder="@L["AcontecimentoAssociadoOpcional"]"
+                                    FloatLabelType="FloatLabelType.Always"
+                                    CssClass="e-field e-corner">
+                        <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                        <DropDownListEvents TValue="int" TItem="StepOption" ValueChange="OnStepChanged"></DropDownListEvents>
+                    </SfDropDownList>
+                    @if (!HasActiveEvents)
+                    {
+                        <div class="small text-muted mt-1">@L["SemAcontecimentosDisponiveis"]</div>
+                    }
+                </div>
+            </div>
+        </EditForm>
+    </div>
+}
+</div>
+
+@code {
+    [Inject] public IStringLocalizer<App> L { get; set; } = default!;
+
+    [Parameter] public DisputaAcaoVM? Acao { get; set; }
+    [Parameter] public List<DisputaPassoVM>? Passos { get; set; }
+    [Parameter] public string? HeaderCaption { get; set; }
+
+    private Dictionary<string, object> RowsAttribute = new() { { "rows", "4" } };
+    private DateTime DueDate = DateTime.Today;
+    private DateTime MinDueDate => DateTime.Today.AddYears(-5);
+
+    private class StepOption
+    {
+        public int Id { get; set; }
+        public string Text { get; set; } = string.Empty;
+    }
+
+    private bool HasActiveEvents => Passos is not null && Passos.Any(p => !p.Anulado);
+
+    private List<StepOption> StepItems
+    {
+        get
+        {
+            var items = new List<StepOption>
+            {
+                new() { Id = 0, Text = L["SemAcontecimentoAssociado"] }
+            };
+
+            var passos = Passos ?? new List<DisputaPassoVM>();
+            items.AddRange(passos
+                .Where(p => !p.Anulado)
+                .Select(p => new StepOption { Id = p.Id, Text = $"{p.Data:d} - {p.Descricao}" }));
+
+            // Keep the currently linked event visible even if it was annulled later.
+            var linkedId = Acao?.Id_Passo ?? 0;
+            if (linkedId > 0 && items.All(i => i.Id != linkedId))
+            {
+                var linked = passos.FirstOrDefault(p => p.Id == linkedId);
+                var text = linked is null
+                    ? $"#{linkedId}"
+                    : $"{linked.Data:d} - {linked.Descricao} ({L["PassoAnulado"]})";
+                items.Add(new StepOption { Id = linkedId, Text = text });
+            }
+
+            return items;
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        DueDate = Acao?.DataLimite ?? DateTime.Today;
+        if (Acao is not null && Acao.DataLimite is null)
+            Acao.DataLimite = DueDate;
+    }
+
+    private void OnDateChanged(Syncfusion.Blazor.Calendars.ChangeEventArgs<DateTime> args)
+    {
+        DueDate = args.Value.Date;
+        if (Acao is not null) Acao.DataLimite = DueDate;
+    }
+
+    private void OnStepChanged(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, StepOption> args)
+    {
+        if (Acao is null) return;
+        Acao.Id_Passo = args.Value <= 0 ? null : args.Value;
+    }
+}

@@ -25,6 +25,9 @@ namespace PropertyManagerFL.Application.Validator
                 .GreaterThanOrEqualTo(p => p.DataInicioDisputa!.Value)
                 .WithMessage("ValPassoDataAntesInicio")
                 .When(p => p.DataInicioDisputa.HasValue && p.Data != default);
+
+            RuleFor(p => p.Tipo)
+                .InclusiveBetween((byte)1, (byte)5).WithMessage("ValPassoTipoInvalido");
         }
     }
 }

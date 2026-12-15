@@ -89,15 +89,15 @@ sqlcmd -S .\SQLEXPRESS -E -i SqlData_Script\PropertyManagerDB.sql -b
 
 ### 3.2 Only if you already had a database from an older version
 
-If `PropertyManagerDB` already exists (old install, with data), do **not** run the snapshot. Make a backup and apply the idempotent migrations in `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) once - see [DATABASE.md](DATABASE.md), section 4.
+If `PropertyManagerDB` already exists (old install, with data), do **not** run the snapshot. Make a backup and apply the idempotent migrations in `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`, `LitigationDossierFixes.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) once - see [DATABASE.md](DATABASE.md), section 4.
 
 ### 3.3 Verify
 
 ```sql
-SELECT (SELECT COUNT(*) FROM sys.tables  WHERE is_ms_shipped=0) AS Tabelas,      -- 79
+SELECT (SELECT COUNT(*) FROM sys.tables  WHERE is_ms_shipped=0) AS Tabelas,      -- 85
        (SELECT COUNT(*) FROM sys.views   WHERE is_ms_shipped=0) AS Vistas,       -- 6
        (SELECT COUNT(*) FROM sys.objects WHERE type IN ('FN','IF','TF') AND is_ms_shipped=0) AS Funcoes, -- 2
-       (SELECT COUNT(*) FROM sys.procedures WHERE is_ms_shipped=0) AS Procedures; -- 297
+       (SELECT COUNT(*) FROM sys.procedures WHERE is_ms_shipped=0) AS Procedures; -- 327
 SELECT TaxaIRS FROM dbo.ApplicationSettings;  -- 25 (percentage)
 ```
 

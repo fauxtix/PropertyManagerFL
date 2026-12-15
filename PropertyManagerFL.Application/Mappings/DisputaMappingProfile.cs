@@ -10,6 +10,10 @@ namespace PropertyManagerFL.Application.Mappings
         {
             CreateMap<Disputa, DisputaVM>().ReverseMap();
             CreateMap<DisputaPasso, DisputaPassoVM>().ReverseMap();
+            CreateMap<LitigioCategoria, LitigioCategoriaVM>().ReverseMap();
+            CreateMap<LitigioResumo, LitigioResumoVM>().ReverseMap();
+            CreateMap<DisputaAcao, DisputaAcaoVM>().ReverseMap();
+            CreateMap<DisputaDocumento, DisputaDocumentoVM>().ReverseMap();
         }
     }
 }

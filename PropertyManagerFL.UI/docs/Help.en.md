@@ -354,6 +354,45 @@ In **Leases → Coefficients** (`/updatecoefficients`) you can manage the coeffi
 
 > 💡 Depending on the installation settings, the *Leases* menu may appear with submenus (Maintenance and Rent update) instead of a single item.
 
+### 7.6 Litigation (dossier)
+
+Page: **Disputes** (`/litigios`).
+
+A dispute is a **dossier per unit + tenant** — not per lease. It can exist without a lease (for example, for a former tenant or after the lease ends). Each dossier has an automatic reference `LIT-YYYY-NNN`, a category, motive, start date, state and notes.
+
+1. In **Disputes**, click **New dispute**.
+2. Pick the **property** (active properties with rented units only) and then the **rented unit** of that property; the **tenant** is informative only and is filled from the unit's active lease.
+3. Pick the **category** (manage the list in **Categories**), enter the **motive** and the **start date** (cannot be in the future).
+4. Save.
+
+Rules:
+
+- There can be only **one open dossier per unit + tenant**; several motives live in the same dossier. Dossiers for other tenants, former tenants or already closed ones may coexist.
+- Creating a **new dispute** is limited to **rented units** (with an active lease); situations after the lease ends are not handled in this application. Existing dossiers remain available for viewing/editing.
+- While the **current tenant/lease** has an open dossier the unit is blocked for editing and deletion (**In dispute**); rents, payments and receipts keep working. A former tenant's dossier does **not** block the unit.
+- **States**: **Open**, **In negotiation**, **In progress**, **In court** (open) and **Resolved** / **Unresolved** (closed). Between open states you can move freely.
+- Close with **Resolve dispute**: choose the state (**Resolved** or **Unresolved**), the closing date (between the start, the last non-annulled event and today) and, when applicable, the **outcome**: **Remains rented** or **Unit became available** — the latter ends the lease through the normal lease termination flow. You can add **closing notes**. A closed dossier **does not reopen** and becomes read-only.
+- **Events** (in the dossier): type **Note**, **Communication**, **Court**, **Payment** or **Other**, with a date (never before the dossier start) and a description. They can be edited while the dossier is open, but **are never deleted**: use **Annul event** and give the reason; the event stays recorded as annulled.
+- **Actions**: dossier tasks (e.g. "send registered letter"), with a description, an optional due date and, optionally, a **Linked event**. That list shows the dossier's own events that have not been annulled (format `date - description`); if the dossier has no events yet, the list shows only **No linked event** and a hint to add an event first under **Events**. Choose **No linked event** to remove the link. If the linked event is annulled, it stays visible in the list marked as **(annulled)**. Actions stay **Pending** until marked **Completed** or **Cancelled**; pending actions past their due date show as **overdue** and a dossier cannot be closed while it has pending actions.
+- **Documents**: click **Attach document**, enter an optional description and choose a file up to **20 MB** (PDF, Word, Excel, text, images, `.msg`/`.eml` e-mail and `.zip`); the upload starts immediately. The same file name cannot be repeated in a dossier. PDFs open in the in-app viewer; deleting a document removes both the record and the file.
+- **Categories**: managed in **Categories**; an inactive category no longer appears for new dossiers but is kept on existing dossiers and cannot be deactivated while it is in use.
+- **Lease letters**: the dossier detail shows the overdue-rent and revocation letters (sent and reply) recorded on the lease; the warning at the top of the page reminds that they are part of the process.
+- On existing dossiers, **Edit dispute** lets you change category, motive, notes, state, unit and lease (the lease must belong to the chosen unit).
+- After closing, data, events, actions and documents are **read-only**.
+- The **dashboard** at the top shows the number of dossiers per state and pending/overdue actions.
+- **Export PDF**: in the dossier detail, the **Export PDF** button generates the complete dossier as a PDF (identification, actions, events, documents and lease letters), in the interface language, with a preview to download or print. Documents are listed; the files are not embedded in the PDF.
+- From the **tenant** history (tenants grid, **Disputes** tab) and from the **unit** (gavel button **In dispute** in the units grid) the list opens already filtered; use **Show all** to clear the filter.
+
+**Complete flow (from opening to closing):**
+
+1. **Open the dossier** with **New dispute** (property → rented unit → category, motive and start date).
+2. **Record events** under **Events** (Note, Communication, Court, Payment or Other) with date and description; use **Annul** with a reason to correct a record (it is never deleted).
+3. **Create actions** under **Actions** (tasks/deadlines), optionally linking each one to an event; mark them **Completed** or **Cancelled** when done.
+4. **Attach documents** with **Attach document** (up to 20 MB per file); PDFs open in the in-app viewer and deleting a document removes both the record and the file.
+5. **Update the state** between **Open**, **In negotiation**, **In progress** and **In court** as the case progresses.
+6. **Resolve dispute** when finished: choose **Resolved** (with outcome **Remains rented** or **Unit became available**) or **Unresolved**, enter the closing date (not before the start or the last non-annulled event, and not in the future) and the closing notes. If you choose **Unit became available**, the lease is terminated in the same step.
+7. **Export PDF** at any time (open or closed) to get the complete dossier; after closing, the dossier is read-only.
+
 ---
 
 ## 8. Rents and payments {#rendas-pagamentos}
@@ -623,6 +662,7 @@ Yes. The file is read from disk each time you open the dialog.
 | Units | `/fracoes/viewunits`, `/fracoes/imagesmanager` |
 | Tenants | `/inquilinos`, `/Inquilinos/Detalhe` |
 | Leases | `/arrendamentos`, `/updaterentsletter`, `/updatecoefficients` |
+| Disputes | `/litigios` |
 | Rents | `/monthlyrentprocessing` |
 | Payments | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Expenses | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |

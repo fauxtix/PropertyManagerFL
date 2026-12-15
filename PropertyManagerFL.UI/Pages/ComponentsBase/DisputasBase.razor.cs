@@ -4,25 +4,55 @@ using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.ViewModels.Arrendamentos;
 using PropertyManagerFL.Application.ViewModels.Disputas;
+using PropertyManagerFL.Application.ViewModels.Fracoes;
+using PropertyManagerFL.Application.ViewModels.Imoveis;
+using PropertyManagerFL.Application.ViewModels.Inquilinos;
+using PropertyManagerFL.Infrastructure.Security;
 using PropertyManagerFL.UI.DirtyTracking;
 using Syncfusion.Blazor.Grids;
+using Syncfusion.Blazor.Inputs;
 using Syncfusion.Blazor.Navigations;
 using Syncfusion.Blazor.Notifications;
+using Syncfusion.Blazor.SfPdfViewer;
 
 namespace PropertyManagerFL.UI.Pages.ComponentsBase
 {
     public class DisputasBase : ComponentBase
     {
         [Inject] protected IDisputaService DisputasService { get; set; } = default!;
+        [Inject] protected IDisputaExportService DisputaExportService { get; set; } = default!;
         [Inject] protected IArrendamentoService ArrendamentosService { get; set; } = default!;
+        [Inject] protected IFracaoService FracoesService { get; set; } = default!;
+        [Inject] protected IImovelService ImoveisService { get; set; } = default!;
+        [Inject] protected IInquilinoService InquilinosService { get; set; } = default!;
         [Inject] protected IValidationService ValidationService { get; set; } = default!;
         [Inject] protected IStringLocalizer<App> L { get; set; } = default!;
+        [Inject] protected IWebHostEnvironment Env { get; set; } = default!;
+        [Inject] protected ILogger<DisputasBase> Logger { get; set; } = default!;
+        [Inject] protected NavigationManager Nav { get; set; } = default!;
 
         [SupplyParameterFromQuery(Name = "fracaoId")] public int? FracaoIdQuery { get; set; }
+        [SupplyParameterFromQuery(Name = "inquilinoId")] public int? InquilinoIdQuery { get; set; }
+
+        protected bool HasQueryFilter => FracaoIdQuery.HasValue || InquilinoIdQuery.HasValue;
+
+        protected IEnumerable<DisputaVM> GridData =>
+            (Disputas ?? new List<DisputaVM>())
+                .Where(d => !FracaoIdQuery.HasValue || d.Id_Fracao == FracaoIdQuery.Value)
+                .Where(d => !InquilinoIdQuery.HasValue || d.Id_Inquilino == InquilinoIdQuery.Value);
 
         protected List<DisputaVM>? Disputas;
         protected List<ArrendamentoVM> Leases = new();
+        protected List<FracaoVM> Units = new();
+        protected List<ImovelVM> Properties = new();
+        protected List<InquilinoVM> Tenants = new();
+        protected List<LitigioCategoriaVM> Categories = new();
+        protected LitigioResumoVM Resumo = new();
+
         protected Dictionary<int, List<DisputaPassoVM>> PassosPorDisputa = new();
+        protected Dictionary<int, List<DisputaAcaoVM>> AcoesPorDisputa = new();
+        protected Dictionary<int, List<DisputaDocumentoVM>> DocumentosPorDisputa = new();
+
         protected DisputaVM? Selected;
         protected SfGrid<DisputaVM>? DisputesGrid;
         protected SfToast? ToastObj;
@@ -30,34 +60,72 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected bool ShowDialog;
         protected bool ShowPassoDialog;
         protected bool ShowResolveDialog;
-        protected bool ShowDeletePassoDialog;
+        protected bool ShowAcaoDialog;
+        protected bool ShowAnnulDialog;
+        protected bool ShowCategoryDialog;
         protected bool ShowValidationDialog;
+        protected bool ShowDocumentDialog;
+        protected bool ShowDocumentViewer;
+        protected bool ShowExportDialog;
+        protected bool ExportBusy;
+        protected byte[]? ExportPdfBytes;
+        protected string? ExportDossierTitle;
+        protected SfPdfViewer2? ExportViewer;
+        private bool _exportLoaded;
         protected bool IsNew;
         protected bool IsNewPasso;
+        protected bool IsNewAcao;
         protected bool IsReadOnlyDispute;
         protected string? ErrorMessage;
         protected List<string>? ValidationErrors;
 
-        // dispute form
+        // dossier form
         protected DisputaVM EditModel = new();
 
-        // step form
+        // event form
         protected DisputaPassoVM? EditPasso;
         protected DisputaVM? DisputaDoPasso;
-        protected DisputaPassoVM? PassoToDelete;
+        protected DisputaPassoVM? PassoToAnull;
+        protected string AnnulReason = string.Empty;
+
+        // action form
+        protected DisputaAcaoVM? EditAcao;
+        protected DisputaAcaoVM? AcaoToRemove;
 
         // resolve
         protected DateTime ResolveDate = DateTime.Today;
+        protected byte ResolveEstado = 5; // 5 Resolvido, 6 Sem resolução
         protected byte ResolveResultado = 1; // 1 mantem, 2 ficou livre
+        protected string? ResolveNotas;
+
+        // document upload
+        protected SfUploader? Uploader;
+        protected DisputaVM? DocumentDispute;
+        protected string? DocumentDescription;
+
+        // document viewer (PDFs open in the shared in-app PdfViewer)
+        protected DisputaDocumentoVM? ViewingDocument;
+        protected string? ViewingDocumentUrl;
+
+        // category form
+        protected string NewCategoryName = string.Empty;
+        protected bool ShowCategoryEditDialog;
+        protected LitigioCategoriaVM? EditingCategory;
+        protected string? EditCategoryName;
+        protected bool ShowCategoriesPortugueseWarning =>
+            !string.Equals(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, "pt", StringComparison.OrdinalIgnoreCase);
 
         // dirty state (snapshots taken when each dialog opens)
         private DisputaVM? _disputaSnapshot;
         private DisputaPassoVM? _passoSnapshot;
+        private DisputaAcaoVM? _acaoSnapshot;
         private DateTime _resolveDateSnapshot;
+        private byte _resolveEstadoSnapshot;
         private byte _resolveResultadoSnapshot;
+        private string? _resolveNotasSnapshot;
         protected bool ShowDirtyWarning;
 
-        private enum CloseTarget { None, Disputa, Passo, Resolve }
+        private enum CloseTarget { None, Disputa, Passo, Acao, Resolve }
         private CloseTarget _closeTarget;
 
         private bool _expandPending;
@@ -82,26 +150,43 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             ErrorMessage = null;
             try
             {
-                Disputas = (await DisputasService.GetAll()).ToList();
+                var disputasTask = DisputasService.GetAll();
+                var leasesTask = ArrendamentosService.GetAll();
+                var unitsTask = FracoesService.GetAll();
+                var propertiesTask = ImoveisService.GetAll();
+                var tenantsTask = InquilinosService.GetAll();
+                var categoriesTask = DisputasService.GetCategorias();
+                var resumoTask = DisputasService.GetResumo();
 
-                // Todos os arrendamentos: um litígio resolvido ("fracção ficou livre") continua a
-                // precisar do arrendamento para mostrar as cartas que fizeram parte do processo.
-                Leases = (await ArrendamentosService.GetAll()).ToList();
+                await Task.WhenAll(disputasTask, leasesTask, unitsTask, propertiesTask, tenantsTask, categoriesTask, resumoTask);
 
-                PassosPorDisputa.Clear();
-                var passoLists = await Task.WhenAll(Disputas.Select(async d =>
+                Disputas = disputasTask.Result.ToList();
+                Leases = leasesTask.Result.ToList();
+                Units = unitsTask.Result.ToList();
+                Properties = propertiesTask.Result.ToList();
+                Tenants = tenantsTask.Result.ToList();
+                Categories = categoriesTask.Result.ToList();
+                Resumo = resumoTask.Result;
+
+                var passosTask = Task.WhenAll(Disputas.Select(async d =>
+                    (d.Id, Items: (await DisputasService.GetPassos(d.Id)).ToList())));
+                var acoesTask = Task.WhenAll(Disputas.Select(async d =>
+                    (d.Id, Items: (await DisputasService.GetAcoes(d.Id)).ToList())));
+                var docsTask = Task.WhenAll(Disputas.Select(async d =>
+                    (d.Id, Items: (await DisputasService.GetDocumentos(d.Id)).ToList())));
+
+                await Task.WhenAll(passosTask, acoesTask, docsTask);
+
+                PassosPorDisputa = passosTask.Result.ToDictionary(x => x.Id, x => x.Items);
+                AcoesPorDisputa = acoesTask.Result.ToDictionary(x => x.Id, x => x.Items);
+                DocumentosPorDisputa = docsTask.Result.ToDictionary(x => x.Id, x => x.Items);
+
+                if (HasQueryFilter)
                 {
-                    var items = (await DisputasService.GetPassos(d.Id)).ToList();
-                    return (d.Id, Items: items);
-                }));
-                foreach (var pair in passoLists)
-                    PassosPorDisputa[pair.Id] = pair.Items;
-
-                if (FracaoIdQuery.HasValue && Disputas.Count > 0)
-                {
-                    Selected = Disputas.FirstOrDefault(d => d.Id_Fracao == FracaoIdQuery.Value && d.Estado == 1)
-                               ?? Disputas.FirstOrDefault(d => d.Id_Fracao == FracaoIdQuery.Value);
-                    _expandPending = Selected is not null;
+                    var matching = GridData.ToList();
+                    Selected = matching.FirstOrDefault(d => d.Estado < 5)
+                               ?? matching.FirstOrDefault();
+                    _expandPending = matching.Count > 0;
                 }
             }
             catch (Exception ex)
@@ -114,10 +199,22 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected List<DisputaPassoVM> GetPassos(int idDisputa) =>
             PassosPorDisputa.TryGetValue(idDisputa, out var passos) ? passos : new List<DisputaPassoVM>();
 
-        protected async Task LoadPassosAsync(int disputaId)
-        {
+        protected List<DisputaAcaoVM> GetAcoes(int idDisputa) =>
+            AcoesPorDisputa.TryGetValue(idDisputa, out var acoes) ? acoes : new List<DisputaAcaoVM>();
+
+        protected List<DisputaDocumentoVM> GetDocumentos(int idDisputa) =>
+            DocumentosPorDisputa.TryGetValue(idDisputa, out var docs) ? docs : new List<DisputaDocumentoVM>();
+
+        protected async Task LoadPassosAsync(int disputaId) =>
             PassosPorDisputa[disputaId] = (await DisputasService.GetPassos(disputaId)).ToList();
-        }
+
+        protected async Task LoadAcoesAsync(int disputaId) =>
+            AcoesPorDisputa[disputaId] = (await DisputasService.GetAcoes(disputaId)).ToList();
+
+        protected async Task LoadDocumentosAsync(int disputaId) =>
+            DocumentosPorDisputa[disputaId] = (await DisputasService.GetDocumentos(disputaId)).ToList();
+
+        protected async Task RefreshResumoAsync() => Resumo = await DisputasService.GetResumo();
 
         protected async Task ToolbarClickHandler(ClickEventArgs args)
         {
@@ -139,7 +236,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             if (args.RowData is null) return;
 
-            if (args.RowData.Estado == 1)
+            if (args.RowData.Estado < 5)
                 await EditDispute(args.RowData);
             else
                 ViewDispute(args.RowData);
@@ -150,19 +247,43 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             ErrorMessage = null;
             IsNew = true;
             IsReadOnlyDispute = false;
-            EditModel = new DisputaVM { DataInicio = DateTime.Today, Estado = 1 };
+            EditModel = new DisputaVM
+            {
+                DataInicio = DateTime.Today,
+                Estado = 1,
+                Id_Categoria = Categories.FirstOrDefault(c => c.Ativa)?.Id
+            };
 
+            // Creating a dossier is limited to rented fractions (Alugada = 1) with an active lease.
             if (FracaoIdQuery.HasValue)
             {
-                var lease = Leases.FirstOrDefault(l => l.ID_Fracao == FracaoIdQuery.Value && l.Ativo);
+                PrefillFromFraction(FracaoIdQuery.Value);
+            }
+            else if (InquilinoIdQuery.HasValue)
+            {
+                var lease = Leases.FirstOrDefault(l => l.ID_Inquilino == InquilinoIdQuery.Value && l.Ativo);
                 if (lease is not null)
                 {
-                    EditModel.Id_Arrendamento = lease.Id;
-                    EditModel.Id_Fracao = lease.ID_Fracao;
+                    PrefillFromFraction(lease.ID_Fracao);
                 }
             }
+
             _disputaSnapshot = DirtyState.Snapshot(EditModel);
             ShowDialog = true;
+        }
+
+        private void PrefillFromFraction(int fractionId)
+        {
+            var unit = Units.FirstOrDefault(u => u.Id == fractionId && u.Situacao == 1);
+            if (unit is null) return;
+
+            EditModel.Id_Fracao = unit.Id;
+            var lease = Leases.FirstOrDefault(l => l.ID_Fracao == unit.Id && l.Ativo);
+            if (lease is not null)
+            {
+                EditModel.Id_Arrendamento = lease.Id;
+                EditModel.Id_Inquilino = lease.ID_Inquilino;
+            }
         }
 
         protected void ViewDispute(DisputaVM disputa)
@@ -186,6 +307,31 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             return Task.CompletedTask;
         }
 
+        protected async Task ChangeStateAsync(DisputaVM disputa, byte estado)
+        {
+            if (disputa.Estado >= 5 || estado is < 1 or > 4 || estado == disputa.Estado)
+                return;
+
+            ErrorMessage = null;
+            try
+            {
+                var model = Copy(disputa);
+                model.Estado = estado;
+                model.DataPrimeiroPasso = GetPassos(disputa.Id).Where(p => !p.Anulado)
+                    .Select(p => (DateTime?)p.Data.Date).Min();
+                model.DataInicioArrendamento = LeaseOf(model.Id_Arrendamento)?.Data_Inicio.Date;
+
+                await DisputasService.Update(model);
+                await LoadAsync();
+                Selected = Disputas?.FirstOrDefault(d => d.Id == disputa.Id);
+                await Toast(L["LitigioEstadoAlterado"]);
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = ex.Message;
+            }
+        }
+
         protected async Task SaveAsync()
         {
             if (IsReadOnlyDispute) return;
@@ -196,7 +342,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 EditModel.DataInicio = EditModel.DataInicio.Date;
                 EditModel.DataInicioArrendamento = LeaseOf(EditModel.Id_Arrendamento)?.Data_Inicio.Date;
 
-                var passos = IsNew ? new List<DisputaPassoVM>() : GetPassos(EditModel.Id);
+                var passos = IsNew ? new List<DisputaPassoVM>() : GetPassos(EditModel.Id).Where(p => !p.Anulado).ToList();
                 EditModel.DataPrimeiroPasso = passos.Count > 0 ? passos.Min(p => p.Data).Date : null;
                 EditModel.DataUltimoPasso = passos.Count > 0 ? passos.Max(p => p.Data).Date : null;
 
@@ -205,15 +351,17 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                 if (IsNew)
                 {
-                    var existing = await DisputasService.GetAtivaByFracao(EditModel.Id_Fracao);
-                    if (existing is not null) { ErrorMessage = L["JaExisteLitigioAberto"]; return; }
+                    var tenantId = EditModel.Id_Inquilino ?? LeaseOf(EditModel.Id_Arrendamento)?.ID_Inquilino;
+                    var existing = Disputas?.Any(d => d.Id_Fracao == EditModel.Id_Fracao
+                                                     && d.Estado < 5
+                                                     && d.Id_Inquilino == tenantId) == true;
+                    if (existing) { ErrorMessage = L["JaExisteLitigioAberto"]; return; }
 
                     var id = await DisputasService.Insert(EditModel);
                     ShowDialog = false;
                     await LoadAsync();
                     Selected = Disputas?.FirstOrDefault(d => d.Id == id);
-                    if (ToastObj != null)
-                        await ToastObj.ShowAsync(new ToastModel { Title = L["TituloLitigios"], Content = L["LitigioCriadoSucesso"], CssClass = "e-toast-success" });
+                    await Toast(L["LitigioCriadoSucesso"]);
                 }
                 else
                 {
@@ -221,8 +369,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     ShowDialog = false;
                     await LoadAsync();
                     Selected = Disputas?.FirstOrDefault(d => d.Id == EditModel.Id);
-                    if (ToastObj != null)
-                        await ToastObj.ShowAsync(new ToastModel { Title = L["TituloLitigios"], Content = L["LitigioGuardadoSucesso"], CssClass = "e-toast-success" });
+                    await Toast(L["LitigioGuardadoSucesso"]);
                 }
             }
             catch (Exception ex)
@@ -230,6 +377,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 ErrorMessage = ex.Message;
             }
         }
+
+        // ---------- events ----------
 
         protected void OpenNewPasso(DisputaVM disputa)
         {
@@ -240,6 +389,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             {
                 Id_Disputa = disputa.Id,
                 Data = DateTime.Today,
+                Tipo = 1,
                 DataInicioDisputa = disputa.DataInicio.Date
             };
             _passoSnapshot = DirtyState.Snapshot(EditPasso);
@@ -256,6 +406,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 Id = passo.Id,
                 Id_Disputa = passo.Id_Disputa,
                 Data = passo.Data,
+                Tipo = passo.Tipo,
                 Descricao = passo.Descricao,
                 DataInicioDisputa = disputa.DataInicio.Date
             };
@@ -282,9 +433,10 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     await DisputasService.UpdatePasso(EditPasso);
 
                 await LoadPassosAsync(EditPasso.Id_Disputa);
+                await LoadAcoesAsync(EditPasso.Id_Disputa);
+                await RefreshResumoAsync();
                 ShowPassoDialog = false;
-                if (ToastObj != null)
-                    await ToastObj.ShowAsync(new ToastModel { Title = L["Passos"], Content = L["PassoGuardado"], CssClass = "e-toast-success" });
+                await Toast(L["PassoGuardado"]);
             }
             catch (Exception ex)
             {
@@ -292,47 +444,223 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
         }
 
-        protected void AskDeletePasso(DisputaVM disputa, DisputaPassoVM passo)
+        protected void AskAnularPasso(DisputaVM disputa, DisputaPassoVM passo)
         {
             ErrorMessage = null;
             DisputaDoPasso = disputa;
-            PassoToDelete = passo;
-            ShowDeletePassoDialog = true;
+            PassoToAnull = passo;
+            AnnulReason = string.Empty;
+            ShowAnnulDialog = true;
         }
 
-        protected async Task ConfirmDeletePasso()
+        protected async Task ConfirmAnularPassoAsync()
         {
-            if (PassoToDelete is null) return;
+            if (PassoToAnull is null) return;
+            if (string.IsNullOrWhiteSpace(AnnulReason))
+            {
+                ErrorMessage = L["IndiqueMotivoAnulacao"];
+                return;
+            }
 
             ErrorMessage = null;
             try
             {
-                await DisputasService.DeletePasso(PassoToDelete.Id);
-                await LoadPassosAsync(PassoToDelete.Id_Disputa);
-                ShowDeletePassoDialog = false;
-                PassoToDelete = null;
+                await DisputasService.AnularPasso(PassoToAnull.Id, AnnulReason.Trim());
+                await LoadPassosAsync(PassoToAnull.Id_Disputa);
+                await LoadAcoesAsync(PassoToAnull.Id_Disputa);
+                ShowAnnulDialog = false;
+                PassoToAnull = null;
+                AnnulReason = string.Empty;
+                await Toast(L["PassoAnulado"]);
             }
             catch (Exception ex)
             {
                 ErrorMessage = ex.Message;
-                ShowDeletePassoDialog = false;
             }
         }
 
-        protected void CancelDeletePasso()
+        protected void CloseAnnulDialog()
         {
-            ShowDeletePassoDialog = false;
-            PassoToDelete = null;
+            ShowAnnulDialog = false;
+            PassoToAnull = null;
+            AnnulReason = string.Empty;
         }
+
+        // ---------- actions ----------
+
+        protected void OpenNewAcao(DisputaVM disputa)
+        {
+            ErrorMessage = null;
+            IsNewAcao = true;
+            EditAcao = new DisputaAcaoVM
+            {
+                Id_Disputa = disputa.Id,
+                Estado = 1,
+                DataLimite = DateTime.Today.AddDays(7)
+            };
+            _acaoSnapshot = DirtyState.Snapshot(EditAcao);
+            ShowAcaoDialog = true;
+        }
+
+        protected void OpenEditAcao(DisputaAcaoVM acao)
+        {
+            ErrorMessage = null;
+            IsNewAcao = false;
+            EditAcao = new DisputaAcaoVM
+            {
+                Id = acao.Id,
+                Id_Disputa = acao.Id_Disputa,
+                Descricao = acao.Descricao,
+                DataLimite = acao.DataLimite,
+                Estado = acao.Estado,
+                Id_Passo = acao.Id_Passo,
+                DataCriacao = acao.DataCriacao,
+                DataConclusao = acao.DataConclusao
+            };
+            _acaoSnapshot = DirtyState.Snapshot(EditAcao);
+            ShowAcaoDialog = true;
+        }
+
+        protected async Task SaveAcaoAsync()
+        {
+            if (EditAcao is null) return;
+            if (string.IsNullOrWhiteSpace(EditAcao.Descricao))
+            {
+                ErrorMessage = L["ValAcaoDescricaoObrigatoria"];
+                return;
+            }
+
+            ErrorMessage = null;
+            try
+            {
+                if (IsNewAcao)
+                    await DisputasService.InsertAcao(EditAcao);
+                else
+                    await DisputasService.UpdateAcao(EditAcao);
+
+                await LoadAcoesAsync(EditAcao.Id_Disputa);
+                await RefreshResumoAsync();
+                ShowAcaoDialog = false;
+                await Toast(L["AcaoGuardada"]);
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = ex.Message;
+            }
+        }
+
+        protected async Task SetAcaoEstadoAsync(DisputaAcaoVM acao, byte estado)
+        {
+            ErrorMessage = null;
+            try
+            {
+                await DisputasService.SetAcaoEstado(acao.Id, estado);
+                await LoadAcoesAsync(acao.Id_Disputa);
+                await RefreshResumoAsync();
+            }
+            catch (Exception ex) { ErrorMessage = ex.Message; }
+        }
+
+        // ---------- categories ----------
+
+        protected void OpenCategories()
+        {
+            ErrorMessage = null;
+            NewCategoryName = string.Empty;
+            ShowCategoryDialog = true;
+        }
+
+        protected async Task AddCategoryAsync()
+        {
+            if (string.IsNullOrWhiteSpace(NewCategoryName)) return;
+            ErrorMessage = null;
+            try
+            {
+                var id = await DisputasService.InsertCategoria(NewCategoryName.Trim());
+                if (id <= 0) { ErrorMessage = L["CategoriaJaExiste"]; return; }
+                NewCategoryName = string.Empty;
+                Categories = (await DisputasService.GetCategorias()).ToList();
+            }
+            catch (Exception ex) { ErrorMessage = ex.Message; }
+        }
+
+        protected async Task ToggleCategoryAsync(LitigioCategoriaVM categoria)
+        {
+            ErrorMessage = null;
+            if (categoria.Ativa && categoria.EmUso > 0)
+            {
+                ErrorMessage = L["CategoriaEmUso"];
+                return;
+            }
+            try
+            {
+                await DisputasService.UpdateCategoria(categoria.Id, categoria.Descricao, !categoria.Ativa);
+                Categories = (await DisputasService.GetCategorias()).ToList();
+            }
+            catch (Exception ex) { ErrorMessage = ex.Message; }
+        }
+
+        protected void OpenEditCategory(LitigioCategoriaVM categoria)
+        {
+            ErrorMessage = null;
+            EditingCategory = categoria;
+            EditCategoryName = categoria.Descricao;
+            ShowCategoryEditDialog = true;
+        }
+
+        protected void CloseEditCategory()
+        {
+            ShowCategoryEditDialog = false;
+            EditingCategory = null;
+            EditCategoryName = null;
+            ErrorMessage = null;
+        }
+
+        protected async Task SaveEditCategoryAsync()
+        {
+            if (EditingCategory is null) return;
+            var name = EditCategoryName?.Trim();
+            if (string.IsNullOrWhiteSpace(name) || name.Length > 100)
+            {
+                ErrorMessage = L["ValCategoriaDescricaoObrigatoria"];
+                return;
+            }
+            if (Categories.Any(c => c.Id != EditingCategory.Id && string.Equals(c.Descricao, name, StringComparison.OrdinalIgnoreCase)))
+            {
+                ErrorMessage = L["CategoriaJaExiste"];
+                return;
+            }
+
+            ErrorMessage = null;
+            try
+            {
+                await DisputasService.UpdateCategoria(EditingCategory.Id, name, EditingCategory.Ativa);
+                Categories = (await DisputasService.GetCategorias()).ToList();
+                ShowCategoryEditDialog = false;
+                EditingCategory = null;
+                EditCategoryName = null;
+                await Toast(L["CategoriaGuardada"]);
+            }
+            catch (Exception ex) { ErrorMessage = ex.Message; }
+        }
+
+        // ---------- resolve ----------
+
+        protected bool HasPendingActions(int disputaId) =>
+            GetAcoes(disputaId).Any(a => a.Estado == 1);
 
         protected void OpenResolve(DisputaVM disputa)
         {
             ErrorMessage = null;
             Selected = disputa;
             ResolveDate = DateTime.Today;
+            ResolveEstado = 5;
             ResolveResultado = 1;
+            ResolveNotas = null;
             _resolveDateSnapshot = ResolveDate;
+            _resolveEstadoSnapshot = ResolveEstado;
             _resolveResultadoSnapshot = ResolveResultado;
+            _resolveNotasSnapshot = ResolveNotas;
             ShowResolveDialog = true;
         }
 
@@ -342,23 +670,208 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             var disputaId = Selected.Id;
             ErrorMessage = null;
+            if (HasPendingActions(disputaId))
+            {
+                ErrorMessage = L["LitigioAcoesPendentesBloqueiamFecho"];
+                return;
+            }
             try
             {
                 var validationModel = Copy(Selected);
                 validationModel.DataResolucao = ResolveDate.Date;
-                validationModel.DataUltimoPasso = GetPassos(disputaId).Count > 0
-                    ? GetPassos(disputaId).Max(p => p.Data).Date
-                    : null;
+                var passos = GetPassos(disputaId).Where(p => !p.Anulado).ToList();
+                validationModel.DataUltimoPasso = passos.Count > 0 ? passos.Max(p => p.Data).Date : null;
 
                 if (!Validate(ValidationService.ValidateResolutionEntries(validationModel)))
                     return;
 
-                await DisputasService.Resolve(disputaId, ResolveDate.Date, ResolveResultado);
+                byte? resultado = ResolveEstado == 5 ? ResolveResultado : null;
+                await DisputasService.Resolve(disputaId, ResolveDate.Date, ResolveEstado, resultado, ResolveNotas);
                 ShowResolveDialog = false;
                 await LoadAsync();
                 Selected = Disputas?.FirstOrDefault(d => d.Id == disputaId);
-                if (ToastObj != null)
-                    await ToastObj.ShowAsync(new ToastModel { Title = L["TituloLitigios"], Content = L["LitigioResolvidoSucesso"], CssClass = "e-toast-success" });
+                await Toast(L["LitigioResolvidoSucesso"]);
+            }
+            catch (Exception ex) { ErrorMessage = ex.Message; }
+        }
+
+        // ---------- documents ----------
+
+        protected void OpenDocuments(DisputaVM disputa)
+        {
+            ErrorMessage = null;
+            SetDocumentDispute(disputa);
+            ShowDocumentDialog = true;
+        }
+
+        protected void CloseDocumentDialog()
+        {
+            ShowDocumentDialog = false;
+            DocumentDispute = null;
+            DocumentDescription = null;
+        }
+
+        protected string DocumentUploadUrl =>
+            DocumentDispute is null
+                ? string.Empty
+                : $"/api/UploadLitigationDocuments/Save?disputaId={DocumentDispute.Id}";
+
+        protected void SetDocumentDispute(DisputaVM disputa)
+        {
+            DocumentDispute = disputa;
+            DocumentDescription = null;
+        }
+
+        protected static bool IsPdfDocument(DisputaDocumentoVM doc) =>
+            string.Equals(doc.Tipo, "pdf", StringComparison.OrdinalIgnoreCase)
+            || doc.NomeFicheiro.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
+
+        protected void OpenDocumentViewer(DisputaDocumentoVM doc)
+        {
+            if (!IsPdfDocument(doc)) return;
+            ViewingDocument = doc;
+            ViewingDocumentUrl = new Uri(new Uri(Nav.BaseUri), doc.Url).AbsoluteUri;
+            ShowDocumentViewer = true;
+        }
+
+        protected void CloseDocumentViewer()
+        {
+            ShowDocumentViewer = false;
+            ViewingDocument = null;
+            ViewingDocumentUrl = null;
+        }
+
+        // ---------- dossier PDF export preview ----------
+
+        protected async Task ExportDossierPdfAsync(DisputaVM disputa)
+        {
+            ErrorMessage = null;
+            ExportDossierTitle = string.IsNullOrWhiteSpace(disputa.Referencia) ? disputa.Motivo : disputa.Referencia;
+            ExportPdfBytes = null;
+            _exportLoaded = false;
+            ExportBusy = true;
+            try
+            {
+                var bytes = await DisputaExportService.ExportPdfAsync(disputa.Id);
+                if (bytes is null || bytes.Length == 0)
+                {
+                    ExportBusy = false;
+                    await Toast(L["LitigioExportPdfErro"]);
+                    return;
+                }
+
+                ExportPdfBytes = bytes;
+                ExportBusy = false;
+                ShowExportDialog = true;
+            }
+            catch (Exception ex)
+            {
+                ExportBusy = false;
+                ErrorMessage = ex.Message;
+                Logger.LogError(ex, "Could not export the litigation dossier PDF.");
+                await Toast(L["LitigioExportPdfErro"]);
+            }
+        }
+
+        protected async Task OnExportViewerCreated()
+        {
+            if (!ShowExportDialog || _exportLoaded || ExportViewer is null || ExportPdfBytes is null)
+                return;
+
+            _exportLoaded = true;
+            try
+            {
+                await ExportViewer.LoadAsync(ExportPdfBytes, null!);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Could not load the litigation dossier PDF in the viewer.");
+                CloseExportDialog();
+                await Toast(L["LitigioExportPdfErro"]);
+            }
+        }
+
+        protected void CloseExportDialog()
+        {
+            ShowExportDialog = false;
+            ExportBusy = false;
+            ExportPdfBytes = null;
+            ExportDossierTitle = null;
+            ExportViewer = null;
+            _exportLoaded = false;
+        }
+
+        protected async Task OnDocumentUploadSuccess(SuccessEventArgs args)
+        {
+            if (DocumentDispute is null) return;
+            try
+            {
+                if (GetDocumentos(DocumentDispute.Id).Any(d => d.NomeFicheiro == args.File.Name))
+                {
+                    await Toast(L["DocumentoJaExiste"]);
+                    await ClearUploaderAsync();
+                    return;
+                }
+
+                var id = await DisputasService.InsertDocumento(new DisputaDocumentoVM
+                {
+                    Id_Disputa = DocumentDispute.Id,
+                    NomeFicheiro = args.File.Name,
+                    Caminho = $"uploads/litigios/{DocumentDispute.Id}/{args.File.Name}",
+                    Descricao = string.IsNullOrWhiteSpace(DocumentDescription) ? args.File.Name : DocumentDescription,
+                    Tamanho = (long)args.File.Size,
+                    Tipo = System.IO.Path.GetExtension(args.File.Name).TrimStart('.')
+                });
+                if (id > 0)
+                {
+                    await LoadDocumentosAsync(DocumentDispute.Id);
+                    await Toast(L["DocumentoGuardado"]);
+                }
+                await ClearUploaderAsync();
+            }
+            catch (Exception ex) { ErrorMessage = ex.Message; }
+        }
+
+        protected async Task OnDocumentUploadFailure(Syncfusion.Blazor.Inputs.FailureEventArgs args)
+        {
+            var message = args.Response?.StatusText;
+            ErrorMessage = string.IsNullOrWhiteSpace(message) ? L["LitigioUploadErro"].Value : message;
+            await Toast(L["LitigioUploadErro"]);
+        }
+
+        private async Task ClearUploaderAsync()
+        {
+            if (Uploader is null) return;
+            try { await Uploader.ClearAllAsync(); }
+            catch { /* o uploader já pode estar fechado/recriado */ }
+        }
+
+        protected async Task DeleteDocumentoAsync(DisputaDocumentoVM doc)
+        {
+            ErrorMessage = null;
+            try
+            {
+                await DisputasService.DeleteDocumento(doc.Id);
+                await LoadDocumentosAsync(doc.Id_Disputa);
+
+                try
+                {
+                    var root = SafePath.CombineContained(
+                        Env.WebRootPath ?? Env.ContentRootPath,
+                        "uploads", "litigios", doc.Id_Disputa.ToString());
+                    var relative = (doc.Caminho ?? string.Empty).Replace('\\', '/').TrimStart('/');
+                    var prefix = $"uploads/litigios/{doc.Id_Disputa}/";
+                    var fileName = relative.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
+                        ? relative.Substring(prefix.Length)
+                        : doc.NomeFicheiro;
+                    var path = SafePath.CombineContained(root, SafePath.FileName(fileName));
+                    if (System.IO.File.Exists(path))
+                        System.IO.File.Delete(path);
+                }
+                catch (Exception fileEx)
+                {
+                    Logger.LogWarning(fileEx, "Não foi possível apagar o ficheiro do documento {DocId}", doc.Id);
+                }
             }
             catch (Exception ex) { ErrorMessage = ex.Message; }
         }
@@ -371,17 +884,24 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected bool IsPassoDirty =>
             ShowPassoDialog && DirtyState.HasChanges(EditPasso, _passoSnapshot);
 
+        protected bool IsAcaoDirty =>
+            ShowAcaoDialog && DirtyState.HasChanges(EditAcao, _acaoSnapshot);
+
         protected bool IsResolveDirty =>
             ShowResolveDialog &&
-            (ResolveDate.Date != _resolveDateSnapshot.Date || ResolveResultado != _resolveResultadoSnapshot);
+            (ResolveDate.Date != _resolveDateSnapshot.Date
+             || ResolveEstado != _resolveEstadoSnapshot
+             || ResolveResultado != _resolveResultadoSnapshot
+             || ResolveNotas != _resolveNotasSnapshot);
 
         protected bool HasUnsavedChanges =>
-            ShowDirtyWarning || IsDisputeDirty || IsPassoDirty || IsResolveDirty;
+            ShowDirtyWarning || IsDisputeDirty || IsPassoDirty || IsAcaoDirty || IsResolveDirty;
 
         protected bool CheckDirtyForNavigation() => HasUnsavedChanges;
 
         protected void CloseDialog() => RequestClose(CloseTarget.Disputa);
         protected void ClosePassoDialog() => RequestClose(CloseTarget.Passo);
+        protected void CloseAcaoDialog() => RequestClose(CloseTarget.Acao);
         protected void CloseResolve() => RequestClose(CloseTarget.Resolve);
 
         private void RequestClose(CloseTarget target)
@@ -390,6 +910,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             {
                 CloseTarget.Disputa => IsDisputeDirty,
                 CloseTarget.Passo => IsPassoDirty,
+                CloseTarget.Acao => IsAcaoDirty,
                 CloseTarget.Resolve => IsResolveDirty,
                 _ => false
             };
@@ -403,24 +924,22 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             CloseTargetNow(target);
         }
 
-        /// <summary>Utilizador confirmou que quer descartar as alterações.</summary>
         protected void DiscardChangesAndClose()
         {
             var target = _closeTarget;
             ShowDirtyWarning = false;
             _closeTarget = CloseTarget.None;
 
-            if (target == CloseTarget.Passo)
-                EditPasso = null;
             if (target == CloseTarget.Resolve)
             {
                 ResolveDate = _resolveDateSnapshot;
+                ResolveEstado = _resolveEstadoSnapshot;
                 ResolveResultado = _resolveResultadoSnapshot;
+                ResolveNotas = _resolveNotasSnapshot;
             }
             CloseTargetNow(target);
         }
 
-        /// <summary>Utilizador quer continuar a editar (o diálogo mantém-se aberto).</summary>
         protected void ContinueEditing()
         {
             ShowDirtyWarning = false;
@@ -439,6 +958,10 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     ShowPassoDialog = false;
                     _passoSnapshot = null;
                     break;
+                case CloseTarget.Acao:
+                    ShowAcaoDialog = false;
+                    _acaoSnapshot = null;
+                    break;
                 case CloseTarget.Resolve:
                     ShowResolveDialog = false;
                     break;
@@ -447,10 +970,6 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         // ---------- validation ----------
 
-        /// <summary>
-        /// O Application não referencia o UI: os validators devolvem chaves de recursos e a
-        /// tradução é feita aqui, com o <see cref="IStringLocalizer{App}"/> da página.
-        /// </summary>
         private bool Validate(List<string> errors)
         {
             if (errors is null)
@@ -467,7 +986,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             ValidationErrors = null;
         }
 
-        // ---------- letters of the lease ----------
+        // ---------- helpers ----------
 
         protected ArrendamentoVM? LeaseOf(int? idArrendamento) =>
             idArrendamento.HasValue ? Leases.FirstOrDefault(l => l.Id == idArrendamento.Value) : null;
@@ -478,7 +997,56 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected static string DateText(DateTime date) => date == default ? "" : date.ToString("d");
 
-        // ---------- resolve date boundaries ----------
+        protected string EstadoText(byte estado) => estado switch
+        {
+            1 => L["LitigioEstadoAberto"],
+            2 => L["LitigioEstadoNegociacao"],
+            3 => L["LitigioEstadoTratamento"],
+            4 => L["LitigioEstadoJudicial"],
+            5 => L["LitigioResolvido"],
+            6 => L["LitigioSemResolucao"],
+            _ => string.Empty
+        };
+
+        protected string EstadoCss(byte estado) => estado switch
+        {
+            1 => "bg-danger",
+            2 => "bg-warning text-dark",
+            3 => "bg-info text-dark",
+            4 => "bg-primary",
+            5 => "bg-success",
+            6 => "bg-secondary",
+            _ => "bg-light text-dark"
+        };
+
+        protected string TipoPassoText(byte tipo) => tipo switch
+        {
+            1 => L["PassoTipoNota"],
+            2 => L["PassoTipoComunicacao"],
+            3 => L["PassoTipoTribunal"],
+            4 => L["PassoTipoPagamento"],
+            _ => L["PassoTipoOutro"]
+        };
+
+        protected string AcaoEstadoText(byte estado) => estado switch
+        {
+            1 => L["AcaoPendente"],
+            2 => L["AcaoConcluida"],
+            _ => L["AcaoCancelada"]
+        };
+
+        protected string AcaoEstadoCss(byte estado) => estado switch
+        {
+            1 => "bg-warning text-dark",
+            2 => "bg-success",
+            _ => "bg-secondary"
+        };
+
+        protected string UnitLabel(int id) =>
+            Units.FirstOrDefault(u => u.Id == id) is { } u ? $"{u.DescricaoImovel} - {u.Descricao}" : $"#{id}";
+
+        protected string TenantLabel(int? id) =>
+            id.HasValue ? Tenants.FirstOrDefault(t => t.Id == id.Value)?.Nome ?? $"#{id}" : "";
 
         protected DateTime ResolveMinDate
         {
@@ -487,7 +1055,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 if (Selected is null) return DateTime.Today;
 
                 var inicio = Selected.DataInicio.Date;
-                var passos = GetPassos(Selected.Id);
+                var passos = GetPassos(Selected.Id).Where(p => !p.Anulado).ToList();
                 var ultimoPasso = passos.Count > 0 ? passos.Max(p => p.Data).Date : inicio;
                 return ultimoPasso > inicio ? ultimoPasso : inicio;
             }
@@ -495,26 +1063,42 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected DateTime ResolveMaxDate => DateTime.Today;
 
-        protected string EstadoText(DisputaVM d) => d.Estado == 1 ? L["LitigioAberto"] : L["LitigioResolvido"];
-        protected string ResultadoText(DisputaVM d) => d.Resultado == 2 ? L["FicouLivre"] : d.Resultado == 1 ? L["MantemAlugada"] : "";
+        protected string ResultadoText(DisputaVM d) => d.Resultado switch
+        {
+            2 => L["FicouLivre"],
+            1 => L["MantemAlugada"],
+            _ => ""
+        };
+
+        private async Task Toast(string content)
+        {
+            if (ToastObj != null)
+                await ToastObj.ShowAsync(new ToastModel { Title = L["TituloLitigios"], Content = content, CssClass = "e-toast-success" });
+        }
 
         private static DisputaVM Copy(DisputaVM source) => new()
         {
             Id = source.Id,
+            Referencia = source.Referencia,
             Id_Fracao = source.Id_Fracao,
             Id_Arrendamento = source.Id_Arrendamento,
+            Id_Inquilino = source.Id_Inquilino,
+            Id_Categoria = source.Id_Categoria,
             Motivo = source.Motivo,
             Notas = source.Notas,
             DataInicio = source.DataInicio,
             DataResolucao = source.DataResolucao,
             Estado = source.Estado,
             Resultado = source.Resultado,
+            NotasFecho = source.NotasFecho,
+            CategoriaDescricao = source.CategoriaDescricao,
             FracaoDescricao = source.FracaoDescricao,
             ImovelDescricao = source.ImovelDescricao,
             Id_Imovel = source.Id_Imovel,
-            Id_Inquilino = source.Id_Inquilino,
             NomeInquilino = source.NomeInquilino,
             EmLitigio = source.EmLitigio,
+            AcoesPendentes = source.AcoesPendentes,
+            AcoesEmAtraso = source.AcoesEmAtraso,
             DataInicioArrendamento = source.DataInicioArrendamento,
             DataPrimeiroPasso = source.DataPrimeiroPasso,
             DataUltimoPasso = source.DataUltimoPasso

@@ -6,6 +6,7 @@ using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.ViewModels.AppSettings;
 using PropertyManagerFL.Application.ViewModels.Arrendamentos;
 using PropertyManagerFL.Application.ViewModels.Common;
+using PropertyManagerFL.Application.ViewModels.Disputas;
 using PropertyManagerFL.Application.ViewModels.Fiadores;
 using PropertyManagerFL.Application.ViewModels.Inquilinos;
 using PropertyManagerFL.UI.DirtyTracking;
@@ -36,6 +37,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         [Inject] public IRecebimentoService recebimentosService { get; set; } = default!;
         [Inject] public IArrendamentoService arrendamentoService { get; set; } = default!;
+        [Inject] public IDisputaService DisputasService { get; set; } = default!;
         [Inject] public IWebHostEnvironment _env { get; set; } = default!;
         [Inject] public NavigationManager nav { get; set; } = default!;
         [Inject] protected IValidationService validatorService { get; set; } = default!;
@@ -261,6 +263,36 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             IEnumerable<FiadorVM> fiadoresInquilino = Task.Run(async () => await inquilinoService!.GeFiadorInquilino_ById(id)).Result;
             return fiadoresInquilino;
+        }
+
+        protected IEnumerable<DisputaVM> GetTenantDisputes(int id)
+        {
+            try
+            {
+                return Task.Run(async () => await DisputasService.GetByInquilino(id)).Result
+                    ?? Enumerable.Empty<DisputaVM>();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Falha ao carregar litígios do inquilino {TenantId}", id);
+                return Enumerable.Empty<DisputaVM>();
+            }
+        }
+
+        protected string DisputaEstadoText(byte estado) => estado switch
+        {
+            1 => L["LitigioEstadoAberto"],
+            2 => L["LitigioEstadoNegociacao"],
+            3 => L["LitigioEstadoTratamento"],
+            4 => L["LitigioEstadoJudicial"],
+            5 => L["LitigioResolvido"],
+            6 => L["LitigioSemResolucao"],
+            _ => ""
+        };
+
+        protected void OnViewDisputesForTenant(int tenantId)
+        {
+            nav.NavigateTo($"/litigios?inquilinoId={tenantId}");
         }
 
         protected async Task OnTenantDoubleClickHandler(RecordDoubleClickEventArgs<InquilinoVM> args)

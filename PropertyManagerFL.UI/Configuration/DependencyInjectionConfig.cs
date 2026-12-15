@@ -44,7 +44,9 @@ public static class DependencyInjectionConfig
         services.AddTransient<IProprietarioService, WrapperProprietario>();
         services.AddTransient<IFracaoService, WrapperFracoes>();
         services.AddTransient<IArrendamentoService, WrapperArrendamentos>();
-        services.AddTransient<IDisputaService, WrapperDisputas>();
+        services.AddTransient<WrapperDisputas>();
+        services.AddTransient<IDisputaService>(sp => sp.GetRequiredService<WrapperDisputas>());
+        services.AddTransient<IDisputaExportService>(sp => sp.GetRequiredService<WrapperDisputas>());
         services.AddTransient<IContratoService, WrapperContratos>();
         services.AddTransient<IImovelService, WrapperImoveis>();
         services.AddTransient<IDocumentosService, WrapperDocumentos>();

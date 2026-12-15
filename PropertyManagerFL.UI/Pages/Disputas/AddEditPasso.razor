@@ -1,9 +1,12 @@
 @using PropertyManagerFL.Application.ViewModels.Disputas
+@using PropertyManagerFL.UI.Pages.Disputas
+@using Syncfusion.Blazor.DropDowns
 
-<div>
-    <HeaderDialogComponent HeaderCaption="@HeaderCaption" ImageName="payment"></HeaderDialogComponent>
-    <hr />
-</div>
+<div class="p-3">
+    <div>
+        <LitigioDialogHeader HeaderCaption="@HeaderCaption" IconCss="fas fa-history"></LitigioDialogHeader>
+        <hr />
+    </div>
 
 @if (Passo is null)
 {
@@ -11,15 +14,25 @@
 }
 else
 {
-    <div class="container">
+    <div>
         <EditForm Model="Passo">
             <div class="row my-2">
                 <div class="col-md-4">
                     <SfDatePicker TValue="DateTime" @bind-Value="Passo.Data"
                                   Min="@MinData"
+                                  Max="@DateTime.Today"
                                   Placeholder="@L["TituloData"]"
                                   FloatLabelType="FloatLabelType.Always"
                                   CssClass="e-field e-corner"></SfDatePicker>
+                </div>
+                <div class="col-md-4">
+                    <SfDropDownList TValue="byte" TItem="TypeOption" DataSource="@TypeItems"
+                                    @bind-Value="Passo.Tipo"
+                                    Placeholder="@L["TipoAcontecimento"]"
+                                    FloatLabelType="FloatLabelType.Always"
+                                    CssClass="e-field e-corner">
+                        <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                    </SfDropDownList>
                 </div>
             </div>
             <div class="mt-2">
@@ -33,6 +46,7 @@ else
         </EditForm>
     </div>
 }
+</div>
 
 @code {
     [Inject] public IStringLocalizer<App> L { get; set; } = default!;
@@ -43,4 +57,19 @@ else
     private Dictionary<string, object> RowsAttribute = new() { { "rows", "5" } };
 
     private DateTime MinData => Passo?.DataInicioDisputa?.Date ?? new DateTime(1900, 1, 1);
+
+    private class TypeOption
+    {
+        public byte Id { get; set; }
+        public string Text { get; set; } = string.Empty;
+    }
+
+    private List<TypeOption> TypeItems => new()
+    {
+        new TypeOption { Id = 1, Text = L["PassoTipoNota"] },
+        new TypeOption { Id = 2, Text = L["PassoTipoComunicacao"] },
+        new TypeOption { Id = 3, Text = L["PassoTipoTribunal"] },
+        new TypeOption { Id = 4, Text = L["PassoTipoPagamento"] },
+        new TypeOption { Id = 5, Text = L["PassoTipoOutro"] }
+    };
 }

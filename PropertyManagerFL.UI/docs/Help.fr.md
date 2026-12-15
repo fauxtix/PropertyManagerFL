@@ -354,6 +354,45 @@ Dans **Baux → Coefficients** (`/updatecoefficients`), vous pouvez gérer les c
 
 > 💡 Selon la configuration de l’installation, le menu *Baux* peut apparaître avec des sous-menus (Maintenance et Mise à jour des loyers) au lieu d’un seul élément.
 
+### 7.6 Litiges (dossier)
+
+Page : **Litiges** (`/litigios`).
+
+Un litige est un **dossier par lot + locataire** — pas par bail. Il peut exister sans bail (par exemple pour un ancien locataire ou après la fin du bail). Chaque dossier a une référence automatique `LIT-AAAA-NNN`, une catégorie, un motif, une date de début, un état et des notes.
+
+1. Dans **Litiges**, cliquez sur **Nouveau litige**.
+2. Choisissez la **propriété** (uniquement les propriétés actives avec des lots loués) puis le **lot loué** de cette propriété ; le **locataire** est purement informatif et est rempli à partir du bail actif du lot.
+3. Choisissez la **catégorie** (la liste se gère dans **Catégories**), indiquez le **motif** et la **date de début** (elle ne peut pas être future).
+4. Enregistrez.
+
+Règles :
+
+- Il ne peut exister qu’**un dossier ouvert par lot + locataire** ; plusieurs motifs vivent dans le même dossier. Les dossiers d’autres locataires, d’anciens locataires ou déjà clos peuvent coexister.
+- La création d’un **nouveau litige** est limitée aux **lots loués** (avec un bail actif) ; les situations postérieures à la fin du bail ne sont pas traitées dans cette application. Les dossiers existants restent consultables/modifiables.
+- Tant qu’il existe un dossier ouvert du **locataire/bail actuel**, le lot est bloqué pour la modification et la suppression (**En litige**) ; les loyers, paiements et reçus continuent de fonctionner. Un dossier d’un ancien locataire **ne bloque pas** le lot.
+- **États** : **Ouvert**, **En négociation**, **En traitement**, **En phase judiciaire** (ouverts) et **Résolu** / **Sans résolution** (clos). Entre les états ouverts, vous pouvez passer librement.
+- La clôture se fait avec **Résoudre le litige** : choisissez l’état (**Résolu** ou **Sans résolution**), la date de clôture (entre le début, le dernier événement non annulé et aujourd’hui) et, le cas échéant, le **résultat** : **Reste loué** ou **Le lot est devenu libre** — ce dernier termine le bail par le flux normal de fin de bail. Vous pouvez saisir des **notes de clôture**. Un dossier clos **ne se rouvre pas** et devient en lecture seule.
+- **Événements** (dans le dossier) : type **Note**, **Communication**, **Tribunal**, **Paiement** ou **Autre**, avec une date (jamais avant le début du dossier) et une description. Ils sont modifiables tant que le dossier est ouvert, mais **ne sont jamais supprimés** : utilisez **Annuler l’événement** et indiquez le motif ; l’événement reste enregistré comme annulé.
+- **Actions** : tâches du dossier (ex. « envoyer une lettre recommandée »), avec description, date limite facultative et, en option, **Événement associé**. Cette liste affiche les événements du dossier qui ne sont pas annulés (format `date - description`) ; si le dossier n’a pas encore d’événements, la liste n’affiche que **Aucun événement associé** et une indication pour créer d’abord un événement dans **Événements**. Choisissez **Aucun événement associé** pour retirer le lien. Si l’événement associé est annulé, il reste visible dans la liste, marqué **(annulé)**. Les actions restent **En attente** jusqu’à être marquées **Terminées** ou **Annulées** ; celles dont la date limite est dépassée apparaissent **en retard** et un dossier ne peut pas être clôturé tant qu’il y a des actions en attente.
+- **Documents** : cliquez sur **Joindre un document**, saisissez une description (facultative) et choisissez le fichier jusqu’à **20 Mo** (PDF, Word, Excel, texte, images, e-mail `.msg`/`.eml` et `.zip`) ; l’envoi est immédiat. Le même nom de fichier ne peut pas être répété dans un dossier. Les PDF s’ouvrent dans le visualiseur de l’application ; supprimer un document efface l’enregistrement et le fichier.
+- **Catégories** : gérées dans **Catégories** ; une catégorie inactive n’apparaît plus pour les nouveaux dossiers mais reste sur les dossiers existants et ne peut pas être désactivée tant qu’elle est utilisée.
+- **Lettres du bail** : le détail du dossier affiche les lettres de loyer impayé et de résiliation (envoi et réponse) enregistrées sur le bail ; l’avertissement en haut de la page rappelle qu’elles font partie du dossier.
+- Sur les dossiers existants, **Modifier le litige** permet de changer catégorie, motif, notes, état, lot et bail (le bail doit appartenir au lot choisi).
+- Après la clôture, données, événements, actions et documents sont **en lecture seule**.
+- Le **tableau de bord** en haut affiche le nombre de dossiers par état et les actions en attente/en retard.
+- **Exporter en PDF** : dans le détail du dossier, le bouton **Exporter en PDF** génère le dossier complet en PDF (identification, actions, événements, documents et lettres du bail), dans la langue de l’interface, avec un aperçu pour télécharger ou imprimer. Les documents sont listés ; les fichiers ne sont pas intégrés au PDF.
+- Depuis l’historique du **locataire** (grille des locataires, onglet **Litiges**) et depuis le **lot** (bouton marteau **En litige** dans la grille des lots), la liste s’ouvre déjà filtrée ; utilisez **Tout afficher** pour effacer le filtre.
+
+**Flux complet (de l’ouverture à la clôture) :**
+
+1. **Ouvrir le dossier** avec **Nouveau litige** (propriété → lot loué → catégorie, motif et date de début).
+2. **Enregistrer les événements** dans **Événements** (Note, Communication, Tribunal, Paiement ou Autre), avec date et description ; utilisez **Annuler** avec un motif pour corriger un enregistrement (il n’est jamais supprimé).
+3. **Créer des actions** dans **Actions** (tâches/échéances), en reliant éventuellement chacune à un événement ; marquez-les **Terminées** ou **Annulées** quand elles sont faites.
+4. **Joindre des documents** avec **Joindre un document** (jusqu’à 20 Mo par fichier) ; les PDF s’ouvrent dans le visualiseur de l’application et supprimer un document efface l’enregistrement et le fichier.
+5. **Mettre à jour l’état** entre **Ouvert**, **En négociation**, **En traitement** et **En phase judiciaire** selon l’avancement.
+6. **Résoudre le litige** à la fin : choisissez **Résolu** (avec résultat **Reste loué** ou **Le lot est devenu libre**) ou **Sans résolution**, indiquez la date de clôture (pas avant le début ni le dernier événement non annulé, ni dans le futur) et les notes de clôture. Si vous choisissez **Le lot est devenu libre**, le bail est terminé dans la même étape.
+7. **Exporter en PDF** à tout moment (ouvert ou clos) pour obtenir le dossier complet ; après la clôture, le dossier est en lecture seule.
+
 ---
 
 ## 8. Loyers et paiements {#rendas-pagamentos}
@@ -626,6 +665,7 @@ Oui. Le fichier est relu du disque à chaque ouverture de la boîte de dialogue.
 | Unités | `/fracoes/viewunits`, `/fracoes/imagesmanager` |
 | Locataires | `/inquilinos`, `/Inquilinos/Detalhe` |
 | Baux | `/arrendamentos`, `/updaterentsletter`, `/updatecoefficients` |
+| Litiges | `/litigios` |
 | Loyers | `/monthlyrentprocessing` |
 | Paiements | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Dépenses | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |

@@ -4,7 +4,7 @@
 
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
-> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix, rent-update reference year); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
+> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix, rent-update reference year, litigation module); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
 ## 1. Pré-requisitos
 
@@ -46,11 +46,11 @@ Resumo para quem faz `clone` (uma pergunta decide tudo: **a BD `PropertyManagerD
 | `RentUpdateReferenceYear.sql` | **Migração idempotente**: `HistoricoAtualizacaoRendas.ReferenceYear` (ano do coeficiente aplicado, com *backfill* por `YEAR(DateProcessed)`) e atualização das procedures de inserção/consulta de aumentos de renda, para que "já atualizado" seja verificado por ano de referência |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 
-> Os 5 ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `DevelopmentInitializeLoggingFix`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
+> Os ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `DevelopmentInitializeLoggingFix`, `LitigationDossierFixes`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS. O módulo de litígios também está incluído no snapshot (a correção de procedimentos fica no script idempotente `LitigationDossierFixes.sql`).
 
 ### `SqlData_Script/PropertyManagerDB.sql`
 
-Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`). Cria a BD `PropertyManagerDB` se não existir, cria o schema `[Identity]`, 79 tabelas, 2 funções, 6 vistas e 297 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt` e a linha de `ApplicationSettings` (com `TaxaIRS = 25`, `MesesCaucao = 1`, `ValidadeCertificadoEnergeticoEmAnos = 10`, `MarketProfile = PT`).
+Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`) e o módulo de litígios (`FractionDisputes` + Fase A + `LitigationDossierFixes.sql`). Cria a BD `PropertyManagerDB` se não existir, cria o schema `[Identity]`, 85 tabelas, 2 funções, 6 vistas e 327 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt`, a linha de `ApplicationSettings` (com `TaxaIRS = 25`, `MesesCaucao = 1`, `ValidadeCertificadoEnergeticoEmAnos = 10`, `MarketProfile = PT`) e as 7 categorias de litígio por omissão (`LitigioCategorias`).
 
 Se a BD já contiver tabelas da aplicação, o script falha logo com erro explícito (não corre em BD não vazia). Os 3 avisos `maximum key length for a clustered index is 900 bytes` (`PK_UserLogins/UserRoles/UserTokens`) são esperados no esquema Identity.
 
@@ -68,7 +68,7 @@ WHERE Id = 1;
 
 > Este `ApiKey` da BD **não** é o cabeçalho verificado pelo `ApiKeyMiddleware` — esse vem dos user-secrets (Development) ou dos GitHub Secrets (Production) e tem de ser igual na API e na UI. Os campos SMTP da BD ficam `NULL`; a UI lê `EmailConfiguration` da configuração. A conta `admin@propertymanager.pt` é genérica e a palavra-passe não é documentada: **não a reutilizar**; registar um utilizador próprio pela UI (com e-mail confirmado — ver [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §5).
 
-**Não é um passo adicional**: é o único caminho de instalação fresca. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot foi regenerado a 2026-11-28 e inclui `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido`, a versão corrigida de `usp_Development_initializeRentPaymentTables`, as colunas do `MarketFields` e o ano de referência dos aumentos de renda (`HistoricoAtualizacaoRendas.ReferenceYear`). Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
+**Não é um passo adicional**: é o único caminho de instalação fresca. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot inclui `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido`, a versão corrigida de `usp_Development_initializeRentPaymentTables`, as colunas do `MarketFields`, o ano de referência dos aumentos de renda (`HistoricoAtualizacaoRendas.ReferenceYear`) e o módulo de litígios (`Disputas`, `DisputaPassos`, `LitigioCategorias`, `DisputaAcoes`, `DisputaDocumentos`, procedures `usp_Disputas_*`/`usp_LitigioCategorias_*`/`usp_DisputaAcoes_*`/`usp_DisputaDocumentos_*` e leituras `usp_Fracoes_*` atualizadas). Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
 
 > **Não usar para criar ou atualizar Produção.** Aqui, “responsável da infraestrutura/DBA” significa simplesmente quem administra o SQL Server desse ambiente — num deploy no teu PC, és tu. O `cd.yml` publica API/UI e **não corre SQL**. Em `PropertyManagerDB_Production`, fazer backup e aplicar apenas as migrações necessárias da secção 4, com autorização; nunca os scripts completos.
 
@@ -86,7 +86,7 @@ WHERE Id = 1;
 
 3. Verificar com as queries da secção 5.
 
-> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Foi regenerado a 2026-11-28 a partir do snapshot limpo anterior + migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`) e verificado num BD vazio (contagens de objetos e todas as 79 tabelas). Foi depois ajustado para (a) criar a BD se faltar, (b) falhar cedo em BD não vazia, (c) usar UTF-16 LE com BOM (formato nativo do SMO), que preserva os acentos e evita o `Msg 102` da linha 1, e (d) incluir `HistoricoAtualizacaoRendas.ReferenceYear` e as procedures de aumentos de renda atualizadas. A próxima regeneração SMO deve manter estes pontos. Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
+> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Inclui o snapshot limpo anterior + migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`) e o módulo de litígios, e foi verificado num BD vazio (contagens de objetos e todas as 85 tabelas). Foi ajustado para (a) criar a BD se faltar, (b) falhar cedo em BD não vazia, (c) usar UTF-16 LE com BOM (formato nativo do SMO), que preserva os acentos e evita o `Msg 102` da linha 1, e (d) incluir `HistoricoAtualizacaoRendas.ReferenceYear`, as procedures de aumentos de renda atualizadas e os litígios. A próxima regeneração SMO deve manter estes pontos. Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
 
 ## 4. Atenção: os scripts não são idempotentes
 
@@ -165,15 +165,31 @@ O script:
 
 Instalações frescas já incluem estas alterações no snapshot; o CD não aplica este script.
 
+### Litígios
+
+O módulo de litígios está **incluído no snapshot** `SqlData_Script/PropertyManagerDB.sql` — **não há migração separada**. Inclui as tabelas `Disputas`, `DisputaPassos`, `LitigioCategorias` (7 categorias por omissão), `DisputaAcoes` e `DisputaDocumentos`, as procedures `usp_Disputas_*`, `usp_DisputaPassos_*`, `usp_LitigioCategorias_*`, `usp_DisputaAcoes_*`, `usp_DisputaDocumentos_*` e as leituras `usp_Fracoes_*` atualizadas (bloqueio da fração apenas por dossier aberto do inquilino/contrato atual).
+
+- Os ficheiros de documentos anexados ficam em `PropertyManagerFL.UI/wwwroot/uploads/litigios/{disputaId}/` (não é preciso criar pastas à mão).
+- Numa BD Dev/test existente criada antes de os litígios estarem no snapshot, recriar a partir do snapshot (perde dados de teste) ou, em Produção, atualizar apenas com backup e autorização. O CD não aplica SQL.
+
+Numa BD que já tenha o módulo de litígios (criada com uma versão anterior do snapshot), aplicar a correção idempotente que atualiza `usp_Disputas_Update` (persistir a fração editada do dossier) e as procedures `usp_DisputaAcoes_*` (devolver `PassoAnulado` e validar que o acontecimento associado pertence ao mesmo dossier e não está anulado):
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB `
+  -i PropertyManagerFL.Infrastructure\Database\LitigationDossierFixes.sql -b
+```
+
+O script só altera as procedures `usp_Disputas_Update` (aceita `@Id_Fracao` e valida a fração/arrendamento), `usp_DisputaAcoes_GetByDisputa`, `usp_DisputaAcoes_Insert` e `usp_DisputaAcoes_Update` (validação do acontecimento associado); pode ser executado mais de uma vez e não apaga dados. Instalações frescas já incluem as procedures corrigidas no snapshot. Em Produção, só com autorização e backup prévio.
+
 ## 5. Verificação
 
 Depois da instalação, executar na `PropertyManagerDB`:
 
 ```sql
-SELECT (SELECT COUNT(*) FROM sys.tables  WHERE is_ms_shipped=0) AS Tabelas,      -- 79
+SELECT (SELECT COUNT(*) FROM sys.tables  WHERE is_ms_shipped=0) AS Tabelas,      -- 85
        (SELECT COUNT(*) FROM sys.views   WHERE is_ms_shipped=0) AS Vistas,       -- 6
        (SELECT COUNT(*) FROM sys.objects WHERE type IN ('FN','IF','TF') AND is_ms_shipped=0) AS Funcoes, -- 2
-       (SELECT COUNT(*) FROM sys.procedures WHERE is_ms_shipped=0) AS Procedures, -- 297
+       (SELECT COUNT(*) FROM sys.procedures WHERE is_ms_shipped=0) AS Procedures, -- 327
        (SELECT COUNT(*) FROM sys.schemas WHERE name = 'Identity') AS SchemaIdentity;
 
 SELECT name FROM sys.procedures
@@ -196,6 +212,14 @@ SELECT COL_LENGTH('dbo.Proprietarios','IBAN')                              AS IB
 
 -- Aumentos de renda (ano de referência do coeficiente)
 SELECT COL_LENGTH('dbo.HistoricoAtualizacaoRendas','ReferenceYear') AS ReferenceYear; -- 4
+
+-- Litígios (Fase A)
+SELECT OBJECT_ID('dbo.LitigioCategorias') AS Categorias,
+       OBJECT_ID('dbo.DisputaAcoes') AS Acoes,
+       OBJECT_ID('dbo.DisputaDocumentos') AS Documentos; -- 3 não nulos
+SELECT COUNT(*) AS CategoriasLitigio FROM dbo.LitigioCategorias; -- 7 (seed)
+SELECT COL_LENGTH('dbo.Disputas','Referencia') AS Referencia,   -- 40
+       COL_LENGTH('dbo.DisputaPassos','Tipo') AS PassoTipo;     -- 1
 
 SELECT COUNT(*) AS Notificacoes FROM dbo.Notifications; -- 0 numa BD nova
 ```

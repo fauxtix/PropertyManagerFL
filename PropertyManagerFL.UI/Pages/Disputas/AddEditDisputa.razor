@@ -1,10 +1,16 @@
 @using PropertyManagerFL.Application.ViewModels.Arrendamentos
 @using PropertyManagerFL.Application.ViewModels.Disputas
+@using PropertyManagerFL.Application.ViewModels.Fracoes
+@using PropertyManagerFL.Application.ViewModels.Imoveis
+@using PropertyManagerFL.Application.ViewModels.Inquilinos
+@using PropertyManagerFL.UI.Pages.Disputas
+@using Syncfusion.Blazor.DropDowns
 
-<div>
-    <HeaderDialogComponent HeaderCaption="@HeaderCaption" ImageName="payment"></HeaderDialogComponent>
-    <hr />
-</div>
+<div class="p-3">
+    <div>
+        <LitigioDialogHeader HeaderCaption="@HeaderCaption"></LitigioDialogHeader>
+        <hr />
+    </div>
 
 @if (Disputa is null)
 {
@@ -12,37 +18,121 @@
 }
 else
 {
-    <div class="container">
+    <div>
         <EditForm Model="Disputa">
             @if (ReadOnly)
             {
                 <div class="row my-2 fs-6">
+                    <div class="col-md-3"><strong>@L["Referencia"]:</strong> @Disputa.Referencia</div>
                     <div class="col-md-5"><strong>@L["TituloImovel"]:</strong> @Disputa.ImovelDescricao</div>
                     <div class="col-md-4"><strong>@L["TituloFracao"]:</strong> @Disputa.FracaoDescricao</div>
-                    <div class="col-md-3"><strong>@L["DataInicio"]:</strong> @Disputa.DataInicio.ToString("d")</div>
                 </div>
-                <div class="mb-2"><strong>@L["TituloInquilino"]:</strong> @Disputa.NomeInquilino</div>
+                <div class="row mb-2">
+                    <div class="col-md-4"><strong>@L["TituloInquilino"]:</strong> @Disputa.NomeInquilino</div>
+                    <div class="col-md-4"><strong>@L["Categoria"]:</strong> @Disputa.CategoriaDescricao</div>
+                    <div class="col-md-4"><strong>@L["TituloEstado"]:</strong> @DisputaEstado</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-md-4"><strong>@L["DataInicio"]:</strong> @Disputa.DataInicio.ToString("d")</div>
+                    <div class="col-md-4"><strong>@L["DataFecho"]:</strong> @(Disputa.DataResolucao?.ToString("d") ?? "")</div>
+                    <div class="col-md-4"><strong>@L["TituloResultado"]:</strong> @DisputaResultado</div>
+                </div>
                 <div class="mb-2"><strong>@L["Motivo"]:</strong> @Disputa.Motivo</div>
                 <div class="mb-2">
                     <strong>@L["TituloNotas"]:</strong>
                     <div class="text-muted">@Disputa.Notas</div>
                 </div>
+                @if (!string.IsNullOrWhiteSpace(Disputa.NotasFecho))
+                {
+                    <div class="mb-2">
+                        <strong>@L["NotasFecho"]:</strong>
+                        <div class="text-muted">@Disputa.NotasFecho</div>
+                    </div>
+                }
             }
             else
             {
+                @if (IsNew)
+                {
+                    <div class="row my-2">
+                        <div class="col-12 col-md-3">
+                            <SfDropDownList TValue="int" TItem="PropertyOption" DataSource="@PropertyItems"
+                                            Value="@_selectedPropertyId"
+                                            Placeholder="@L["TituloImovel"]"
+                                            FloatLabelType="FloatLabelType.Always"
+                                            CssClass="e-field e-corner">
+                                <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                                <DropDownListEvents TValue="int" TItem="PropertyOption" ValueChange="OnPropertyChanged"></DropDownListEvents>
+                            </SfDropDownList>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <SfDropDownList TValue="int" TItem="UnitOption" DataSource="@NewUnitItems"
+                                            Value="@Disputa.Id_Fracao"
+                                            Enabled="@(_selectedPropertyId > 0)"
+                                            Placeholder="@L["TituloFracao"]"
+                                            FloatLabelType="FloatLabelType.Always"
+                                            CssClass="e-field e-corner">
+                                <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                                <DropDownListEvents TValue="int" TItem="UnitOption" ValueChange="OnNewUnitChanged"></DropDownListEvents>
+                            </SfDropDownList>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <SfTextBox Value="@NewTenantDisplay"
+                                       Readonly="true"
+                                       Placeholder="@L["TituloInquilino"]"
+                                       FloatLabelType="FloatLabelType.Always"
+                                       CssClass="e-field e-corner"></SfTextBox>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row my-2">
+                        <div class="col-12 col-md-3">
+                            <SfDropDownList TValue="int" TItem="UnitOption" DataSource="@UnitItems"
+                                            Value="@Disputa.Id_Fracao"
+                                            Placeholder="@L["TituloFracao"]"
+                                            FloatLabelType="FloatLabelType.Always"
+                                            CssClass="e-field e-corner">
+                                <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                                <DropDownListEvents TValue="int" TItem="UnitOption" ValueChange="OnUnitChanged"></DropDownListEvents>
+                            </SfDropDownList>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <SfDropDownList TValue="int" TItem="LeaseOption" DataSource="@LeaseItems"
+                                            Value="@(Disputa.Id_Arrendamento ?? 0)"
+                                            Placeholder="@L["LitigioSemArrendamentoOpcional"]"
+                                            FloatLabelType="FloatLabelType.Always"
+                                            CssClass="e-field e-corner">
+                                <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                                <DropDownListEvents TValue="int" TItem="LeaseOption" ValueChange="OnLeaseChanged"></DropDownListEvents>
+                            </SfDropDownList>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <SfDropDownList TValue="int" TItem="TenantOption" DataSource="@TenantItems"
+                                            Value="@(Disputa.Id_Inquilino ?? 0)"
+                                            Placeholder="@L["TituloInquilino"]"
+                                            FloatLabelType="FloatLabelType.Always"
+                                            CssClass="e-field e-corner">
+                                <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                                <DropDownListEvents TValue="int" TItem="TenantOption" ValueChange="OnTenantChanged"></DropDownListEvents>
+                            </SfDropDownList>
+                        </div>
+                    </div>
+                }
+
                 <div class="row my-2">
-                    <div class="col-md-7">
-                        <SfDropDownList TValue="int" TItem="LeaseOption" DataSource="@LeaseItems"
-                                        Value="@(Disputa.Id_Arrendamento ?? 0)"
-                                        Enabled="@IsNew"
-                                        Placeholder="@L["SelecioneFracaoAlugada"]"
+                    <div class="col-12 col-md-6">
+                        <SfDropDownList TValue="int" TItem="CategoryOption" DataSource="@CategoryItems"
+                                        Value="@(Disputa.Id_Categoria ?? 0)"
+                                        Placeholder="@L["Categoria"]"
                                         FloatLabelType="FloatLabelType.Always"
                                         CssClass="e-field e-corner">
                             <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
-                            <DropDownListEvents TValue="int" TItem="LeaseOption" ValueChange="OnLeaseChanged"></DropDownListEvents>
+                            <DropDownListEvents TValue="int" TItem="CategoryOption" ValueChange="OnCategoryChanged"></DropDownListEvents>
                         </SfDropDownList>
                     </div>
-                    <div class="col-md-5">
+                    <div class="col-12 col-md-3">
                         <SfDatePicker TValue="DateTime" @bind-Value="Disputa.DataInicio"
                                       Min="@MinDataInicio"
                                       Max="@MaxDataInicio"
@@ -50,7 +140,17 @@ else
                                       FloatLabelType="FloatLabelType.Always"
                                       CssClass="e-field e-corner"></SfDatePicker>
                     </div>
+                    <div class="col-12 col-md-3">
+                        <SfDropDownList TValue="byte" TItem="StateOption" DataSource="@StateItems"
+                                        @bind-Value="Disputa.Estado"
+                                        Placeholder="@L["TituloEstado"]"
+                                        FloatLabelType="FloatLabelType.Always"
+                                        CssClass="e-field e-corner">
+                            <DropDownListFieldSettings Value="Id" Text="Text"></DropDownListFieldSettings>
+                        </SfDropDownList>
+                    </div>
                 </div>
+
                 <div class="mt-2">
                     <SfTextBox @bind-Value="Disputa.Motivo"
                                Placeholder="@L["Motivo"]"
@@ -65,22 +165,58 @@ else
                                FloatLabelType="FloatLabelType.Always"
                                CssClass="e-field e-corner"></SfTextBox>
                 </div>
+                @if (!string.IsNullOrWhiteSpace(Disputa.Referencia))
+                {
+                    <div class="small text-muted mt-2">@L["Referencia"]: @Disputa.Referencia</div>
+                }
             }
         </EditForm>
     </div>
 }
+</div>
 
 @code {
     [Inject] public IStringLocalizer<App> L { get; set; } = default!;
 
     [Parameter] public DisputaVM? Disputa { get; set; }
     [Parameter] public List<ArrendamentoVM>? Leases { get; set; }
+    [Parameter] public List<FracaoVM>? Units { get; set; }
+    [Parameter] public List<ImovelVM>? Properties { get; set; }
+    [Parameter] public List<InquilinoVM>? Tenants { get; set; }
+    [Parameter] public List<LitigioCategoriaVM>? Categories { get; set; }
     [Parameter] public bool IsNew { get; set; }
     [Parameter] public bool ReadOnly { get; set; }
     [Parameter] public string? HeaderCaption { get; set; }
 
     private Dictionary<string, object> RowsAttribute = new() { { "rows", "4" } };
+    private List<UnitOption> UnitItems = new();
     private List<LeaseOption> LeaseItems = new();
+    private List<TenantOption> TenantItems = new();
+    private List<CategoryOption> CategoryItems = new();
+    private List<StateOption> StateItems = new();
+
+    // New dossier cascade: active property → rented fraction → tenant (informative, from active lease).
+    private List<PropertyOption> PropertyItems = new();
+    private List<UnitOption> NewUnitItems = new();
+    private int _selectedPropertyId;
+
+    private string DisputaEstado => Disputa is null ? "" : Disputa.Estado switch
+    {
+        1 => L["LitigioEstadoAberto"],
+        2 => L["LitigioEstadoNegociacao"],
+        3 => L["LitigioEstadoTratamento"],
+        4 => L["LitigioEstadoJudicial"],
+        5 => L["LitigioResolvido"],
+        6 => L["LitigioSemResolucao"],
+        _ => ""
+    };
+
+    private string DisputaResultado => Disputa?.Resultado switch
+    {
+        1 => L["MantemAlugada"],
+        2 => L["FicouLivre"],
+        _ => ""
+    };
 
     private DateTime MinDataInicio
     {
@@ -93,6 +229,18 @@ else
 
     private DateTime MaxDataInicio => DateTime.Today;
 
+    private class PropertyOption
+    {
+        public int Id { get; set; }
+        public string Text { get; set; } = string.Empty;
+    }
+
+    private class UnitOption
+    {
+        public int Id { get; set; }
+        public string Text { get; set; } = string.Empty;
+    }
+
     private class LeaseOption
     {
         public int Id { get; set; }
@@ -100,26 +248,218 @@ else
         public string Text { get; set; } = string.Empty;
     }
 
+    private class TenantOption
+    {
+        public int Id { get; set; }
+        public string Text { get; set; } = string.Empty;
+    }
+
+    private class CategoryOption
+    {
+        public int Id { get; set; }
+        public string Text { get; set; } = string.Empty;
+    }
+
+    private class StateOption
+    {
+        public byte Id { get; set; }
+        public string Text { get; set; } = string.Empty;
+    }
+
+    private DisputaVM? _lastDisputaModel;
+
     protected override void OnParametersSet()
     {
+        var units = Units ?? new List<FracaoVM>();
+
+        if (!ReferenceEquals(_lastDisputaModel, Disputa))
+        {
+            _lastDisputaModel = Disputa;
+            _selectedPropertyId = 0;
+        }
+
+        UnitItems = units
+            .OrderBy(u => u.DescricaoImovel).ThenBy(u => u.Descricao)
+            .Select(u => new UnitOption { Id = u.Id, Text = $"{u.DescricaoImovel} - {u.Descricao}" })
+            .ToList();
+
+        // Active (non-historical) properties that have at least one rented fraction (Situacao = 1).
+        PropertyItems = (Properties ?? new List<ImovelVM>())
+            .Where(p => !p.IsHistorical && units.Any(u => u.Id_Imovel == p.Id && u.Situacao == 1))
+            .OrderBy(p => p.Descricao)
+            .Select(p => new PropertyOption { Id = p.Id, Text = p.Descricao ?? $"#{p.Id}" })
+            .ToList();
+
+        if (IsNew)
+        {
+            var preselectedUnit = Disputa is { Id_Fracao: > 0 }
+                ? units.FirstOrDefault(u => u.Id == Disputa.Id_Fracao && u.Situacao == 1)
+                : null;
+
+            if (preselectedUnit is not null && PropertyItems.Any(p => p.Id == preselectedUnit.Id_Imovel))
+            {
+                _selectedPropertyId = preselectedUnit.Id_Imovel;
+            }
+            else if (preselectedUnit is null && Disputa is { Id_Fracao: > 0 })
+            {
+                // A fração pré-selecionada não é elegível (não está Alugada).
+                Disputa.Id_Fracao = 0;
+                Disputa.Id_Arrendamento = null;
+                Disputa.Id_Inquilino = null;
+            }
+
+            if (_selectedPropertyId > 0 && PropertyItems.All(p => p.Id != _selectedPropertyId))
+            {
+                _selectedPropertyId = 0;
+            }
+
+            RebuildNewUnitItems();
+        }
+
+        TenantItems = Tenants?
+            .OrderBy(t => t.Nome)
+            .Select(t => new TenantOption { Id = t.Id, Text = t.Nome })
+            .ToList() ?? new();
+
+        CategoryItems = Categories?
+            .Where(c => c.Ativa || c.Id == Disputa?.Id_Categoria)
+            .Select(c => new CategoryOption { Id = c.Id, Text = c.Descricao })
+            .ToList() ?? new();
+
+        StateItems = new()
+        {
+            new StateOption { Id = 1, Text = L["LitigioEstadoAberto"] },
+            new StateOption { Id = 2, Text = L["LitigioEstadoNegociacao"] },
+            new StateOption { Id = 3, Text = L["LitigioEstadoTratamento"] },
+            new StateOption { Id = 4, Text = L["LitigioEstadoJudicial"] }
+        };
+
+        RebuildLeaseItems();
+    }
+
+    private void RebuildNewUnitItems()
+    {
+        NewUnitItems = _selectedPropertyId <= 0
+            ? new List<UnitOption>()
+            : (Units ?? new List<FracaoVM>())
+                .Where(u => u.Id_Imovel == _selectedPropertyId && u.Situacao == 1)
+                .OrderBy(u => u.Descricao)
+                .Select(u => new UnitOption { Id = u.Id, Text = u.Descricao ?? $"#{u.Id}" })
+                .ToList();
+    }
+
+    private void OnPropertyChanged(ChangeEventArgs<int, PropertyOption> args)
+    {
+        if (Disputa is null) return;
+        _selectedPropertyId = args.Value;
+        Disputa.Id_Fracao = 0;
+        Disputa.Id_Arrendamento = null;
+        Disputa.Id_Inquilino = null;
+        RebuildNewUnitItems();
+    }
+
+    private void OnNewUnitChanged(ChangeEventArgs<int, UnitOption> args)
+    {
+        if (Disputa is null) return;
+
+        Disputa.Id_Fracao = args.Value;
+        var lease = Leases?.FirstOrDefault(l => l.ID_Fracao == args.Value && l.Ativo);
+        Disputa.Id_Arrendamento = lease?.Id;
+        Disputa.Id_Inquilino = lease?.ID_Inquilino;
+    }
+
+    private string NewTenantDisplay
+    {
+        get
+        {
+            if (Disputa is null || Disputa.Id_Fracao <= 0) return string.Empty;
+            var lease = Leases?.FirstOrDefault(l => l.ID_Fracao == Disputa.Id_Fracao && l.Ativo);
+            if (lease is null) return "—";
+            return lease.NomeInquilino
+                   ?? Tenants?.FirstOrDefault(t => t.Id == lease.ID_Inquilino)?.Nome
+                   ?? "—";
+        }
+    }
+
+    private void RebuildLeaseItems()
+    {
+        var fractionId = Disputa?.Id_Fracao ?? 0;
         LeaseItems = Leases?
-            .Where(l => l.Ativo)
-            .OrderBy(l => l.Fracao)
+            .Where(l => fractionId <= 0 || l.ID_Fracao == fractionId)
+            .OrderBy(l => l.Ativo ? 0 : 1).ThenBy(l => l.Data_Inicio)
             .Select(l => new LeaseOption
             {
                 Id = l.Id,
                 IdFracao = l.ID_Fracao,
-                Text = $"{l.Fracao} - {l.NomeInquilino}"
+                Text = $"{l.Fracao} - {l.NomeInquilino}{(l.Ativo ? "" : $" ({L["ArrendamentoInativo"]})")}"
             })
             .ToList() ?? new();
     }
 
+    private void OnUnitChanged(ChangeEventArgs<int, UnitOption> args)
+    {
+        if (Disputa is null) return;
+        Disputa.Id_Fracao = args.Value;
+
+        var lease = Leases?.FirstOrDefault(l => l.Id == Disputa.Id_Arrendamento);
+        if (lease is not null && lease.ID_Fracao != args.Value)
+        {
+            Disputa.Id_Arrendamento = null;
+            Disputa.Id_Inquilino = null;
+        }
+
+        // D2: prefill from the unit's active lease when possible.
+        if (Disputa.Id_Arrendamento is null)
+        {
+            var activeLease = Leases?.FirstOrDefault(l => l.ID_Fracao == args.Value && l.Ativo);
+            if (activeLease is not null)
+            {
+                Disputa.Id_Arrendamento = activeLease.Id;
+                Disputa.Id_Inquilino = activeLease.ID_Inquilino;
+            }
+        }
+
+        RebuildLeaseItems();
+    }
+
     private void OnLeaseChanged(ChangeEventArgs<int, LeaseOption> args)
     {
+        if (Disputa is null) return;
+
         var lease = LeaseItems.FirstOrDefault(l => l.Id == args.Value);
-        if (lease is null || Disputa is null) return;
+        if (lease is null)
+        {
+            Disputa.Id_Arrendamento = null;
+            return;
+        }
 
         Disputa.Id_Arrendamento = lease.Id;
         Disputa.Id_Fracao = lease.IdFracao;
+
+        var source = Leases?.FirstOrDefault(l => l.Id == lease.Id);
+        if (source is not null)
+            Disputa.Id_Inquilino = source.ID_Inquilino;
+
+        RebuildLeaseItems();
+    }
+
+    private void OnCategoryChanged(ChangeEventArgs<int, CategoryOption> args)
+    {
+        if (Disputa is null) return;
+        Disputa.Id_Categoria = args.Value <= 0 ? null : args.Value;
+    }
+
+    private void OnTenantChanged(ChangeEventArgs<int, TenantOption> args)
+    {
+        if (Disputa is null) return;
+
+        if (args.Value <= 0)
+        {
+            if (Disputa.Id_Arrendamento is null)
+                Disputa.Id_Inquilino = null;
+            return;
+        }
+
+        Disputa.Id_Inquilino = args.Value;
     }
 }

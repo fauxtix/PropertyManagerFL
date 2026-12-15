@@ -786,5 +786,34 @@ e-tab .e-tab-header .e-hor-nav .e-popup-up-icon:hover,
     }
 }
 
+/* Litígios: diálogo de adicionar/editar dossier (mais largo para os combos) */
+@media only screen and (max-width: 650px) {
+    .responsive-dialog-60.e-dialog {
+        width: 95%;
+        height: auto;
+    }
+}
+
+@media only screen and (min-width: 651px) and (max-width: 950px) {
+    .responsive-dialog-60.e-dialog {
+        width: 85%;
+        height: auto;
+    }
+}
+
+@media only screen and (min-width: 951px) and (max-width: 1200px) {
+    .responsive-dialog-60.e-dialog {
+        width: 75%;
+        height: auto;
+    }
+}
+
+@media only screen and (min-width: 1201px) {
+    .responsive-dialog-60.e-dialog {
+        width: 60%;
+        height: auto;
+    }
+}
+
 
 

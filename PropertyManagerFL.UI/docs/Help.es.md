@@ -270,7 +270,7 @@ El menú contextual del inquilino permite generar directamente:
 
 ### 6.6 Retirar una fracción del patrimonio
 
-En **Inmuebles**, use **Retirar del patrimonio** en la fracción. La fracción pasa a historial, solo lectura; no se elimina nada. Contratos, inquilinos, pagos, gastos y documentos se mantienen, y las rentas recibidas siguen contando en las estadísticas. Solo se permite sin contrato activo, deuda o lote pendiente. Es definitivo y no se puede revertir. La cuadr�cula de Inmuebles muestra todos los inmuebles e indica si est�n **Activos** o en **Hist�rico** (patrimonio); la ocupaci�n se indica a nivel de la fracci�n. Las fracciones fuera del patrimonio quedan solo de lectura.
+En **Inmuebles**, use **Retirar del patrimonio** en la fracción. La fracción pasa a historial, solo lectura; no se elimina nada. Contratos, inquilinos, pagos, gastos y documentos se mantienen, y las rentas recibidas siguen contando en las estadísticas. Solo se permite sin contrato activo, deuda o lote pendiente. Es definitivo y no se puede revertir. La cuadr�cula de Inmuebles muestra todos los inmuebles e indica si est�n **Activos** o en **Hist�rico** (patrimonio); la ocupaci�n se indica a nivel de la fracci�n. Las fracciones fuera del patrimonio quedan solo de lectura.
 
 ---
 
@@ -353,6 +353,45 @@ En **Arrendamientos → Coeficientes** (`/updatecoefficients`) puede gestionar l
 > ℹ️ En **Actualizar importe de la renta** puede elegir el **año del coeficiente** (por omisión, el año en curso). El importe propuesto es `renta × coeficiente`, redondeado al céntimo (p. ej. 400 € × 1,0256 = 410,24 €). El aviso "ya actualizado" se comprueba por el año de referencia elegido.
 
 > 💡 Según la configuración de la instalación, el menú *Arrendamientos* puede aparecer con submenús (Mantenimiento y Actualización de rentas) en lugar de un único elemento.
+
+### 7.6 Litigios (expediente)
+
+Página: **Litigios** (`/litigios`).
+
+El litigio es un **expediente por fracción + inquilino** — no por contrato. Puede existir sin arrendamiento (por ejemplo, de un inquilino anterior o después del fin del contrato). Cada expediente tiene una referencia automática `LIT-AAAA-NNN`, categoría, motivo, fecha de inicio, estado y notas.
+
+1. En **Litigios**, haga clic en **Nuevo litigio**.
+2. Elija la **propiedad** (solo propiedades activas con fracciones alquiladas) y después la **fracción alquilada** de esa propiedad; el **inquilino** es solo informativo y se rellena con el contrato activo de la fracción.
+3. Elija la **categoría** (la lista se gestiona en **Categorías**), indique el **motivo** y la **fecha de inicio** (no puede ser futura).
+4. Guarde.
+
+Reglas:
+
+- Solo puede haber **un expediente abierto por fracción + inquilino**; varios motivos viven en el mismo expediente. Los expedientes de otros inquilinos, de inquilinos anteriores o ya cerrados pueden coexistir.
+- La creación de un **nuevo litigio** está limitada a **fracciones alquiladas** (con contrato activo); las situaciones posteriores al fin del contrato no se tratan en esta aplicación. Los expedientes existentes siguen disponibles para consulta/edición.
+- Mientras exista un expediente abierto del **inquilino/contrato actual**, la fracción queda bloqueada para edición y eliminación (**En litigio**); las rentas, pagos y recibos siguen funcionando. Un expediente de un inquilino anterior **no** bloquea la fracción.
+- **Estados**: **Abierto**, **En negociación**, **En tramitación**, **En fase judicial** (abiertos) y **Resuelto** / **Sin resolución** (cerrados). Entre los estados abiertos puede moverse libremente.
+- El cierre se hace con **Resolver litigio**: elija el estado (**Resuelto** o **Sin resolución**), la fecha de cierre (entre el inicio, el último acontecimiento no anulado y hoy) y, si procede, el **resultado**: **Se mantiene alquilada** o **La fracción quedó libre** — esta última termina el contrato mediante el flujo normal de fin de contrato. Puede escribir **notas de cierre**. Un expediente cerrado **no se reabre** y queda solo de lectura.
+- **Acontecimientos** (en el expediente): tipo **Nota**, **Comunicación**, **Tribunal**, **Pago** u **Otro**, con fecha (nunca anterior al inicio del expediente) y descripción. Pueden editarse mientras el expediente está abierto, pero **no se eliminan**: use **Anular acontecimiento** e indique el motivo; el acontecimiento queda registrado como anulado.
+- **Acciones**: tareas del expediente (p. ej. "enviar carta certificada"), con descripción, fecha límite opcional y, opcionalmente, **Acontecimiento asociado**. Esa lista muestra los acontecimientos del propio expediente aún no anulados (formato `fecha - descripción`); si el expediente aún no tiene acontecimientos, la lista muestra solo **Sin acontecimiento asociado** y una indicación para crear primero un acontecimiento en **Acontecimientos**. Elija **Sin acontecimiento asociado** para quitar el vínculo. Si el acontecimiento asociado se anula, sigue visible en la lista marcado como **(anulado)**. Las acciones permanecen **Pendientes** hasta marcarlas como **Completadas** o **Canceladas**; las pendientes con fecha límite vencida aparecen **en atraso** y no se puede cerrar el expediente mientras haya acciones pendientes.
+- **Documentos**: haga clic en **Adjuntar documento**, indique una descripción (opcional) y elija el archivo hasta **20 MB** (PDF, Word, Excel, texto, imágenes, correo `.msg`/`.eml` y `.zip`); el envío es inmediato. No se puede repetir el nombre del archivo en el mismo expediente. Los PDF se abren en el visor de la aplicación; al eliminar un documento se borran el registro y el archivo.
+- **Categorías**: se gestionan en **Categorías**; una categoría inactiva deja de aparecer en nuevos expedientes pero se mantiene en los existentes y no puede desactivarse mientras esté en uso.
+- **Cartas del arrendamiento**: el detalle del expediente muestra las cartas de impago de renta y de revocación (envío y respuesta) registradas en el contrato; el aviso en la parte superior de la página recuerda que forman parte del proceso.
+- En expedientes existentes, **Editar litigio** permite cambiar categoría, motivo, notas, estado, fracción y arrendamiento (el arrendamiento debe pertenecer a la fracción elegida).
+- Tras el cierre, datos, acontecimientos, acciones y documentos quedan **solo de lectura**.
+- El **panel** superior muestra el número de expedientes por estado y las acciones pendientes/en atraso.
+- **Exportar PDF**: en el detalle del expediente, el botón **Exportar PDF** genera el expediente completo en PDF (identificación, acciones, acontecimientos, documentos y cartas del arrendamiento), en el idioma de la interfaz, con vista previa para descargar o imprimir. Los documentos se listan; los archivos no se incorporan al PDF.
+- Desde el historial del **inquilino** (rejilla de inquilinos, pestaña **Litigios**) y desde la **fracción** (botón con martillo **En litigio** en la rejilla de fracciones) se abre la lista ya filtrada; use **Mostrar todos** para quitar el filtro.
+
+**Flujo completo (de la apertura al cierre):**
+
+1. **Abrir el expediente** con **Nuevo litigio** (propiedad → fracción alquilada → categoría, motivo y fecha de inicio).
+2. **Registrar acontecimientos** en **Acontecimientos** (Nota, Comunicación, Tribunal, Pago u Otro), con fecha y descripción; use **Anular** con motivo para corregir un registro (nunca se elimina).
+3. **Crear acciones** en **Acciones** (tareas/plazos), opcionalmente vinculando cada una a un acontecimiento; márquelas como **Completadas** o **Canceladas** al terminar.
+4. **Adjuntar documentos** en **Adjuntar documento** (hasta 20 MB por archivo); los PDF se abren en el visor de la aplicación y eliminar un documento borra el registro y el archivo.
+5. **Actualizar el estado** entre **Abierto**, **En negociación**, **En tramitación** y **En fase judicial** según el avance.
+6. **Resolver litigio** al terminar: elija **Resuelto** (con resultado **Se mantiene alquilada** o **La fracción quedó libre**) o **Sin resolución**, indique la fecha de cierre (no anterior al inicio ni al último acontecimiento no anulado, ni futura) y las notas de cierre. Si elige **La fracción quedó libre**, el contrato se termina en el mismo paso.
+7. **Exportar PDF** en cualquier momento (abierto o cerrado) para obtener el expediente completo; tras el cierre, el expediente queda solo de lectura.
 
 ---
 
@@ -624,6 +663,7 @@ Sí. El archivo se lee del disco cada vez que abre el diálogo.
 | Unidades | `/fracoes/viewunits`, `/fracoes/imagesmanager` |
 | Inquilinos | `/inquilinos`, `/Inquilinos/Detalhe` |
 | Arrendamientos | `/arrendamentos`, `/updaterentsletter`, `/updatecoefficients` |
+| Litigios | `/litigios` |
 | Rentas | `/monthlyrentprocessing` |
 | Pagos | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Gastos | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |

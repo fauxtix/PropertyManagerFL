@@ -209,7 +209,7 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
                 }
-                var disputaAtivaDb = await _repoDisputas.GetAtivaByFracaoAsync(id);
+                var disputaAtivaDb = await _repoDisputas.GetBloqueanteByFracaoAsync(id);
                 if (disputaAtivaDb is not null)
                 {
                     return Conflict(new { Code = "UNIT_IN_DISPUTE", Message = "Fração em litígio. Alterações bloqueadas até resolução." });
@@ -303,7 +303,7 @@ namespace PropertyManagerFL.Api.Controllers
                 {
                     return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
                 }
-                var disputaAtivaDel = await _repoDisputas.GetAtivaByFracaoAsync(id);
+                var disputaAtivaDel = await _repoDisputas.GetBloqueanteByFracaoAsync(id);
                 if (disputaAtivaDel is not null)
                 {
                     return Conflict(new { Code = "UNIT_IN_DISPUTE", Message = "Fração em litígio. Alterações bloqueadas até resolução." });
@@ -754,7 +754,7 @@ namespace PropertyManagerFL.Api.Controllers
                 if (request is null || id != request.Id || id < 1)
                     return BadRequest(new AlienacaoResult { Code = "INVALID_ID", Message = "Invalid fraction id." });
 
-                var disputaAtiva = await _repoDisputas.GetAtivaByFracaoAsync(id);
+                var disputaAtiva = await _repoDisputas.GetBloqueanteByFracaoAsync(id);
                 if (disputaAtiva is not null)
                     return Conflict(new AlienacaoResult { Success = false, Code = "UNIT_IN_DISPUTE", Message = "Fração em litígio. Alterações bloqueadas até resolução." });
 
@@ -979,7 +979,7 @@ namespace PropertyManagerFL.Api.Controllers
             if (unit.IsAlienada)
                 return Conflict(new { Code = "UNIT_ALIENATED", Message = "A fração fora do património é apenas de leitura." });
 
-            var disputaAtiva = await _repoDisputas.GetAtivaByFracaoAsync(unitId);
+            var disputaAtiva = await _repoDisputas.GetBloqueanteByFracaoAsync(unitId);
             if (disputaAtiva is not null)
                 return Conflict(new { Code = "UNIT_IN_DISPUTE", Message = "Fração em litígio. Alterações bloqueadas até resolução." });
 

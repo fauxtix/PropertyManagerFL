@@ -30,15 +30,36 @@ public class DisputaValidatorTests
     }
 
     [Fact]
-    public void Lease_is_required()
+    public void Lease_is_optional()
     {
         var dispute = ValidDispute();
         dispute.Id_Arrendamento = null;
+        dispute.DataInicioArrendamento = null;
 
-        var result = new DisputaValidator().Validate(dispute);
+        Assert.True(new DisputaValidator().Validate(dispute).IsValid);
+    }
 
-        Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.ErrorMessage == "ValLitigioArrendamentoObrigatorio");
+    [Fact]
+    public void Category_is_required_for_a_new_dossier()
+    {
+        var dispute = ValidDispute();
+        dispute.Id = 0;
+        dispute.Id_Categoria = null;
+
+        Assert.Contains(
+            new DisputaValidator().Validate(dispute).Errors,
+            e => e.ErrorMessage == "ValLitigioCategoriaObrigatoria");
+    }
+
+    [Fact]
+    public void Only_open_states_are_valid_for_editing()
+    {
+        var dispute = ValidDispute();
+        dispute.Estado = 5;
+
+        Assert.Contains(
+            new DisputaValidator().Validate(dispute).Errors,
+            e => e.ErrorMessage == "ValLitigioEstadoInvalido");
     }
 
     [Fact]

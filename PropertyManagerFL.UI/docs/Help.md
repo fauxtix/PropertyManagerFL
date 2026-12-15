@@ -355,6 +355,45 @@ Em **Arrendamentos → Coeficientes** (`/updatecoefficients`) pode gerir os coef
 
 > 💡 Consoante a configuração da instalação, o menu *Arrendamentos* pode aparecer com submenus (Manutenção e Atualização de rendas) em vez de um único item.
 
+### 7.6 Litígios (dossier)
+
+Página: **Litígios** (`/litigios`).
+
+O litígio é um **dossier por fração + inquilino** — não por contrato. Pode existir mesmo sem arrendamento (por exemplo, de um inquilino antigo ou depois do fim do contrato). Cada dossier tem uma referência automática `LIT-AAAA-NNN`, categoria, motivo, data de início, estado e notas.
+
+1. Em **Litígios**, clique em **Novo litígio**.
+2. Escolha o **imóvel** (apenas imóveis ativos com frações alugadas) e depois a **fração alugada** desse imóvel; o **inquilino** é apenas informativo e é preenchido a partir do contrato ativo da fração.
+3. Escolha a **categoria** (a lista pode ser gerida em **Categorias**), indique o **motivo** e a **data de início** (não pode ser futura).
+4. Guarde.
+
+Regras:
+
+- Só pode existir **um dossier aberto por fração + inquilino**; vários motivos vivem no mesmo dossier. Dossiers de outros inquilinos, de inquilinos antigos ou já fechados podem coexistir.
+- A criação de um **novo litígio** está limitada a **frações alugadas** (com contrato ativo); situações posteriores ao fim do contrato não são tratadas nesta aplicação. Dossiers já existentes continuam disponíveis para consulta/edição.
+- Enquanto existir um dossier aberto do **inquilino/contrato atual**, a fração fica bloqueada para edição e eliminação (**Em litígio**); rendas, pagamentos e recibos continuam a funcionar. Um dossier de um inquilino antigo **não** bloqueia a fração.
+- Os **estados** são: **Aberto**, **Em negociação**, **Em tratamento**, **Em fase judicial** (em curso) e **Resolvido** / **Sem resolução** (fechados). Nos estados em curso pode passar livremente para outro estado em curso.
+- O fecho faz-se com **Resolver litígio**: escolha o estado (**Resolvido** ou **Sem resolução**), a data de fecho (entre o início, o último acontecimento não anulado e hoje) e, se aplicável, o resultado: **Situação mantém-se (alugada)** ou **Fração ficou livre** — esta última termina o contrato pelo fluxo normal de fim de contrato. Pode escrever **notas de fecho**. Um dossier fechado **não reabre** e fica apenas de leitura.
+- **Acontecimentos** (no dossier): tipo **Nota**, **Comunicação**, **Tribunal**, **Pagamento** ou **Outro**, com data (nunca anterior ao início do dossier) e descrição. Podem ser editados enquanto o dossier está aberto, mas **não são apagados**: use **Anular** e indique o motivo; o acontecimento fica registado como anulado.
+- **Ações**: tarefas do dossier (ex.: "enviar carta registada"), com descrição, data limite opcional e, opcionalmente, **Acontecimento associado**. Essa lista mostra os acontecimentos do próprio dossier ainda não anulados (formato `data - descrição`); se o dossier ainda não tiver acontecimentos, a lista apresenta apenas **Sem acontecimento associado** e uma indicação para criar primeiro um acontecimento em **Acontecimentos**. Escolha **Sem acontecimento associado** para remover a ligação. Se o acontecimento associado for anulado, continua visível na lista marcado como **(anulado)**. As ações ficam **Pendentes** até serem **Concluídas** ou **Canceladas**; as pendentes com data limite ultrapassada aparecem como **em atraso** e não é possível fechar o dossier enquanto houver ações pendentes.
+- **Documentos**: clique em **Anexar documento**, indique uma descrição (opcional) e escolha o ficheiro até **20 MB** (PDF, Word, Excel, texto, imagens, e-mail `.msg`/`.eml` e `.zip`); o envio é imediato. Não pode repetir o nome do ficheiro no mesmo dossier. Os PDFs abrem no visualizador da aplicação; ao apagar um documento, o registo e o ficheiro são removidos.
+- **Categorias**: geridas em **Categorias**; uma categoria inativa deixa de aparecer em novos dossiers mas mantém-se nos dossiers existentes e não pode ser desativada enquanto estiver em uso.
+- **Cartas do arrendamento**: o detalhe do dossier mostra as cartas de atraso de renda e de revogação (envio e resposta) registadas no contrato; o aviso no topo da página recorda que fazem parte do processo.
+- Em dossiers existentes, **Editar litígio** permite alterar categoria, motivo, notas, estado, fração e arrendamento (o arrendamento tem de pertencer à fração escolhida).
+- Depois do fecho, dados, acontecimentos, ações e documentos ficam **apenas de leitura**.
+- O **dashboard** no topo mostra o número de dossiers por estado e as ações pendentes/em atraso.
+- **Exportar PDF**: no detalhe do dossier, o botão **Exportar PDF** gera o dossier completo em PDF (identificação, ações, acontecimentos, documentos e cartas do arrendamento), no idioma da interface, com pré-visualização para descarregar ou imprimir. Os documentos são listados; os ficheiros não são incorporados no PDF.
+- No histórico do **inquilino** (grelha de inquilinos, separador **Litígios**) e na **fração** (botão **Em litígio** na grelha de frações) abre a lista já filtrada; use **Mostrar todos** para limpar o filtro.
+
+**Fluxo completo (do início ao fecho):**
+
+1. **Abrir o dossier** em **Novo litígio** (imóvel → fração alugada → categoria, motivo e data de início).
+2. **Registar acontecimentos** na secção **Acontecimentos** (Nota, Comunicação, Tribunal, Pagamento ou Outro), com data e descrição; use **Anular** com motivo se precisar de corrigir um registo (nunca é apagado).
+3. **Criar ações** na secção **Ações** (tarefas/prazos), opcionalmente associando cada uma a um acontecimento; marque-as como **Concluídas** ou **Canceladas** quando terminar.
+4. **Anexar documentos** em **Anexar documento** (até 20 MB por ficheiro); os PDFs abrem no visualizador da aplicação e eliminar um documento remove o registo e o ficheiro.
+5. **Atualizar o estado** entre **Aberto**, **Em negociação**, **Em tratamento** e **Em fase judicial** conforme o andamento.
+6. **Resolver litígio** quando terminar: escolha **Resolvido** (com resultado **Situação mantém-se (alugada)** ou **Fração ficou livre**) ou **Sem resolução**, indique a data de fecho (não anterior ao início nem ao último acontecimento não anulado, nem futura) e as notas de fecho. Se escolher **Fração ficou livre**, o contrato é terminado no mesmo passo.
+7. **Exportar PDF** em qualquer altura (aberto ou fechado) para obter o dossier completo; depois do fecho, o dossier fica apenas de leitura.
+
 ---
 
 ## 8. Rendas e pagamentos {#rendas-pagamentos}
@@ -624,6 +663,7 @@ Sim. O ficheiro é lido do disco cada vez que abre o diálogo.
 | Frações | `/fracoes/viewunits`, `/fracoes/imagesmanager` |
 | Inquilinos | `/inquilinos`, `/Inquilinos/Detalhe` |
 | Arrendamentos | `/arrendamentos`, `/updaterentsletter`, `/updatecoefficients` |
+| Litígios | `/litigios` |
 | Rendas | `/monthlyrentprocessing` |
 | Pagamentos | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Despesas | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |

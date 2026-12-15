@@ -3104,7 +3104,7 @@ Cv: coeficiente de vetustez (idade do imóvel)</value>
   <data name="ValResolucaoDataFutura" xml:space="preserve"><value>A data de resolução não pode ser futura.</value></data>
   <data name="ValResolucaoAntesInicio" xml:space="preserve"><value>A data de resolução não pode ser anterior à data de início do litígio.</value></data>
   <data name="ValResolucaoAntesUltimoPasso" xml:space="preserve"><value>A data de resolução não pode ser anterior ao último passo registado.</value></data>
-  <data name="AvisoCartasLitigio" xml:space="preserve"><value>Se o litígio resultou de rendas em atraso ou de revogação do contrato, as cartas enviadas ao inquilino — e as respetivas respostas — devem fazer parte do processo. Registe-as como passos, com as datas de envio e de resposta.</value></data>
+  <data name="AvisoCartasLitigio" xml:space="preserve"><value>Se o litígio resultou de rendas em atraso ou de revogação do contrato, as cartas enviadas ao inquilino — e as respetivas respostas — fazem parte do processo e são apresentadas na secção «Cartas do arrendamento» do dossier, com as datas de envio e de resposta.</value></data>
   <data name="CartasDoArrendamento" xml:space="preserve"><value>Cartas do arrendamento</value></data>
   <data name="CartaEnviadaEm" xml:space="preserve"><value>Enviada em</value></data>
   <data name="CartaRespondidaEm" xml:space="preserve"><value>Resposta em</value></data>
@@ -3113,4 +3113,80 @@ Cv: coeficiente de vetustez (idade do imóvel)</value>
   <data name="SemCartasArrendamento" xml:space="preserve"><value>Sem cartas de atraso de renda ou de revogação registadas neste arrendamento.</value></data>
   <data name="LitigioSemArrendamento" xml:space="preserve"><value>Litígio sem arrendamento associado: não há cartas para mostrar.</value></data>
   <data name="AvisoFicouLivre" xml:space="preserve"><value>A fração ficará livre e o arrendamento associado será terminado (fluxo normal de término).</value></data>
+  <data name="AcaoCancelada" xml:space="preserve"><value>Cancelada</value></data>
+  <data name="AcaoCancelar" xml:space="preserve"><value>Cancelar ação</value></data>
+  <data name="AcaoConcluida" xml:space="preserve"><value>Concluída</value></data>
+  <data name="AcaoConcluir" xml:space="preserve"><value>Concluir ação</value></data>
+  <data name="AcaoGuardada" xml:space="preserve"><value>Ação guardada.</value></data>
+  <data name="AcaoPendente" xml:space="preserve"><value>Pendente</value></data>
+  <data name="AcontecimentoAssociado" xml:space="preserve"><value>Acontecimento</value></data>
+  <data name="AcontecimentoAssociadoOpcional" xml:space="preserve"><value>Acontecimento associado (opcional)</value></data>
+  <data name="SemAcontecimentoAssociado" xml:space="preserve"><value>Sem acontecimento associado</value></data>
+  <data name="SemAcontecimentosDisponiveis" xml:space="preserve"><value>Sem acontecimentos registados. Adicione primeiro um acontecimento.</value></data>
+  <data name="Adicionar" xml:space="preserve"><value>Adicionar</value></data>
+  <data name="AnularPasso" xml:space="preserve"><value>Anular acontecimento</value></data>
+  <data name="ArrendamentoInativo" xml:space="preserve"><value>inativo</value></data>
+  <data name="Ativar" xml:space="preserve"><value>Ativar</value></data>
+  <data name="AvisoAnularPasso" xml:space="preserve"><value>O acontecimento não é apagado: fica registado como anulado, com o motivo indicado.</value></data>
+  <data name="CategoriaJaExiste" xml:space="preserve"><value>A categoria já existe.</value></data>
+  <data name="ConfirmarAnulacao" xml:space="preserve"><value>Confirmar anulação</value></data>
+  <data name="DataFecho" xml:space="preserve"><value>Data de fecho</value></data>
+  <data name="DataLimite" xml:space="preserve"><value>Data limite</value></data>
+  <data name="Desativar" xml:space="preserve"><value>Desativar</value></data>
+  <data name="DescricaoAcao" xml:space="preserve"><value>Descrição da ação</value></data>
+  <data name="DescricaoDocumento" xml:space="preserve"><value>Descrição do documento</value></data>
+  <data name="DocumentoGuardado" xml:space="preserve"><value>Documento anexado.</value></data>
+  <data name="DocumentoJaExiste" xml:space="preserve"><value>Já existe um documento com esse nome neste litígio.</value></data>
+  <data name="EditarAcao" xml:space="preserve"><value>Editar ação</value></data>
+  <data name="IndiqueMotivoAnulacao" xml:space="preserve"><value>Indique o motivo da anulação.</value></data>
+  <data name="LitigioAcoes" xml:space="preserve"><value>Ações</value></data>
+  <data name="LitigioAcoesPendentes" xml:space="preserve"><value>Ações pendentes</value></data>
+  <data name="LitigioAcontecimentos" xml:space="preserve"><value>Acontecimentos</value></data>
+  <data name="LitigioAnexarDocumento" xml:space="preserve"><value>Anexar documento</value></data>
+  <data name="LitigioUploadErro" xml:space="preserve"><value>Não foi possível anexar o documento.</value></data>
+  <data name="LitigioArrasteDocumento" xml:space="preserve"><value>Arraste o ficheiro para aqui ou clique para selecionar (máx. 20 MB).</value></data>
+  <data name="LitigioCategorias" xml:space="preserve"><value>Categorias</value></data>
+  <data name="LitigioDocumentos" xml:space="preserve"><value>Documentos</value></data>
+  <data name="LitigioEmAtraso" xml:space="preserve"><value>em atraso</value></data>
+  <data name="LitigioEstadoAberto" xml:space="preserve"><value>Aberto</value></data>
+  <data name="LitigioEstadoAlterado" xml:space="preserve"><value>Estado do litígio atualizado.</value></data>
+  <data name="LitigioEstadoJudicial" xml:space="preserve"><value>Em fase judicial</value></data>
+  <data name="LitigioEstadoNegociacao" xml:space="preserve"><value>Em negociação</value></data>
+  <data name="LitigioEstadoTratamento" xml:space="preserve"><value>Em tratamento</value></data>
+  <data name="LitigioFechadoReadOnly" xml:space="preserve"><value>Litígio fechado: dados, ações e acontecimentos são apenas de leitura.</value></data>
+  <data name="LitigioNovaAcao" xml:space="preserve"><value>Nova ação</value></data>
+  <data name="LitigioPassarPara" xml:space="preserve"><value>Passar para</value></data>
+  <data name="LitigioPendentes" xml:space="preserve"><value>pendentes</value></data>
+  <data name="LitigioSemAcoes" xml:space="preserve"><value>Sem ações registadas.</value></data>
+  <data name="LitigioSemArrendamentoOpcional" xml:space="preserve"><value>Sem arrendamento (opcional)</value></data>
+  <data name="LitigioSemDocumentos" xml:space="preserve"><value>Sem documentos anexados.</value></data>
+  <data name="LitigioSemResolucao" xml:space="preserve"><value>Sem resolução</value></data>
+  <data name="MotivoAnulacao" xml:space="preserve"><value>Motivo da anulação</value></data>
+  <data name="NotasFecho" xml:space="preserve"><value>Notas de fecho</value></data>
+  <data name="NovaCategoria" xml:space="preserve"><value>Nova categoria</value></data>
+  <data name="PassoAnulado" xml:space="preserve"><value>Anulado</value></data>
+  <data name="PassoTipoComunicacao" xml:space="preserve"><value>Comunicação</value></data>
+  <data name="PassoTipoNota" xml:space="preserve"><value>Nota</value></data>
+  <data name="PassoTipoOutro" xml:space="preserve"><value>Outro</value></data>
+  <data name="PassoTipoPagamento" xml:space="preserve"><value>Pagamento</value></data>
+  <data name="PassoTipoTribunal" xml:space="preserve"><value>Tribunal</value></data>
+  <data name="Referencia" xml:space="preserve"><value>Referência</value></data>
+  <data name="TipoAcontecimento" xml:space="preserve"><value>Tipo de acontecimento</value></data>
+  <data name="ValAcaoDescricaoObrigatoria" xml:space="preserve"><value>Indique a descrição da ação.</value></data>
+  <data name="ValLitigioCategoriaObrigatoria" xml:space="preserve"><value>Selecione a categoria do litígio.</value></data>
+  <data name="ValLitigioEstadoInvalido" xml:space="preserve"><value>O estado do litígio tem de estar entre Aberto e Em fase judicial.</value></data>
+  <data name="ValPassoTipoInvalido" xml:space="preserve"><value>Tipo de acontecimento inválido.</value></data>
+  <data name="LitigioFiltroFracao" xml:space="preserve"><value>A mostrar litígios da fração</value></data>
+  <data name="LitigioFiltroInquilino" xml:space="preserve"><value>A mostrar litígios do inquilino</value></data>
+  <data name="LitigioExportarPdf" xml:space="preserve"><value>Exportar PDF</value></data>
+  <data name="LitigioExportPdfTitulo" xml:space="preserve"><value>Dossier de litígio</value></data>
+  <data name="LitigioExportPdfErro" xml:space="preserve"><value>Não foi possível gerar o PDF do dossier.</value></data>
+  <data name="AvisoCategoriasPortugues" xml:space="preserve"><value>As categorias de litígio estão em português. Pode editá-las e traduzi-las em Categorias.</value></data>
+  <data name="CategoriaAtiva" xml:space="preserve"><value>Ativa</value></data>
+  <data name="CategoriaInativa" xml:space="preserve"><value>Inativa</value></data>
+  <data name="CategoriaEmUso" xml:space="preserve"><value>Categoria em uso num litígio: não pode ser desativada.</value></data>
+  <data name="CategoriaGuardada" xml:space="preserve"><value>Categoria guardada.</value></data>
+  <data name="ValCategoriaDescricaoObrigatoria" xml:space="preserve"><value>Indique a descrição da categoria (máximo 100 caracteres).</value></data>
+  <data name="AvisoFechoLitigioIrreversivel" xml:space="preserve"><value>Ao fechar o litígio, o processo fica apenas de leitura e não pode ser reaberto. Esta ação é irreversível.</value></data>
+  <data name="LitigioAcoesPendentesBloqueiamFecho" xml:space="preserve"><value>Existem ações pendentes neste litígio. Conclua-as ou cancele-as antes de o fechar.</value></data>
 </root>
