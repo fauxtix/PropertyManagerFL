@@ -150,9 +150,12 @@ termination. Monthly payments are in [rents.md](rents.md); contracts in [contrac
   `UnsavedChangesGuard`): closing a dossier/event/action/resolution dialog with changes asks for
   confirmation, and internal navigation is blocked while a dialog is dirty.
 - Tables/SPs: `Disputas`, `DisputaPassos`, `DisputaAcoes`, `DisputaDocumentos`,
-  `LitigioCategorias`; all included in the single snapshot `SqlData_Script/PropertyManagerDB.sql`
-  (no separate litigation migration). Legacy rows with `Estado = 2` and `DataResolucao` set are
-  migrated to state 5 by that snapshot/migration history.
+  `LitigioCategorias`; all included in the snapshot `SqlData_Script/PropertyManagerDB.sql`.
+  Existing databases without the module install it with the idempotent
+  `Infrastructure/Database/FractionAlienation.sql` (creates `Alienacoes`, required by the
+  `usp_Fracoes_*` readers) followed by `LitigationModule.sql`; databases that already have an
+  earlier version of the module apply `LitigationDossierFixes.sql`. Legacy rows with
+  `Estado = 2` and `DataResolucao` set are migrated to state 5 by that snapshot/migration history.
 - Categories are DB data kept in Portuguese; the UI shows a localized warning when the UI culture
   is not Portuguese and the categories grid allows editing the description. Deactivating a category
   used by any dossier is blocked (UI + API + SP). Closing a dossier is blocked while it has pending

@@ -46,11 +46,11 @@ Resumo para quem faz `clone` (uma pergunta decide tudo: **a BD `PropertyManagerD
 | `RentUpdateReferenceYear.sql` | **Migração idempotente**: `HistoricoAtualizacaoRendas.ReferenceYear` (ano do coeficiente aplicado, com *backfill* por `YEAR(DateProcessed)`) e atualização das procedures de inserção/consulta de aumentos de renda, para que "já atualizado" seja verificado por ano de referência |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 
-> Os ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `DevelopmentInitializeLoggingFix`, `LitigationDossierFixes`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS. O módulo de litígios também está incluído no snapshot (a correção de procedimentos fica no script idempotente `LitigationDossierFixes.sql`).
+> Os ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `FractionAlienation`, `LitigationModule`, `LitigationDossierFixes`, `DevelopmentInitializeLoggingFix`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
 
 ### `SqlData_Script/PropertyManagerDB.sql`
 
-Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`) e o módulo de litígios (`FractionDisputes` + Fase A + `LitigationDossierFixes.sql`). Cria a BD `PropertyManagerDB` se não existir, cria o schema `[Identity]`, 85 tabelas, 2 funções, 6 vistas e 327 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt`, a linha de `ApplicationSettings` (com `TaxaIRS = 25`, `MesesCaucao = 1`, `ValidadeCertificadoEnergeticoEmAnos = 10`, `MarketProfile = PT`) e as 7 categorias de litígio por omissão (`LitigioCategorias`).
+Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`) e o módulo de litígios (`FractionDisputes` + Fase A + `LitigationModule.sql` + `LitigationDossierFixes.sql`). Cria a BD `PropertyManagerDB` se não existir, cria o schema `[Identity]`, 85 tabelas, 2 funções, 6 vistas e 327 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt`, a linha de `ApplicationSettings` (com `TaxaIRS = 25`, `MesesCaucao = 1`, `ValidadeCertificadoEnergeticoEmAnos = 10`, `MarketProfile = PT`) e as 7 categorias de litígio por omissão (`LitigioCategorias`).
 
 Se a BD já contiver tabelas da aplicação, o script falha logo com erro explícito (não corre em BD não vazia). Os 3 avisos `maximum key length for a clustered index is 900 bytes` (`PK_UserLogins/UserRoles/UserTokens`) são esperados no esquema Identity.
 
@@ -86,7 +86,7 @@ WHERE Id = 1;
 
 3. Verificar com as queries da secção 5.
 
-> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Inclui o snapshot limpo anterior + migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`) e o módulo de litígios, e foi verificado num BD vazio (contagens de objetos e todas as 85 tabelas). Foi ajustado para (a) criar a BD se faltar, (b) falhar cedo em BD não vazia, (c) usar UTF-16 LE com BOM (formato nativo do SMO), que preserva os acentos e evita o `Msg 102` da linha 1, e (d) incluir `HistoricoAtualizacaoRendas.ReferenceYear`, as procedures de aumentos de renda atualizadas e os litígios. A próxima regeneração SMO deve manter estes pontos. Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
+> ℹ️ `SqlData_Script/PropertyManagerDB.sql` é um *snapshot* gerado e **não deve ser editado à mão**. Inclui o snapshot limpo anterior + migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`, `LitigationModule.sql`, `LitigationDossierFixes.sql`) e o módulo de litígios, e foi verificado num BD vazio (contagens de objetos e todas as 85 tabelas). Foi ajustado para (a) criar a BD se faltar, (b) falhar cedo em BD não vazia, (c) usar UTF-16 LE com BOM (formato nativo do SMO), que preserva os acentos e evita o `Msg 102` da linha 1, e (d) incluir `HistoricoAtualizacaoRendas.ReferenceYear`, as procedures de aumentos de renda atualizadas e os litígios. A próxima regeneração SMO deve manter estes pontos. Após futuras alterações de esquema/procedures, tem de ser regenerado novamente. Numa BD já existente, use a migração idempotente da secção 4 — nunca o snapshot.
 
 ## 4. Atenção: os scripts não são idempotentes
 
@@ -167,10 +167,18 @@ Instalações frescas já incluem estas alterações no snapshot; o CD não apli
 
 ### Litígios
 
-O módulo de litígios está **incluído no snapshot** `SqlData_Script/PropertyManagerDB.sql` — **não há migração separada**. Inclui as tabelas `Disputas`, `DisputaPassos`, `LitigioCategorias` (7 categorias por omissão), `DisputaAcoes` e `DisputaDocumentos`, as procedures `usp_Disputas_*`, `usp_DisputaPassos_*`, `usp_LitigioCategorias_*`, `usp_DisputaAcoes_*`, `usp_DisputaDocumentos_*` e as leituras `usp_Fracoes_*` atualizadas (bloqueio da fração apenas por dossier aberto do inquilino/contrato atual).
+O módulo de litígios está **incluído no snapshot** `SqlData_Script/PropertyManagerDB.sql` e existe também a migração idempotente **`LitigationModule.sql`** para BDs já existentes que ainda não têm o módulo. Inclui as tabelas `Disputas`, `DisputaPassos`, `LitigioCategorias` (7 categorias por omissão), `DisputaAcoes` e `DisputaDocumentos`, as procedures `usp_Disputas_*`, `usp_DisputaPassos_*`, `usp_LitigioCategorias_*`, `usp_DisputaAcoes_*`, `usp_DisputaDocumentos_*` e as leituras `usp_Fracoes_*` atualizadas (bloqueio da fração apenas por dossier aberto do inquilino/contrato atual).
 
 - Os ficheiros de documentos anexados ficam em `PropertyManagerFL.UI/wwwroot/uploads/litigios/{disputaId}/` (não é preciso criar pastas à mão).
-- Numa BD Dev/test existente criada antes de os litígios estarem no snapshot, recriar a partir do snapshot (perde dados de teste) ou, em Produção, atualizar apenas com backup e autorização. O CD não aplica SQL.
+- Numa BD Dev/test ou de Produção existente que **não tenha** o módulo de litígios (categorias em falta), aplicar com backup e autorização, por esta ordem:
+  1. `FractionAlienation.sql` (cria `dbo.Alienacoes`; os leitores de `usp_Fracoes_*` do módulo de litígios referenciam essa tabela);
+  2. `LitigationModule.sql` (cria tabelas, seed das 7 categorias, procedures e leitores de frações com `EmLitigio`).
+
+  ```powershell
+  sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB -i PropertyManagerFL.Infrastructure\Database\FractionAlienation.sql -b
+  sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB -i PropertyManagerFL.Infrastructure\Database\LitigationModule.sql -b
+  ```
+- O CD não aplica SQL.
 
 Numa BD que já tenha o módulo de litígios (criada com uma versão anterior do snapshot), aplicar a correção idempotente que atualiza `usp_Disputas_Update` (persistir a fração editada do dossier) e as procedures `usp_DisputaAcoes_*` (devolver `PassoAnulado` e validar que o acontecimento associado pertence ao mesmo dossier e não está anulado):
 
