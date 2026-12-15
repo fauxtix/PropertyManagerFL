@@ -358,7 +358,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                 {
                     int id_Inquilino = await connection.QueryFirstOrDefaultAsync<int>(
                         @"SELECT TOP (1) ID_Inquilino FROM Arrendamentos
-                          WHERE ID_Fracao = @id AND Ativo = 1 AND Data_Saida IS NULL
+                          WHERE ID_Fracao = @id AND Ativo = 1
                           ORDER BY Data_Inicio DESC, Id DESC",
                         param: new { id });
 

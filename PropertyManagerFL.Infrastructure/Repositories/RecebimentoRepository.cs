@@ -526,10 +526,41 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             {
                 _logger.LogInformation("Atualiza valor do pagamento (temp), antes de o entregar à BD");
 
+                var parameters = new DynamicParameters();
+
+             //   @Id int,
+             //   @ID_Propriedade int,
+             //   @ID_TipoRecebimento int,
+             //   @ID_Inquilino int,
+             //   @DataMovimento datetime,
+	            //@Estado int,
+             //   @Renda bit,
+	            //@RendaAtualizada bit = 0,
+             //   @ValorPrevisto decimal,
+             //   @ValorRecebido decimal,
+	            //@ValorEmFalta decimal,
+             //   @GeradoPeloPrograma bit
+             //   @Notas varchar(512),
+
+
+
+                parameters.Add("@Id", alteraRecebimento.Id);
+                parameters.Add("@ID_Propriedade", alteraRecebimento.ID_Propriedade);
+                parameters.Add("@ID_TipoRecebimento", alteraRecebimento.ID_TipoRecebimento);
+                parameters.Add("@ID_Inquilino", alteraRecebimento.ID_Inquilino);
+                parameters.Add("@DataMovimento", alteraRecebimento.DataMovimento);
+                parameters.Add("@Estado", alteraRecebimento.Estado);
+                parameters.Add("@Renda", alteraRecebimento.Renda);
+                parameters.Add("@ValorPrevisto", alteraRecebimento.ValorPrevisto);
+                parameters.Add("@ValorRecebido", alteraRecebimento.ValorRecebido);
+                parameters.Add("@ValorEmFalta", alteraRecebimento.ValorEmFalta);
+                parameters.Add("@GeradoPeloPrograma", true);
+                parameters.Add("@Notas", alteraRecebimento.Notas);
+
                 using (var connection = _context.CreateConnection())
                 {
                     var result = await connection.ExecuteAsync("usp_Recebimentos_Temp_Update",
-                        param: alteraRecebimento,
+                        param: parameters,
                         commandType: CommandType.StoredProcedure);
                     return result > 0;
                 }

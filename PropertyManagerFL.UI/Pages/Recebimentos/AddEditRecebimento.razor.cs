@@ -45,7 +45,7 @@ public partial class AddEditRecebimento
 
     protected DateTime transactionDate { get; set; } = DateTime.Now;
 
-    // TODO mostrar valor em dívida, após selecionar fração
+    // TODO mostrar valor em dï¿½vida, apï¿½s selecionar fraï¿½ï¿½o
     protected decimal UnitDueValue { get; set; } = 0;
     protected bool DueRentsSelected = false;
 
@@ -116,49 +116,104 @@ public partial class AddEditRecebimento
         }
 
         SelectedRecord!.ID_TipoRecebimento = idxTipoRecebimento;
+
+        // Ao mudar o tipo, a lista de fraÃ§Ãµes Ã© reposta; se a fraÃ§Ã£o jÃ¡ selecionada
+        // deixou de existir na nova lista, limpa seleÃ§Ã£o/valor. Se ainda existe,
+        // recarrega para garantir que o campo "Valor recebido" fica habilitado
+        // (o ValueChange da fraÃ§Ã£o pode nÃ£o disparar em todos os cenÃ¡rios).
+        if (idxFracao > 0 && Fracoes?.Any(f => f.Id == idxFracao) == true)
+        {
+            await LoadFracaoAsync(idxFracao);
+        }
+        else if (idxFracao > 0)
+        {
+            idxFracao = 0;
+            SelectedRecord.ID_Propriedade = 0;
+            SelectedRecord.ID_Inquilino = 0;
+            EnableValue = false;
+            HideTenantName = true;
+            nomeInquilino = string.Empty;
+            ValorRenda = 0;
+        }
+
         StateHasChanged();
     }
 
     protected async Task onChangeFracao(Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, LookupTableVM> args)
     {
-        idxFracao = args.Value;
-        SelectedRecord!.ID_Propriedade = idxFracao;
-        var unit = await FracoesService.GetFracao_ById(idxFracao);
+        await LoadFracaoAsync(args.Value);
+    }
 
-        if (PagamentoRenda)
+    protected async Task LoadFracaoAsync(int fracaoId)
+    {
+        try
         {
-            ValorRenda = unit.ValorRenda;
-            ultimoPagamentoRenda = await ArrendamentosService.GetLastPaymentDate(idxFracao);
+            idxFracao = fracaoId;
+            SelectedRecord!.ID_Propriedade = idxFracao;
+
+            if (idxFracao <= 0)
+            {
+                EnableValue = false;
+                HideTenantName = true;
+                return;
+            }
+
+            var unit = await FracoesService.GetFracao_ById(idxFracao);
+            if (unit is null)
+            {
+                EnableValue = false;
+                HideTenantName = true;
+                WarningMessage = L["TituloFracao"] + ": " + L["TituloNaoHaDadosParaMostrar"];
+                WarningVisibility = true;
+                return;
+            }
+
+            if (PagamentoRenda)
+            {
+                ValorRenda = unit.ValorRenda;
+                ultimoPagamentoRenda = await ArrendamentosService.GetLastPaymentDate(idxFracao);
+            }
+            else
+            {
+                ValorRenda = unit.ValorRenda;
+                ultimoPagamentoRenda = await ArrendamentosService.GetLastPaymentDate(idxFracao);
+            }
+
+            idInquilino = await ArrendamentosService.GetIdInquilino_ByUnitId(idxFracao);
+            if (idInquilino <= 0)
+            {
+                EnableValue = false;
+                HideTenantName = true;
+                WarningMessage = L["MSG_ApiError"];
+                WarningVisibility = true;
+                return;
+            }
+
+            MaxValueAllowed = await RecebimentosService.GetMaxValueAllowed_ManualInput(idInquilino);
+            if (MaxValueAllowed == -1) // no debts, max value can be set for no higher than 3x the value of the fee (rent value)
+            {
+                MaxValueAllowed = ValorRenda * 3;
+            }
+
+            nomeInquilino = await ArrendamentosService.GetNomeInquilino(idInquilino);
+            nomeInquilino = nomeInquilino?.Replace("\"", "") ?? string.Empty;
+            SelectedRecord.ID_Inquilino = idInquilino;
+            SelectedRecord.ValorRecebido = ValorRenda;
+
+            EnableValue = true;
+            HideTenantName = false;
         }
-        else
+        catch (Exception ex)
         {
-            ValorRenda = 0;
+            EnableValue = false;
+            HideTenantName = true;
+            WarningMessage = ex.Message;
+            WarningVisibility = true;
         }
-
-
-        idInquilino = await ArrendamentosService.GetIdInquilino_ByUnitId(idxFracao);
-        if (!EditMode)
+        finally
         {
-            ValorRenda = (await FracoesService.GetFracao_ById(idxFracao)).ValorRenda;
-            ultimoPagamentoRenda = await ArrendamentosService.GetLastPaymentDate(idxFracao);
+            StateHasChanged();
         }
-
-        MaxValueAllowed = await RecebimentosService.GetMaxValueAllowed_ManualInput(idInquilino);
-        if (MaxValueAllowed == -1) // no debts, max value can be set for no higher than 3x the value of the fee (rent value)-- could be more... ==> configured in appsetting?
-        {
-            // máximo = 3x renda (mais que isso, inquilino deverá ter contrato revogado (?))
-            MaxValueAllowed = ValorRenda * 3;
-        }
-
-        nomeInquilino = await ArrendamentosService.GetNomeInquilino(idInquilino);
-        nomeInquilino = nomeInquilino.Replace("\"", "");
-        SelectedRecord.ID_Inquilino = idInquilino;
-
-        SelectedRecord.ValorRecebido = ValorRenda;
-
-        EnableValue = true;
-        HideTenantName = false;
-        StateHasChanged();
     }
 
     protected void OnDateChange(ChangedEventArgs<DateTime> args)
@@ -170,7 +225,7 @@ public partial class AddEditRecebimento
     protected void onAmountChanged(Syncfusion.Blazor.Inputs.ChangeEventArgs<decimal> args)
     {
         var inputAmount = args.Value;
-        if (inputAmount > MaxValueAllowed && PagamentoRenda) // TODO não faz sentido  esta validação; este form não permitirá criação de pagamento de rendas
+        if (inputAmount > MaxValueAllowed && PagamentoRenda) // TODO nï¿½o faz sentido  esta validaï¿½ï¿½o; este form nï¿½o permitirï¿½ criaï¿½ï¿½o de pagamento de rendas
         {
             AlertVisibility = true;
             WarningMessage = $"{L["TituloValorMaximoPermitido"]} {MaxValueAllowed} {L["TituloUltrapassado"]}. {L["TituloVerificar"]}";
