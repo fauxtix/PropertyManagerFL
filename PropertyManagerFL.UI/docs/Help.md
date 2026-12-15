@@ -20,6 +20,7 @@
 - [5. Frações](#fracoes)
 - [6. Inquilinos](#inquilinos)
 - [7. Arrendamentos](#arrendamentos)
+  - [7.6 Litígios (dossier)](#litigios)
 - [8. Rendas e pagamentos](#rendas-pagamentos)
 - [9. Despesas](#despesas)
 - [10. Contactos, proprietário e documentos](#contactos-documentos)
@@ -355,7 +356,7 @@ Em **Arrendamentos → Coeficientes** (`/updatecoefficients`) pode gerir os coef
 
 > 💡 Consoante a configuração da instalação, o menu *Arrendamentos* pode aparecer com submenus (Manutenção e Atualização de rendas) em vez de um único item.
 
-### 7.6 Litígios (dossier)
+### 7.6 Litígios (dossier) {#litigios}
 
 Página: **Litígios** (`/litigios`).
 

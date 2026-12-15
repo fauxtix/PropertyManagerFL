@@ -20,6 +20,7 @@
 - [5. Units](#fracoes)
 - [6. Tenants](#inquilinos)
 - [7. Leases](#arrendamentos)
+  - [7.6 Litigation (dossier)](#litigios)
 - [8. Rents and payments](#rendas-pagamentos)
 - [9. Expenses](#despesas)
 - [10. Contacts, owner and documents](#contactos-documentos)
@@ -354,7 +355,7 @@ In **Leases → Coefficients** (`/updatecoefficients`) you can manage the coeffi
 
 > 💡 Depending on the installation settings, the *Leases* menu may appear with submenus (Maintenance and Rent update) instead of a single item.
 
-### 7.6 Litigation (dossier)
+### 7.6 Litigation (dossier) {#litigios}
 
 Page: **Disputes** (`/litigios`).
 

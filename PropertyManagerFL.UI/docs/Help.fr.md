@@ -20,6 +20,7 @@
 - [5. Unités](#fracoes)
 - [6. Locataires](#inquilinos)
 - [7. Baux](#arrendamentos)
+  - [7.6 Litiges (dossier)](#litigios)
 - [8. Loyers et paiements](#rendas-pagamentos)
 - [9. Dépenses](#despesas)
 - [10. Contacts, propriétaire et documents](#contactos-documentos)
@@ -354,7 +355,7 @@ Dans **Baux → Coefficients** (`/updatecoefficients`), vous pouvez gérer les c
 
 > 💡 Selon la configuration de l’installation, le menu *Baux* peut apparaître avec des sous-menus (Maintenance et Mise à jour des loyers) au lieu d’un seul élément.
 
-### 7.6 Litiges (dossier)
+### 7.6 Litiges (dossier) {#litigios}
 
 Page : **Litiges** (`/litigios`).
 
