@@ -8,6 +8,7 @@ using PropertyManagerFL.Application.ViewModels.Fracoes;
 using PropertyManagerFL.Application.ViewModels.Imoveis;
 using PropertyManagerFL.Application.ViewModels.Inquilinos;
 using PropertyManagerFL.Infrastructure.Security;
+using PropertyManagerFL.UI.ApiWrappers;
 using PropertyManagerFL.UI.DirtyTracking;
 using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Inputs;

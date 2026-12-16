@@ -141,8 +141,9 @@ termination. Monthly payments are in [rents.md](rents.md); contracts in [contrac
   (DocIO + `DocIORenderer`, same stack as contracts/letters): identification, actions, events
   (chronological ascending, annulled shown with reason), attached documents (list only; files are
   not embedded) and lease letters. Fixed labels follow the UI culture passed by
-  `WrapperDisputas.ExportPdfAsync` through the UI-only `IDisputaExportService` (pt/en/es/fr,
-  fallback pt-PT). The `/litigios` detail has an **Exportar PDF** button that previews the PDF in a
+  `WrapperDisputas.ExportPdfAsync` through the UI-local `IDisputaExportService`
+  (`UI/ApiWrappers/IDisputaExportService.cs`; pt/en/es/fr, fallback pt-PT).
+  The `/litigios` detail has an **Exportar PDF** button that previews the PDF in a
   dialog (`SfPdfViewer2`, download/print) for open and closed dossiers.
   Read them from `ArrendamentoVM.DataEnvioCartaAtrasoRenda`; the older `DataEnvioCartaAtraso`
   property never maps (column name mismatch) and is kept untouched.

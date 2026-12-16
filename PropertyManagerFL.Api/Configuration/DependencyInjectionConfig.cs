@@ -67,7 +67,7 @@ public static class DependencyInjectionConfig
         services.AddScoped<IAppointmentRepository, AppointmentRepository>();
         services.AddScoped<INotificationRepository, NotificationRepository>();
         services.AddScoped<INotificationService, PropertyManagerFL.Infrastructure.Services.NotificationService>();
-        services.AddScoped<IDisputaService, PropertyManagerFL.Application.Services.AppManager.DisputaService>();
+        services.AddScoped<IDisputaService, PropertyManagerFL.Infrastructure.Services.DisputaService>();
 
     }
 }
