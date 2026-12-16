@@ -269,13 +269,16 @@ else
                                         @{
                                             TenantId = (context as InquilinoVM)!.Id;
                                             var docs = GetTenantDocuments(TenantId);
-                                            <div class="row my-2">
-                                                <div class="col d-flex justify-content-start">
-                                                    <SfButton CssClass="e-success e-round-corner" IconCss="fa fa-plus" Content="@L["btnNovo"]"
-                                                              @onclick="@onAddTenantDocument" IsPrimary="true">
-                                                    </SfButton>
+                                            @if ((context as InquilinoVM)?.Ativo == true)
+                                            {
+                                                <div class="row my-2">
+                                                    <div class="col d-flex justify-content-start">
+                                                        <SfButton CssClass="e-success e-round-corner" IconCss="fa fa-plus" Content="@L["btnNovo"]"
+                                                                  @onclick="@onAddTenantDocument" IsPrimary="true">
+                                                        </SfButton>
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            }
                                             <SfGrid TValue="DocumentoInquilinoVM"
                                                     DataSource="docs"
                                                     AllowFiltering="false"
@@ -526,9 +529,12 @@ else
         </Content>
         <FooterTemplate>
             <div>
-                <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
-                          @onclick="SaveTenantData" Content="@L["btnSalvar"]">
-                </SfButton>
+                @if (RecordMode == OpcoesRegisto.Gravar || RecordMode == OpcoesRegisto.Inserir)
+                {
+                    <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                              @onclick="SaveTenantData" Content="@L["btnSalvar"]">
+                    </SfButton>
+                }
                 <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
                           @onclick="(()=>CloseEditDialog())" Content="@L["BtnSalir"]">
                 </SfButton>
@@ -551,9 +557,12 @@ else
         </Content>
         <FooterTemplate>
             <div>
-                <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
-                          @onclick="SaveFiadorData" Content="@L["btnSalvar"]">
-                </SfButton>
+                @if (RecordMode == OpcoesRegisto.Gravar || RecordMode == OpcoesRegisto.Inserir)
+                {
+                    <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                              @onclick="SaveFiadorData" Content="@L["btnSalvar"]">
+                    </SfButton>
+                }
                 <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
                           @onclick="(()=>CloseEditDialog())" Content="@L["BtnSalir"]">
                 </SfButton>
@@ -575,9 +584,12 @@ else
         </Content>
         <FooterTemplate>
             <div>
-                <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
-                          @onclick="SaveTenantDocument" Content="@L["btnSalvar"]">
-                </SfButton>
+                @if (RecordMode == OpcoesRegisto.Gravar || RecordMode == OpcoesRegisto.Inserir)
+                {
+                    <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                              @onclick="SaveTenantDocument" Content="@L["btnSalvar"]">
+                    </SfButton>
+                }
                 <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
                           @onclick="CloseTenantDocumentDialog" Content="@L["BtnSalir"]">
                 </SfButton>

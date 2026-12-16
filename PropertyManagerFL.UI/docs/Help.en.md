@@ -2,7 +2,7 @@
 
 > Practical guide to the **Property Manager** application: properties, units, tenants, lease agreements, rents, payments, expenses, documents, messages, calendar and administration.
 >
-> Written for end users and administrators. No programming knowledge is required.
+> Written for the application's single user. No programming knowledge is required.
 >
 > 💡 This manual is available **inside the application**: click the `?` button in the **top bar** to open it in a dialog without leaving the page you are on.
 >
@@ -339,7 +339,7 @@ The toolbar and context menu allow you to:
 
 Ending is **transactional**: it sets the leave date, frees the unit, writes history and appends `Contrato já não está ativo; decisão tomada em <date>` to the lease, tenant and eligible guarantor notes. Nothing is deleted — tenants, guarantors and leases remain queryable. The tenant is archived; the guarantor is archived only when it has no other active lease.
 
-> ⚠️ Outstanding debt **does not block** termination, but it raises a warning alert for all users with a suggested action to settle the debt.
+> ⚠️ Outstanding debt **does not block** termination, but it raises a warning alert with a suggested action to settle the debt.
 
 > ℹ️ The dialog also shows a non-blocking reminder about the **revocation letter**: it uses the configured send/response deadlines and asks for confirmation when there is no sent letter, the response is overdue, or the letter was sent too late. The lease date is never changed automatically.
 

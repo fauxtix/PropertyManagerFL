@@ -303,8 +303,18 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             SelectedTenant = await inquilinoService!.GetInquilino_ById(TenantId);
             OriginalTenantData = DirtyState.Snapshot(SelectedTenant);
-            EditCaption = $"{L["EditMsg"]} {L["TituloInquilino"]}";
-            RecordMode = OpcoesRegisto.Gravar;
+
+            if (SelectedTenant?.Ativo == false)
+            {
+                EditCaption = $"{L["TituloInquilino"]}";
+                RecordMode = OpcoesRegisto.Info;
+            }
+            else
+            {
+                EditCaption = $"{L["EditMsg"]} {L["TituloInquilino"]}";
+                RecordMode = OpcoesRegisto.Gravar;
+            }
+
             AddEditTenantVisibility = true;
         }
 
@@ -319,10 +329,18 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
                 OriginalTenantData = DirtyState.Snapshot(SelectedTenant);
+                if (SelectedTenant.Ativo)
+                {
+                    EditCaption = $"{L["EditMsg"]} {L["TituloInquilino"]}";
+                    RecordMode = OpcoesRegisto.Gravar;
+                }
+                else
+                {
+                    EditCaption = $"{L["TituloInquilino"]}";
+                    RecordMode = OpcoesRegisto.Info;
+                }
 
                 AddEditTenantVisibility = true;
-                EditCaption = $"{L["EditMsg"]} {L["TituloInquilino"]}";
-                RecordMode = OpcoesRegisto.Gravar;
             }
 
             if (args.CommandColumn.Type == CommandButtonType.Delete)
@@ -391,8 +409,18 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
+                if (SelectedGuarantor.Ativo)
+                {
+                    EditCaption = $"{L["EditMsg"]} {L["TituloFiador"]}";
+                    RecordMode = OpcoesRegisto.Gravar;
+                }
+                else
+                {
+                    EditCaption = $"{L["TituloFiador"]}";
+                    RecordMode = OpcoesRegisto.Info;
+                }
+
                 AddEditFiadorVisibility = true;
-                RecordMode = OpcoesRegisto.Gravar;
             }
 
             if (args.CommandColumn.Type == CommandButtonType.Delete)
@@ -466,8 +494,18 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             SelectedGuarantor = DirtyState.Snapshot(args.RowData) ?? new FiadorVM();
             OriginalGuarantorData = DirtyState.Snapshot(SelectedGuarantor);
-            EditCaption = $"{L["EditMsg"]} {L["TituloFiador"]}";
-            RecordMode = OpcoesRegisto.Gravar;
+
+            if (SelectedGuarantor.Ativo)
+            {
+                EditCaption = $"{L["EditMsg"]} {L["TituloFiador"]}";
+                RecordMode = OpcoesRegisto.Gravar;
+            }
+            else
+            {
+                EditCaption = $"{L["TituloFiador"]}";
+                RecordMode = OpcoesRegisto.Info;
+            }
+
             AddEditFiadorVisibility = true;
         }
 
@@ -646,14 +684,31 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             if (args!.CommandColumn!.Type == CommandButtonType.Edit)
             {
+                if (SelectedTenant?.Ativo == false)
+                {
+                    EditCaption = $"{L["TituloDocumento"]}";
+                    RecordMode = OpcoesRegisto.Info;
+                }
+                else
+                {
+                    EditCaption = $"{L["EditMsg"]} {L["TituloDocumento"]}";
+                    RecordMode = OpcoesRegisto.Gravar;
+                }
+
                 AddEditDocumentVisibility = true;
-                EditCaption = $"{L["EditMsg"]} {L["TituloDocumento"]}";
-                RecordMode = OpcoesRegisto.Gravar;
                 StateHasChanged();
             }
 
             if (args.CommandColumn.Type == CommandButtonType.Delete)
             {
+                if (SelectedTenant?.Ativo == false)
+                {
+                    AlertVisibility = true;
+                    alertTitle = L["DeleteMsg"] + " " + L["TituloDocumento"];
+                    WarningMessage = L["ArchiveAlreadyArchivedTenant"];
+                    return;
+                }
+
                 DeleteDocumentVisibility = true;
                 DeleteCaption = $"{L["DeleteMsg"]} {L["TituloDocumento"]}";
                 StateHasChanged();
@@ -728,6 +783,19 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             WarningMessage = string.Empty;
             WarningVisibility = false;
 
+            if (RecordMode != OpcoesRegisto.Gravar && RecordMode != OpcoesRegisto.Inserir)
+            {
+                return;
+            }
+
+            if (RecordMode == OpcoesRegisto.Gravar && SelectedTenant?.Ativo == false)
+            {
+                AlertVisibility = true;
+                alertTitle = L["Atualiza��ǜo de dados do inquilino"];
+                WarningMessage = L["ArchiveAlreadyArchivedTenant"];
+                return;
+            }
+
             var tenantEx = await MapTenantDataForValidation();
             ValidationsMessages = validatorService.ValidateTenantEntries(tenantEx);
 
@@ -795,6 +863,19 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             WarningMessage = string.Empty;
             WarningVisibility = false;
 
+            if (RecordMode != OpcoesRegisto.Gravar && RecordMode != OpcoesRegisto.Inserir)
+            {
+                return;
+            }
+
+            if (RecordMode == OpcoesRegisto.Gravar && SelectedGuarantor?.Ativo == false)
+            {
+                AlertVisibility = true;
+                alertTitle = L["Atualiza��ǜo de dados do Fiador"];
+                WarningMessage = L["ArchiveAlreadyArchivedGuarantor"];
+                return;
+            }
+
             ValidationsMessages = validatorService.ValidateFiadorEntries(SelectedGuarantor!);
 
             if (ValidationsMessages == null)
@@ -855,8 +936,22 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         public async Task SaveTenantDocument()
         {
+            if (RecordMode != OpcoesRegisto.Gravar && RecordMode != OpcoesRegisto.Inserir)
+            {
+                return;
+            }
+
+            if (SelectedTenant?.Ativo == false)
+            {
+                AlertVisibility = true;
+                alertTitle = L["Atualizar dados do documento"];
+                WarningMessage = L["ArchiveAlreadyArchivedTenant"];
+                return;
+            }
+
             if (RecordMode == OpcoesRegisto.Gravar)
             {
+
                 alertTitle = L["Atualizar dados do documento"];
 
                 bool updateOk = await inquilinoService!.AtualizaDocumentoInquilino(TenantDocument!.Id, TenantDocument!);

@@ -2,7 +2,7 @@
 
 > Guia prático da aplicação **Property Manager**: imóveis, frações, inquilinos, contratos de arrendamento, rendas, pagamentos, despesas, documentos, mensagens, agenda e administração.
 >
-> Destina-se a utilizadores finais e administradores. Não são necessários conhecimentos de programação.
+> Destina-se ao único utilizador da aplicação. Não são necessários conhecimentos de programação.
 >
 > 💡 Este manual está disponível **dentro da aplicação**: clique no botão `?` na **barra superior** para o abrir num diálogo, sem perder a página onde está.
 >
@@ -340,7 +340,7 @@ A barra de ferramentas e o menu de contexto permitem:
 
 Terminar é uma operação **transacional**: marca a data de saída, liberta a fração, grava o histórico e anexa `Contrato já não está ativo; decisão tomada em <data>` às notas do contrato, do inquilino e do fiador elegível. Nada é apagado — inquilinos, fiadores e contratos continuam consultáveis. O inquilino é arquivado; o fiador só é arquivado se não estiver noutro contrato ativo.
 
-> ⚠️ Existirem rendas em dívida **não impede** o fim do contrato, mas gera um alerta de aviso para todos os utilizadores, com sugestão de regularizar a dívida.
+> ⚠️ Existirem rendas em dívida **não impede** o fim do contrato, mas gera um alerta de aviso, com sugestão de regularizar a dívida.
 
 > ℹ️ O diálogo também avisa, sem bloquear, sobre a **carta de revogação**: usa os prazos configurados para o envio e a resposta e pede confirmação quando não há registo de envio, a resposta está atrasada ou a carta foi enviada com pouca antecedência. A data do contrato nunca é alterada automaticamente.
 

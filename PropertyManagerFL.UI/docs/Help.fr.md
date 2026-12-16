@@ -2,7 +2,7 @@
 
 > Guide pratique de l’application **Property Manager** : immeubles, unités, locataires, baux, loyers, paiements, dépenses, documents, messages, agenda et administration.
 >
-> Destiné aux utilisateurs finaux et aux administrateurs. Aucune connaissance en programmation n’est nécessaire.
+> Destiné au seul utilisateur de l’application. Aucune connaissance en programmation n’est nécessaire.
 >
 > 💡 Ce manuel est disponible **dans l’application** : cliquez sur le bouton `?` dans la **barre supérieure** pour l’ouvrir dans une boîte de dialogue, sans quitter la page en cours.
 >
@@ -339,7 +339,7 @@ La barre d’outils et le menu contextuel permettent de :
 
 Terminer est une opération **transactionnelle** : elle fixe la date de sortie, libère l’unité, écrit l’historique et ajoute `Contrato já não está ativo; decisão tomada em <date>` aux notes du bail, du locataire et du garant éligible. Rien n’est supprimé — locataires, garants et baux restent consultables. Le locataire est archivé ; le garant ne l’est que s’il n’a pas d’autre bail actif.
 
-> ⚠️ Des loyers impayés **n’empêchent pas** la fin du bail, mais déclenchent une alerte d’avertissement pour tous les utilisateurs, avec une suggestion de régularisation.
+> ⚠️ Des loyers impayés **n’empêchent pas** la fin du bail, mais déclenchent une alerte d’avertissement, avec une suggestion de régularisation.
 
 > ℹ️ Le dialogue affiche aussi un avertissement non bloquant sur la **lettre de révocation** : il utilise les délais configurés pour l’envoi et la réponse et demande confirmation en l’absence de lettre envoyée, si la réponse est en retard ou si la lettre a été envoyée trop tard. La date du bail n’est jamais modifiée automatiquement.
 

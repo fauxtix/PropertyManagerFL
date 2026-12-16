@@ -253,7 +253,7 @@ Estas regras são calculadas no servidor; não é preciso configurar nada para a
 
 Cada aviso é uma tarefa: `ReadAt` passa a significar **concluído em** (`IsCompleted`), não "lido". Abrir o aviso não altera esse estado; o botão **Concluir/Reabrir** é que o altera. Um aviso concluído não é recriado pelos refreshes seguintes.
 
-Ao arrancar, a API executa `SeedAlertsForAllUsersAsync` para todos os utilizadores em `dbo.AspNetUsers`, pelo que uma base nova fica com os alertas pendentes desde o primeiro minuto. A operação é idempotente (não duplica avisos). Também está disponível `POST /api/Notifications/alerts/refresh-all` (protegido pela ApiKey).
+Ao arrancar, a API executa `SeedAlertsForAllUsersAsync` para o único utilizador registado em `dbo.AspNetUsers`, pelo que uma base nova fica com os alertas pendentes desde o primeiro minuto. A operação é idempotente (não duplica avisos). Também está disponível `POST /api/Notifications/alerts/refresh-all` (protegido pela ApiKey).
 
 Ao atualizar uma BD que já continha notificações com o significado antigo de "lida", essas linhas **não devem** ser interpretadas como concluídas. Faça primeiro um backup e limpe a caixa de entrada uma única vez, deixando o arranque da API gerar os alertas pendentes:
 

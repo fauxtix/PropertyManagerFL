@@ -120,7 +120,7 @@ Notas importantes:
 - Se criar pools novos noutro servidor, executar `Login_App.sql`, `Login_Api.sql` e `UsersAndSchemas.sql` e dar `db_owner` — ver [DATABASE.md](DATABASE.md).
 - A binding 4310 é criada sem SNI por ser uma porta dedicada; assim o IIS não mostra o aviso *"Não foi criado um site SSL predefinido"*.
 - O script para os pools antes de copiar os ficheiros (incluindo os antigos `PropertyManagerFL.Api` / `PropertyManagerFL.UI`, que podem reter DLLs em `w3wp.exe`) e volta a arrancá-los no `finally`, mesmo se o deploy falhar.
-- A cópia é por sobrescrita: **nunca apaga** a pasta de destino, para preservar ficheiros carregados pelos utilizadores.
+- A cópia é por sobrescrita: **nunca apaga** a pasta de destino, para preservar ficheiros carregados pelo utilizador.
 - Os 8 modelos `.dotx` são publicados com a API (`CopyToOutputDirectory` no `PropertyManagerFL.Api.csproj`). O CI verifica a sua presença no output de publish e o CD verifica tanto o output como a pasta `Reports\Docs` do IIS, falhando o deploy se faltarem. **Não copiar ficheiros manualmente para o IIS**: corrigir a regra de publicação e voltar a deployar.
 - O CD concede `Modify`, de forma idempotente, a **todas as pastas onde a app escreve em runtime**:
   - `Api\Reports\Docs` → pools `PropertyManagerFL` e `PropertyManagerApi` (modelos `.dotx`, subpastas e cartas geradas);

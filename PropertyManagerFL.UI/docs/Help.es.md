@@ -2,7 +2,7 @@
 
 > Guía práctica de la aplicación **Property Manager**: inmuebles, unidades, inquilinos, contratos de arrendamiento, rentas, pagos, gastos, documentos, mensajes, agenda y administración.
 >
-> Destinado a usuarios finales y administradores. No se necesitan conocimientos de programación.
+> Destinado al único usuario de la aplicación. No se necesitan conocimientos de programación.
 >
 > 💡 Este manual está disponible **dentro de la aplicación**: haga clic en el botón `?` de la **barra superior** para abrirlo en un diálogo sin abandonar la página en la que se encuentra.
 >
@@ -339,7 +339,7 @@ La barra de herramientas y el menú contextual permiten:
 
 Terminar es una operación **transaccional**: establece la fecha de salida, libera la unidad, guarda el historial y añade `Contrato já não está ativo; decisão tomada em <data>` a las notas del contrato, del inquilino y del fiador que cumpla los requisitos. No se elimina nada: inquilinos, fiadores y contratos siguen siendo consultables. El inquilino se archiva; el fiador solo se archiva si no tiene otro contrato activo.
 
-> ⚠️ Tener rentas pendientes **no impide** terminar el contrato, pero genera una alerta de aviso para todos los usuarios con una sugerencia para regularizar la deuda.
+> ⚠️ Tener rentas pendientes **no impide** terminar el contrato, pero genera una alerta de aviso con una sugerencia para regularizar la deuda.
 
 > ℹ️ El diálogo también avisa, sin bloquear, sobre la **carta de revocación**: usa los plazos configurados de envío y respuesta y pide confirmación si no hay constancia de envío, la respuesta está atrasada o la carta se envió con poca antelación. La fecha del contrato nunca se cambia automáticamente.
 

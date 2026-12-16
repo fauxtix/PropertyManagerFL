@@ -24,7 +24,7 @@ else
             <div class="row">
                 <div class="col-md-6">
                     <div class="form-group">
-                        <SfTextBox Enabled="true"
+                        <SfTextBox Enabled="@CanEdit"
                                    Placeholder="@L["TituloNome"]"
                                    CssClass="e-field  e-corner"
                                    FloatLabelType="@FloatLabelType.Always"
@@ -32,7 +32,7 @@ else
                         </SfTextBox>
                     </div>
                     <div class="form-group mt-2">
-                        <SfTextBox Enabled="true"
+                        <SfTextBox Enabled="@CanEdit"
                                    Placeholder="@L["TituloMorada"]"
                                    CssClass="e-field  e-corner"
                                    FloatLabelType="FloatLabelType.Always"
@@ -40,7 +40,7 @@ else
                         </SfTextBox>
                     </div>
                     <div class="form-group mt-2">
-                        <SfTextBox Enabled="true"
+                        <SfTextBox Enabled="@CanEdit"
                                    Placeholder="@L["TituloCodigoPostal"]"
                                    CssClass="e-field  e-corner"
                                    FloatLabelType="FloatLabelType.Always"
@@ -65,6 +65,7 @@ else
                         {
                             <SfDropDownList TValue="int" TItem="LookupTableVM" AllowFiltering="true" CssClass="e-dropdown-popup ml-5"
                                             @bind-Value="@Tenant.ID_EstadoCivil" ShowClearButton="false" PopupWidth="auto"
+                                            Enabled="@CanEdit"
                                             FilterBarPlaceholder="@L["TituloSelecao"]" FilterType="Syncfusion.Blazor.DropDowns.FilterType.Contains"
                                             Placeholder="@L["MSG_EstadoCivil"]" DataSource="@MaritalStatus" FloatLabelType="FloatLabelType.Always">
                                 <DropDownListTemplates TItem="LookupTableVM">
@@ -76,6 +77,7 @@ else
                     </div>
                     <div class="group-box">
                         <SfTextBox Placeholder="@L["TituloIdentificacao"]"
+                                   Enabled="@CanEdit"
                                    CssClass="e-field  e-corner custom-class"
                                    FloatLabelType="FloatLabelType.Always"
                                    @bind-Value="@Tenant!.Identificacao">
@@ -89,6 +91,7 @@ else
                     </SfDatePicker> *@
 
                         <SfTextBox Placeholder="NIF"
+                                   Enabled="@CanEdit"
                                    CssClass="e-field  e-corner custom-class"
                                    FloatLabelType="FloatLabelType.Always"
                                    @bind-Value="@Tenant!.NIF">
@@ -98,19 +101,21 @@ else
                     <div class="group-box-left">
                         <SfTextBox Placeholder="@(L["TituloCampo3Editoras"] + " #1")"
                                    Width="130px"
+                                   Enabled="@CanEdit"
                                    CssClass="e-field  e-corner custom-class"
                                    FloatLabelType="FloatLabelType.Always"
                                    @bind-Value="@Tenant!.Contacto1">
                         </SfTextBox>
                         <SfTextBox Placeholder="@(L["TituloCampo3Editoras"] + " #2")"
                                    Width="130px"
+                                   Enabled="@CanEdit"
                                    CssClass="e-field  e-corner custom-class"
                                    FloatLabelType="FloatLabelType.Always"
                                    @bind-Value="@Tenant!.Contacto2">
                         </SfTextBox>
                     </div>
                     <div class="form-group mt-2">
-                        <SfTextBox Enabled="true"
+                        <SfTextBox Enabled="@CanEdit"
                                    Placeholder="e-mail"
                                    CssClass="e-field e-corner"
                                    FloatLabelType="FloatLabelType.Always"
@@ -122,16 +127,19 @@ else
                     <div>                      
                         <div class="group-box-left">
                             <SfNumericTextBox Placeholder="@L["TituloIrsAnual"]" @bind-Value="@Tenant.IRSAnual"
+                                              Enabled="@CanEdit"
                                               Format="C2" FloatLabelType="FloatLabelType.Always" Width="150px"
                                               ShowSpinButton=false style="text-align-last:end; margin-right:10px;"
                                               Currency="EUR" />
                             <SfNumericTextBox Placeholder="@L["TituloVencimento"]" @bind-Value="@Tenant.Vencimento"
+                                              Enabled="@CanEdit"
                                               Format="C2" FloatLabelType="FloatLabelType.Always"
                                               ShowSpinButton=false Width="150px" style="text-align-last:end; margin-right:10px;"
                                               Currency="EUR" />
                         </div>
                         <div class="form-group mt-2">
                             <SfTextBox Multiline=true Placeholder="@L["TituloNotas"]"
+                                       Enabled="@CanEdit"
                                        HtmlAttributes="NotesAttribute"
                                        CssClass="e-field e-corner"
                                        FloatLabelType="FloatLabelType.Always"
@@ -213,6 +221,7 @@ else
     protected string? LastMonthPaid;
 
     protected string InDebtColor = "black";
+    protected bool CanEdit => EditMode == OpcoesRegisto.Gravar || EditMode == OpcoesRegisto.Inserir;
 
     public IEnumerable<LookupTableVM>? MaritalStatus { get; set; }
 

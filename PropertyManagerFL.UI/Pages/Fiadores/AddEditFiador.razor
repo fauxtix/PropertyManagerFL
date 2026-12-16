@@ -23,7 +23,7 @@ else
             <div class="row">
                 <div class="col-sm-12">
                     <div class="form-group mt-2">
-                        <SfTextBox Enabled="true"
+                        <SfTextBox Enabled="@CanEdit"
                                    Placeholder="@L["TituloNome"]"
                                    CssClass="e-field  e-corner"
                                    FloatLabelType="@FloatLabelType.Always"
@@ -31,7 +31,7 @@ else
                         </SfTextBox>
                     </div>
                     <div class="form-group mt-2">
-                        <SfTextBox Enabled="true"
+                        <SfTextBox Enabled="@CanEdit"
                                    Placeholder="@L["TituloMorada"]"
                                    CssClass="e-field  e-corner"
                                    FloatLabelType="FloatLabelType.Always"
@@ -42,6 +42,7 @@ else
                 <div class="group-box">
                     <SfDropDownList TValue="int" TItem="LookupTableVM" AllowFiltering="true" CssClass="e-dropdown-popup ml-5"
                                     @bind-Value ="@Fiador.ID_EstadoCivil" ShowClearButton="true"
+                                    Enabled="@CanEdit"
                                     FilterBarPlaceholder="@L["TituloSelecao"]" FilterType="Syncfusion.Blazor.DropDowns.FilterType.Contains"
                                     Placeholder="@L["MSG_EstadoCivil"]" DataSource="@MaritalStatus" FloatLabelType="FloatLabelType.Always">
                         <DropDownListTemplates TItem="LookupTableVM">
@@ -50,6 +51,7 @@ else
                         <DropDownListFieldSettings Value="Id" Text="Descricao"></DropDownListFieldSettings>
                     </SfDropDownList>
                     <SfTextBox Placeholder="@L["TituloIdentificacao"]"
+                               Enabled="@CanEdit"
                                CssClass="e-field  e-corner custom-class"
                                FloatLabelType="FloatLabelType.Always"
                                @bind-Value="@Fiador!.Identificacao">
@@ -64,23 +66,26 @@ else
                 </div>
                 <div class="group-box-left">
                     <SfTextBox Placeholder="@(L["TituloCampo3Editoras"] + " #1")"
+                               Enabled="@CanEdit"
                                CssClass="e-field  e-corner custom-class"
                                FloatLabelType="FloatLabelType.Always"
                                @bind-Value="@Fiador!.Contacto1">
                     </SfTextBox>
                     <SfTextBox Placeholder="@(L["TituloCampo3Editoras"] + " #2")"
+                               Enabled="@CanEdit"
                                CssClass="e-field  e-corner custom-class"
                                FloatLabelType="FloatLabelType.Always"
                                @bind-Value="@Fiador!.Contacto2">
                     </SfTextBox>
                     <SfTextBox Placeholder="NIF"
+                               Enabled="@CanEdit"
                                CssClass="e-field  e-corner custom-class"
                                FloatLabelType="FloatLabelType.Always"
                                @bind-Value="@Fiador!.NIF">
                     </SfTextBox>
                 </div>
                 <div class="form-group mt-2">
-                    <SfTextBox Enabled="true"
+                    <SfTextBox Enabled="@CanEdit"
                                Placeholder="e-mail"
                                CssClass="e-field e-corner"
                                FloatLabelType="FloatLabelType.Always"
@@ -92,16 +97,19 @@ else
             <div class="col-sm-12">
                 <div class="group-box-left">
                     <SfNumericTextBox Placeholder="@L["TituloIrsAnual"]" @bind-Value="@Fiador.IRSAnual"
+                                      Enabled="@CanEdit"
                                       Format="C2" FloatLabelType="FloatLabelType.Always" Width="150px"
                                       ShowSpinButton=false
                                       Currency="EUR" />
                     <SfNumericTextBox Placeholder="@L["TituloVencimento"]" @bind-Value="@Fiador.Vencimento"
+                                      Enabled="@CanEdit"
                                       Format="C2" FloatLabelType="FloatLabelType.Always"
                                       ShowSpinButton=false Width="150px"
                                       Currency="EUR" />
                 </div>
                 <div class="form-group mt-2">
                     <SfTextBox Multiline=true Placeholder="@L["TituloNotas"]"
+                               Enabled="@CanEdit"
                                HtmlAttributes="NotesAttribute"
                                CssClass="e-field e-corner"
                                FloatLabelType="FloatLabelType.Always"
@@ -127,6 +135,7 @@ else
     protected int idxMaritalStatus;
 
     protected string? NomeInquilino { get; set; } = string.Empty;
+    protected bool CanEdit => EditMode == OpcoesRegisto.Gravar || EditMode == OpcoesRegisto.Inserir;
 
     public IEnumerable<LookupTableVM>? MaritalStatus { get; set; }
 

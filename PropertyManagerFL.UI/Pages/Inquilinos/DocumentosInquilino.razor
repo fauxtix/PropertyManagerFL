@@ -58,6 +58,7 @@
                 </div>
                 <div>
                     <SfTextBox Placeholder="@L["rbtDescricao"]"
+                               Enabled="@CanEdit"
                                CssClass="form-control"
                                FloatLabelType="@FloatLabelType.Auto"
                                @bind-Value="@Document!.Descricao">
@@ -76,6 +77,7 @@
     [Parameter] public OpcoesRegisto EditMode { get; set; }
 
     protected string nomeInquilino = "";
+    protected bool CanEdit => EditMode == OpcoesRegisto.Gravar || EditMode == OpcoesRegisto.Inserir;
 
     protected string? PathDocumento;
 
