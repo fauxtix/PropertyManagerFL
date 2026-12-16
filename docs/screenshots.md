@@ -4,7 +4,7 @@
 
 > **TL;DR (EN):** A visual tour of PropertyManagerFL, grouped by area: overview, daily operation, rents/IRS and calculations, documents and communication, settings and administration, sign-in, and the architecture/flow diagrams. The screenshots show the Portuguese UI with demo data; the English set lives in `PropertyManagerFL.UI/wwwroot/images/App/en` and is used by [screenshots.en.md](screenshots.en.md).
 
-Capturas reais da interface, obtidas com **dados de demonstração**. Nomes, moradas, valores e documentos são fictícios. A UI existe em quatro idiomas (PT/EN/ES/FR); esta galeria mostra PT e [EN](screenshots.en.md) — os ecrãs são os mesmos nas restantes línguas.
+Capturas da interface geradas por IA, obtidas com **dados de demonstração**. Nomes, moradas, valores e documentos são fictícios. A UI existe em quatro idiomas (PT/EN/ES/FR); esta galeria mostra PT e [EN](screenshots.en.md) — os ecrãs são os mesmos nas restantes línguas.
 
 As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/images/App/` (`PropertyManagerFL_1.png` … `_35.png`), pelo que a ordem dos grupos abaixo não é estritamente numérica.
 
