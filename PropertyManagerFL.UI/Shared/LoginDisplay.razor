@@ -2,11 +2,11 @@
 
 <AuthorizeView>
     <Authorized>
-        <a class="topbar-user" href="/Identity/Account/Manage"
+        @* <a class="topbar-user" href="/Identity/Account/Manage"
            title="@L["TopBarManageAccount"]" aria-label="@L["TopBarManageAccount"]">
             <i class="fa fa-user" aria-hidden="true"></i>
             <span>@context.User.Identity?.Name</span>
-        </a>
+        </a> *@
         <ThemeToggle />
         <form method="post" action="Identity/Account/LogOut" class="m-0">
             <button type="submit" class="topbar-action" title="@L["TopBarLogout"]" aria-label="@L["TopBarLogout"]">
