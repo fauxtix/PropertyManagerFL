@@ -32,7 +32,7 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | **Qual chave escolher (versão/edição)**, onde configurá-la e como resolver avisos de licença |
 | [PRODUCTION.md](docs/PRODUCTION.md) | GitHub Secrets, runner IIS, pools, deploy, rotação de chaves |
 | [screenshots.md](docs/screenshots.md) · [EN](docs/screenshots.en.md) | Galeria de capturas de ecrã da aplicação, organizada por área funcional |
-| [PropertyManagerFL.UI/docs/Help.md](PropertyManagerFL.UI/docs/Help.md) · [EN](PropertyManagerFL.UI/docs/Help.en.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) | **Manual completo**, legível no GitHub sem instalar a app: índice navegável, rotas e ajuda por área |
+| [PropertyManagerFL.UI/docs/Help.md](PropertyManagerFL.UI/docs/Help.md) · [EN](PropertyManagerFL.UI/docs/Help.en.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) | **Manual completo** |
 | [PropertyManagerFL.UI/docs/GuiaOperacoes.md](PropertyManagerFL.UI/docs/GuiaOperacoes.md) | **Guia de operações (PT)**: rendas não pagas/parciais, alertas e tabelas de decisão; também se lê no GitHub |
 
 > Os manuais também podem ser consultados diretamente no GitHub, sem clone nem instalação: [Manual PT](PropertyManagerFL.UI/docs/Help.md) · [EN](PropertyManagerFL.UI/docs/Help.en.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) · [Guia de operações](PropertyManagerFL.UI/docs/GuiaOperacoes.md). Dentro da aplicação, o `?` da barra superior abre o manual e o ícone de livro abre o guia.
