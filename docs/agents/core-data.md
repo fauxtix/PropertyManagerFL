@@ -28,7 +28,7 @@ screens or their repositories.
   The UI delete action is offered only for fractions with no history (`!IsAlienada && !HasHistory`;
   history = any lease, contract or receipt referencing the fraction). It hard-deletes the fraction and its
   images/insurance/condominium records. Use it only for mistaken entries; never delete a fraction with history.
-  The Properties grid shows all properties and their patrimony status (**Ativo/Histórico**); unit occupancy/status
+  The Properties grid shows all properties and their patrimony status (**Ativo/HistÃ³rico**); unit occupancy/status
   is shown at the fraction level.
   `SituacaoFracao` keeps its original five rows and IDs (`1 Alugada`, `2 Livre`, `3 Reservada`,
   `4 Vendida`, `5 Em contencioso`): the admin blocks new/deleted rows, allows description edits,
