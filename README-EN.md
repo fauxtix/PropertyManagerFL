@@ -10,7 +10,7 @@ Application designed to assist landlords in managing their properties and rental
 
 ## Summary (start here)
 
-- **What it is:** a localhost, single-user application with an **ASP.NET Core API** and a **Blazor Server UI** that must run **at the same time**. It manages properties, tenants, leases, rents, expenses, letters, messages and a **notification centre** (bell + inbox, SignalR with a 60-second polling fallback). Each alert can include a **suggested action** (open the tenant record, record a payment, generate a letter, etc.).
+- **What it is:** a localhost, single-user application with an **ASP.NET Core API** and a **Blazor Server UI** that must run **at the same time**. It manages properties, tenants, leases, rents, expenses, letters, messages, a **notification centre** (bell + inbox, SignalR with a 60-second polling fallback) and a **documentation library** (PDFs and reference links). Each alert can include a **suggested action** (open the tenant record, record a payment, generate a letter, etc.).
 - **Stack:** C#, .NET 10 LTS, Blazor, **Syncfusion 35.2.12**, Dapper, AutoMapper, FluentValidation, Serilog, SQL Server.
 - **Prerequisites:** .NET 10 SDK (`global.json`), **SQL Server Express or Developer** (both free) with the database created, SSMS/`sqlcmd`, a development HTTPS certificate and **your own Syncfusion licences**. Express is allowed in production (10 GB per database, 1 GB RAM, 4 cores); Developer is development/test only. Development does not need SMTP; Production needs real SMTP credentials.
 - **Database:** manual setup - EF migrations are disabled. Fresh install uses the snapshot `SqlData_Script/PropertyManagerDB.sql` (creates `PropertyManagerDB` if missing and fails fast if the DB is not empty). Existing Dev/test databases: apply only the idempotent migrations in `PropertyManagerFL.Infrastructure/Database/` (see [DATABASE.md](docs/DATABASE.md)). It contains only reference/configuration data; **test data is the responsibility of each user**.
@@ -34,8 +34,10 @@ Application designed to assist landlords in managing their properties and rental
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | *PT · EN TL;DR* — **Which key to choose (version/edition)**, where to set it, how to fix licence warnings |
 | [PRODUCTION.md](docs/PRODUCTION.md) | *PT · EN TL;DR* — GitHub Secrets, IIS runner, app pools, deploy, key rotation |
 | [screenshots.en.md](docs/screenshots.en.md) · [PT](docs/screenshots.md) | Commented screenshot gallery of the application, grouped by functional area |
+| [PropertyManagerFL.UI/docs/Help.en.md](PropertyManagerFL.UI/docs/Help.en.md) · [PT](PropertyManagerFL.UI/docs/Help.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) | **Full manual**, readable on GitHub without installing the app: navigable index, routes and help by area |
+| [PropertyManagerFL.UI/docs/GuiaOperacoes.md](PropertyManagerFL.UI/docs/GuiaOperacoes.md) | **Operations guide (PT only)**: unpaid/partial rents, alerts and decision tables; also readable on GitHub |
 
-> Inside the application, `?` in the top bar opens the full manual and the book icon opens the **Operations guide** (unpaid/partial rents and alerts).
+> The manuals can also be read directly on GitHub, with no clone or install: [Manual EN](PropertyManagerFL.UI/docs/Help.en.md) · [PT](PropertyManagerFL.UI/docs/Help.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) · [Operations guide (PT)](PropertyManagerFL.UI/docs/GuiaOperacoes.md). Inside the application, `?` in the top bar opens the manual and the book icon opens the guide.
 
 ## Screenshots
 
@@ -64,6 +66,8 @@ A commented tour of the interface, grouped by area: daily operation, rents and I
 ## Key Features
 
 - **Centralized Property and Tenant Information**: PMFL allows landlords to store all property and tenant details in one convenient location. From property specifications to tenant records and contact information, everything is easily accessible whenever you need it.
+
+- **Documentation library** (`/documentos`): the **Documentation** page registers general documents — upload a PDF or paste a URL — classified by category and type (Properties, Units, Tenants, Leases, Payments, Other; Rules and regulations, Property registers, templates, letters, etc.). The PDF icon opens external links in a new tab or shows local files in the PDF viewer; the grid supports filtering, grouping, sorting and PDF export of the list. It is the place to keep portarias, IRS/IMI changes, model letters and property registers at hand instead of hunting through each record. See [section 10.3 of the manual](PropertyManagerFL.UI/docs/Help.en.md).
 
 - **Rent Lease Creation**: PMFL simplifies the process of creating rent leases; new and existing ones. The generated lease uses the landlord's **IBAN**, the **deposit** (rent × configured months) and the **energy certificate validity** (issue date + configured years). The guarantor is optional: without a guarantor, the generated document omits the third-party block; with a guarantor, the tax number is filled in.
 

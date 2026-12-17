@@ -9,19 +9,19 @@
 
 ## Índice
 
-- [1. O mês de rendas](#mes-rendas)
-- [2. Notificações: porque aparecem e como fechar](#notificacoes)
-- [3. Contratos: renovação, termo e dívida](#contratos)
-- [4. Aumento de rendas](#aumento-rendas)
-- [5. Onde consultar os valores](#valores)
-- [6. Backups e logs](#backups-logs)
-- [7. Perguntas rápidas](#perguntas)
-- [8. Documentos: idioma e traduções de cortesia](#idioma-documentos)
-- [9. Litígios: dossier e fecho](#litigios)
+- [1. O mês de rendas](#1-o-mês-de-rendas)
+- [2. Notificações: porque aparecem e como fechar](#2-notificações-porque-aparecem-e-como-fechar)
+- [3. Contratos: renovação, termo e dívida](#3-contratos-renovação-termo-e-dívida)
+- [4. Aumento de rendas](#4-aumento-de-rendas)
+- [5. Onde consultar os valores](#5-onde-consultar-os-valores)
+- [6. Backups e logs](#6-backups-e-logs)
+- [7. Perguntas rápidas](#7-perguntas-rápidas)
+- [8. Documentos: idioma e traduções de cortesia](#8-documentos-idioma-e-traduções-de-cortesia)
+- [9. Litígios: dossier e fecho](#9-litígios-dossier-e-fecho)
 
 ---
 
-## 1. O mês de rendas {#mes-rendas}
+## 1. O mês de rendas
 
 ### 1.1 Antes de processar
 
@@ -136,7 +136,7 @@ Na grelha **Pagamentos → Manutenção**, cada renda em dívida ou paga parcial
 
 ---
 
-## 2. Notificações: porque aparecem e como fechar {#notificacoes}
+## 2. Notificações: porque aparecem e como fechar
 
 ### 2.1 Como funcionam
 
@@ -207,7 +207,7 @@ agenda como qualquer outro evento.
 
 ---
 
-## 3. Contratos: renovação, termo e dívida {#contratos}
+## 3. Contratos: renovação, termo e dívida
 
 ### 3.1 Registar um contrato: Novo ou Existente
 
@@ -270,7 +270,7 @@ imóvel só desaparece do filtro normal quando não tiver outras frações ativa
 
 ---
 
-## 4. Aumento de rendas {#aumento-rendas}
+## 4. Aumento de rendas
 
 Existem dois caminhos:
 
@@ -295,9 +295,14 @@ Existem dois caminhos:
 > ⚠️ A opção **Cartas de aumento automáticas** não gera cartas sozinha: controla os alertas e a
 > visibilidade do botão. A emissão continua a ser uma ação do utilizador.
 
+> ℹ️ A portaria, a regra e o modelo de carta usados no aumento devem ficar na biblioteca de
+> referência do senhorio: **Documentação** (`/documentos`). Cole o URL da portaria ou carregue o PDF
+> em **Outros → Regras e regulamentações** e o ícone de PDF abre a página ou o ficheiro quando precisar.
+> Veja [secção 10.3 do manual](Help.md#103-documentos).
+
 ---
 
-## 5. Onde consultar os valores {#valores}
+## 5. Onde consultar os valores
 
 - **Pagamentos → Manutenção** (`/recebimentos/manutencao`): a lista de rendas e outros
   recebimentos, com **Valor previsto**, **Valor recebido**, **Valor em falta** e **Estado**. É a
@@ -305,6 +310,7 @@ Existem dois caminhos:
 - **Dashboard de pagamentos** (`/payments/dashboard`): totais por período, **valor líquido** e
   **IRS retido**.
 - **Ficha do inquilino**: saldo corrente, conta corrente e documentos.
+- **Documentação** (`/documentos`): biblioteca de referência com portarias, regras de IRS/IMI, modelos de cartas e cadernetas; os links externos abrem num separador e os PDF locais no visualizador ([secção 10.3 do manual](Help.md#103-documentos)).
 - **Dashboard inicial** (`/`): resumo geral e alertas.
 
 > ⚠️ A página antiga **Saldo corrente do inquilino** (`/saldocorrenteinquilino`) está incompleta
@@ -316,7 +322,7 @@ Existem dois caminhos:
 
 ---
 
-## 6. Backups e logs {#backups-logs}
+## 6. Backups e logs
 
 - **Backup da base de dados** (`/BackupDatabase`): cria uma cópia da base de dados.
 - **Backup de ficheiros/uploads** (`/backupuploads/1`): cria uma cópia das pastas de ficheiros
@@ -331,7 +337,7 @@ Existem dois caminhos:
 
 ---
 
-## 7. Perguntas rápidas {#perguntas}
+## 7. Perguntas rápidas
 
 **Processei o mês errado. Posso anular?**
 Não há anulação na interface. Corrija as linhas uma a uma ou peça ao administrador para reverter o
@@ -368,7 +374,7 @@ Não. Só o mês corrente ou o seguinte, e nunca um mês já processado.
 **Alterei a taxa de IRS. Os meses anteriores mudam?**
 Não. A taxa e o valor líquido ficam gravados no momento de cada processamento.
 
-## 8. Documentos: idioma e traduções de cortesia {#idioma-documentos}
+## 8. Documentos: idioma e traduções de cortesia
 
 - Os contratos e cartas **emitidos** são sempre em **português** — é a versão que prevalece. O idioma da
   interface (barra superior) só muda os menus e os textos do ecrã; não altera os documentos gerados.
@@ -383,7 +389,7 @@ Não. A taxa e o valor líquido ficam gravados no momento de cada processamento.
 - Não é preciso mudar o idioma da aplicação para emitir documentos em português: a emissão já é sempre
   em PT.
 
-## 9. Litígios: dossier e fecho {#litigios}
+## 9. Litígios: dossier e fecho
 
 - **O que é**: cada litígio é um dossier da **fração + inquilino** (não do contrato). Um dossier já existente não desaparece quando o contrato passa para **Histórico**: fica em **Litígios** para consulta (e edição, se ainda estiver aberto). Não é possível criar um dossier a partir de um contrato em Histórico — **Novo litígio** exige fração alugada com contrato ativo. A referência `LIT-AAAA-NNN` é gerada automaticamente.
 - **Quando abrir**: só quando a situação não se resolve a bem — rendas em atraso sem acordo, incumprimento de obras ou recusa em libertar a fração no fim do contrato após a carta de revogação. Um acordo de pagamento em prestações acompanha-se em **Pagamentos → Manutenção** (pagamentos parciais), sem dossier. Se o dossier for aberto e depois houver acordo, fecha-se como **Resolvido — Situação mantém-se (alugada)**. A aplicação não regista quem ganhou ou perdeu: use o motivo e as notas para o desfecho; as cartas e os alertas não abrem dossiers automaticamente.

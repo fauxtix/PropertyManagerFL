@@ -314,3 +314,5 @@ Use the commands in section 4 of [PRODUCTION.md](PRODUCTION.md): API `401` witho
 - [LOCAL-SETUP.md](LOCAL-SETUP.md) (PT) — ports, secrets, themes/languages, troubleshooting
 - [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) (PT) — key version/edition
 - [PRODUCTION.md](PRODUCTION.md) (PT) — IIS, GitHub Secrets, post-deploy verification
+- [User manual (EN)](../PropertyManagerFL.UI/docs/Help.en.md) — also PT/ES/FR, readable on GitHub without installing the app
+- [Operations guide (PT)](../PropertyManagerFL.UI/docs/GuiaOperacoes.md) — non-obvious day-to-day steps

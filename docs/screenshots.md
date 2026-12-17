@@ -8,7 +8,7 @@ Capturas da interface geradas por IA, obtidas com **dados de demonstração**. N
 
 As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/images/App/` (`PropertyManagerFL_1.png` … `_35.png`), pelo que a ordem dos grupos abaixo não é estritamente numérica.
 
-**Ver também:** [README](../README.md) · [Ajuda](../PropertyManagerFL.UI/docs/Help.md) · [Instalação num PC novo](INSTALL-NEW-PC.md)
+**Ver também:** [README](../README.md) · [Ajuda](../PropertyManagerFL.UI/docs/Help.md) · [Guia de operações](../PropertyManagerFL.UI/docs/GuiaOperacoes.md) · [Instalação num PC novo](INSTALL-NEW-PC.md)
 
 ## Índice
 

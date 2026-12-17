@@ -1,5 +1,6 @@
 using Ganss.Xss;
 using Markdig;
+using Markdig.Extensions.AutoIdentifiers;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Localization;
@@ -189,9 +190,17 @@ namespace PropertyManagerFL.UI.Components.Help
 
         private static string RenderMarkdown(string markdown)
         {
-            var pipeline = new MarkdownPipelineBuilder()
-                .UseAdvancedExtensions()
-                .Build();
+            var builder = new MarkdownPipelineBuilder().UseAdvancedExtensions();
+
+            // The docs use plain headings and text-derived anchors (as in
+            // docs/screenshots.md). UseAutoIdentifiers() is already registered by
+            // UseAdvancedExtensions with the default (ASCII, no leading numbers)
+            // rules, so replace it with the GitHub rules the manuals were written
+            // against before building the pipeline.
+            builder.Extensions.RemoveAll(extension => extension is AutoIdentifierExtension);
+            builder.UseAutoIdentifiers(AutoIdentifierOptions.GitHub);
+
+            var pipeline = builder.Build();
 
             var html = Markdown.ToHtml(markdown.Replace("\r\n", "\n"), pipeline);
 

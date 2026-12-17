@@ -6,7 +6,7 @@ A visual tour of PropertyManagerFL, grouped by area. The screenshots use **demo 
 
 The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [PT](screenshots.md); the other languages reuse the same screens. The images keep the file numbering in `PropertyManagerFL.UI/wwwroot/images/App/en/` (`PropertyManagerFL_1.png` … `_35.png`), so the group order below is not strictly numeric.
 
-**See also:** [README](../README-EN.md) · [Help](../PropertyManagerFL.UI/docs/Help.en.md) · [Install on a new PC](INSTALL-NEW-PC.en.md)
+**See also:** [README](../README-EN.md) · [Help](../PropertyManagerFL.UI/docs/Help.en.md) · [Operations guide (PT)](../PropertyManagerFL.UI/docs/GuiaOperacoes.md) · [Install on a new PC](INSTALL-NEW-PC.en.md)
 
 ## Contents
 

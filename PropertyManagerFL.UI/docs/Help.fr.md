@@ -12,29 +12,29 @@
 
 ## Sommaire
 
-- [Portée et limites (Portugal)](#ambito-portugal)
-- [1. Premiers pas](#primeiros-passos)
-- [2. Vue d’ensemble et navigation](#navegacao)
-- [3. Tableau de bord](#dashboard)
-- [4. Immeubles](#imoveis)
-- [5. Unités](#fracoes)
-- [6. Locataires](#inquilinos)
-- [7. Baux](#arrendamentos)
-  - [7.6 Litiges (dossier)](#litigios)
-- [8. Loyers et paiements](#rendas-pagamentos)
-- [9. Dépenses](#despesas)
-- [10. Contacts, propriétaire et documents](#contactos-documentos)
-- [11. Messages, notifications et agenda](#mensagens)
-- [12. Modèles de lettres](#modelos-cartas)
-- [13. Calculateurs et cartes](#calculadoras)
-- [14. Administration](#administracao)
-- [15. Dépannage](#resolucao)
-- [16. Questions fréquentes](#faq)
-- [Annexe A — Routes principales](#rotas)
+- [Portée et limites (Portugal)](#portée-et-limites-portugal)
+- [1. Premiers pas](#1-premiers-pas)
+- [2. Vue d’ensemble et navigation](#2-vue-densemble-et-navigation)
+- [3. Tableau de bord](#3-tableau-de-bord)
+- [4. Immeubles](#4-immeubles)
+- [5. Unités](#5-unités)
+- [6. Locataires](#6-locataires)
+- [7. Baux](#7-baux)
+  - [7.6 Litiges (dossier)](#76-litiges-dossier)
+- [8. Loyers et paiements](#8-loyers-et-paiements)
+- [9. Dépenses](#9-dépenses)
+- [10. Contacts, propriétaire et documents](#10-contacts-propriétaire-et-documents)
+- [11. Messages, notifications et agenda](#11-messages-notifications-et-agenda)
+- [12. Modèles de lettres](#12-modèles-de-lettres)
+- [13. Calculateurs et cartes](#13-calculateurs-et-cartes)
+- [14. Administration](#14-administration)
+- [15. Dépannage](#15-dépannage)
+- [16. Questions fréquentes](#16-questions-fréquentes)
+- [Annexe A — Routes principales](#annexe-a--routes-principales)
 
 ---
 
-## Portée et limites (Portugal) {#ambito-portugal}
+## Portée et limites (Portugal)
 
 > **Cette application est destinée au Portugal.** L’interface et les modèles existent en quatre langues, mais les règles fiscales, registrales et les coefficients sont portugais. Traduire l’interface ou un modèle ne change pas la juridiction.
 
@@ -51,7 +51,7 @@
 
 ---
 
-## 1. Premiers pas {#primeiros-passos}
+## 1. Premiers pas
 
 ### 1.1 Se connecter
 
@@ -117,7 +117,7 @@
 
 ---
 
-## 2. Vue d’ensemble et navigation {#navegacao}
+## 2. Vue d’ensemble et navigation
 
 ### 2.1 Barre supérieure
 
@@ -159,7 +159,7 @@ Presque toutes les listes utilisent une grille avec une barre d’outils. Les op
 
 ---
 
-## 3. Tableau de bord {#dashboard}
+## 3. Tableau de bord
 
 La page d’accueil (`/`) présente les indicateurs généraux : résumé des immeubles, locataires, baux, loyers et dépenses, ainsi que les alertes et l’activité récente.
 
@@ -169,7 +169,7 @@ La page d’accueil (`/`) présente les indicateurs généraux : résumé des im
 
 ---
 
-## 4. Immeubles {#imoveis}
+## 4. Immeubles
 
 Page : **Immeubles** (`/imoveis`). Une vue alternative est également disponible sur `/properties`.
 
@@ -190,7 +190,7 @@ La grille permet de rechercher, trier et exporter la liste au format PDF.
 
 ---
 
-## 5. Unités {#fracoes}
+## 5. Unités
 
 Pages : **Unités** (`/fracoes/viewunits`) et **Gestionnaire d’images** (`/fracoes/imagesmanager`).
 
@@ -219,7 +219,7 @@ Une **unité** est une division à l’intérieur de l’immeuble, par exemple u
 
 ---
 
-## 6. Locataires {#inquilinos}
+## 6. Locataires
 
 Page : **Locataires** (`/inquilinos`).
 
@@ -275,7 +275,7 @@ Dans **Biens**, utilisez **Retirer du patrimoine** sur la fraction. La fraction 
 
 ---
 
-## 7. Baux {#arrendamentos}
+## 7. Baux
 
 Page : **Baux** (`/arrendamentos`).
 
@@ -355,7 +355,7 @@ Dans **Baux → Coefficients** (`/updatecoefficients`), vous pouvez gérer les c
 
 > 💡 Selon la configuration de l’installation, le menu *Baux* peut apparaître avec des sous-menus (Maintenance et Mise à jour des loyers) au lieu d’un seul élément.
 
-### 7.6 Litiges (dossier) {#litigios}
+### 7.6 Litiges (dossier)
 
 Page : **Litiges** (`/litigios`).
 
@@ -398,7 +398,7 @@ Règles :
 
 ---
 
-## 8. Loyers et paiements {#rendas-pagamentos}
+## 8. Loyers et paiements
 
 Pages : **Paiements → Maintenance** (`/recebimentos/manutencao`), **Traiter les loyers** (`/monthlyrentprocessing`) et **Tableau de bord des paiements** (`/payments/dashboard`).
 
@@ -463,7 +463,7 @@ n’a pas payé ; utilisez **Régler** lorsqu’il paie ensuite le montant resta
 
 ---
 
-## 9. Dépenses {#despesas}
+## 9. Dépenses
 
 Pages : **Dépenses → Maintenance** (`/despesas/manutencao`), **Types de dépense** (`/despesas/tipodespesas`) et **Tableau de bord des dépenses** (`/expenses/dashboard`).
 
@@ -486,7 +486,7 @@ Le tableau de bord affiche les dépenses par type et au fil du temps (graphiques
 
 ---
 
-## 10. Contacts, propriétaire et documents {#contactos-documentos}
+## 10. Contacts, propriétaire et documents
 
 ### 10.1 Contacts
 
@@ -498,11 +498,18 @@ Pages : `/Proprietario` et `/ProprietarioPage`. Regroupent les données du propr
 
 ### 10.3 Documents
 
-Page : **Documents** (`/documentos`). Permet d’enregistrer et de téléverser les documents généraux de l’application. Pour les documents d’un locataire, utilisez sa fiche.
+Page : **Documents** (`/documentos`). C’est la **bibliothèque de référence du propriétaire** : un seul endroit pour conserver et consulter les portarias, les règles de mise à jour des loyers, les modifications IRS/IMI, les modèles de lettres et les registres fonciers — l’ancienne version, son évolution et la version actuelle — sans chercher dans chaque fiche de bien ou de locataire. Pour les documents propres à un locataire, utilisez sa fiche.
+
+- **Créer :** **Nouveau** → choisissez la **Catégorie** (Immeubles, Unités, Locataires, Contrats, Paiements, Autres) et le **Type** correspondant (par exemple, *Règles et réglementations*, *Registres fonciers*, modèles et lettres) → remplissez **Titre** et **Synopsis** → téléversez un PDF ou collez l’URL de la page dans le champ **URL**. La catégorie découle du type choisi.
+- **Consulter :** en cliquant sur l’icône PDF, un **lien externe** (`http://` ou `https://`) ouvre la page dans un nouvel onglet ; un **PDF téléversé** s’affiche dans le visualiseur de l’application. Le lien copié ou le fichier enregistré est toujours à portée de main.
+- **Organiser :** la grille permet de filtrer, grouper, trier et rechercher ; l’exportation produit un PDF de la liste.
+- **Évolution :** pour suivre les changements (par exemple, une règle de 2024 et une de 2027), créez une entrée par version et identifiez-la dans le titre/la synopsis et par la date. L’application n’a pas de champ « actuel » : les anciennes versions et la version courante coexistent dans la liste.
+
+Exemple : vous trouvez une page sur la nouvelle loi des loyers de 2027 — copiez l’URL, créez une entrée dans **Autres → Règles et réglementations**, collez le lien et indiquez dans la synopsis pourquoi elle est utile. Dès lors, l’icône PDF ouvre la page directement.
 
 ---
 
-## 11. Messages, notifications et agenda {#mensagens}
+## 11. Messages, notifications et agenda
 
 ### 11.1 Notifications
 
@@ -543,7 +550,7 @@ Les rappels sont créés au démarrage de l’API et à l’ouverture de la cloc
 
 ---
 
-## 12. Modèles de lettres {#modelos-cartas}
+## 12. Modèles de lettres
 
 Page : **Modèles de lettres** (`/LetterTemplates`).
 
@@ -567,7 +574,7 @@ Les modèles contiennent des **champs de fusion** (par exemple `«NomeInquilino�
 
 ---
 
-## 13. Calculateurs et cartes {#calculadoras}
+## 13. Calculateurs et cartes
 
 ### 13.1 Calculateurs
 
@@ -587,7 +594,7 @@ Les pages `/maps` et `/gmap` affichent la localisation des immeubles sur une car
 
 ---
 
-## 14. Administration {#administracao}
+## 14. Administration
 
 ### 14.1 Paramètres
 
@@ -616,7 +623,7 @@ Le **Profil de marché** (PT/ES/FR/EN) définit le marché de l'application : ho
 
 ---
 
-## 15. Dépannage {#resolucao}
+## 15. Dépannage
 
 | Symptôme | Cause probable | Que faire |
 |---|---|---|
@@ -628,7 +635,7 @@ Le **Profil de marché** (PT/ES/FR/EN) définit le marché de l'application : ho
 
 ---
 
-## 16. Questions fréquentes {#faq}
+## 16. Questions fréquentes
 
 **Dois-je savoir programmer pour utiliser l’application ?**
 Non. Tout se fait à l’aide de formulaires et de grilles.
@@ -659,7 +666,7 @@ Oui. Le fichier est relu du disque à chaque ouverture de la boîte de dialogue.
 
 ---
 
-## Annexe A — Routes principales {#rotas}
+## Annexe A — Routes principales
 
 | Zone | Route |
 |---|---|

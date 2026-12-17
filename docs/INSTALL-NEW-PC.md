@@ -316,3 +316,5 @@ Usar os comandos da secção 4 de [PRODUCTION.md](PRODUCTION.md): API `401` sem 
 - [LOCAL-SETUP.md](LOCAL-SETUP.md) — portas, segredos, temas/idiomas, resolução de problemas
 - [SYNCFUSION-LICENSES.md](SYNCFUSION-LICENSES.md) — versão/edição da chave
 - [PRODUCTION.md](PRODUCTION.md) — IIS, GitHub Secrets, verificação pós-deploy
+- [Manual de utilização](../PropertyManagerFL.UI/docs/Help.md) — PT/EN/ES/FR, legível no GitHub sem instalar a app
+- [Guia de operações](../PropertyManagerFL.UI/docs/GuiaOperacoes.md) — PT, passos não óbvios do dia a dia

@@ -12,29 +12,29 @@
 
 ## Índice
 
-- [Âmbito e limites (Portugal)](#ambito-portugal)
-- [1. Primeiros passos](#primeiros-passos)
-- [2. Visão geral e navegação](#navegacao)
-- [3. Dashboard](#dashboard)
-- [4. Imóveis](#imoveis)
-- [5. Frações](#fracoes)
-- [6. Inquilinos](#inquilinos)
-- [7. Arrendamentos](#arrendamentos)
-  - [7.6 Litígios (dossier)](#litigios)
-- [8. Rendas e pagamentos](#rendas-pagamentos)
-- [9. Despesas](#despesas)
-- [10. Contactos, proprietário e documentos](#contactos-documentos)
-- [11. Mensagens, notificações e agenda](#mensagens)
-- [12. Modelos de cartas](#modelos-cartas)
-- [13. Calculadoras e mapas](#calculadoras)
-- [14. Administração](#administracao)
-- [15. Resolução de problemas](#resolucao)
-- [16. Perguntas frequentes](#faq)
-- [Apêndice A — Rotas principais](#rotas)
+- [Âmbito e limites (Portugal)](#âmbito-e-limites-portugal)
+- [1. Primeiros passos](#1-primeiros-passos)
+- [2. Visão geral e navegação](#2-visão-geral-e-navegação)
+- [3. Dashboard](#3-dashboard)
+- [4. Imóveis](#4-imóveis)
+- [5. Frações](#5-frações)
+- [6. Inquilinos](#6-inquilinos)
+- [7. Arrendamentos](#7-arrendamentos)
+  - [7.6 Litígios (dossier)](#76-litígios-dossier)
+- [8. Rendas e pagamentos](#8-rendas-e-pagamentos)
+- [9. Despesas](#9-despesas)
+- [10. Contactos, proprietário e documentos](#10-contactos-proprietário-e-documentos)
+- [11. Mensagens, notificações e agenda](#11-mensagens-notificações-e-agenda)
+- [12. Modelos de cartas](#12-modelos-de-cartas)
+- [13. Calculadoras e mapas](#13-calculadoras-e-mapas)
+- [14. Administração](#14-administração)
+- [15. Resolução de problemas](#15-resolução-de-problemas)
+- [16. Perguntas frequentes](#16-perguntas-frequentes)
+- [Apêndice A — Rotas principais](#apêndice-a--rotas-principais)
 
 ---
 
-## Âmbito e limites (Portugal) {#ambito-portugal}
+## Âmbito e limites (Portugal)
 
 > **A aplicação é para Portugal.** A interface e os modelos estão em quatro idiomas, mas as regras fiscais, registrais e os coeficientes são portugueses. Traduzir a interface ou um modelo não altera a jurisdição.
 
@@ -51,7 +51,7 @@
 
 ---
 
-## 1. Primeiros passos {#primeiros-passos}
+## 1. Primeiros passos
 
 ### 1.1 Entrar na aplicação
 
@@ -117,7 +117,7 @@
 
 ---
 
-## 2. Visão geral e navegação {#navegacao}
+## 2. Visão geral e navegação
 
 ### 2.1 Barra superior
 
@@ -160,7 +160,7 @@ Quase todas as listagens usam uma grelha com barra de ferramentas. As operaçõe
 
 ---
 
-## 3. Dashboard {#dashboard}
+## 3. Dashboard
 
 A página inicial (`/`) apresenta os indicadores gerais da aplicação: resumo de imóveis, inquilinos, arrendamentos, rendas e despesas, bem como alertas e atividade recente.
 
@@ -170,7 +170,7 @@ A página inicial (`/`) apresenta os indicadores gerais da aplicação: resumo d
 
 ---
 
-## 4. Imóveis {#imoveis}
+## 4. Imóveis
 
 Página: **Imóveis** (`/imoveis`). Existe também uma vista alternativa em `/properties`.
 
@@ -191,7 +191,7 @@ A grelha permite pesquisar, ordenar e exportar a listagem a PDF.
 
 ---
 
-## 5. Frações {#fracoes}
+## 5. Frações
 
 Páginas: **Frações** (`/fracoes/viewunits`) e **Gestor de imagens** (`/fracoes/imagesmanager`).
 
@@ -220,7 +220,7 @@ Uma **fração** é uma unidade dentro do imóvel — por exemplo um apartamento
 
 ---
 
-## 6. Inquilinos {#inquilinos}
+## 6. Inquilinos
 
 Página: **Inquilinos** (`/inquilinos`).
 
@@ -276,7 +276,7 @@ Em **Imóveis**, use **Retirar do património** na fração. A fração passa a 
 
 ---
 
-## 7. Arrendamentos {#arrendamentos}
+## 7. Arrendamentos
 
 Página: **Arrendamentos** (`/arrendamentos`).
 
@@ -356,7 +356,7 @@ Em **Arrendamentos → Coeficientes** (`/updatecoefficients`) pode gerir os coef
 
 > 💡 Consoante a configuração da instalação, o menu *Arrendamentos* pode aparecer com submenus (Manutenção e Atualização de rendas) em vez de um único item.
 
-### 7.6 Litígios (dossier) {#litigios}
+### 7.6 Litígios (dossier)
 
 Página: **Litígios** (`/litigios`).
 
@@ -399,7 +399,7 @@ Regras:
 
 ---
 
-## 8. Rendas e pagamentos {#rendas-pagamentos}
+## 8. Rendas e pagamentos
 
 Páginas: **Pagamentos → Manutenção** (`/recebimentos/manutencao`), **Processar rendas** (`/monthlyrentprocessing`) e **Dashboard de pagamentos** (`/payments/dashboard`).
 
@@ -463,7 +463,7 @@ dívida é lançada na conta corrente do inquilino. Use esta ação quando o inq
 
 ---
 
-## 9. Despesas {#despesas}
+## 9. Despesas
 
 Páginas: **Despesas → Manutenção** (`/despesas/manutencao`), **Tipos de despesa** (`/despesas/tipodespesas`) e **Dashboard de despesas** (`/expenses/dashboard`).
 
@@ -486,7 +486,7 @@ O dashboard apresenta gráficos de despesas por tipo e ao longo do tempo (linha 
 
 ---
 
-## 10. Contactos, proprietário e documentos {#contactos-documentos}
+## 10. Contactos, proprietário e documentos
 
 ### 10.1 Contactos
 
@@ -498,11 +498,18 @@ Páginas: `/Proprietario` e `/ProprietarioPage`. Reúnem os dados do proprietár
 
 ### 10.3 Documentos
 
-Página: **Documentos** (`/documentos`). Permite registar e carregar documentos gerais da aplicação. Para documentos de um inquilino, use a ficha do inquilino.
+Página: **Documentos** (`/documentos`). É a **biblioteca de referência do senhorio**: um sítio único para guardar e consultar portarias, regras de atualização de rendas, alterações de IRS/IMI, modelos de cartas e cadernetas prediais — a versão antiga, a evolução e a corrente — sem procurar em cada ficha de imóvel ou inquilino. Para documentos específicos de um inquilino, use a ficha do inquilino.
+
+- **Criar:** **Novo** → escolha a **Categoria** (Imóveis, Frações, Inquilinos, Contratos, Pagamentos, Outros) e o **Tipo** correspondente (por exemplo, *Regras e regulamentações*, *Cadernetas prediais*, minutas e cartas) → preencha **Título** e **Sinopse** → carregue um PDF ou cole o URL da página na caixa **URL**. A categoria resulta do tipo escolhido.
+- **Consultar:** ao clicar no ícone de PDF, um **link externo** (`http://` ou `https://`) abre a página num separador novo; um **PDF carregado** abre no visualizador da aplicação. Assim, o link copiado da net ou o ficheiro guardado ficam sempre à mão.
+- **Organizar:** a grelha permite filtrar, agrupar, ordenar e pesquisar; a exportação gera um PDF com a lista.
+- **Evolução:** para acompanhar alterações (por exemplo, uma portaria de 2024 e outra de 2027), crie uma entrada por versão e identifique-a no título/sinopse e pela data. A aplicação não tem um campo "vigente": as versões antigas e a corrente coexistem na lista.
+
+Exemplo: encontrou uma página sobre a nova lei do arrendamento para 2027 — copie o URL, crie uma entrada em **Outros → Regras e regulamentações**, cole o link e escreva na sinopse por que motivo é relevante. A partir daí, o ícone de PDF abre a página sem procurar nada.
 
 ---
 
-## 11. Mensagens, notificações e agenda {#mensagens}
+## 11. Mensagens, notificações e agenda
 
 ### 11.1 Notificações
 
@@ -543,7 +550,7 @@ Os lembretes são criados no arranque da API e ao abrir o sino/notificações, n
 
 ---
 
-## 12. Modelos de cartas {#modelos-cartas}
+## 12. Modelos de cartas
 
 Página: **Modelos de cartas** (`/LetterTemplates`).
 
@@ -567,7 +574,7 @@ Os modelos contêm **campos de mesclagem** (por exemplo `«NomeInquilino»`) que
 
 ---
 
-## 13. Calculadoras e mapas {#calculadoras}
+## 13. Calculadoras e mapas
 
 ### 13.1 Calculadoras
 
@@ -587,7 +594,7 @@ As páginas `/maps` e `/gmap` mostram a localização dos imóveis num mapa.
 
 ---
 
-## 14. Administração {#administracao}
+## 14. Administração
 
 ### 14.1 Definições
 
@@ -616,7 +623,7 @@ O **Perfil de mercado** (PT/ES/FR/EN) define o mercado da aplicação: fora de `
 
 ---
 
-## 15. Resolução de problemas {#resolucao}
+## 15. Resolução de problemas
 
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
@@ -628,7 +635,7 @@ O **Perfil de mercado** (PT/ES/FR/EN) define o mercado da aplicação: fora de `
 
 ---
 
-## 16. Perguntas frequentes {#faq}
+## 16. Perguntas frequentes
 
 **Preciso de saber programar para usar a aplicação?**
 Não. Todo o funcionamento é feito através de formulários e grelhas.
@@ -657,7 +664,7 @@ Sim. O ficheiro é lido do disco cada vez que abre o diálogo.
 
 ---
 
-## Apêndice A — Rotas principais {#rotas}
+## Apêndice A — Rotas principais
 
 | Área | Rota |
 |---|---|

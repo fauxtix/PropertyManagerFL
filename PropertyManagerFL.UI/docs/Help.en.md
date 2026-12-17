@@ -12,29 +12,29 @@
 
 ## Contents
 
-- [Scope and limitations (Portugal)](#ambito-portugal)
-- [1. Getting started](#primeiros-passos)
-- [2. Overview and navigation](#navegacao)
-- [3. Dashboard](#dashboard)
-- [4. Properties](#imoveis)
-- [5. Units](#fracoes)
-- [6. Tenants](#inquilinos)
-- [7. Leases](#arrendamentos)
-  - [7.6 Litigation (dossier)](#litigios)
-- [8. Rents and payments](#rendas-pagamentos)
-- [9. Expenses](#despesas)
-- [10. Contacts, owner and documents](#contactos-documentos)
-- [11. Messages, notifications and calendar](#mensagens)
-- [12. Letter templates](#modelos-cartas)
-- [13. Calculators and maps](#calculadoras)
-- [14. Administration](#administracao)
-- [15. Troubleshooting](#resolucao)
-- [16. Frequently asked questions](#faq)
-- [Appendix A — Main routes](#rotas)
+- [Scope and limitations (Portugal)](#scope-and-limitations-portugal)
+- [1. Getting started](#1-getting-started)
+- [2. Overview and navigation](#2-overview-and-navigation)
+- [3. Dashboard](#3-dashboard)
+- [4. Properties](#4-properties)
+- [5. Units](#5-units)
+- [6. Tenants](#6-tenants)
+- [7. Leases](#7-leases)
+  - [7.6 Litigation (dossier)](#76-litigation-dossier)
+- [8. Rents and payments](#8-rents-and-payments)
+- [9. Expenses](#9-expenses)
+- [10. Contacts, owner and documents](#10-contacts-owner-and-documents)
+- [11. Messages, notifications and calendar](#11-messages-notifications-and-calendar)
+- [12. Letter templates](#12-letter-templates)
+- [13. Calculators and maps](#13-calculators-and-maps)
+- [14. Administration](#14-administration)
+- [15. Troubleshooting](#15-troubleshooting)
+- [16. Frequently asked questions](#16-frequently-asked-questions)
+- [Appendix A — Main routes](#appendix-a--main-routes)
 
 ---
 
-## Scope and limitations (Portugal) {#ambito-portugal}
+## Scope and limitations (Portugal)
 
 > **This application is for Portugal.** The UI and templates are available in four languages, but the tax, registry and coefficient rules are Portuguese. Translating the UI or a template does not change the jurisdiction.
 
@@ -51,7 +51,7 @@
 
 ---
 
-## 1. Getting started {#primeiros-passos}
+## 1. Getting started
 
 ### 1.1 Signing in
 
@@ -117,7 +117,7 @@
 
 ---
 
-## 2. Overview and navigation {#navegacao}
+## 2. Overview and navigation
 
 ### 2.1 Top bar
 
@@ -159,7 +159,7 @@ Almost all listings use a grid with a toolbar. The most common operations are:
 
 ---
 
-## 3. Dashboard {#dashboard}
+## 3. Dashboard
 
 The home page (`/`) shows the general indicators: a summary of properties, tenants, leases, rents and expenses, plus alerts and recent activity.
 
@@ -169,7 +169,7 @@ The home page (`/`) shows the general indicators: a summary of properties, tenan
 
 ---
 
-## 4. Properties {#imoveis}
+## 4. Properties
 
 Page: **Properties** (`/imoveis`). An alternative view is available at `/properties`.
 
@@ -190,7 +190,7 @@ The grid allows searching, sorting and exporting the listing to PDF.
 
 ---
 
-## 5. Units {#fracoes}
+## 5. Units
 
 Pages: **Units** (`/fracoes/viewunits`) and **Image manager** (`/fracoes/imagesmanager`).
 
@@ -219,7 +219,7 @@ A **unit** is a division inside a property — for example an apartment, a shop 
 
 ---
 
-## 6. Tenants {#inquilinos}
+## 6. Tenants
 
 Page: **Tenants** (`/inquilinos`).
 
@@ -275,7 +275,7 @@ In **Properties**, use **Remove from portfolio** on the fraction. The fraction b
 
 ---
 
-## 7. Leases {#arrendamentos}
+## 7. Leases
 
 Page: **Leases** (`/arrendamentos`).
 
@@ -355,7 +355,7 @@ In **Leases → Coefficients** (`/updatecoefficients`) you can manage the coeffi
 
 > 💡 Depending on the installation settings, the *Leases* menu may appear with submenus (Maintenance and Rent update) instead of a single item.
 
-### 7.6 Litigation (dossier) {#litigios}
+### 7.6 Litigation (dossier)
 
 Page: **Disputes** (`/litigios`).
 
@@ -398,7 +398,7 @@ Rules:
 
 ---
 
-## 8. Rents and payments {#rendas-pagamentos}
+## 8. Rents and payments
 
 Pages: **Payments → Maintenance** (`/recebimentos/manutencao`), **Process rents** (`/monthlyrentprocessing`) and **Payments dashboard** (`/payments/dashboard`).
 
@@ -462,7 +462,7 @@ the outstanding amount is received later.
 
 ---
 
-## 9. Expenses {#despesas}
+## 9. Expenses
 
 Pages: **Expenses → Maintenance** (`/despesas/manutencao`), **Expense types** (`/despesas/tipodespesas`) and **Expenses dashboard** (`/expenses/dashboard`).
 
@@ -485,7 +485,7 @@ The dashboard shows expenses by type and over time (line and pie charts). Hover 
 
 ---
 
-## 10. Contacts, owner and documents {#contactos-documentos}
+## 10. Contacts, owner and documents
 
 ### 10.1 Contacts
 
@@ -497,11 +497,18 @@ Pages: `/Proprietario` and `/ProprietarioPage`. Contain the property owner's det
 
 ### 10.3 Documents
 
-Page: **Documents** (`/documentos`). Lets you register and upload general application documents. For tenant documents, use the tenant record.
+Page: **Documents** (`/documentos`). This is the landlord's **reference library**: one place to keep and consult portarias (official ordinances), rent-update rules, IRS/IMI changes, model letters and property registers — the old version, the evolution and the current one — without searching through each property or tenant record. For tenant-specific documents, use the tenant record.
+
+- **Create:** **New** → choose the **Category** (Properties, Units, Tenants, Leases, Payments, Other) and the matching **Type** (for example, *Rules and regulations*, *Property registers*, templates and letters) → fill in **Title** and **Synopsis** → upload a PDF or paste the page URL into the **URL** box. The category follows from the selected type.
+- **Open:** clicking the PDF icon opens an **external link** (`http://` or `https://`) in a new tab, or shows an **uploaded PDF** in the built-in viewer. The link you copied or the stored file is always at hand.
+- **Manage:** the grid supports filtering, grouping, sorting and searching; the export button produces a PDF of the list.
+- **History:** to track changes (for example, a 2024 rule and a 2027 one), create one entry per version and identify it in the title/synopsis and by date. The app has no "current" flag: old and current entries coexist in the list.
+
+Example: you found a page about the new 2027 rental law — copy the URL, create an entry under **Other → Rules and regulations**, paste the link and note in the synopsis why it matters. From then on, the PDF icon opens the page directly.
 
 ---
 
-## 11. Messages, notifications and calendar {#mensagens}
+## 11. Messages, notifications and calendar
 
 ### 11.1 Notifications
 
@@ -542,7 +549,7 @@ Reminders are created when the API starts and when the bell/notifications are op
 
 ---
 
-## 12. Letter templates {#modelos-cartas}
+## 12. Letter templates
 
 Page: **Letter templates** (`/LetterTemplates`).
 
@@ -566,7 +573,7 @@ Templates contain **merge fields** (for example `«NomeInquilino»`) that are fi
 
 ---
 
-## 13. Calculators and maps {#calculadoras}
+## 13. Calculators and maps
 
 ### 13.1 Calculators
 
@@ -586,7 +593,7 @@ The pages `/maps` and `/gmap` show the location of properties on a map.
 
 ---
 
-## 14. Administration {#administracao}
+## 14. Administration
 
 ### 14.1 Settings
 
@@ -615,7 +622,7 @@ The **Market profile** (PT/ES/FR/EN) sets the app's market: outside `PT`, the **
 
 ---
 
-## 15. Troubleshooting {#resolucao}
+## 15. Troubleshooting
 
 | Symptom | Likely cause | What to do |
 |---|---|---|
@@ -627,7 +634,7 @@ The **Market profile** (PT/ES/FR/EN) sets the app's market: outside `PT`, the **
 
 ---
 
-## 16. Frequently asked questions {#faq}
+## 16. Frequently asked questions
 
 **Do I need to know how to program to use the application?**
 No. Everything is done through forms and grids.
@@ -656,7 +663,7 @@ Yes. The file is read from disk each time you open the dialog.
 
 ---
 
-## Appendix A — Main routes {#rotas}
+## Appendix A — Main routes
 
 | Area | Route |
 |---|---|

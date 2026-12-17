@@ -10,7 +10,7 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 
 ## Resumo (comece aqui)
 
-- **O que é:** aplicação localhost de utilizador único, com **API ASP.NET Core** e **UI Blazor Server** que têm de correr **em simultâneo**. Gere imóveis, inquilinos, contratos, rendas, despesas, cartas, mensagens e um **centro de notificações** (sino + caixa de entrada, SignalR com polling de 60 s). Cada aviso pode trazer uma **sugestão de ação** (abrir a ficha do inquilino, registar um pagamento, gerar uma carta, etc.).
+- **O que é:** aplicação localhost de utilizador único, com **API ASP.NET Core** e **UI Blazor Server** que têm de correr **em simultâneo**. Gere imóveis, inquilinos, contratos, rendas, despesas, cartas, mensagens, um **centro de notificações** (sino + caixa de entrada, SignalR com polling de 60 s) e uma **biblioteca de documentação** (PDFs e links de referência). Cada aviso pode trazer uma **sugestão de ação** (abrir a ficha do inquilino, registar um pagamento, gerar uma carta, etc.).
 - **Tecnologias:** C#, .NET 10 LTS, Blazor, **Syncfusion 35.2.12**, Dapper, AutoMapper, FluentValidation, Serilog, SQL Server.
 - **Pré-requisitos:** SDK .NET 10 (`global.json`), **SQL Server Express ou Developer** (gratuitos) com a base de dados criada, SSMS/`sqlcmd`, certificado HTTPS de desenvolvimento e **as suas próprias licenças Syncfusion**. O Express pode ir para produção (10 GB por BD, 1 GB de RAM, 4 cores); o Developer é só para desenvolvimento/teste. Em Development não é preciso SMTP; em Production são necessárias credenciais SMTP reais.
 - **Base de dados:** criação manual — não há EF migrations ativas. Instalação fresca com o snapshot `SqlData_Script/PropertyManagerDB.sql` (cria `PropertyManagerDB` se não existir e falha se a BD não estiver vazia). BDs Dev/test existentes: aplicar apenas as migrações idempotentes de `PropertyManagerFL.Infrastructure/Database/` (ver [DATABASE.md](docs/DATABASE.md)). Contém só dados de configuração/referência; **dados de teste são da responsabilidade do utilizador**.
@@ -32,8 +32,10 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | **Qual chave escolher (versão/edição)**, onde configurá-la e como resolver avisos de licença |
 | [PRODUCTION.md](docs/PRODUCTION.md) | GitHub Secrets, runner IIS, pools, deploy, rotação de chaves |
 | [screenshots.md](docs/screenshots.md) · [EN](docs/screenshots.en.md) | Galeria de capturas de ecrã da aplicação, organizada por área funcional |
+| [PropertyManagerFL.UI/docs/Help.md](PropertyManagerFL.UI/docs/Help.md) · [EN](PropertyManagerFL.UI/docs/Help.en.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) | **Manual completo**, legível no GitHub sem instalar a app: índice navegável, rotas e ajuda por área |
+| [PropertyManagerFL.UI/docs/GuiaOperacoes.md](PropertyManagerFL.UI/docs/GuiaOperacoes.md) | **Guia de operações (PT)**: rendas não pagas/parciais, alertas e tabelas de decisão; também se lê no GitHub |
 
-> Dentro da aplicação, o `?` da barra superior abre o manual completo e o ícone de livro abre o **Guia de operações** (rendas não pagas/parciais e alertas).
+> Os manuais também podem ser consultados diretamente no GitHub, sem clone nem instalação: [Manual PT](PropertyManagerFL.UI/docs/Help.md) · [EN](PropertyManagerFL.UI/docs/Help.en.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) · [Guia de operações](PropertyManagerFL.UI/docs/GuiaOperacoes.md). Dentro da aplicação, o `?` da barra superior abre o manual e o ícone de livro abre o guia.
 
 ## Capturas de ecrã
 
@@ -62,6 +64,8 @@ Galeria comentada da interface, organizada por área: operação diária, rendas
 ## Principais características
 
 - **Informação centralizada sobre propriedades e inquilinos**: O PMFL permite que os proprietários armazenem todos os detalhes da propriedade e do inquilino num único local conveniente. Desde especificações de propriedades a registos de inquilinos e informações de contacto, tudo é facilmente acessível sempre que precisar.
+
+- **Documentação e biblioteca de referência** (`/documentos`): a página **Documentação** permite registar documentos gerais — carregar um PDF ou colar um URL — classificados por categoria e tipo (Imóveis, Frações, Inquilinos, Contratos, Pagamentos, Outros; Regras e regulamentações, Cadernetas prediais, minutas, cartas, etc.). O ícone de PDF abre links externos num separador ou mostra o ficheiro local no visualizador; a grelha permite filtrar, agrupar, ordenar e exportar a lista a PDF. É o sítio para ter à mão portarias, alterações de IRS/IMI, modelos de cartas e cadernetas, sem procurar em cada ficha. Ver [secção 10.3 do manual](PropertyManagerFL.UI/docs/Help.md#103-documentos).
 
 - **Criação de contratos de arrendamento**: O PMFL simplifica o processo de criação de contratos de arrendamento (novos e existentes). O contrato usa o **IBAN** do senhorio, a **caução** (renda × meses configurados) e a **validade do certificado energético** (emissão + anos configurados). O fiador é opcional: sem fiador, o documento gerado omite o bloco do terceiro outorgante; com fiador, o NIF é preenchido.
 
