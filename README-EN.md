@@ -34,10 +34,8 @@ Application designed to assist landlords in managing their properties and rental
 | [SYNCFUSION-LICENSES.md](docs/SYNCFUSION-LICENSES.md) | *PT · EN TL;DR* — **Which key to choose (version/edition)**, where to set it, how to fix licence warnings |
 | [PRODUCTION.md](docs/PRODUCTION.md) | *PT · EN TL;DR* — GitHub Secrets, IIS runner, app pools, deploy, key rotation |
 | [screenshots.en.md](docs/screenshots.en.md) · [PT](docs/screenshots.md) | Commented screenshot gallery of the application, grouped by functional area |
-| [PropertyManagerFL.UI/docs/Help.en.md](PropertyManagerFL.UI/docs/Help.en.md) · [PT](PropertyManagerFL.UI/docs/Help.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) | **Full manual**, readable on GitHub without installing the app: navigable index, routes and help by area |
+| [PropertyManagerFL.UI/docs/Help.en.md](PropertyManagerFL.UI/docs/Help.en.md) · [PT](PropertyManagerFL.UI/docs/Help.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) | **Full manual**|
 | [PropertyManagerFL.UI/docs/GuiaOperacoes.md](PropertyManagerFL.UI/docs/GuiaOperacoes.md) | **Operations guide (PT only)**: unpaid/partial rents, alerts and decision tables; also readable on GitHub |
-
-> The manuals can also be read directly on GitHub, with no clone or install: [Manual EN](PropertyManagerFL.UI/docs/Help.en.md) · [PT](PropertyManagerFL.UI/docs/Help.md) · [ES](PropertyManagerFL.UI/docs/Help.es.md) · [FR](PropertyManagerFL.UI/docs/Help.fr.md) · [Operations guide (PT)](PropertyManagerFL.UI/docs/GuiaOperacoes.md). Inside the application, `?` in the top bar opens the manual and the book icon opens the guide.
 
 ## Screenshots
 
