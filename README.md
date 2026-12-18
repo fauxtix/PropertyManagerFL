@@ -38,7 +38,7 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 ## Capturas de ecrã
 
 Galeria comentada da interface, organizada por área: operação diária, rendas e IRS, documentos, configuração, administração e diagramas de arquitetura.
-Imagens geradas por IA, não corresondem às imagens reais da app.
+Imagens geradas por IA, não correspondem às imagens reais da app.
 
 [**Ver todas as capturas (PT)**](docs/screenshots.md) · [English](docs/screenshots.en.md)
 
