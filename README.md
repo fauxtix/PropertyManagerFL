@@ -158,6 +158,16 @@ Mais informações: https://www.digitalocean.com/community/tutorials/how-to-crea
 
 Quando contribuir com código, por favor siga o estilo de código existente e submeta um pull request com as suas alterações. Antes de arrancar a aplicação, siga os [guias de configuração](#guias) e nunca commite chaves, connection strings ou dados de inquilinos.
 
+### Para quem desenvolve (bónus)
+
+Além do manual do utilizador, o repositório tem documentação técnica para quem lê ou altera o código:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — fork, branch, PR e configuração local.
+- [AGENTS.md](AGENTS.md) — contrato global: build, portas, segurança e configuração crítica.
+- [docs/agents/README.md](docs/agents/README.md) — índice dos playbooks por área; para começar, [project-map.md](docs/agents/project-map.md) (arquitetura, rotas e modelo de dados).
+
+Esses playbooks e as checklists em `.opencode/skills/` apoiam o **desenvolvimento assistido por agentes de IA**. Não descrevem funcionalidades da aplicação: a app não integra nenhum serviço de IA em runtime.
+
 ## Licença
 
 O código fonte do site está licenciado sob a licença MIT, que pode ser encontrada no ficheiro [[MIT-LICENSE.txt](https://github.com/fauxtix/PropertyManagerFL/blob/master/MIT-LICENSE.txt)].

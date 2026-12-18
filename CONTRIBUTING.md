@@ -28,3 +28,14 @@ Before running the solution, read the **Summary** and the **Guides** table in [R
 4. [PRODUCTION.md](docs/PRODUCTION.md) — GitHub Secrets and IIS deployment (maintainers only).
 
 GitHub Secrets are **not copied by a clone**: use your own `dotnet user-secrets`, your own database and your own Syncfusion licences for the API and the UI. SMTP credentials are only needed for Production; Development writes e-mails to the log. Never commit keys, connection strings or tenant data.
+
+## Architecture and internal rules
+
+For code changes, read [AGENTS.md](AGENTS.md) first — the global contract for build, ports,
+safety and critical config — then the playbook for the area in
+[docs/agents/README.md](docs/agents/README.md). Start with
+[project-map.md](docs/agents/project-map.md) for routes, modules and the data model.
+
+The playbooks and the checklists in `.opencode/skills/` are notes used for **AI-assisted
+development and maintenance**. They are technical material for contributors, not the
+landlord's manual (`PropertyManagerFL.UI/docs/Help.md`) and not runtime features of the app.

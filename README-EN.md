@@ -159,6 +159,16 @@ More info: https://www.digitalocean.com/community/tutorials/how-to-create-a-pull
 
 When contributing code, please follow the existing code style and submit a pull request with your changes. Before running the app, follow the [setup guides](#guides) and never commit keys, connection strings or tenant data.
 
+### For developers (bonus)
+
+Besides the user manual, the repository has technical documentation for anyone reading or changing the code:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — fork, branch, PR and local setup.
+- [AGENTS.md](AGENTS.md) — global contract: build, ports, safety and critical config.
+- [docs/agents/README.md](docs/agents/README.md) — index of playbooks by area; start with [project-map.md](docs/agents/project-map.md) for architecture, routes and the data model.
+
+These playbooks and the checklists in `.opencode/skills/` support **AI-assisted development**. They do not describe app features: the application does not integrate an AI service at runtime.
+
 ## ⚖ License
 
 The source code for the site is licensed under the MIT license, which you can find in the [[MIT-LICENSE.txt](https://github.com/fauxtix/PropertyManagerFL/blob/master/MIT-LICENSE.txt)] file.
