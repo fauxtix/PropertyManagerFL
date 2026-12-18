@@ -36,6 +36,9 @@ safety and critical config — then the playbook for the area in
 [docs/agents/README.md](docs/agents/README.md). Start with
 [project-map.md](docs/agents/project-map.md) for routes, modules and the data model.
 
-The playbooks and the checklists in `.opencode/skills/` are notes used for **AI-assisted
-development and maintenance**. They are technical material for contributors, not the
-landlord's manual (`PropertyManagerFL.UI/docs/Help.md`) and not runtime features of the app.
+The playbooks and the checklists in `.opencode/skills/` are plain Markdown notes used for
+**AI-assisted development and maintenance**. They are read on demand by a coding agent — or
+by you — and work with any tool: they are not autonomous agents, not required tooling and
+not features of the app. The checklists are invokable procedures (OpenCode-specific) that
+point back to the playbooks. This is technical material for contributors, not the landlord's
+manual (`PropertyManagerFL.UI/docs/Help.md`).
