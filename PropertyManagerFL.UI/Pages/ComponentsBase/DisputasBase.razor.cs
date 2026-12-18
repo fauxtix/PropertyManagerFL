@@ -37,10 +37,9 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected bool HasQueryFilter => FracaoIdQuery.HasValue || InquilinoIdQuery.HasValue;
 
-        protected IEnumerable<DisputaVM> GridData =>
-            (Disputas ?? new List<DisputaVM>())
-                .Where(d => !FracaoIdQuery.HasValue || d.Id_Fracao == FracaoIdQuery.Value)
-                .Where(d => !InquilinoIdQuery.HasValue || d.Id_Inquilino == InquilinoIdQuery.Value);
+        // O DataSource da grid tem de ser uma referência estável entre renders: uma propriedade
+        // calculada devolve um novo iterador LINQ e obriga o SfGrid a rebind, fechando os detalhes.
+        protected List<DisputaVM> GridData = new();
 
         protected List<DisputaVM>? Disputas;
         protected List<ArrendamentoVM> Leases = new();
@@ -136,13 +135,26 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             await LoadAsync();
         }
 
+        protected override Task OnParametersSetAsync()
+        {
+            ApplyGridFilter();
+            return Task.CompletedTask;
+        }
+
+        private void ApplyGridFilter()
+        {
+            GridData = (Disputas ?? new List<DisputaVM>())
+                .Where(d => !FracaoIdQuery.HasValue || d.Id_Fracao == FracaoIdQuery.Value)
+                .Where(d => !InquilinoIdQuery.HasValue || d.Id_Inquilino == InquilinoIdQuery.Value)
+                .ToList();
+        }
+
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (_expandPending && DisputesGrid is not null)
             {
                 _expandPending = false;
                 await DisputesGrid.ExpandAllDetailRowAsync();
-                StateHasChanged();
             }
         }
 
@@ -182,12 +194,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 AcoesPorDisputa = acoesTask.Result.ToDictionary(x => x.Id, x => x.Items);
                 DocumentosPorDisputa = docsTask.Result.ToDictionary(x => x.Id, x => x.Items);
 
+                ApplyGridFilter();
+
                 if (HasQueryFilter)
                 {
-                    var matching = GridData.ToList();
-                    Selected = matching.FirstOrDefault(d => d.Estado < 5)
-                               ?? matching.FirstOrDefault();
-                    _expandPending = matching.Count > 0;
+                    Selected = GridData.FirstOrDefault(d => d.Estado < 5)
+                               ?? GridData.FirstOrDefault();
+                    _expandPending = GridData.Count > 0;
                 }
             }
             catch (Exception ex)
@@ -222,12 +235,14 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             if (args.Item.Id == "Disputes_Grid_pdfexport")
             {
                 await DisputesGrid!.ExportToPdfAsync();
+                return;
             }
-            if (args.Item.Text == L["TituloExpandir"])
+            if (args.Item.Id == "ExpandirTudo")
             {
                 await DisputesGrid!.ExpandAllDetailRowAsync();
+                return;
             }
-            if (args.Item.Text == L["TituloRecolher"])
+            if (args.Item.Id == "RecolherTudo")
             {
                 await DisputesGrid!.CollapseAllDetailRowAsync();
             }
