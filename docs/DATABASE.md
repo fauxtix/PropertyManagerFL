@@ -6,6 +6,23 @@
 
 > **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix, rent-update reference year, litigation module); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
+## Índice
+
+- [1. Pré-requisitos](#1-pré-requisitos)
+- [2. Ficheiros disponíveis](#2-ficheiros-disponíveis)
+- [3. Instalação de uma BD nova (snapshot)](#3-instalação-de-uma-bd-nova-snapshot)
+- [4. Atenção: os scripts não são idempotentes](#4-atenção-os-scripts-não-são-idempotentes)
+  - [Atualizar BD Dev/test — fim de contrato](#atualizar-uma-base-de-dados-devtest-já-existente-fim-de-contrato)
+  - [Atualizar BD Dev/test — IRS e valor líquido](#atualizar-uma-base-de-dados-devtest-já-criada-irs-e-valor-líquido)
+  - [Atualizar BD Dev/test — campos do contrato](#atualizar-uma-base-de-dados-devtest-já-criada-campos-do-contrato)
+  - [Atualizar BD Dev/test — ano de referência](#atualizar-uma-base-de-dados-devtest-já-criada-ano-de-referência-do-aumento-de-renda)
+  - [Litígios](#litígios)
+- [5. Verificação](#5-verificação)
+- [6. Dados iniciais, idiomas e modelos de cartas](#6-dados-iniciais-idiomas-e-modelos-de-cartas)
+- [7. Próximo passo](#7-próximo-passo)
+
+---
+
 ## 1. Pré-requisitos
 
 | Ferramenta | Para que serve | Notas |
