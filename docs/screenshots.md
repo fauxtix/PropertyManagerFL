@@ -4,7 +4,7 @@
 
 > **TL;DR (EN):** A visual tour of PropertyManagerFL, grouped by area: overview, daily operation, rents/IRS and calculations, documents and communication, settings and administration, sign-in, and the architecture/flow diagrams. The screenshots show the Portuguese UI with demo data; the English set lives in `PropertyManagerFL.UI/wwwroot/images/App/en` and is used by [screenshots.en.md](screenshots.en.md).
 
-Capturas da interface geradas por IA, obtidas com **dados de demonstração**. Nomes, moradas, valores e documentos são fictícios. A UI existe em quatro idiomas (PT/EN/ES/FR); esta galeria mostra PT e [EN](screenshots.en.md) — os ecrãs são os mesmos nas restantes línguas.
+Capturas da interface geradas por IA (imagens 3–29), obtidas com **dados de demonstração**; os diagramas de módulos e de arquitetura (1–2 e 30–35) são gerados a partir de HTML/SVG. Nomes, moradas, valores e documentos são fictícios. A UI existe em quatro idiomas (PT/EN/ES/FR); esta galeria mostra PT e [EN](screenshots.en.md) — os ecrãs são os mesmos nas restantes línguas.
 
 As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/images/App/` (`PropertyManagerFL_1.png` … `_35.png`), pelo que a ordem dos grupos abaixo não é estritamente numérica.
 
@@ -24,7 +24,7 @@ As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/
 
 ## 1. Visão geral
 
-**1.** Mapa de módulos da aplicação — imóveis e frações, inquilinos e fiadores, arrendamentos, rendas e IRS, despesas, cartas, notificações e administração — sobre Blazor Server, API ASP.NET Core, SQL Server e publicação IIS + GitHub Actions.
+**1.** Mapa de módulos da aplicação — imóveis e frações, inquilinos e fiadores, arrendamentos e litígios, rendas e IRS, despesas, relatórios e contabilidade, cartas e documentos, comunicação e agenda, calculadoras e mapas, e administração e backups — sobre Blazor Server, API ASP.NET Core, SQL Server e publicação IIS + GitHub Actions.
 
 ![Visão geral dos módulos e da stack](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_1.png)
 
@@ -156,11 +156,11 @@ As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/
 
 ![Mapa de funcionalidades](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_30.png)
 
-**31.** **Ciclo de vida do arrendamento** — do imóvel arrendável ao arquivo, com estados e ações em cada etapa.
+**31.** **Ciclo de vida do arrendamento** — do imóvel arrendável ao arquivo, com estados e ações em cada etapa, incluindo o bloqueio da fração por litígio.
 
 ![Ciclo de vida do arrendamento](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_31.png)
 
-**32.** **Ciclo financeiro mensal** — da configuração ao relatório, mês após mês.
+**32.** **Ciclo financeiro mensal** — da configuração à exportação contabilística, mês após mês.
 
 ![Ciclo financeiro mensal](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_32.png)
 
@@ -172,6 +172,6 @@ As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/
 
 ![Como tudo interage](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_34.png)
 
-**35.** **Dashboard executivo** — rendas recebidas, dívida, IRS retido e valor líquido num só ecrã.
+**35.** **Dashboard executivo** — rendas recebidas, dívida, IRS retido, valor líquido e resumo da carteira num só ecrã.
 
 ![Dashboard executivo](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_35.png)

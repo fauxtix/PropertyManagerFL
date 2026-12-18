@@ -1,6 +1,6 @@
 ﻿# PropertyManagerFL
 
-<img width="800" height="600" alt="PropertyManagerFL_1" src="https://github.com/user-attachments/assets/e79fc29d-67ed-48d9-9aef-f3092665a49b" />
+<img width="800" alt="Application module map — PropertyManagerFL" src="PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_1.png" />
 
 ---
 
@@ -41,6 +41,7 @@ Application designed to assist landlords in managing their properties and rental
 ## Screenshots
 
 A commented tour of the interface, grouped by area: daily operation, rents and IRS, documents, settings, administration and the architecture diagrams.
+The UI screens (3–29) are illustrative AI-generated mockups and do not match the actual app screens; the module and architecture diagrams (1–2 and 30–35) are generated from HTML/SVG.
 
 [**See all screenshots (EN)**](docs/screenshots.en.md) · [Português](docs/screenshots.md)
 

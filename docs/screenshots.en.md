@@ -2,7 +2,7 @@
 
 > **Language:** this is the full English gallery; the Portuguese version is [screenshots.md](screenshots.md).
 
-A visual tour of PropertyManagerFL, grouped by area. The screenshots use **demo data**: names, addresses, amounts and documents are fictitious.
+A visual tour of PropertyManagerFL, grouped by area. The UI screens (3–29) are AI-generated mockups using **demo data**: names, addresses, amounts and documents are fictitious. The module and architecture diagrams (1–2 and 30–35) are generated from HTML/SVG.
 
 The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [PT](screenshots.md); the other languages reuse the same screens. The images keep the file numbering in `PropertyManagerFL.UI/wwwroot/images/App/en/` (`PropertyManagerFL_1.png` … `_35.png`), so the group order below is not strictly numeric.
 
@@ -22,7 +22,7 @@ The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [
 
 ## 1. Overview
 
-**1.** Application module map — properties and units, tenants and guarantors, leases, rents and IRS, expenses, letters, notifications and administration — on Blazor Server, ASP.NET Core API, SQL Server and IIS + GitHub Actions deployment.
+**1.** Application module map — properties and units, tenants and guarantors, leases and litigation, rents and IRS, expenses, reports and accounting, letters and documents, communication and schedule, calculators and maps, and administration and backups — on Blazor Server, ASP.NET Core API, SQL Server and IIS + GitHub Actions deployment.
 
 ![Module and stack overview](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_1.png)
 
@@ -154,11 +154,11 @@ The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [
 
 ![Feature map](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_30.png)
 
-**31.** **Lease life cycle** — from lettable unit to archive, with states and actions at each stage.
+**31.** **Lease life cycle** — from lettable unit to archive, with states and actions at each stage, including unit blocking during litigation.
 
 ![Lease life cycle](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_31.png)
 
-**32.** **Monthly financial cycle** — from configuration to reporting, month after month.
+**32.** **Monthly financial cycle** — from configuration to accounting export, month after month.
 
 ![Monthly financial cycle](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_32.png)
 
@@ -170,6 +170,6 @@ The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [
 
 ![How everything interacts](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_34.png)
 
-**35.** **Executive dashboard** — rent received, debt, withheld IRS and net amount on one screen.
+**35.** **Executive dashboard** — rent received, debt, withheld IRS, net amount and portfolio summary on one screen.
 
 ![Executive dashboard](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_35.png)

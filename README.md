@@ -1,6 +1,6 @@
 # PropertyManagerFL
 
-<img width="1024" height="768" alt="PropertyManagerFL_1" src="https://github.com/user-attachments/assets/b714c553-3739-4477-a0e3-c4bc24a7fa2e" />
+<img width="1024" alt="Mapa de módulos da aplicação — PropertyManagerFL" src="PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_1.png" />
 
 ---
 
@@ -39,7 +39,7 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 ## Capturas de ecrã
 
 Galeria comentada da interface, organizada por área: operação diária, rendas e IRS, documentos, configuração, administração e diagramas de arquitetura.
-Imagens geradas por IA, não correspondem às imagens reais da app.
+Os ecrãs de interface (3–29) são mockups ilustrativos gerados por IA e não correspondem às imagens reais da app; os diagramas de módulos e de arquitetura (1–2 e 30–35) são gerados a partir de HTML/SVG.
 
 [**Ver todas as capturas (PT)**](docs/screenshots.md) · [English](docs/screenshots.en.md)
 
