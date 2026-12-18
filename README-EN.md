@@ -41,7 +41,7 @@ Application designed to assist landlords in managing their properties and rental
 ## Screenshots
 
 A commented tour of the interface, grouped by area: daily operation, rents and IRS, documents, settings, administration and the architecture diagrams.
-The UI screens (3–29) are illustrative AI-generated mockups and do not match the actual app screens; the module and architecture diagrams (1–2 and 30–35) are generated from HTML/SVG.
+The UI screens (3–29) are illustrative mockups (AI-generated base) with the updated menu and do not match the actual app screens; the new screens 36–41 and the module and architecture diagrams (1–2 and 30–35) are generated from HTML/SVG.
 
 [**See all screenshots (EN)**](docs/screenshots.en.md) · [Português](docs/screenshots.md)
 

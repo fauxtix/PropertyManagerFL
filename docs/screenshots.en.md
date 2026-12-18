@@ -2,9 +2,9 @@
 
 > **Language:** this is the full English gallery; the Portuguese version is [screenshots.md](screenshots.md).
 
-A visual tour of PropertyManagerFL, grouped by area. The UI screens (3–29) are AI-generated mockups using **demo data**: names, addresses, amounts and documents are fictitious. The module and architecture diagrams (1–2 and 30–35) are generated from HTML/SVG.
+A visual tour of PropertyManagerFL, grouped by area. All screens use **demo data** (fictitious names, addresses, amounts and documents). Screens 3–29 are illustrative mockups with an AI-generated base and the updated sidebar menu (Litigation, Reports); screens 36–41 and the module and architecture diagrams (1–2 and 30–35) are generated from HTML/SVG.
 
-The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [PT](screenshots.md); the other languages reuse the same screens. The images keep the file numbering in `PropertyManagerFL.UI/wwwroot/images/App/en/` (`PropertyManagerFL_1.png` … `_35.png`), so the group order below is not strictly numeric.
+The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [PT](screenshots.md); the other languages reuse the same screens. The images keep the file numbering in `PropertyManagerFL.UI/wwwroot/images/App/en/` (`PropertyManagerFL_1.png` … `_41.png`), so the group order below is not strictly numeric.
 
 **See also:** [README](../README-EN.md) · [Help](../PropertyManagerFL.UI/docs/Help.en.md) · [Operations guide (PT)](../PropertyManagerFL.UI/docs/GuiaOperacoes.md) · [Install on a new PC](INSTALL-NEW-PC.en.md)
 
@@ -17,6 +17,7 @@ The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [
 5. [Settings and administration](#5-settings-and-administration)
 6. [Sign-in](#6-sign-in)
 7. [Architecture and flows](#7-architecture-and-flows)
+8. [Reports, accounting and litigation](#8-reports-accounting-and-litigation)
 
 ---
 
@@ -173,3 +174,29 @@ The UI is available in four languages (PT/EN/ES/FR). This gallery shows EN and [
 **35.** **Executive dashboard** — rent received, debt, withheld IRS, net amount and portfolio summary on one screen.
 
 ![Executive dashboard](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_35.png)
+
+## 8. Reports, accounting and litigation
+
+**36.** **Litigation** — dossiers per unit + tenant with automatic reference, statuses, events, actions, attached documents and full dossier PDF export.
+
+![Litigation](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_36.png)
+
+**37.** **Accounting export** — CSV/XLSX profile, period, preview with validated closing totals, account mapping and export with batch history.
+
+![Accounting export](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_37.png)
+
+**38.** **Rent roll** — active leases with unit, tenant, rent, deposit, dates, payment status and last increase; CSV, Excel or PDF export.
+
+![Rent roll](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_38.png)
+
+**39.** **Annual map** — income by unit and expenses by category, month by month, with year totals and CSV, Excel or PDF export.
+
+![Annual map](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_39.png)
+
+**40.** **Valuations** — value history per unit; the latest valuation updates the current value used for IMI/VPT and insurance.
+
+![Valuations](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_40.png)
+
+**41.** **Home — Portfolio summary** — occupancy, debt aging, top debtors, upcoming due dates, leases ending and monthly received vs expenses flow.
+
+![Home — Portfolio summary](../PropertyManagerFL.UI/wwwroot/images/App/en/PropertyManagerFL_41.png)

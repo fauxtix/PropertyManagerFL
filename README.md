@@ -39,7 +39,7 @@ Aplicação concebida para ajudar os senhorios na gestão das suas propriedades 
 ## Capturas de ecrã
 
 Galeria comentada da interface, organizada por área: operação diária, rendas e IRS, documentos, configuração, administração e diagramas de arquitetura.
-Os ecrãs de interface (3–29) são mockups ilustrativos gerados por IA e não correspondem às imagens reais da app; os diagramas de módulos e de arquitetura (1–2 e 30–35) são gerados a partir de HTML/SVG.
+Os ecrãs de interface (3–29) são mockups ilustrativos (base gerada por IA) com o menu atualizado e não correspondem às imagens reais da app; os ecrãs novos 36–41 e os diagramas de módulos e de arquitetura (1–2 e 30–35) são gerados a partir de HTML/SVG.
 
 [**Ver todas as capturas (PT)**](docs/screenshots.md) · [English](docs/screenshots.en.md)
 

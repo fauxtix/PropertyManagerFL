@@ -4,9 +4,9 @@
 
 > **TL;DR (EN):** A visual tour of PropertyManagerFL, grouped by area: overview, daily operation, rents/IRS and calculations, documents and communication, settings and administration, sign-in, and the architecture/flow diagrams. The screenshots show the Portuguese UI with demo data; the English set lives in `PropertyManagerFL.UI/wwwroot/images/App/en` and is used by [screenshots.en.md](screenshots.en.md).
 
-Capturas da interface geradas por IA (imagens 3–29), obtidas com **dados de demonstração**; os diagramas de módulos e de arquitetura (1–2 e 30–35) são gerados a partir de HTML/SVG. Nomes, moradas, valores e documentos são fictícios. A UI existe em quatro idiomas (PT/EN/ES/FR); esta galeria mostra PT e [EN](screenshots.en.md) — os ecrãs são os mesmos nas restantes línguas.
+Capturas da interface com **dados de demonstração** (nomes, moradas, valores e documentos fictícios). Os ecrãs 3–29 são mockups ilustrativos com base gerada por IA e menu lateral atualizado (Litígios, Relatórios); os ecrãs 36–41 e os diagramas de módulos e de arquitetura (1–2 e 30–35) são gerados a partir de HTML/SVG. A UI existe em quatro idiomas (PT/EN/ES/FR); esta galeria mostra PT e [EN](screenshots.en.md) — os ecrãs são os mesmos nas restantes línguas.
 
-As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/images/App/` (`PropertyManagerFL_1.png` … `_35.png`), pelo que a ordem dos grupos abaixo não é estritamente numérica.
+As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/images/App/` (`PropertyManagerFL_1.png` … `_41.png`), pelo que a ordem dos grupos abaixo não é estritamente numérica.
 
 **Ver também:** [README](../README.md) · [Ajuda](../PropertyManagerFL.UI/docs/Help.md) · [Guia de operações](../PropertyManagerFL.UI/docs/GuiaOperacoes.md) · [Instalação num PC novo](INSTALL-NEW-PC.md)
 
@@ -19,6 +19,7 @@ As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/
 5. [Configuração e administração](#5-configuração-e-administração)
 6. [Acesso](#6-acesso)
 7. [Arquitetura e fluxos](#7-arquitetura-e-fluxos)
+8. [Relatórios, contabilidade e litígios](#8-relatórios-contabilidade-e-litígios)
 
 ---
 
@@ -175,3 +176,29 @@ As imagens mantêm a numeração dos ficheiros em `PropertyManagerFL.UI/wwwroot/
 **35.** **Dashboard executivo** — rendas recebidas, dívida, IRS retido, valor líquido e resumo da carteira num só ecrã.
 
 ![Dashboard executivo](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_35.png)
+
+## 8. Relatórios, contabilidade e litígios
+
+**36.** **Litígios** — dossiês por fração + inquilino com referência automática, estados, acontecimentos, ações, documentos anexos e exportação do dossier em PDF.
+
+![Litígios](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_36.png)
+
+**37.** **Exportação para contabilidade** — perfil CSV/XLSX, período, pré-visualização com fecho validado, mapeamento de contas e exportação com histórico de lotes.
+
+![Exportação para contabilidade](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_37.png)
+
+**38.** **Rent roll** — contratos ativos com fração, inquilino, renda, caução, datas, estado de pagamento e último aumento; exportação CSV, Excel ou PDF.
+
+![Rent roll](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_38.png)
+
+**39.** **Mapa anual** — rendimentos por fração e despesas por categoria, mês a mês, com totais do ano e exportação CSV, Excel ou PDF.
+
+![Mapa anual](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_39.png)
+
+**40.** **Avaliações** — histórico de valores por fração; a avaliação mais recente atualiza o valor atual usado em IMI/VPT e seguros.
+
+![Avaliações](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_40.png)
+
+**41.** **Início — Resumo da carteira** — ocupação, antiguidade da dívida, maiores devedores, próximos vencimentos, contratos a terminar e fluxo mensal recebido vs despesas.
+
+![Início — Resumo da carteira](../PropertyManagerFL.UI/wwwroot/images/App/PropertyManagerFL_41.png)
