@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using Microsoft.JSInterop;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.ViewModels.Fracoes;
 using PropertyManagerFL.Application.ViewModels.Imoveis;
 using PropertyManagerFL.Application.ViewModels.LookupTables;
 using PropertyManagerFL.UI.DirtyTracking;
+using PropertyManagerFL.UI.Services;
 using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Popups;
@@ -28,6 +30,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         [Inject] public IWebHostEnvironment hostingEnvironment { get; set; } = default!;
         [Inject] public IStringLocalizer<App> L { get; set; } = default!;
         [Inject] public NavigationManager Nav { get; set; } = default!;
+        [Inject] public IJSRuntime JSRuntime { get; set; } = default!;
 
         protected IEnumerable<ImovelVM>? properties { get; set; }
         protected IEnumerable<ImovelVM>? allProperties { get; set; }
@@ -252,186 +255,36 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected async Task PdfExport()
         {
-
             WarningMessage = "";
             WarningVisibility = false;
 
-            PdfExportProperties ExportProperties = new PdfExportProperties();
-
-            PdfTheme Theme = new PdfTheme();
-
-            PdfBorder HeaderBorder = new PdfBorder();
-            HeaderBorder.Color = "#C0C0C0";
-
-            PdfThemeStyle HeaderThemeStyle = new PdfThemeStyle()
-            {
-                FontColor = "#C0C0C0",
-                FontName = "Calibri",
-                FontSize = 11,
-                Bold = true,
-                Border = HeaderBorder
-            };
-            Theme.Header = HeaderThemeStyle;
-
-            PdfThemeStyle RecordThemeStyle = new PdfThemeStyle()
-            {
-                FontColor = "#000000",
-                FontName = "Calibri",
-                FontSize = 9
-            };
-            Theme.Record = RecordThemeStyle;
-
-            PdfThemeStyle CaptionThemeStyle = new PdfThemeStyle()
-            {
-                FontColor = "#00FF00",
-                FontName = "Calibri",
-                FontSize = 10,
-                Bold = true
-
-            };
-            Theme.Caption = CaptionThemeStyle;
-
-            var selectedRecord = await propertiesGridObj!.GetSelectedRecordsAsync();
-
-            int _propertyId;
-            string? propertyAddress;
-            string? propertyPhoto;
-            string? propertyDescription;
-            string? propertyCountyParish;
-            string? propertyCounty;
-            string? propertyDoorNumber;
-            string? propertyConstructionYear;
-            string? propertyConservationState;
-            string? propertyHasElevator;
-
-            if (selectedRecord.Count() > 0)
-            {
-                _propertyId = selectedRecord.First().Id;
-                propertyDescription = selectedRecord.First().Descricao;
-                propertyAddress = selectedRecord.First().Morada;
-                propertyCountyParish = selectedRecord.First().FreguesiaImovel;
-                propertyCounty = selectedRecord.First().ConcelhoImovel;
-                propertyDoorNumber = selectedRecord.First().Numero;
-                propertyConstructionYear = selectedRecord.First().AnoConstrucao;
-                propertyConservationState = selectedRecord.First().EstadoConservacao;
-                propertyHasElevator = selectedRecord.First().Elevador ? "Sim" : "Não";
-                propertyPhoto = Path.Combine(hostingEnvironment!.WebRootPath, "uploads", "properties", selectedRecord!.First().Foto!);
-
-                byte[] imageArray = File.ReadAllBytes(propertyPhoto);
-                string base64ImageRepresentation = Convert.ToBase64String(imageArray);
-
-                List<PdfHeaderFooterContent> PropertyHeaderContent = new List<PdfHeaderFooterContent>
-                {
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="RESUMO DO IMÓVEL", Position = new PdfPosition() { X = 220, Y = 0 }, Style = new PdfContentStyle() { TextBrushColor = "#000000", FontSize = 20} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Descrição", Position = new PdfPosition() { X = 300, Y = 50 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Construção", Position = new PdfPosition() { X = 590, Y = 50 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value=propertyDescription, Position = new PdfPosition() { X = 300, Y = 65 }, Style = new PdfContentStyle() { TextBrushColor = "#000000"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value= propertyConstructionYear, Position = new PdfPosition() { X = 590, Y = 65 }, Style = new PdfContentStyle() { TextBrushColor = "#000000"} },
-
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Morada", Position = new PdfPosition() { X = 300, Y = 90 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Porta", Position = new PdfPosition() { X = 590, Y = 90 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value=propertyAddress, Position = new PdfPosition() { X = 300, Y = 105 }, Style = new PdfContentStyle() { TextBrushColor = "#000000"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value= propertyDoorNumber, Position = new PdfPosition() { X = 590, Y = 105 }, Style = new PdfContentStyle() { TextBrushColor = "#000000"} },
-
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Freguesia", Position = new PdfPosition() { X = 300, Y = 130 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Concelho", Position = new PdfPosition() { X = 590, Y = 130 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value=propertyCountyParish, Position = new PdfPosition() { X = 300, Y = 145 }, Style = new PdfContentStyle() { TextBrushColor = "#000000"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value=propertyCounty, Position = new PdfPosition() { X = 590, Y = 145 }, Style = new PdfContentStyle() { TextBrushColor = "#000000"} },
-
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Elevador", Position = new PdfPosition() { X = 590, Y = 210 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value=propertyHasElevator, Position = new PdfPosition() { X = 590, Y = 225 }, Style = new PdfContentStyle() { TextBrushColor = "#000000"} },
-
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Estado Conservação", Position = new PdfPosition() { X = 590, Y = 250 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878"} },
-                     new PdfHeaderFooterContent() { Type = ContentType.Text, Value=propertyConservationState, Position = new PdfPosition() { X = 590, Y = 265 }, Style = new PdfContentStyle() { TextBrushColor = "#000000"} },
-
-                     new PdfHeaderFooterContent()
-                     {
-                         Type = ContentType.Image,
-                         Src = base64ImageRepresentation,
-                         Position = new PdfPosition() { X = 20, Y = 50 },
-                         Size= new PdfSize()
-                         {
-                             Height= 150, Width=200
-                         }
-                     },
-                    new PdfHeaderFooterContent() { Type = ContentType.Text, Value="FL Soft Systems", Position = new PdfPosition() { X = 20, Y = 255 }, Style = new PdfContentStyle() { TextBrushColor = "#C67878", FontSize = 15} },
-                    new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Rua José Joaquim Marques, 999 9 E", Position = new PdfPosition() { X = 20, Y = 280 }, Style = new PdfContentStyle() { TextBrushColor = "#000000", FontSize = 10} },
-                    new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Tel +351 937 111 222", Position = new PdfPosition() { X = 20, Y = 295 }, Style = new PdfContentStyle() { TextBrushColor = "#000000", FontSize = 10} },
-                    new PdfHeaderFooterContent() { Type = ContentType.Text, Value="Montijo - Portugal", Position = new PdfPosition() { X = 20, Y = 310 }, Style = new PdfContentStyle() { TextBrushColor = "#000000", FontSize = 10} },
-                };
-
-                List<PdfHeaderFooterContent> PropertyFooterContent = new List<PdfHeaderFooterContent>
-                {
-                    new PdfHeaderFooterContent()
-                    {
-                        Type = ContentType.Text, Value = $"Emissão: {DateTime.Now.ToShortDateString()}",
-                        Position = new PdfPosition() { X =0, Y = 20
-                     },
-                     Style = new PdfContentStyle()
-                     {
-                            TextBrushColor = "#C0C0C0", FontSize = 12 },
-                            PageNumberType = PdfPageNumberType.Numeric
-                     },
-                    new PdfHeaderFooterContent()
-                    {
-                        Type = ContentType.PageNumber,
-                        PageNumberType = PdfPageNumberType.Numeric,
-                        Position = new PdfPosition() { X = 550, Y = 20
-                    },
-                    Style = new PdfContentStyle()
-                    {
-                        TextBrushColor = "#000000",
-                        FontSize = 12,
-                        HAlign = PdfHorizontalAlign.Center }
-                    },
-                };
-
-                ExportProperties.Header = new PdfHeader()
-                {
-                    FromTop = 0,
-                    Height = 360,
-                    Contents = PropertyHeaderContent
-                };
-
-                ExportProperties.Footer = new PdfFooter()
-                {
-                    Height = 40,
-                    Contents = PropertyFooterContent,
-                    FromBottom = 5
-                };
-
-
-                var detailDataSource = await unitsService!.GetFracoes_Imovel(_propertyId); // grid detail records (propertyUnits)
-                ExportProperties.DataSource = detailDataSource;
-            }
-            else
+            var selectedProperty = (await propertiesGridObj!.GetSelectedRecordsAsync()).FirstOrDefault();
+            if (selectedProperty is null)
             {
                 WarningMessage = L["Selecione Imóvel, p.f."];
                 WarningVisibility = true;
                 return;
             }
 
-            ExportProperties.Theme = Theme;
-            ExportProperties.DisableAutoFitWidth = true;
-            ExportProperties.IsRepeatHeader = true;
-            ExportProperties.HierarchyExportMode = HierarchyExportMode.Expanded;
-            ExportProperties.FileName = $"Properties_{DateTime.Now.ToFileTime()}.pdf";
+            // O PDF mantém apenas as frações atuais do imóvel (exclui alienadas).
+            var units = ((await unitsService!.GetFracoes_Imovel(selectedProperty.Id)) ?? Enumerable.Empty<FracaoVM>())
+                .Where(u => !u.IsAlienada)
+                .ToList();
 
-            ExportProperties.Columns = new List<GridColumn>()
+            string? photoPath = null;
+            if (!string.IsNullOrWhiteSpace(selectedProperty.Foto))
             {
-                #pragma warning disable BL0005
-                new GridColumn(){ Field="Descricao", HeaderText=L["Fração"], TextAlign=TextAlign.Left, Width="200"},
-                new GridColumn(){ Field="Andar", HeaderText=L["Andar"],   TextAlign=TextAlign.Center, Width="50"},
-                new GridColumn(){ Field="Lado", HeaderText=L["Lado"],   TextAlign=TextAlign.Center, Width="50"},
-                new GridColumn(){ Field="ValorRenda", HeaderText=L["Renda"], TextAlign=TextAlign.Right, Width="60"},
-                new GridColumn(){ Field="TipoPropriedade", HeaderText=L["Tipo"], TextAlign=TextAlign.Left, Width="150"}
-            };
+                string candidate = Path.Combine(hostingEnvironment!.WebRootPath, "uploads", "properties", selectedProperty.Foto!);
+                if (File.Exists(candidate))
+                {
+                    photoPath = candidate;
+                }
+            }
 
-            await propertiesGridObj!.ExportToPdfAsync(ExportProperties);
-
+            byte[] pdfBytes = PropertySummaryPdfBuilder.Build(selectedProperty, units, photoPath, L);
+            string fileName = $"Properties_{DateTime.Now.ToFileTime()}.pdf";
+            await JSRuntime.InvokeVoidAsync("downloadPdfFile", fileName, Convert.ToBase64String(pdfBytes));
         }
-
-
 
         /// <summary>
         /// Command buttons handler
