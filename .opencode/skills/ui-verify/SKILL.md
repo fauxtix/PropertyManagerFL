@@ -11,12 +11,14 @@ description: Verify a UI fix or shared component change in the browser. Use when
    element. Capture dimensions and scroll values.
 4. Change the **host screen** (dialog width/height/class) before changing a shared component. Do not
    add per-screen modes or change shared defaults.
-5. Build and test:
+5. Check the UI consistency rules in `docs/agents/ui.md`: existing components/dialogs instead of
+   native JS `confirm`/`alert`, themed native controls, Font Awesome 6 icons and transient toasts.
+6. Build and test:
    - `dotnet build PropertyManagerFL.sln`
    - `dotnet test PropertyManagerFL.Tests/PropertyManagerFL.Tests.csproj`
-6. Playwright smoke:
+7. Playwright smoke:
    - the touched screen renders correctly and scrolls to the end;
    - one untouched consumer of the shared component still renders as before.
-7. Stop the app and free ports 5000/5001/5152/7181.
-8. Do not chase the pre-existing `jQuery is not defined` console noise unless a flow fails.
+8. Stop the app and free ports 5000/5001/5152/7181.
+9. Do not chase the pre-existing `jQuery is not defined` console noise unless a flow fails.
 

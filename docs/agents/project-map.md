@@ -31,6 +31,7 @@ specialized playbooks. User-facing documentation remains `README*` and `Property
 | Documents / letters | `/documentos`, `/LetterTemplates` | `Documentos*`, `LetterTemplates`, `DocumentsController`, `TemplatesController`, `MailMergeController` |
 | Messages / calendar | `/messages-modern`, `/messages`, `/scheduler` | `Mensagens*`, `Scheduler`, `MessagesController`, `AppointmentsController` |
 | Notifications | bell, `/notifications` | `Pages/Notifications/*`, `NotificationsController` |
+| Reports / accounting export | `/relatorios/exportacao-contabilidade`, `/relatorios/rent-roll`, `/relatorios/mapa-anual`, `/relatorios/avaliacoes` | `Pages/Relatorios/*`, `ContabilidadeExportController`, `RelatoriosController`, `Infrastructure/Services/Reporting/*` |
 | Maps / calculators | `/maps`, `/gmap`, `/CalculadoraIMI`, `/CalculadoraVPT`, `/ManutencaoCoeficientesIMI` | `GoogleMaps/*`, `Simuladores/*`, `GeoApiController`, `DistritosConcelhosController` |
 | Admin | `/admin/appsettings`, `/admin/adminpanel`, `/admin/configapptables`, `/admin/viewapplogs`, `/admin/logininfo`, `/BackupDatabase`, `/backupuploads/{option}` | `Admin/*`, `AppSettingsController`, `BackupController`, `AppLogController`, `LookupTablesController` |
 
@@ -45,7 +46,13 @@ Despesa N─1 TipoDespesa
 ApplicationSettings (1 row) ── language, IRS, deadlines, backup paths
 CoeficienteAtualizacaoRendas ── annual rent-update coefficient
 Notifications (per user, deduped by kind|resource)
+ContabilidadeExportPerfis 1─N ContabilidadeExportMapeamentos + ContabilidadeExportLotes (audit log)
+FracoesAvaliacoes N─1 Fracoes (latest valuation also updates Fracoes.ValorUltAvaliacao/AnoUltAvaliacao)
 ```
+
+Expenses stay global to the portfolio (no per-unit cost centre); a fraction is the asset/lease unit and
+the imóvel is only its location reference. The accounting export maps receipt/expense origins to
+destination accounts and only exports movements with a non-zero amount.
 
 ## Where to start
 

@@ -1,0 +1,155 @@
+@page "/relatorios/avaliacoes"
+@using PropertyManagerFL.Application.ViewModels.Fracoes
+@using PropertyManagerFL.Application.ViewModels.Relatorios
+@using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions
+
+<PageTitle>@L["RelatoriosAvaliacoes"]</PageTitle>
+<PageTitleComponent PageTitle="@L["RelatoriosAvaliacoes"]" />
+<SfToast @ref="ToastObj" />
+<ConfirmDeleteComponent AlertMessageType="AlertMessageType.Error" DialogWidth="22%"
+                        DialogTitle="@L["RelatoriosAvaliacoes"]"
+                        ConfirmationText="@L["AvaliacoesConfirmarEliminar"]"
+                        Message="@DeleteConfirmMessage"
+                        Visible="@_deleteConfirmVisible"
+                        OnConfirmationYes="ConfirmDeleteAsync"
+                        OnConfirmationNo="CancelDelete" />
+
+@if (!string.IsNullOrWhiteSpace(_loadError))
+{
+    <div class="alert alert-danger" role="alert">@_loadError</div>
+}
+
+@if (_loading)
+{
+    <LoadingData />
+}
+else
+{
+    <div class="report-panel p-3 mb-3 d-flex flex-wrap gap-2 align-items-end">
+        <div style="min-width: 280px;">
+            <label class="form-label">@L["TituloFracao"]</label>
+            <select class="form-select" @bind="_filterIdFracao" @bind:after="LoadAvaliacoesAsync">
+                <option value="0">@L["RelatoriosTodasFracao"]</option>
+                @foreach (var fracao in _fracoes)
+                {
+                    <option value="@fracao.Id">@FracaoLabel(fracao)</option>
+                }
+            </select>
+        </div>
+        <SfButton CssClass="e-success e-round-corner" IconCss="fa fa-plus"
+                  Content="@L["RelatoriosAvaliacaoNova"]"
+                  @onclick="NewAvaliacao" Disabled="@_busy"></SfButton>
+        <div class="ms-auto d-flex flex-wrap gap-2">
+            <SfButton CssClass="e-btn e-outline e-round-corner" IconCss="fas fa-file-csv"
+                      Content="@L["RelatoriosExportarCsv"]"
+                      @onclick="ExportCsvAsync" Disabled="@(_rows.Count == 0)"></SfButton>
+            <SfButton CssClass="e-btn e-outline e-round-corner" IconCss="fas fa-file-excel"
+                      Content="@L["RelatoriosExportarExcel"]"
+                      @onclick="ExportExcelAsync" Disabled="@(_rows.Count == 0)"></SfButton>
+            <SfButton CssClass="e-btn e-outline e-round-corner" IconCss="fas fa-file-pdf"
+                      Content="@L["RelatoriosExportarPdf"]"
+                      @onclick="ExportPdfAsync" Disabled="@(_rows.Count == 0)"></SfButton>
+        </div>
+    </div>
+
+    <SfDialog CssClass="responsive-dialog-40"
+              IsModal="true"
+              ShowCloseIcon="false"
+              CloseOnEscape="false"
+              @bind-Visible="_editing">
+        <DialogTemplates>
+            <Header>
+                <div class="ml-2 font-weight-bold" style="color:var(--app-text-primary)">
+                    @(_editModel.Id > 0 ? L["RelatoriosAvaliacaoEditar"] : L["RelatoriosAvaliacaoNova"])
+                </div>
+            </Header>
+            <Content>
+                <div class="p-3">
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label">@L["TituloFracao"]</label>
+                            <select class="form-select" @bind="_editModel.ID_Fracao">
+                                <option value="0">@L["RelatoriosSelecionarFracao"]</option>
+                                @foreach (var fracao in FormFracoes)
+                                {
+                                    <option value="@fracao.Id">@FracaoLabel(fracao)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">@L["AvaliacoesData"]</label>
+                            <input type="date" class="form-control" @bind="_editModel.DataAvaliacao" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">@L["AvaliacoesValor"]</label>
+                            <input type="number" step="0.01" min="0" class="form-control" @bind="_editModel.Valor" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">@L["AvaliacoesAvaliador"]</label>
+                            <input class="form-control" @bind="_editModel.Avaliador" maxlength="150" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">@L["TituloNotas"]</label>
+                            <textarea class="form-control" rows="2" @bind="_editModel.Notas" maxlength="1000"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </Content>
+            <FooterTemplate>
+                <div>
+                    <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                              Content="@L["btnSalvar"]"
+                              @onclick="SaveAsync" Disabled="@_busy"></SfButton>
+                    <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
+                              Content="@L["btnCancelar"]"
+                              @onclick="CancelEdit" Disabled="@_busy"></SfButton>
+                </div>
+            </FooterTemplate>
+        </DialogTemplates>
+    </SfDialog>
+
+    @if (_rows.Count == 0)
+    {
+        <SfMessage Severity="MessageSeverity.Warning">@L["TituloSemDadosParaMostrar"]</SfMessage>
+    }
+    else
+    {
+        <div class="report-panel p-3">
+            <SfGrid @ref="Grid"
+                    ID="Avaliacoes_Grid"
+                    DataSource="@_rows"
+                    TValue="FracaoAvaliacaoVM"
+                    Width="100%"
+                    AllowPaging="true"
+                    AllowSorting="true"
+                    AllowTextWrap="true"
+                    AllowExcelExport="true"
+                    AllowPdfExport="true">
+                <GridPageSettings PageSize="15" PageSizes="true"></GridPageSettings>
+                <GridTextWrapSettings WrapMode="WrapMode.Both"></GridTextWrapSettings>
+                <GridColumns>
+                    <GridColumn Field=@nameof(FracaoAvaliacaoVM.DataAvaliacao) HeaderText="@L["AvaliacoesData"]" Format="d" Width="110" TextAlign="TextAlign.Center"></GridColumn>
+                    <GridColumn Field=@nameof(FracaoAvaliacaoVM.Fracao) HeaderText="@L["TituloFracao"]" Width="140"></GridColumn>
+                    <GridColumn Field=@nameof(FracaoAvaliacaoVM.Imovel) HeaderText="@L["TituloImovel"]" Width="150"></GridColumn>
+                    <GridColumn Field=@nameof(FracaoAvaliacaoVM.Valor) HeaderText="@L["AvaliacoesValor"]" Format="C2" TextAlign="TextAlign.Right" Width="110"></GridColumn>
+                    <GridColumn Field=@nameof(FracaoAvaliacaoVM.Avaliador) HeaderText="@L["AvaliacoesAvaliador"]" Width="130"></GridColumn>
+                    <GridColumn Field=@nameof(FracaoAvaliacaoVM.Notas) HeaderText="@L["TituloNotas"]" Width="180"></GridColumn>
+                    <GridColumn HeaderText="@L["TituloAcoes"]" Width="110" TextAlign="TextAlign.Center">
+                        <Template>
+                            @{ var row = context as FracaoAvaliacaoVM; }
+                            @if (row is not null)
+                            {
+                                <SfButton CssClass="e-btn e-outline e-primary e-small e-round-corner" IconCss="fa fa-edit"
+                                          Title="@L["EditMsg"]"
+                                          @onclick="() => EditAvaliacao(row)" Disabled="@_busy"></SfButton>
+                                <SfButton CssClass="e-btn e-outline e-danger e-small e-round-corner ms-1" IconCss="fa fa-trash"
+                                          Title="@L["DeleteMsg"]"
+                                          @onclick="() => PromptDelete(row)" Disabled="@_busy"></SfButton>
+                            }
+                        </Template>
+                    </GridColumn>
+                </GridColumns>
+            </SfGrid>
+        </div>
+    }
+}

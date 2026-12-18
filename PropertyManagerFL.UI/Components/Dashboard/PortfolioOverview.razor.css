@@ -1,0 +1,5 @@
+.portfolio-kpi {
+    border: 1px solid var(--app-border);
+    border-radius: .5rem;
+    background-color: var(--app-surface-alt);
+}

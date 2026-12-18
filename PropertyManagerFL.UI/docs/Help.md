@@ -187,7 +187,7 @@ O **imóvel** é o nível superior: um prédio, uma moradia ou um conjunto. Dent
 
 ### 4.3 Exportar e pesquisar
 
-A grelha permite pesquisar, ordenar e exportar a listagem a PDF.
+A grelha permite pesquisar, ordenar e exportar a listagem a PDF. Ao selecionar um imóvel, **Exportar PDF** gera o **Resumo do Imóvel**: o cabeçalho com fotografia e dados do imóvel, seguido de uma ficha por fração atual (não alienada) com tipo, tipologia, andar/lado, renda, áreas, casas de banho, comodidades assinaladas, certificação energética, conservação, artigo matricial, licença de habitação e observações. As frações alienadas não são incluídas.
 
 ---
 
@@ -506,6 +506,20 @@ Página: **Documentos** (`/documentos`). É a **biblioteca de referência do sen
 - **Evolução:** para acompanhar alterações (por exemplo, uma portaria de 2024 e outra de 2027), crie uma entrada por versão e identifique-a no título/sinopse e pela data. A aplicação não tem um campo "vigente": as versões antigas e a corrente coexistem na lista.
 
 Exemplo: encontrou uma página sobre a nova lei do arrendamento para 2027 — copie o URL, crie uma entrada em **Outros → Regras e regulamentações**, cole o link e escreva na sinopse por que motivo é relevante. A partir daí, o ícone de PDF abre a página sem procurar nada.
+
+### 10.4 Relatórios e exportação contabilística
+
+O menu **Relatórios** reúne quatro ecrãs e o **Resumo da carteira** no Início. Servem para acompanhar a carteira, fechar o mês com o contabilista sem reintroduzir dados e guardar a evolução do valor das frações; não criam lançamentos nem substituem a contabilidade. O guia detalhado está em `docs/RELATORIOS.md`.
+
+- **Exportação para contabilidade** (`/relatorios/exportacao-contabilidade`)
+  - **Objetivo e situações:** entregar mensalmente ao contabilista rendas/recebimentos e despesas já mapeados para contas destino; conferir totais antes de exportar; guardar histórico de lotes. As despesas são globais (sem centro de custo por fração) e a aplicação não emite faturação certificada, e-fatura/SAF-T nem substitui a contabilidade.
+  - **Como usar:** escolha ou crie um perfil e preencha os campos obrigatórios (nome, formato CSV/XLSX, separador, decimal, codificação, formato de data); no **mapeamento contabilístico** associe rendas, tipos de recebimento e categorias/tipos de despesa a uma conta destino (o tipo de despesa tem prioridade sobre a categoria) e **guarde o perfil**. Defina o período e inclua rendas e/ou despesas; **Pré-visualizar** valida origens sem mapeamento, mostra totais do ficheiro vs aplicação, o fechamento e as primeiras linhas; só então **Exportar CSV/XLSX**. Alterar o perfil ou o período limpa a pré-visualização e obriga a nova pré-visualização; reexportar o mesmo perfil/período pede confirmação. O histórico regista cada lote.
+  - **Ficheiros:** CSV de detalhe com separador/decimal/codificação/formato de data do perfil (BOM por omissão; escolha `utf-8` para exportar sem BOM); XLSX com folhas **Movimentos** e **Resumo**. Só entram movimentos com valor diferente de zero; textos começados por `=`, `+`, `-` ou `@` são neutralizados no CSV.
+- **Rent roll** (`/relatorios/rent-roll`): **Objetivo:** listar os contratos ativos para revisão de condições, renovações, passagem de pasta ou conferência com o contabilista. **Como usar:** consulte a grelha (fração, localização, inquilino, NIF, contacto, renda, caução, datas, estado do pagamento, último aumento) e exporte CSV, Excel ou PDF; o topo mostra o nº de contratos e a renda mensal total.
+- **Mapa anual** (`/relatorios/mapa-anual`): **Objetivo:** visão anual mês a mês para fecho de ano e conferência com o contabilista. **Como usar:** escolha o ano; consulte rendimentos por fração, despesas por categoria e totais por mês; exporte CSV (tudo num ficheiro) ou Excel/PDF por grelha. Inclui todas as frações com recebimentos no ano (também inativas/alienadas) e despesas globais; não é resultado por fração.
+- **Avaliações** (`/relatorios/avaliacoes`): **Objetivo:** histórico de valores por fração para acompanhar a valorização e atualizar o valor atual usado em IMI/VPT e seguros. **Como usar:** filtre por fração (todas são mostradas com `(Inativa)`/`(Fora do património)`), use **Nova avaliação** (só frações ativas e não alienadas) ou editar/apagar na coluna **Ações**; exporte CSV, Excel ou PDF. Data e valor (> 0) são obrigatórios; avaliador e notas são opcionais. Uma avaliação mais recente atualiza o valor atual da fração; corrigir/apagar a que definia o valor passa a aplicar a anterior, se existir.
+
+No **Início**, o bloco **Resumo da carteira** dá uma leitura rápida da carteira no ano selecionado: ocupação (frações ativas e não alienadas com contrato ativo), antiguidade da dívida (0–30, 31–60, 61–90 e mais de 90 dias), maiores dívidas por inquilino, próximos vencimentos (10 dias), contratos a terminar (90 dias) e fluxo mensal recebido vs despesas.
 
 ---
 

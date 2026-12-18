@@ -200,6 +200,41 @@ hr,
         color: var(--app-text-secondary);
     }
 
+/* Native selects/checkboxes used by simpler forms (Syncfusion inputs remain the default in
+   CRUD dialogs; these rules keep native controls on the same theme tokens). */
+.form-select {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    color: var(--app-text-primary);
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%230f172a' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    background-size: 16px 12px;
+}
+
+    .form-select:focus {
+        background-color: var(--app-surface);
+        border-color: var(--app-primary);
+        color: var(--app-text-primary);
+    }
+
+[data-theme="dark"] .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f8fafc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.form-check-input {
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+    .form-check-input:checked {
+        background-color: var(--app-primary);
+        border-color: var(--app-primary);
+    }
+
 .btn-primary,
 .btn-primary:hover,
 .btn-primary:focus {
@@ -551,4 +586,15 @@ main .top-row,
 .e-grid td.e-active {
     background-color: var(--app-primary);
     color: var(--app-on-primary);
+}
+
+/* ============================ Report panels ============================ */
+/* Shared surface for the accounting export, reports and portfolio overview. */
+.report-panel {
+    width: 100%;
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: .75rem;
+    box-shadow: var(--app-shadow);
+    color: var(--app-text-primary);
 }

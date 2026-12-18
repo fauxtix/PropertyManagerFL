@@ -186,7 +186,7 @@ A **property** is the top level: a building, a house or a set of units. **Units*
 
 ### 4.3 Export and search
 
-The grid allows searching, sorting and exporting the listing to PDF.
+The grid allows searching, sorting and exporting to PDF. When a property is selected, **Export PDF** generates the **Property Summary**: a header with the photo and property details, followed by one card per current (non-alienated) unit with type, typology, floor/side, rent, areas, bathrooms, checked amenities, energy certification, conservation state, matrix article, habitation licence and remarks. Alienated units are not included.
 
 ---
 
@@ -505,6 +505,20 @@ Page: **Documents** (`/documentos`). This is the landlord's **reference library*
 - **History:** to track changes (for example, a 2024 rule and a 2027 one), create one entry per version and identify it in the title/synopsis and by date. The app has no "current" flag: old and current entries coexist in the list.
 
 Example: you found a page about the new 2027 rental law — copy the URL, create an entry under **Other → Rules and regulations**, paste the link and note in the synopsis why it matters. From then on, the PDF icon opens the page directly.
+
+### 10.4 Reports and accounting export
+
+The **Reports** menu groups four screens plus the **Portfolio overview** block on the Home page. They help track the portfolio, close the month with the accountant without re-entering data and keep each unit's value history; they do not create ledger entries or replace accounting. The detailed guide is in `docs/RELATORIOS.md`.
+
+- **Accounting export** (`/relatorios/exportacao-contabilidade`)
+  - **Purpose and situations:** hand the accountant the month's rents/receipts and expenses already mapped to destination accounts; reconcile totals before exporting; keep a batch history. Expenses are portfolio-wide (no cost centre per unit) and the application does not issue certified invoices, e-fatura/SAF-T or replace accounting software.
+  - **How to use:** choose or create a profile and fill in the required fields (name, CSV/XLSX format, separator, decimal, encoding, date format); in the **accounting mapping** associate rents, receipt types and expense categories/types with a destination account (expense type takes priority over category) and **save the profile**. Set the period and include rents and/or expenses; **Preview** validates unmapped origins, shows file vs application totals, reconciliation and the first rows; only then **Export CSV/XLSX**. Changing the profile or period clears the preview and requires a new preview; re-exporting the same profile/period asks for confirmation. The history records every batch.
+  - **Files:** CSV detail with the profile's separator/decimal/encoding/date format (BOM by default; choose `utf-8` for no BOM); XLSX with **Movimentos** and **Resumo** sheets. Only movements with a non-zero amount are exported; text starting with `=`, `+`, `-` or `@` is neutralised in CSV.
+- **Rent roll** (`/relatorios/rent-roll`): **Purpose:** list active leases for reviewing terms, renewals, handovers or checking with the accountant. **How to use:** browse the grid (unit, location, tenant, NIF, contact, rent, deposit, dates, payment status, last increase) and export CSV, Excel or PDF; the header shows the number of leases and total monthly rent.
+- **Annual map** (`/relatorios/mapa-anual`): **Purpose:** month-by-month annual view for year-end closing and checking with the accountant. **How to use:** choose the year; view income by unit, expenses by category and monthly totals; export CSV (everything in one file) or Excel/PDF per grid. It includes all units with receipts in that year (including inactive/outside-portfolio ones) and portfolio-wide expenses; it is not a per-unit result.
+- **Valuations** (`/relatorios/avaliacoes`): **Purpose:** per-unit value history to track appreciation and update the current value used for IMI/VPT and insurance. **How to use:** filter by unit (all units are shown with `(Inactive)`/`(Outside portfolio)`), use **New valuation** (active units still in the portfolio only) or edit/delete in the **Actions** column; export CSV, Excel or PDF. Date and amount (> 0) are required; valuer and notes are optional. A newer valuation updates the unit's current value; editing/deleting the one that defined the value applies the previous one, if any.
+
+On the **Home** page, the **Portfolio overview** block gives a quick reading of the portfolio for the selected year: occupancy (active, in-portfolio units with an active lease), debt aging (0–30, 31–60, 61–90 and more than 90 days), top debtors by tenant, upcoming due dates (10 days), leases ending in 90 days and monthly received-vs-expenses flow.
 
 ---
 

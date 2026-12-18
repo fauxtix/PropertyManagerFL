@@ -186,7 +186,7 @@ El **inmueble** es el nivel superior: un edificio, una casa o un conjunto. Dentr
 
 ### 4.3 Exportar y buscar
 
-La rejilla permite buscar, ordenar y exportar la lista a PDF.
+La rejilla permite buscar, ordenar y exportar a PDF. Al seleccionar un inmueble, **Exportar PDF** genera el **Resumen del Inmueble**: la cabecera con la fotografía y los datos del inmueble, seguida de una ficha por unidad actual (no enajenada) con tipo, tipología, planta/lado, renta, superficies, baños, comodidades marcadas, certificación energética, conservación, artículo de matriz, licencia de habitabilidad y observaciones. Las unidades enajenadas no se incluyen.
 
 ---
 
@@ -506,6 +506,20 @@ Página: **Documentos** (`/documentos`). Es la **biblioteca de referencia del pr
 - **Evolución:** para seguir los cambios (por ejemplo, una norma de 2024 y otra de 2027), cree una entrada por versión y identifíquela en el título/sinopsis y por la fecha. La aplicación no tiene un campo "vigente": las versiones antiguas y la actual conviven en la lista.
 
 Ejemplo: encontró una página sobre la nueva ley de alquiler de 2027 — copie la URL, cree una entrada en **Otros → Normas y regulaciones**, pegue el enlace y escriba en la sinopsis por qué es relevante. A partir de ahí, el icono de PDF abre la página directamente.
+
+### 10.4 Informes y exportación contable
+
+El menú **Informes** reúne cuatro pantallas y el bloque **Resumen de la cartera** en Inicio. Sirven para seguir la cartera, cerrar el mes con el contable sin reintroducir datos y guardar la evolución del valor de las fracciones; no crean apuntes ni sustituyen a la contabilidad. La guía detallada está en `docs/RELATORIOS.md`.
+
+- **Exportación para contabilidad** (`/relatorios/exportacao-contabilidade`)
+  - **Objetivo y situaciones:** entregar mensualmente al contable rentas/cobros y gastos ya mapeados a cuentas de destino; cuadrar totales antes de exportar; guardar historial de lotes. Los gastos son globales (sin centro de coste por fracción) y la aplicación no emite facturación certificada, e-fatura/SAF-T ni sustituye a la contabilidad.
+  - **Cómo usar:** elija o cree un perfil y rellene los campos obligatorios (nombre, formato CSV/XLSX, separador, decimal, codificación, formato de fecha); en el **mapeo contable** asocie rentas, tipos de cobro y categorías/tipos de gasto a una cuenta de destino (el tipo de gasto tiene prioridad sobre la categoría) y **guarde el perfil**. Defina el período e incluya rentas y/o gastos; **Previsualizar** valida orígenes sin mapeo, muestra totales del archivo frente a la aplicación, el cierre y las primeras filas; solo entonces **Exportar CSV/XLSX**. Cambiar el perfil o el período limpia la vista previa y obliga a previsualizar de nuevo; reexportar el mismo perfil/período pide confirmación. El historial registra cada lote.
+  - **Archivos:** CSV de detalle con separador/decimal/codificación/formato de fecha del perfil (BOM por omisión; elija `utf-8` sin BOM); XLSX con hojas **Movimentos** y **Resumo**. Solo se exportan movimientos con importe distinto de cero; los textos que empiezan por `=`, `+`, `-` o `@` se neutralizan en CSV.
+- **Rent roll** (`/relatorios/rent-roll`): **Objetivo:** listar los contratos activos para revisar condiciones, renovaciones, traspasos o conferir con el contable. **Cómo usar:** consulte la rejilla (fracción, ubicación, inquilino, NIF, contacto, renta, fianza, fechas, estado del pago, último aumento) y exporte CSV, Excel o PDF; arriba se muestra el nº de contratos y la renta mensual total.
+- **Mapa anual** (`/relatorios/mapa-anual`): **Objetivo:** visión anual mes a mes para el cierre del año y la conferencia con el contable. **Cómo usar:** elija el año; consulte rendimientos por fracción, gastos por categoría y totales por mes; exporte CSV (todo en un archivo) o Excel/PDF por rejilla. Incluye todas las fracciones con cobros en el año (también inactivas/fuera del patrimonio) y gastos globales; no es un resultado por fracción.
+- **Valoraciones** (`/relatorios/avaliacoes`): **Objetivo:** historial de valores por fracción para seguir la valoración y actualizar el valor actual usado en IMI/VPT y seguros. **Cómo usar:** filtre por fracción (todas se muestran con `(Inactiva)`/`(Fuera del patrimonio)`), use **Nueva valoración** (solo fracciones activas en el patrimonio) o editar/eliminar en la columna **Acciones**; exporte CSV, Excel o PDF. Fecha y valor (> 0) son obligatorios; valorador y notas son opcionales. Una valoración más reciente actualiza el valor actual de la fracción; editar/eliminar la que definía el valor aplica la anterior, si existe.
+
+En **Inicio**, el bloque **Resumen de la cartera** da una lectura rápida de la cartera en el año seleccionado: ocupación (fracciones activas y en el patrimonio con contrato activo), antigüedad de la deuda (0–30, 31–60, 61–90 y más de 90 días), mayores deudas por inquilino, próximos vencimientos (10 días), contratos a finalizar (90 días) y flujo mensual cobrado frente a gastos.
 
 ---
 

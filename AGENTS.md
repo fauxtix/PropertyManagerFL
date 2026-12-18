@@ -107,6 +107,10 @@ PII in them.
   `UI/wwwroot/EstateAgency/**`.
 - Do not hand-edit generated files: `Core/Datasets/TableAdapters.Designer.cs`,
   `UI/Resources/*Designer.cs`, `UI/Data/Scheduler/ScheduleData.cs`.
+- UI consistency (full rules in `docs/agents/ui.md`): reuse app components
+  (`ConfirmDeleteComponent`/`ConfirmAppWarning`, `SfDialog`, `SfButton`, `SfGrid`, `SfToast`),
+  never use native JS `confirm`/`alert`, use Font Awesome 6 icon names, and keep any simple HTML
+  controls on `theme-tokens.css` tokens; verify light/dark themes in the browser.
 - Add AutoMapper profiles to both `Api/Configuration/AutoMapperConfig.cs` and
   `UI/Configuration/AutoMapperConfig.cs`; the UI registers only a subset.
 - `LookupTablesController` passes raw table/column names into `LookupTableRepository`; changing that

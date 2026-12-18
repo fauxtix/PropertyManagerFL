@@ -4,7 +4,7 @@
 
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
-> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix, rent-update reference year, litigation module); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
+> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix, rent-update reference year, litigation module, accounting export and valuation history); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `AccountingExportAndReports.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
 ## Índice
 
@@ -61,13 +61,14 @@ Resumo para quem faz `clone` (uma pergunta decide tudo: **a BD `PropertyManagerD
 | `TaxaIRSAndNetValues.sql` | **Migração idempotente**: `TaxaIRS` em `ApplicationSettings` (percentagem, default 25) e em `ProcessamentoRendas` (com `ValorLiquido`), backfill dos meses processados e atualização das procedures de configuração, processamento de rendas, IRS e resumo de frações |
 | `MarketFields.sql` | **Migração idempotente**: `Proprietarios.IBAN`, `Fracoes.DataEmissaoCertificadoEnergetico`, `ApplicationSettings.MesesCaucao` (default 1), `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default 10) e `ApplicationSettings.MarketProfile` (default `PT`) — usados no contrato e no perfil de mercado |
 | `RentUpdateReferenceYear.sql` | **Migração idempotente**: `HistoricoAtualizacaoRendas.ReferenceYear` (ano do coeficiente aplicado, com *backfill* por `YEAR(DateProcessed)`) e atualização das procedures de inserção/consulta de aumentos de renda, para que "já atualizado" seja verificado por ano de referência |
+| `AccountingExportAndReports.sql` | **Migração idempotente**: tabelas `ContabilidadeExportPerfis`, `ContabilidadeExportMapeamentos`, `ContabilidadeExportLotes` e `FracoesAvaliacoes`, respetivos índices e perfil de exportação `Padrão` (mapeamentos vazios). Não altera tabelas nem dados existentes |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 
-> Os ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `FractionAlienation`, `LitigationModule`, `LitigationDossierFixes`, `DevelopmentInitializeLoggingFix`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
+> Os ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `FractionAlienation`, `LitigationModule`, `LitigationDossierFixes`, `AccountingExportAndReports`, `DevelopmentInitializeLoggingFix`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
 
 ### `SqlData_Script/PropertyManagerDB.sql`
 
-Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`) e o módulo de litígios (`FractionDisputes` + Fase A + `LitigationModule.sql` + `LitigationDossierFixes.sql`). Cria a BD `PropertyManagerDB` se não existir, cria o schema `[Identity]`, 85 tabelas, 2 funções, 6 vistas e 327 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt`, a linha de `ApplicationSettings` (com `TaxaIRS = 25`, `MesesCaucao = 1`, `ValidadeCertificadoEnergeticoEmAnos = 10`, `MarketProfile = PT`) e as 7 categorias de litígio por omissão (`LitigioCategorias`).
+Script completo **gerado** do snapshot limpo de 2026-11-25 mais as migrações idempotentes (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `DevelopmentInitializeLoggingFix.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`), o módulo de litígios (`FractionDisputes` + Fase A + `LitigationModule.sql` + `LitigationDossierFixes.sql`) e o bloco `AccountingExportAndReports.sql` (exportação contabilística e histórico de avaliações). Cria a BD `PropertyManagerDB` se não existir, cria o schema `[Identity]`, 89 tabelas, 2 funções, 6 vistas e 327 procedures de utilizador, e carrega **apenas** os dados de referência/configuração: distritos, concelhos, população, tabelas de *lookup*, roles, a conta `admin@propertymanager.pt`, a linha de `ApplicationSettings` (com `TaxaIRS = 25`, `MesesCaucao = 1`, `ValidadeCertificadoEnergeticoEmAnos = 10`, `MarketProfile = PT`), as 7 categorias de litígio por omissão (`LitigioCategorias`) e o perfil de exportação contabilística `Padrão` (sem mapeamentos).
 
 Se a BD já contiver tabelas da aplicação, o script falha logo com erro explícito (não corre em BD não vazia). Os 3 avisos `maximum key length for a clustered index is 900 bytes` (`PK_UserLogins/UserRoles/UserTokens`) são esperados no esquema Identity.
 
@@ -85,7 +86,7 @@ WHERE Id = 1;
 
 > Este `ApiKey` da BD **não** é o cabeçalho verificado pelo `ApiKeyMiddleware` — esse vem dos user-secrets (Development) ou dos GitHub Secrets (Production) e tem de ser igual na API e na UI. Os campos SMTP da BD ficam `NULL`; a UI lê `EmailConfiguration` da configuração. A conta `admin@propertymanager.pt` é genérica e a palavra-passe não é documentada: **não a reutilizar**; registar um utilizador próprio pela UI (com e-mail confirmado — ver [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md), §5).
 
-**Não é um passo adicional**: é o único caminho de instalação fresca. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot inclui `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido`, a versão corrigida de `usp_Development_initializeRentPaymentTables`, as colunas do `MarketFields`, o ano de referência dos aumentos de renda (`HistoricoAtualizacaoRendas.ReferenceYear`) e o módulo de litígios (`Disputas`, `DisputaPassos`, `LitigioCategorias`, `DisputaAcoes`, `DisputaDocumentos`, procedures `usp_Disputas_*`/`usp_LitigioCategorias_*`/`usp_DisputaAcoes_*`/`usp_DisputaDocumentos_*` e leituras `usp_Fracoes_*` atualizadas). Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
+**Não é um passo adicional**: é o único caminho de instalação fresca. A pasta `SqlData_Script` contém apenas este ficheiro — os antigos `Sps_Arrendamentos.sql` e `RentsDB.db.sql` foram removidos. O snapshot inclui `HistoricoArrendamentos`, `ID_Arrendamento`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive`, `usp_Fiadores_Archive`, `TaxaIRS`/`ValorLiquido`, a versão corrigida de `usp_Development_initializeRentPaymentTables`, as colunas do `MarketFields`, o ano de referência dos aumentos de renda (`HistoricoAtualizacaoRendas.ReferenceYear`), o módulo de litígios (`Disputas`, `DisputaPassos`, `LitigioCategorias`, `DisputaAcoes`, `DisputaDocumentos`, procedures `usp_Disputas_*`/`usp_LitigioCategorias_*`/`usp_DisputaAcoes_*`/`usp_DisputaDocumentos_*` e leituras `usp_Fracoes_*` atualizadas) e as tabelas de exportação contabilística/avaliações (`ContabilidadeExportPerfis`, `ContabilidadeExportMapeamentos`, `ContabilidadeExportLotes`, `FracoesAvaliacoes`). Não editar à mão — regenerar a partir de uma BD limpa com SMO sempre que o esquema/procedures mudarem.
 
 > **Não usar para criar ou atualizar Produção.** Aqui, “responsável da infraestrutura/DBA” significa simplesmente quem administra o SQL Server desse ambiente — num deploy no teu PC, és tu. O `cd.yml` publica API/UI e **não corre SQL**. Em `PropertyManagerDB_Production`, fazer backup e aplicar apenas as migrações necessárias da secção 4, com autorização; nunca os scripts completos.
 
@@ -206,12 +207,23 @@ sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB `
 
 O script só altera as procedures `usp_Disputas_Update` (aceita `@Id_Fracao` e valida a fração/arrendamento), `usp_DisputaAcoes_GetByDisputa`, `usp_DisputaAcoes_Insert` e `usp_DisputaAcoes_Update` (validação do acontecimento associado); pode ser executado mais de uma vez e não apaga dados. Instalações frescas já incluem as procedures corrigidas no snapshot. Em Produção, só com autorização e backup prévio.
 
+### Exportação contabilística e histórico de avaliações
+
+As tabelas de exportação contabilística e de avaliações por fração estão **incluídas no snapshot** `SqlData_Script/PropertyManagerDB.sql` e existe também a migração idempotente **`AccountingExportAndReports.sql`** para BDs já existentes. A migração só cria objetos novos e o perfil `Padrão`; não altera nem apaga dados existentes.
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB -f 65001 `
+  -i PropertyManagerFL.Infrastructure\Database\AccountingExportAndReports.sql -b
+```
+
+Cria `ContabilidadeExportPerfis`, `ContabilidadeExportMapeamentos`, `ContabilidadeExportLotes` e `FracoesAvaliacoes`, os respetivos índices e o perfil de exportação `Padrão` (com mapeamentos vazios; o utilizador define as contas destino na página **Exportação para contabilidade**). O CD não aplica SQL; em Produção, só com autorização e backup prévio.
+
 ## 5. Verificação
 
 Depois da instalação, executar na `PropertyManagerDB`:
 
 ```sql
-SELECT (SELECT COUNT(*) FROM sys.tables  WHERE is_ms_shipped=0) AS Tabelas,      -- 85
+SELECT (SELECT COUNT(*) FROM sys.tables  WHERE is_ms_shipped=0) AS Tabelas,      -- 89
        (SELECT COUNT(*) FROM sys.views   WHERE is_ms_shipped=0) AS Vistas,       -- 6
        (SELECT COUNT(*) FROM sys.objects WHERE type IN ('FN','IF','TF') AND is_ms_shipped=0) AS Funcoes, -- 2
        (SELECT COUNT(*) FROM sys.procedures WHERE is_ms_shipped=0) AS Procedures, -- 327
@@ -245,6 +257,13 @@ SELECT OBJECT_ID('dbo.LitigioCategorias') AS Categorias,
 SELECT COUNT(*) AS CategoriasLitigio FROM dbo.LitigioCategorias; -- 7 (seed)
 SELECT COL_LENGTH('dbo.Disputas','Referencia') AS Referencia,   -- 40
        COL_LENGTH('dbo.DisputaPassos','Tipo') AS PassoTipo;     -- 1
+
+-- Exportação contabilística e avaliações
+SELECT OBJECT_ID('dbo.ContabilidadeExportPerfis') AS Perfis,
+       OBJECT_ID('dbo.ContabilidadeExportMapeamentos') AS Mapeamentos,
+       OBJECT_ID('dbo.ContabilidadeExportLotes') AS Lotes,
+       OBJECT_ID('dbo.FracoesAvaliacoes') AS Avaliacoes; -- 4 não nulos
+SELECT COUNT(*) AS PerfisExportacao FROM dbo.ContabilidadeExportPerfis; -- 1 (Padrão)
 
 SELECT COUNT(*) AS Notificacoes FROM dbo.Notifications; -- 0 numa BD nova
 ```

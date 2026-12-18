@@ -1,0 +1,21 @@
+.mapping-scroll {
+    max-height: 420px;
+    overflow-y: auto;
+    border: 1px solid var(--app-border);
+    border-radius: .375rem;
+    background-color: var(--app-surface);
+}
+
+.mapping-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--app-surface-alt);
+    color: var(--app-text-primary);
+}
+
+.report-kpi {
+    border: 1px solid var(--app-border);
+    border-radius: .5rem;
+    background-color: var(--app-surface-alt);
+}

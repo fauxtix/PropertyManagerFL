@@ -42,6 +42,13 @@ public sealed class SidebarData
                 new(href: "/CalculadoraIMI", title: T("TituloIMI"), icon: "fas fa-calculator"),
                 new(href: "/CalculadoraVPT", title: T("TituloVPT"), icon: "fas fa-calculator")
             }),
+            new(title: T("MenuRelatorios"), icon: "fas fa-chart-bar", childMenuItems: new List<MenuItem>
+            {
+                new(href: "/relatorios/exportacao-contabilidade", title: T("MenuRelatoriosExportacao"), icon: "fas fa-file-invoice"),
+                new(href: "/relatorios/rent-roll", title: T("MenuRelatoriosRentRoll"), icon: "fas fa-list"),
+                new(href: "/relatorios/mapa-anual", title: T("MenuRelatoriosMapaAnual"), icon: "fas fa-table"),
+                new(href: "/relatorios/avaliacoes", title: T("MenuRelatoriosAvaliacoes"), icon: "fas fa-chart-line")
+            }),
             new(href: "Contactos", title: T("Site_Menu_Contactos"), icon: "fa fa-users"),
             new(href: "documentos", title: T("TituloDocumentacao"), icon: "fas fa-file-pdf"),
             new(href: "messages-modern", title: T("TituloMenuMensagens"), icon: "fas fa-paper-plane"),

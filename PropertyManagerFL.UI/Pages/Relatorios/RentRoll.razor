@@ -1,0 +1,84 @@
+@page "/relatorios/rent-roll"
+@using PropertyManagerFL.Application.ViewModels.Relatorios
+@using Syncfusion.Blazor.Grids
+
+<PageTitle>@L["RelatoriosRentRoll"]</PageTitle>
+<PageTitleComponent PageTitle="@L["RelatoriosRentRoll"]" />
+
+@if (!string.IsNullOrWhiteSpace(_errorMessage))
+{
+    <div class="alert alert-danger" role="alert">@_errorMessage</div>
+}
+
+@if (_loading)
+{
+    <LoadingData />
+}
+else
+{
+    <div class="report-panel p-3 mb-3 d-flex flex-wrap gap-3 align-items-center">
+        <div>
+            <div class="small text-muted">@L["RelatoriosContratosAtivos"]</div>
+            <div class="fs-4 fw-semibold">@_rows.Count</div>
+        </div>
+        <div class="ms-md-4">
+            <div class="small text-muted">@L["RelatoriosRendaMensalTotal"]</div>
+            <div class="fs-4 fw-semibold">@TotalRenda.ToString("C2")</div>
+        </div>
+        <div class="ms-auto d-flex flex-wrap gap-2">
+            <SfButton CssClass="e-btn e-outline e-round-corner" IconCss="fas fa-file-csv"
+                      Content="@L["RelatoriosExportarCsv"]"
+                      @onclick="ExportCsvAsync" Disabled="@(_rows.Count == 0)"></SfButton>
+            <SfButton CssClass="e-btn e-outline e-round-corner" IconCss="fas fa-file-excel"
+                      Content="@L["RelatoriosExportarExcel"]"
+                      @onclick="ExportExcelAsync" Disabled="@(_rows.Count == 0)"></SfButton>
+            <SfButton CssClass="e-btn e-outline e-round-corner" IconCss="fas fa-file-pdf"
+                      Content="@L["RelatoriosExportarPdf"]"
+                      @onclick="ExportPdfAsync" Disabled="@(_rows.Count == 0)"></SfButton>
+        </div>
+    </div>
+
+    @if (_rows.Count == 0)
+    {
+        <SfMessage Severity="MessageSeverity.Warning">@L["TituloSemDadosParaMostrar"]</SfMessage>
+    }
+    else
+    {
+        <div class="report-panel p-3">
+            <SfGrid @ref="Grid"
+                    ID="RentRoll_Grid"
+                    DataSource="@_rows"
+                    TValue="RentRollVM"
+                    Width="100%"
+                    AllowPaging="true"
+                    AllowSorting="true"
+                    AllowTextWrap="true"
+                    AllowExcelExport="true"
+                    AllowPdfExport="true">
+                <GridPageSettings PageSize="20" PageSizes="true"></GridPageSettings>
+                <GridTextWrapSettings WrapMode="WrapMode.Both"></GridTextWrapSettings>
+                <GridColumns>
+                    <GridColumn Field=@nameof(RentRollVM.Id) HeaderText="@L["RentRollContrato"]" Width="90" TextAlign="TextAlign.Center"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.Fracao) HeaderText="@L["TituloFracao"]" Width="140"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.Imovel) HeaderText="@L["TituloImovel"]" Width="160"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.Localizacao) HeaderText="@L["RentRollLocalizacao"]" Width="240"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.Inquilino) HeaderText="@L["TituloInquilino"]" Width="190"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.NIF) HeaderText="@L["RentRollNIF"]" Width="100"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.Contacto) HeaderText="@L["RentRollContacto"]" Width="130"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.Renda) HeaderText="@L["TituloRenda"]" Format="C2" TextAlign="TextAlign.Right" Width="110"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.Caucao) HeaderText="@L["RentRollCaucao"]" Width="90" TextAlign="TextAlign.Center">
+                        <Template>
+                            @{ var row = context as RentRollVM; }
+                            @(row?.Caucao == true ? L["Sim"] : L["Nao"])
+                        </Template>
+                    </GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.DataInicio) HeaderText="@L["TituloDataInicio"]" Format="d" Width="110" TextAlign="TextAlign.Center"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.DataFim) HeaderText="@L["TituloDataFim"]" Format="d" Width="110" TextAlign="TextAlign.Center"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.EstadoPagamento) HeaderText="@L["RentRollEstadoPagamento"]" Width="150"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.UltimoAumentoAno) HeaderText="@L["RentRollUltimoAumento"]" Width="120" TextAlign="TextAlign.Center"></GridColumn>
+                    <GridColumn Field=@nameof(RentRollVM.Notas) HeaderText="@L["TituloNotas"]" Width="220"></GridColumn>
+                </GridColumns>
+            </SfGrid>
+        </div>
+    }
+}

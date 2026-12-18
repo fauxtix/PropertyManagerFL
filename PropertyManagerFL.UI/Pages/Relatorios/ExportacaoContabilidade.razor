@@ -1,0 +1,319 @@
+@page "/relatorios/exportacao-contabilidade"
+@using PropertyManagerFL.Application.ViewModels.Contabilidade
+@using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions
+
+<PageTitle>@L["ContabTitulo"]</PageTitle>
+<PageTitleComponent PageTitle="@L["ContabTitulo"]" />
+<SfToast @ref="ToastObj" />
+<ConfirmDeleteComponent AlertMessageType="AlertMessageType.Error" DialogWidth="22%"
+                        DialogTitle="@L["ContabPerfilEliminar"]"
+                        ConfirmationText="@L["ContabConfirmarEliminarPerfil"]"
+                        Message="@DeleteProfileMessage"
+                        Visible="@_deleteProfileConfirmVisible"
+                        OnConfirmationYes="ConfirmDeletePerfilAsync"
+                        OnConfirmationNo="CancelDeletePerfil" />
+<ConfirmAppWarning AlertMessageType="AlertMessageType.Warning"
+                   DialogTitle="@L["ContabExportacao"]"
+                   AlertMessage="@L["ContabAvisoPeriodoJaExportado"]"
+                   Visible="@_duplicateConfirmVisible"
+                   OnConfirmationYes="ConfirmDuplicateExportAsync"
+                   OnConfirmationNo="CancelDuplicateExport" />
+
+@if (!string.IsNullOrWhiteSpace(_loadError))
+{
+    <div class="alert alert-danger" role="alert">@_loadError</div>
+}
+
+@if (_loading)
+{
+    <LoadingData />
+}
+else
+{
+    <div class="report-panel p-3 mb-3">
+        <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+            <div style="min-width: 260px;">
+                <label class="form-label">@L["ContabPerfil"]</label>
+                <select class="form-select" @bind="_selectedPerfilId" @bind:after="OnPerfilSelectionChangedAsync">
+                    <option value="0">@L["ContabNovoPerfil"]</option>
+                    @foreach (var perfil in _perfis)
+                    {
+                        <option value="@perfil.Id">@perfil.Nome</option>
+                    }
+                </select>
+            </div>
+            <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-save"
+                      Content="@L["ContabGuardarPerfil"]"
+                      @onclick="SavePerfilAsync" Disabled="@_busy"></SfButton>
+            <SfButton CssClass="e-outline e-danger e-round-corner" IconCss="fa fa-trash"
+                      Content="@L["ContabPerfilEliminar"]"
+                      @onclick="PromptDeletePerfil" Disabled="@(_busy || _selectedPerfilId <= 0)"></SfButton>
+        </div>
+
+        <div class="row g-2 mb-3">
+            <div class="col-lg-4 col-md-6">
+                <label class="form-label">@L["ContabPerfilNome"]</label>
+                <input class="form-control" @bind="_editPerfil.Nome" @bind:after="OnProfileEdited" maxlength="100" />
+            </div>
+            <div class="col-lg-2 col-md-3">
+                <label class="form-label">@L["ContabFormato"]</label>
+                <select class="form-select" @bind="_editPerfil.Formato" @bind:after="OnProfileEdited">
+                    <option value="CSV">CSV</option>
+                    <option value="XLSX">XLSX</option>
+                </select>
+            </div>
+            <div class="col-lg-1 col-md-3">
+                <label class="form-label">@L["ContabSeparador"]</label>
+                <input class="form-control" @bind="_editPerfil.Separador" @bind:after="OnProfileEdited" maxlength="4" />
+            </div>
+            <div class="col-lg-1 col-md-3">
+                <label class="form-label">@L["ContabDecimal"]</label>
+                <input class="form-control" @bind="_editPerfil.DecimalSeparador" @bind:after="OnProfileEdited" maxlength="4" />
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <label class="form-label">@L["ContabCodificacao"]</label>
+                <select class="form-select" @bind="_editPerfil.Codificacao" @bind:after="OnProfileEdited">
+                    <option value="utf-8">utf-8 (BOM)</option>
+                    <option value="utf-8-nobom">utf-8</option>
+                </select>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <label class="form-label">@L["ContabFormatoData"]</label>
+                <input class="form-control" @bind="_editPerfil.FormatoData" @bind:after="OnProfileEdited" maxlength="20" />
+            </div>
+        </div>
+
+        <h6 class="mb-1">@L["ContabMapeamento"]</h6>
+        <div class="small text-muted mb-2">@L["ContabMapeamentoAjuda"]</div>
+        <div class="mapping-scroll">
+            <table class="table table-sm table-striped mb-0 align-middle">
+                <thead class="mapping-head">
+                    <tr>
+                        <th style="min-width: 150px;">@L["ContabOrigem"]</th>
+                        <th style="min-width: 220px;">@L["ContabOrigemDescricao"]</th>
+                        <th style="min-width: 140px;">@L["ContabContaDestino"]</th>
+                        <th style="min-width: 260px;">@L["ContabDescricaoDestino"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in _mappingRows)
+                    {
+                        <tr @key="@($"{row.OrigemTipo}-{row.OrigemId}")">
+                            <td class="small text-muted">@OriginTypeLabel(row.OrigemTipo)</td>
+                            <td>
+                                @row.OrigemDescricao
+                                @if (!string.IsNullOrWhiteSpace(row.Contexto))
+                                {
+                                    <span class="text-muted small">(@row.Contexto)</span>
+                                }
+                            </td>
+                            <td>
+                                <input class="form-control form-control-sm" @bind="row.ContaDestino" @bind:after="OnProfileEdited" maxlength="60" />
+                            </td>
+                            <td>
+                                <input class="form-control form-control-sm" @bind="row.DescricaoDestino" @bind:after="OnProfileEdited" maxlength="200" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="report-panel p-3 mb-3">
+        <h6 class="mb-2">@L["ContabExportacao"]</h6>
+        <div class="row g-2 align-items-end mb-2">
+            <div class="col-md-2">
+                <label class="form-label">@L["TituloDataInicio"]</label>
+                <input type="date" class="form-control" @bind="_filtro.DataInicio" @bind:after="OnFilterChanged" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">@L["TituloDataFim"]</label>
+                <input type="date" class="form-control" @bind="_filtro.DataFim" @bind:after="OnFilterChanged" />
+            </div>
+            <div class="col-md-3 d-flex flex-column justify-content-end">
+                <label class="form-check mb-1">
+                    <input type="checkbox" class="form-check-input" @bind="_filtro.IncluirRendas" @bind:after="OnFilterChanged" />
+                    <span class="form-check-label">@L["ContabIncluirRendas"]</span>
+                </label>
+                <label class="form-check mb-0">
+                    <input type="checkbox" class="form-check-input" @bind="_filtro.IncluirDespesas" @bind:after="OnFilterChanged" />
+                    <span class="form-check-label">@L["ContabIncluirDespesas"]</span>
+                </label>
+            </div>
+            <div class="col-md-5 d-flex flex-wrap gap-2 justify-content-end">
+                <SfButton CssClass="e-primary e-round-corner" IconCss="fa fa-eye"
+                          Content="@L["ContabPreVisualizar"]"
+                          @onclick="PreviewAsync" Disabled="@_busy"></SfButton>
+                <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-file-csv"
+                          Content="@L["ContabExportarCsv"]"
+                          @onclick='() => ExportarAsync("CSV")'
+                          Disabled="@(_busy || _preview is null || !_preview.PodeExportar)"></SfButton>
+                <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-file-excel"
+                          Content="@L["ContabExportarXlsx"]"
+                          @onclick='() => ExportarAsync("XLSX")'
+                          Disabled="@(_busy || _preview is null || !_preview.PodeExportar)"></SfButton>
+            </div>
+        </div>
+        <div class="small text-muted mb-3">@L["ContabNotaExportacao"]</div>
+
+        @if (_preview is not null)
+        {
+            @if (!_preview.PodeExportar)
+            {
+                <div class="alert alert-warning" role="alert">@PreviewBlockMessage()</div>
+            }
+            else
+            {
+                <div class="alert alert-success" role="alert">@L["ContabPodeExportar"]</div>
+            }
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-4">
+                    <div class="report-kpi p-2 h-100">
+                        <div class="small text-muted">@L["ContabTotaisFicheiro"]</div>
+                        <div class="d-flex justify-content-between"><span>@L["ContabRendimentos"]</span><strong>@_preview.TotalRendimentos.ToString("C2")</strong></div>
+                        <div class="d-flex justify-content-between"><span>@L["ContabDespesas"]</span><strong>@_preview.TotalDespesas.ToString("C2")</strong></div>
+                        <div class="d-flex justify-content-between border-top pt-1 mt-1"><span>@L["Total"]</span><strong>@_preview.TotalGeral.ToString("C2")</strong></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="report-kpi p-2 h-100">
+                        <div class="small text-muted">@L["ContabTotaisApp"]</div>
+                        <div class="d-flex justify-content-between"><span>@L["ContabRendimentos"]</span><strong>@_preview.TotalAppRendimentos.ToString("C2")</strong></div>
+                        <div class="d-flex justify-content-between"><span>@L["ContabDespesas"]</span><strong>@_preview.TotalAppDespesas.ToString("C2")</strong></div>
+                        <div class="d-flex justify-content-between border-top pt-1 mt-1"><span>@L["Total"]</span><strong>@_preview.TotalAppGeral.ToString("C2")</strong></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="report-kpi p-2 h-100">
+                        <div class="small text-muted">@L["ContabControlo"]</div>
+                        <div><span class="badge @(_preview.FechamentoOk ? "bg-success" : "bg-danger")">@(_preview.FechamentoOk ? L["ContabFechamentoOk"] : L["ContabFechamentoErro"])</span></div>
+                        <div class="mt-1">@string.Format(L["ContabLinhasResumo"], _preview.TotalLinhas)</div>
+                    </div>
+                </div>
+            </div>
+
+            @if (_preview.NaoMapeados.Count > 0)
+            {
+                <div class="alert alert-warning">
+                    <strong>@L["ContabNaoMapeados"]</strong>
+                    <ul class="mb-0 mt-1">
+                        @foreach (var item in _preview.NaoMapeados)
+                        {
+                            <li>@OriginTypeLabel(item.OrigemTipo): @item.Descricao â€” @item.Quantidade @L["ContabMovimentos"] â€” @item.Valor.ToString("C2")</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            @if (_preview.TotaisPorConta.Count > 0)
+            {
+                <h6 class="mt-3">@L["ContabTotaisPorConta"]</h6>
+                <table class="table table-sm table-striped">
+                    <thead>
+                        <tr>
+                            <th>@L["TituloTipo"]</th>
+                            <th>@L["ContabConta"]</th>
+                            <th>@L["TituloDescricao"]</th>
+                            <th class="text-end">@L["TituloValor"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var total in _preview.TotaisPorConta)
+                        {
+                            <tr>
+                                <td>@(total.Tipo == "Rendimento" ? L["ContabRendimentos"] : L["ContabDespesas"])</td>
+                                <td>@total.Conta</td>
+                                <td>@total.Descricao</td>
+                                <td class="text-end">@total.Total.ToString("C2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+            @if (_preview.Linhas.Count > 0)
+            {
+                <h6 class="mt-3">@L["ContabPreVisualizacaoLinhas"]</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>@L["TituloData"]</th>
+                                <th>@L["TituloTipo"]</th>
+                                <th>@L["ContabDocumento"]</th>
+                                <th>@L["ContabEntidade"]</th>
+                                <th>@L["TituloFracao"]</th>
+                                <th>@L["TituloCategoria"]</th>
+                                <th>@L["ContabConta"]</th>
+                                <th class="text-end">@L["TituloValor"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var line in _preview.Linhas)
+                            {
+                                <tr>
+                                    <td>@line.Data.ToString("dd/MM/yyyy")</td>
+                                    <td>@(line.Tipo == "Rendimento" ? L["ContabRendimentos"] : L["ContabDespesas"])</td>
+                                    <td>@line.Documento</td>
+                                    <td>@line.Entidade</td>
+                                    <td>@line.Fracao</td>
+                                    <td>@line.Categoria</td>
+                                    <td>@(line.Mapeado ? line.ContaDestino : L["ContabSemMapeamento"])</td>
+                                    <td class="text-end">@line.Valor.ToString("C2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="report-panel p-3 mb-3">
+        <h6 class="mb-2">@L["ContabHistorico"]</h6>
+        @if (_lotes.Count == 0)
+        {
+            <div class="text-muted small">@L["TituloSemDadosParaMostrar"]</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>@L["ContabDataExportacao"]</th>
+                            <th>@L["ContabPerfil"]</th>
+                            <th>@L["ContabPeriodo"]</th>
+                            <th>@L["ContabFormato"]</th>
+                            <th class="text-end">@L["ContabLinhas"]</th>
+                            <th class="text-end">@L["ContabRendimentos"]</th>
+                            <th class="text-end">@L["ContabDespesas"]</th>
+                            <th class="text-end">@L["Total"]</th>
+                            <th>@L["ContabUtilizador"]</th>
+                            <th>@L["ContabFicheiro"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var lote in _lotes)
+                        {
+                            <tr>
+                                <td>@lote.DataExportacao.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@lote.PerfilNome</td>
+                                <td>@lote.DataInicio.ToString("dd/MM/yyyy") â€“ @lote.DataFim.ToString("dd/MM/yyyy")</td>
+                                <td>@lote.Formato</td>
+                                <td class="text-end">@lote.NumeroLinhas</td>
+                                <td class="text-end">@lote.TotalRendimentos.ToString("C2")</td>
+                                <td class="text-end">@lote.TotalDespesas.ToString("C2")</td>
+                                <td class="text-end">@lote.TotalGeral.ToString("C2")</td>
+                                <td>@lote.Utilizador</td>
+                                <td class="small">@lote.FicheiroNome</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+}

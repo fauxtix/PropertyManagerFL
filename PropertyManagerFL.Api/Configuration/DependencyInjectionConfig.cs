@@ -4,6 +4,7 @@ using PropertyManagerFL.Application.Security;
 using PropertyManagerFL.Application.Interfaces.Repositories;
 using PropertyManagerFL.Application.Interfaces.Repositories.Data_Operations;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
+using PropertyManagerFL.Application.Interfaces.Services.Reporting;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.Validator;
 using PropertyManagerFL.Infrastructure.Context;
@@ -68,6 +69,9 @@ public static class DependencyInjectionConfig
         services.AddScoped<INotificationRepository, NotificationRepository>();
         services.AddScoped<INotificationService, PropertyManagerFL.Infrastructure.Services.NotificationService>();
         services.AddScoped<IDisputaService, PropertyManagerFL.Infrastructure.Services.DisputaService>();
+        services.AddScoped<IContabilidadeExportRepository, ContabilidadeExportRepository>();
+        services.AddScoped<IRelatoriosRepository, RelatoriosRepository>();
+        services.AddScoped<IContabilidadeExportService, PropertyManagerFL.Infrastructure.Services.Reporting.ContabilidadeExportService>();
 
     }
 }

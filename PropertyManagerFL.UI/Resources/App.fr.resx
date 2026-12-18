@@ -291,6 +291,12 @@
   <data name="TituloNome" xml:space="preserve">
     <value>Nom</value>
   </data>
+  <data name="TituloFracoes" xml:space="preserve">
+    <value>Lots</value>
+  </data>
+  <data name="TituloComodidades" xml:space="preserve">
+    <value>Équipements</value>
+  </data>
   <data name="TituloNotas" xml:space="preserve">
     <value>Remarques</value>
   </data>
@@ -3188,4 +3194,141 @@ Cv : coefficient de vétusté (âge du bien)</value>
   <data name="ValCategoriaDescricaoObrigatoria" xml:space="preserve"><value>Indiquez la description de la catégorie (100 caractères maximum).</value></data>
   <data name="AvisoFechoLitigioIrreversivel" xml:space="preserve"><value>Une fois le litige clôturé, le dossier devient en lecture seule et ne peut plus être rouvert. Cette action est irréversible.</value></data>
   <data name="LitigioAcoesPendentesBloqueiamFecho" xml:space="preserve"><value>Il y a des actions en attente dans ce litige. Terminez-les ou annulez-les avant de le clôturer.</value></data>
+  <data name="AvaliacoesAvaliador" xml:space="preserve"><value>Évaluateur</value></data>
+  <data name="AvaliacoesConfirmarEliminar" xml:space="preserve"><value>Supprimer cette évaluation ?</value></data>
+  <data name="AvaliacoesData" xml:space="preserve"><value>Date d'évaluation</value></data>
+  <data name="AvaliacoesEliminada" xml:space="preserve"><value>Évaluation supprimée.</value></data>
+  <data name="AvaliacoesErroData" xml:space="preserve"><value>Indiquez la date d'évaluation.</value></data>
+  <data name="AvaliacoesErroFracao" xml:space="preserve"><value>Sélectionnez une fraction.</value></data>
+  <data name="AvaliacoesErroValor" xml:space="preserve"><value>Indiquez un montant supérieur à zéro.</value></data>
+  <data name="AvaliacoesGuardada" xml:space="preserve"><value>Évaluation enregistrée.</value></data>
+  <data name="AvaliacoesRegistadoEm" xml:space="preserve"><value>Enregistré le</value></data>
+  <data name="AvaliacoesValor" xml:space="preserve"><value>Montant de l'évaluation</value></data>
+  <data name="ContabCodificacao" xml:space="preserve"><value>Encodage</value></data>
+  <data name="ContabConfirmarEliminarPerfil" xml:space="preserve"><value>Supprimer ce profil d'export ?</value></data>
+  <data name="ContabConta" xml:space="preserve"><value>Compte</value></data>
+  <data name="ContabContaDestino" xml:space="preserve"><value>Compte de destination</value></data>
+  <data name="ContabControlo" xml:space="preserve"><value>Contrôle</value></data>
+  <data name="ContabDataExportacao" xml:space="preserve"><value>Exporté le</value></data>
+  <data name="ContabDecimal" xml:space="preserve"><value>Décimal</value></data>
+  <data name="ContabDescricaoDestino" xml:space="preserve"><value>Description dans la destination</value></data>
+  <data name="ContabDespesas" xml:space="preserve"><value>Dépenses</value></data>
+  <data name="ContabDocumento" xml:space="preserve"><value>Document</value></data>
+  <data name="ContabEntidade" xml:space="preserve"><value>Entité</value></data>
+  <data name="ContabErroContaObrigatoria" xml:space="preserve"><value>Renseignez le compte de destination ou effacez la description de cette ligne.</value></data>
+  <data name="ContabErroExportar" xml:space="preserve"><value>Impossible d'exporter.</value></data>
+  <data name="ContabErroNomeObrigatorio" xml:space="preserve"><value>Indiquez le nom du profil.</value></data>
+  <data name="ContabExportacao" xml:space="preserve"><value>Export</value></data>
+  <data name="ContabExportacaoConcluida" xml:space="preserve"><value>Export terminé.</value></data>
+  <data name="ContabExportarCsv" xml:space="preserve"><value>Exporter CSV</value></data>
+  <data name="ContabExportarXlsx" xml:space="preserve"><value>Exporter XLSX</value></data>
+  <data name="ContabFechamentoErro" xml:space="preserve"><value>Les totaux ne correspondent pas à l'application.</value></data>
+  <data name="ContabFechamentoOk" xml:space="preserve"><value>Les totaux correspondent à l'application.</value></data>
+  <data name="ContabFicheiro" xml:space="preserve"><value>Fichier</value></data>
+  <data name="ContabFormato" xml:space="preserve"><value>Format</value></data>
+  <data name="ContabFormatoData" xml:space="preserve"><value>Format de date</value></data>
+  <data name="ContabGuardarPerfil" xml:space="preserve"><value>Enregistrer le profil</value></data>
+  <data name="ContabGuardarPerfilPrimeiro" xml:space="preserve"><value>Enregistrez le profil avant de prévisualiser.</value></data>
+  <data name="ContabHistorico" xml:space="preserve"><value>Historique des exports</value></data>
+  <data name="ContabIncluirDespesas" xml:space="preserve"><value>Inclure les dépenses</value></data>
+  <data name="ContabIncluirRendas" xml:space="preserve"><value>Inclure les loyers/encaissements</value></data>
+  <data name="ContabLinhas" xml:space="preserve"><value>Lignes</value></data>
+  <data name="ContabLinhasResumo" xml:space="preserve"><value>{0} ligne(s) à exporter</value></data>
+  <data name="ContabMapeamento" xml:space="preserve"><value>Mappage comptable</value></data>
+  <data name="ContabMapeamentoAjuda" xml:space="preserve"><value>Associez chaque source à un compte de destination. Les lignes sans compte de destination ne sont pas enregistrées.</value></data>
+  <data name="ContabMensagemFechamento" xml:space="preserve"><value>Les totaux du fichier ne correspondent pas aux totaux de l'application.</value></data>
+  <data name="ContabMensagemNaoMapeados" xml:space="preserve"><value>Certaines sources n'ont pas de mappage. Définissez le compte de destination avant d'exporter.</value></data>
+  <data name="ContabMovimentos" xml:space="preserve"><value>mouvements</value></data>
+  <data name="ContabNaoMapeados" xml:space="preserve"><value>Sources sans mappage</value></data>
+  <data name="ContabNotaExportacao" xml:space="preserve"><value>Seuls les encaissements et dépenses dont le montant est différent de zéro sont exportés.</value></data>
+  <data name="ContabNovoPerfil" xml:space="preserve"><value>Nouveau profil</value></data>
+  <data name="ContabOrigem" xml:space="preserve"><value>Source</value></data>
+  <data name="ContabOrigemCategoriaDespesa" xml:space="preserve"><value>Catégorie de dépense</value></data>
+  <data name="ContabOrigemDescricao" xml:space="preserve"><value>Description de la source</value></data>
+  <data name="ContabOrigemRenda" xml:space="preserve"><value>Revenu (loyers)</value></data>
+  <data name="ContabOrigemTipoDespesa" xml:space="preserve"><value>Type de dépense</value></data>
+  <data name="ContabOrigemTipoRecebimento" xml:space="preserve"><value>Type d'encaissement</value></data>
+  <data name="ContabPerfil" xml:space="preserve"><value>Profil</value></data>
+  <data name="ContabPerfilEliminado" xml:space="preserve"><value>Profil supprimé.</value></data>
+  <data name="ContabPerfilEliminar" xml:space="preserve"><value>Supprimer le profil</value></data>
+  <data name="ContabPerfilGuardado" xml:space="preserve"><value>Profil enregistré.</value></data>
+  <data name="ContabPerfilNome" xml:space="preserve"><value>Nom du profil</value></data>
+  <data name="ContabPeriodo" xml:space="preserve"><value>Période</value></data>
+  <data name="ContabPodeExportar" xml:space="preserve"><value>Prêt à exporter.</value></data>
+  <data name="ContabPreVisualizacaoLinhas" xml:space="preserve"><value>Aperçu (50 premières lignes)</value></data>
+  <data name="ContabPreVisualizar" xml:space="preserve"><value>Prévisualiser</value></data>
+  <data name="ContabRendimentos" xml:space="preserve"><value>Revenus</value></data>
+  <data name="ContabSemMapeamento" xml:space="preserve"><value>Sans mappage</value></data>
+  <data name="ContabSemMovimentos" xml:space="preserve"><value>Aucun mouvement sur la période sélectionnée.</value></data>
+  <data name="ContabSemPerfilSelecionado" xml:space="preserve"><value>Sélectionnez un profil.</value></data>
+  <data name="ContabSeparador" xml:space="preserve"><value>Séparateur</value></data>
+  <data name="ContabTitulo" xml:space="preserve"><value>Export comptable</value></data>
+  <data name="ContabTotaisApp" xml:space="preserve"><value>Totaux dans l'application</value></data>
+  <data name="ContabTotaisFicheiro" xml:space="preserve"><value>Totaux du fichier</value></data>
+  <data name="ContabTotaisPorConta" xml:space="preserve"><value>Totaux par compte</value></data>
+  <data name="ContabUtilizador" xml:space="preserve"><value>Utilisateur</value></data>
+  <data name="DashboardAging" xml:space="preserve"><value>Ancienneté des créances</value></data>
+  <data name="DashboardContratosATerminar" xml:space="preserve"><value>Contrats à échéance (90 jours)</value></data>
+  <data name="DashboardDataPagamento" xml:space="preserve"><value>Date de paiement</value></data>
+  <data name="DashboardDespesas" xml:space="preserve"><value>Dépenses</value></data>
+  <data name="DashboardDiasRestantes" xml:space="preserve"><value>Jours</value></data>
+  <data name="DashboardEscalao" xml:space="preserve"><value>Tranche</value></data>
+  <data name="DashboardEscalao0a30" xml:space="preserve"><value>0–30 jours</value></data>
+  <data name="DashboardEscalao31a60" xml:space="preserve"><value>31–60 jours</value></data>
+  <data name="DashboardEscalao61a90" xml:space="preserve"><value>61–90 jours</value></data>
+  <data name="DashboardEscalaoMais90" xml:space="preserve"><value>Plus de 90 jours</value></data>
+  <data name="DashboardFluxoMensal" xml:space="preserve"><value>Flux mensuel : encaissé vs dépenses</value></data>
+  <data name="DashboardOcupacao" xml:space="preserve"><value>Occupation</value></data>
+  <data name="DashboardProximosVencimentos" xml:space="preserve"><value>Échéances à venir (10 jours)</value></data>
+  <data name="DashboardQuantidade" xml:space="preserve"><value>Qté</value></data>
+  <data name="DashboardRecebido" xml:space="preserve"><value>Encaissé</value></data>
+  <data name="DashboardResumoCarteira" xml:space="preserve"><value>Vue d'ensemble du portefeuille</value></data>
+  <data name="DashboardTopDevedores" xml:space="preserve"><value>Principaux débiteurs par locataire</value></data>
+  <data name="MenuRelatorios" xml:space="preserve"><value>Rapports</value></data>
+  <data name="MenuRelatoriosAvaliacoes" xml:space="preserve"><value>Évaluations</value></data>
+  <data name="MenuRelatoriosExportacao" xml:space="preserve"><value>Export comptable</value></data>
+  <data name="MenuRelatoriosMapaAnual" xml:space="preserve"><value>Carte annuelle</value></data>
+  <data name="MenuRelatoriosRentRoll" xml:space="preserve"><value>Rent roll</value></data>
+  <data name="RelatoriosAvaliacaoEditar" xml:space="preserve"><value>Modifier l'évaluation</value></data>
+  <data name="RelatoriosAvaliacaoNova" xml:space="preserve"><value>Nouvelle évaluation</value></data>
+  <data name="RelatoriosAvaliacoes" xml:space="preserve"><value>Historique des évaluations</value></data>
+  <data name="RelatoriosContratosAtivos" xml:space="preserve"><value>Contrats actifs</value></data>
+  <data name="RelatoriosDespesas" xml:space="preserve"><value>Dépenses</value></data>
+  <data name="RelatoriosDespesasPorCategoria" xml:space="preserve"><value>Dépenses par catégorie</value></data>
+  <data name="RelatoriosEditar" xml:space="preserve"><value>Modifier</value></data>
+  <data name="RelatoriosEliminar" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="RelatoriosExportarCsv" xml:space="preserve"><value>Exporter CSV</value></data>
+  <data name="RelatoriosExportarExcel" xml:space="preserve"><value>Exporter Excel</value></data>
+  <data name="RelatoriosExportarPdf" xml:space="preserve"><value>Exporter PDF</value></data>
+  <data name="RelatoriosMapaAnual" xml:space="preserve"><value>Carte annuelle</value></data>
+  <data name="RelatoriosRendaMensalTotal" xml:space="preserve"><value>Loyer mensuel total</value></data>
+  <data name="RelatoriosRendimentos" xml:space="preserve"><value>Revenus</value></data>
+  <data name="RelatoriosRendimentosPorFracao" xml:space="preserve"><value>Revenus par fraction</value></data>
+  <data name="RelatoriosRentRoll" xml:space="preserve"><value>Rent roll (contrats actifs)</value></data>
+  <data name="RelatoriosSelecionarFracao" xml:space="preserve"><value>Sélectionner une fraction</value></data>
+  <data name="RelatoriosTodasFracao" xml:space="preserve"><value>Toutes les fractions</value></data>
+  <data name="RelatoriosTotaisPorMes" xml:space="preserve"><value>Totaux par mois</value></data>
+  <data name="RentRollAndar" xml:space="preserve"><value>Étage</value></data>
+  <data name="RentRollCaucao" xml:space="preserve"><value>Dépôt de garantie</value></data>
+  <data name="RentRollContacto" xml:space="preserve"><value>Contact</value></data>
+  <data name="RentRollContrato" xml:space="preserve"><value>Contrat</value></data>
+  <data name="RentRollEstadoPagamento" xml:space="preserve"><value>État du paiement</value></data>
+  <data name="RentRollLado" xml:space="preserve"><value>Côté</value></data>
+  <data name="RentRollLocalizacao" xml:space="preserve"><value>Localisation</value></data>
+  <data name="RentRollNIF" xml:space="preserve"><value>NIF</value></data>
+  <data name="RentRollUltimoAumento" xml:space="preserve"><value>Dernière augmentation (année)</value></data>
+  <data name="TituloAcoes" xml:space="preserve"><value>Actions</value></data>
+  <data name="TituloDescricao" xml:space="preserve"><value>Description</value></data>
+  <data name="AvaliacoesEstadoInativa" xml:space="preserve"><value>Inactive</value></data>
+  <data name="AvaliacoesEstadoAlienada" xml:space="preserve"><value>Hors patrimoine</value></data>
+  <data name="AvaliacoesErroFracaoEstado" xml:space="preserve"><value>Les évaluations ne peuvent être enregistrées que pour des fractions actives et toujours dans le patrimoine.</value></data>
+  <data name="ContabAvisoPeriodoJaExportado" xml:space="preserve"><value>Un export est déjà enregistré pour ce profil et cette période. Continuer ?</value></data>
+  <data name="ContabCamposObrigatorios" xml:space="preserve"><value>Renseignez tous les champs obligatoires du profil.</value></data>
+  <data name="ContabCodificacaoInvalida" xml:space="preserve"><value>Encodage non valide. Choisissez utf-8 (BOM) ou utf-8.</value></data>
+  <data name="ContabDataObrigatoria" xml:space="preserve"><value>Indiquez la date de début et la date de fin.</value></data>
+  <data name="ContabDataOrdem" xml:space="preserve"><value>La date de début ne peut pas être postérieure à la date de fin.</value></data>
+  <data name="ContabErroFormato" xml:space="preserve"><value>Format d'export non valide.</value></data>
+  <data name="ContabFormatoDataInvalido" xml:space="preserve"><value>Le format de date n'est pas valide (ex. : dd/MM/yyyy).</value></data>
+  <data name="ContabSeparadorInvalido" xml:space="preserve"><value>Le séparateur doit comporter exactement un caractère (sans guillemets ni saut de ligne) et être différent du séparateur décimal.</value></data>
+  <data name="ContabTipoObrigatorio" xml:space="preserve"><value>Sélectionnez les loyers et/ou les dépenses.</value></data>
 </root>

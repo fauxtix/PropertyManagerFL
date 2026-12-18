@@ -1,0 +1,173 @@
+@page "/relatorios/mapa-anual"
+@using PropertyManagerFL.Application.ViewModels.Relatorios
+@using PropertyManagerFL.UI.Services
+@using Syncfusion.Blazor.Grids
+
+<PageTitle>@L["RelatoriosMapaAnual"]</PageTitle>
+<PageTitleComponent PageTitle="@L["RelatoriosMapaAnual"]" />
+
+@if (!string.IsNullOrWhiteSpace(_errorMessage))
+{
+    <div class="alert alert-danger" role="alert">@_errorMessage</div>
+}
+
+<div class="report-panel p-3 mb-3 d-flex flex-wrap gap-2 align-items-end">
+    <div>
+        <label class="form-label">@L["TituloAno"]</label>
+        <select class="form-select" @bind="_ano" @bind:after="LoadAsync">
+            @foreach (var ano in AvailableYears)
+            {
+                <option value="@ano">@ano</option>
+            }
+        </select>
+    </div>
+    <SfButton CssClass="e-btn e-outline e-round-corner" IconCss="fas fa-file-csv"
+              Content="@L["RelatoriosExportarCsv"]"
+              @onclick="ExportCsvAsync" Disabled="@(_data is null)"></SfButton>
+</div>
+
+@if (_loading)
+{
+    <LoadingData />
+}
+else if (_data is not null)
+{
+    <div class="report-panel p-3 mb-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h6 class="mb-0">@L["RelatoriosRendimentosPorFracao"] â€” @_data.Ano</h6>
+            <div class="d-flex gap-2">
+                <span class="fw-semibold">@L["Total"]: @_data.TotalRendimentos.ToString("C2")</span>
+                <SfButton CssClass="e-btn e-outline e-small e-round-corner" IconCss="fas fa-file-excel"
+                          Content="@L["RelatoriosExportarExcel"]"
+                          @onclick="ExportRendimentosExcelAsync"></SfButton>
+                <SfButton CssClass="e-btn e-outline e-small e-round-corner" IconCss="fas fa-file-pdf"
+                          Content="@L["RelatoriosExportarPdf"]"
+                          @onclick="ExportRendimentosPdfAsync"></SfButton>
+            </div>
+        </div>
+        @if (_data.RendimentosPorFracao.Count == 0)
+        {
+            <SfMessage Severity="MessageSeverity.Warning">@L["TituloSemDadosParaMostrar"]</SfMessage>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <SfGrid @ref="RendimentosGrid"
+                        ID="MapaAnualRendimentos_Grid"
+                        DataSource="@_data.RendimentosPorFracao"
+                        TValue="MapaAnualRendimentoVM"
+                        Width="100%"
+                        AllowPaging="true"
+                        AllowSorting="true"
+                        AllowExcelExport="true"
+                        AllowPdfExport="true">
+                    <GridPageSettings PageSize="15" PageSizes="true"></GridPageSettings>
+                    <GridColumns>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Fracao) HeaderText="@L["TituloFracao"]" Width="150"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Localizacao) HeaderText="@L["TituloLocalidade"]" Width="170"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Janeiro) HeaderText="@MonthLabel(1)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Fevereiro) HeaderText="@MonthLabel(2)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Marco) HeaderText="@MonthLabel(3)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Abril) HeaderText="@MonthLabel(4)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Maio) HeaderText="@MonthLabel(5)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Junho) HeaderText="@MonthLabel(6)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Julho) HeaderText="@MonthLabel(7)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Agosto) HeaderText="@MonthLabel(8)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Setembro) HeaderText="@MonthLabel(9)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Outubro) HeaderText="@MonthLabel(10)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Novembro) HeaderText="@MonthLabel(11)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Dezembro) HeaderText="@MonthLabel(12)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualRendimentoVM.Total) HeaderText="@L["Total"]" Format="C2" TextAlign="TextAlign.Right" Width="100"></GridColumn>
+                    </GridColumns>
+                </SfGrid>
+            </div>
+        }
+    </div>
+
+    <div class="report-panel p-3 mb-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h6 class="mb-0">@L["RelatoriosDespesasPorCategoria"] â€” @_data.Ano</h6>
+            <div class="d-flex gap-2">
+                <span class="fw-semibold">@L["Total"]: @_data.TotalDespesas.ToString("C2")</span>
+                <SfButton CssClass="e-btn e-outline e-small e-round-corner" IconCss="fas fa-file-excel"
+                          Content="@L["RelatoriosExportarExcel"]"
+                          @onclick="ExportDespesasExcelAsync"></SfButton>
+                <SfButton CssClass="e-btn e-outline e-small e-round-corner" IconCss="fas fa-file-pdf"
+                          Content="@L["RelatoriosExportarPdf"]"
+                          @onclick="ExportDespesasPdfAsync"></SfButton>
+            </div>
+        </div>
+        @if (_data.DespesasPorCategoria.Count == 0)
+        {
+            <SfMessage Severity="MessageSeverity.Warning">@L["TituloSemDadosParaMostrar"]</SfMessage>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <SfGrid @ref="DespesasGrid"
+                        ID="MapaAnualDespesas_Grid"
+                        DataSource="@_data.DespesasPorCategoria"
+                        TValue="MapaAnualDespesaVM"
+                        Width="100%"
+                        AllowPaging="true"
+                        AllowSorting="true"
+                        AllowExcelExport="true"
+                        AllowPdfExport="true">
+                    <GridPageSettings PageSize="15" PageSizes="true"></GridPageSettings>
+                    <GridColumns>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Categoria) HeaderText="@L["TituloCategoria"]" Width="220"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Janeiro) HeaderText="@MonthLabel(1)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Fevereiro) HeaderText="@MonthLabel(2)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Marco) HeaderText="@MonthLabel(3)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Abril) HeaderText="@MonthLabel(4)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Maio) HeaderText="@MonthLabel(5)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Junho) HeaderText="@MonthLabel(6)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Julho) HeaderText="@MonthLabel(7)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Agosto) HeaderText="@MonthLabel(8)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Setembro) HeaderText="@MonthLabel(9)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Outubro) HeaderText="@MonthLabel(10)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Novembro) HeaderText="@MonthLabel(11)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Dezembro) HeaderText="@MonthLabel(12)" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+                        <GridColumn Field=@nameof(MapaAnualDespesaVM.Total) HeaderText="@L["Total"]" Format="C2" TextAlign="TextAlign.Right" Width="100"></GridColumn>
+                    </GridColumns>
+                </SfGrid>
+            </div>
+        }
+    </div>
+
+    <div class="report-panel p-3 mb-3">
+        <h6 class="mb-2">@L["RelatoriosTotaisPorMes"] â€” @_data.Ano</h6>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped text-end align-middle">
+                <thead>
+                    <tr>
+                        <th class="text-start">@L["TituloTipo"]</th>
+                        @for (var mes = 1; mes <= 12; mes++)
+                        {
+                            <th>@MonthLabel(mes)</th>
+                        }
+                        <th>@L["Total"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-start">@L["RelatoriosRendimentos"]</td>
+                        @for (var mes = 1; mes <= 12; mes++)
+                        {
+                            <td>@GetTotalRendimentosMes(mes).ToString("C2")</td>
+                        }
+                        <td class="fw-semibold">@_data.TotalRendimentos.ToString("C2")</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start">@L["RelatoriosDespesas"]</td>
+                        @for (var mes = 1; mes <= 12; mes++)
+                        {
+                            <td>@GetTotalDespesasMes(mes).ToString("C2")</td>
+                        }
+                        <td class="fw-semibold">@_data.TotalDespesas.ToString("C2")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

@@ -186,7 +186,7 @@ L’**immeuble** est le niveau supérieur : un bâtiment, une maison ou un ensem
 
 ### 4.3 Exporter et rechercher
 
-La grille permet de rechercher, trier et exporter la liste au format PDF.
+La grille permet de rechercher, trier et exporter au format PDF. Lorsqu'un immeuble est sélectionné, **Exporter en PDF** génère le **Résumé de l'Immeuble** : l'en-tête avec la photo et les données de l'immeuble, suivi d'une fiche par unité actuelle (non aliénée) avec type, typologie, étage/côté, loyer, surfaces, salles de bain, équipements cochés, certification énergétique, état de conservation, article de matrice, permis d'habitation et remarques. Les unités aliénées ne sont pas incluses.
 
 ---
 
@@ -505,7 +505,21 @@ Page : **Documents** (`/documentos`). C’est la **bibliothèque de référence 
 - **Organiser :** la grille permet de filtrer, grouper, trier et rechercher ; l’exportation produit un PDF de la liste.
 - **Évolution :** pour suivre les changements (par exemple, une règle de 2024 et une de 2027), créez une entrée par version et identifiez-la dans le titre/la synopsis et par la date. L’application n’a pas de champ « actuel » : les anciennes versions et la version courante coexistent dans la liste.
 
-Exemple : vous trouvez une page sur la nouvelle loi des loyers de 2027 — copiez l’URL, créez une entrée dans **Autres → Règles et réglementations**, collez le lien et indiquez dans la synopsis pourquoi elle est utile. Dès lors, l’icône PDF ouvre la page directement.
+Exemple : vous trouvez une page sur la nouvelle loi des loyers de 2027 — copiez l'URL, créez une entrée dans **Autres → Règles et réglementations**, collez le lien et indiquez dans la synopsis pourquoi elle est utile. Dès lors, l'icône PDF ouvre la page directement.
+
+### 10.4 Rapports et export comptable
+
+Le menu **Rapports** regroupe quatre écrans et le bloc **Vue d'ensemble du portefeuille** sur Accueil. Ils servent à suivre le portefeuille, clôturer le mois avec le comptable sans ressaisie et conserver l'historique de valeur des fractions ; ils ne créent pas d'écritures et ne remplacent pas la comptabilité. Le guide détaillé se trouve dans `docs/RELATORIOS.md`.
+
+- **Export comptable** (`/relatorios/exportacao-contabilidade`)
+  - **Objectif et situations :** remettre chaque mois au comptable les loyers/encaissements et dépenses déjà mappés vers des comptes de destination ; vérifier les totaux avant l'export ; conserver l'historique des lots. Les dépenses sont globales (sans centre de coût par fraction) et l'application n'émet pas de facturation certifiée, e-fatura/SAF-T ni ne remplace la comptabilité.
+  - **Utilisation :** choisissez ou créez un profil et renseignez les champs obligatoires (nom, format CSV/XLSX, séparateur, décimal, encodage, format de date) ; dans le **mappage comptable**, associez loyers, types d'encaissement et catégories/types de dépense à un compte de destination (le type de dépense prime sur la catégorie) et **enregistrez le profil**. Définissez la période et incluez loyers et/ou dépenses ; **Prévisualiser** vérifie les sources sans mappage, affiche les totaux du fichier vs l'application, le bouclage et les premières lignes ; ensuite seulement **Exporter CSV/XLSX**. Modifier le profil ou la période efface l'aperçu et impose un nouvel aperçu ; réexporter le même profil/période demande confirmation. L'historique enregistre chaque lot.
+  - **Fichiers :** CSV de détail avec séparateur/décimal/encodage/format de date du profil (BOM par défaut ; choisissez `utf-8` sans BOM) ; XLSX avec feuilles **Movimentos** et **Resumo**. Seuls les mouvements dont le montant est différent de zéro sont exportés ; les textes commençant par `=`, `+`, `-` ou `@` sont neutralisés dans le CSV.
+- **Rent roll** (`/relatorios/rent-roll`) : **Objectif :** lister les contrats actifs pour revoir les conditions, renouvellements, transmissions de dossier ou vérifier avec le comptable. **Utilisation :** consultez la grille (fraction, localisation, locataire, NIF, contact, loyer, dépôt de garantie, dates, état du paiement, dernière augmentation) et exportez en CSV, Excel ou PDF ; l'en-tête affiche le nombre de contrats et le loyer mensuel total.
+- **Carte annuelle** (`/relatorios/mapa-anual`) : **Objectif :** vue annuelle mois par mois pour la clôture de l'année et la vérification avec le comptable. **Utilisation :** choisissez l'année ; consultez les revenus par fraction, les dépenses par catégorie et les totaux par mois ; exportez en CSV (tout dans un fichier) ou Excel/PDF par grille. Inclut toutes les fractions ayant des encaissements dans l'année (y compris inactives/hors patrimoine) et les dépenses globales ; ce n'est pas un résultat par fraction.
+- **Évaluations** (`/relatorios/avaliacoes`) : **Objectif :** historique des valeurs par fraction pour suivre la valorisation et mettre à jour la valeur actuelle utilisée pour l'IMI/VPT et les assurances. **Utilisation :** filtrez par fraction (toutes sont affichées avec `(Inactive)`/`(Hors patrimoine)`), utilisez **Nouvelle évaluation** (fractions actives et toujours dans le patrimoine uniquement) ou modifiez/supprimez dans la colonne **Actions** ; exportez en CSV, Excel ou PDF. Date et montant (> 0) sont obligatoires ; évaluateur et notes sont facultatifs. Une évaluation plus récente met à jour la valeur actuelle de la fraction ; modifier/supprimer celle qui définissait la valeur applique la précédente, si elle existe.
+
+Sur **Accueil**, le bloc **Vue d'ensemble du portefeuille** donne une lecture rapide du portefeuille pour l'année sélectionnée : occupation (fractions actives et dans le patrimoine avec contrat actif), ancienneté des créances (0–30, 31–60, 61–90 et plus de 90 jours), principaux débiteurs par locataire, échéances à venir (10 jours), contrats à échéance (90 jours) et flux mensuel encaissé par rapport aux dépenses.
 
 ---
 

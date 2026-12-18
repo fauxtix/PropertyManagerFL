@@ -418,3 +418,15 @@ Não. A taxa e o valor líquido ficam gravados no momento de cada processamento.
 5. **Atualizar o estado** entre **Aberto**, **Em negociação**, **Em tratamento** e **Em fase judicial**.
 6. **Resolver litígio**: escolher **Resolvido** (resultado **Situação mantém-se (alugada)** ou **Fração ficou livre**) ou **Sem resolução**, indicar data de fecho e notas; **Fração ficou livre** termina o contrato no mesmo passo.
 7. **Exportar PDF** quando necessário; depois do fecho o dossier fica apenas de leitura.
+
+---
+
+## 10. Relatórios e exportação contabilística
+
+Estes ecrãs servem para acompanhar a carteira, fechar o mês com o contabilista sem reintroduzir dados e registar a evolução do valor das frações. O guia completo (objetivo, passos, ficheiros e limites) está em `docs/RELATORIOS.md`.
+
+- **Exportação para contabilidade** (`/relatorios/exportacao-contabilidade`) — **quando usar:** entrega mensal ao contabilista ou importação no software contabilístico. **Como usar:** escolha/crie um perfil e preencha os campos obrigatórios; no **mapeamento contabilístico** associe rendas, tipos de recebimento e categorias/tipos de despesa a uma conta destino e **guarde o perfil**. Defina o período e inclua rendas e/ou despesas; **Pré-visualize** (origens sem mapeamento e diferenças entre totais do ficheiro e da aplicação bloqueiam a exportação; alterar o perfil ou o período obriga a nova pré-visualização; reexportar o mesmo perfil/período pede confirmação) e só depois **Exporte CSV/XLSX**. O histórico regista cada lote. Só entram movimentos com valor diferente de zero; as despesas são globais (sem centro de custo por fração) e a aplicação não substitui a contabilidade nem a faturação certificada.
+- **Rent roll** (`/relatorios/rent-roll`) — **quando usar:** rever contratos ativos, renovações, passagem de pasta ou conferir com o contabilista. **Como usar:** consultar a grelha (fração, localização, inquilino, NIF, contacto, renda, caução, datas, estado do pagamento, último aumento) e exportar CSV, Excel ou PDF.
+- **Mapa anual** (`/relatorios/mapa-anual`) — **quando usar:** fecho de ano e conferência de rendimentos/despesas por mês. **Como usar:** escolher o ano; ver rendimentos por fração, despesas por categoria e totais por mês; exportar CSV (tudo num ficheiro) ou Excel/PDF por grelha.
+- **Avaliações** (`/relatorios/avaliacoes`) — **quando usar:** acompanhar a valorização e atualizar o valor atual usado em IMI/VPT e seguros. **Como usar:** filtrar por fração (todas são mostradas com o estado), **Nova avaliação** só para frações ativas e não alienadas, editar/apagar na coluna **Ações**, exportar CSV/Excel/PDF. Uma avaliação mais recente atualiza o valor atual da fração; corrigir/apagar a que definia o valor passa a aplicar a anterior, se existir.
+- **Início — Resumo da carteira** — **quando usar:** leitura rápida no ano selecionado. Mostra ocupação, antiguidade da dívida, maiores dívidas, próximos vencimentos (10 dias), contratos a terminar (90 dias) e fluxo mensal recebido vs despesas.

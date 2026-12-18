@@ -6,6 +6,7 @@ using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
 using PropertyManagerFL.Application.Interfaces.Services.Contract;
 using PropertyManagerFL.Application.Interfaces.Services.Email;
+using PropertyManagerFL.Application.Interfaces.Services.Reporting;
 using PropertyManagerFL.Application.Interfaces.Services.Stats;
 using PropertyManagerFL.Application.Interfaces.Services.Validation;
 using PropertyManagerFL.Application.Validator;
@@ -95,6 +96,8 @@ public static class DependencyInjectionConfig
         services.AddScoped<INotificationService, WrapperNotifications>();
         services.AddScoped<NotificationClientService>();
         services.AddScoped<INotificationTextFormatter, NotificationTextFormatter>();
+        services.AddTransient<IContabilidadeExportService, WrapperContabilidadeExport>();
+        services.AddTransient<IRelatoriosService, WrapperRelatorios>();
 
     }
 }
