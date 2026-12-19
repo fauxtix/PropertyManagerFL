@@ -9,7 +9,6 @@ using PropertyManagerFL.Infrastructure.Services.SecurityServices;
 using System.Data;
 using System.Data.SqlClient;
 using System.Text;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace PropertyManagerFL.Infrastructure.Repositories
 {

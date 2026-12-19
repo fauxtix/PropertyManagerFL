@@ -1,5 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -7,18 +6,15 @@
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <UserSecretsId>cf889925-6856-4180-a58e-907791152e5a</UserSecretsId>
   </PropertyGroup>
-
   <ItemGroup>
     <Compile Remove="Controllers\LoginAccessController.cs" />
     <Compile Remove="Filter\AuthorizationFilterAttribute.cs" />
   </ItemGroup>
-
   <!-- Letter templates are read from ContentRootPath/reports/docs at runtime,
        so they must travel with the published API (not just the source tree). -->
   <ItemGroup>
     <None Update="Reports\Docs\*.dotx" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
-
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="15.1.4" />
     <PackageReference Include="Dapper" Version="2.0.123" />
@@ -29,19 +25,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
     <!-- Pinned: IdentityModel.Tokens 8.x still requests Bcl.Cryptography 10.0.2 (GHSA-jhxf-6qff-p2jg). -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
     <PackageReference Include="ReportViewerCore.NETCore" Version="15.1.33" />
     <PackageReference Include="Serilog.AspNetCore" Version="6.1.0" />
     <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
@@ -59,7 +43,6 @@
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.19.2" />
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\EmailService\EmailService.csproj" />
     <ProjectReference Include="..\PropertyManagerFL.Application\PropertyManagerFL.Application.csproj" />
@@ -67,7 +50,6 @@
     <ProjectReference Include="..\PropertyManagerFL.Infrastructure\PropertyManagerFL.Infrastructure.csproj" />
     <ProjectReference Include="..\PropertyManagerFL.Logging\PropertyManagerFL.Logging.csproj" />
   </ItemGroup>
-
   <ItemGroup>
     <Folder Include="Filter\" />
     <Folder Include="Reports\Docs\AtualizacaoRendas\" />
@@ -78,5 +60,4 @@
     <Folder Include="uploads\properties\" />
     <Folder Include="uploads\units\" />
   </ItemGroup>
-
 </Project>

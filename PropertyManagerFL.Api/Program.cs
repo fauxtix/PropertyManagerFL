@@ -32,7 +32,6 @@ builder.Services.AddSignalR();
 builder.Services.AddJwtTConfiguration(configuration);
 builder.Services.AddFluentValidationConfiguration();
 builder.Services.AddAutoMapperConfiguration();
-builder.Services.AddDatabaseConfiguration(configuration);
 builder.Services.AddDependencyInjectionConfiguration();
 builder.Services.AddHostedService<NotificationSeedingHostedService>();
 builder.Services.AddSwaggerConfiguration();
@@ -80,7 +79,6 @@ app.UseExceptionHandler(errorApp =>
     });
 });
 
-app.UseDatabaseConfiguration();
 app.UseHttpsRedirection();
 app.UseRouting();
 

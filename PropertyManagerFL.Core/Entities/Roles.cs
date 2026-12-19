@@ -1,6 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Internal;
-
-namespace PropertyManagerFL.Core.Entities
+﻿namespace PropertyManagerFL.Core.Entities
 {
     public class Roles
     {

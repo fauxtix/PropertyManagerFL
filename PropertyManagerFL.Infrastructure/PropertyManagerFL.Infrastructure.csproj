@@ -1,26 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
   <ItemGroup>
     <Compile Remove="Services\AppManagerServices\**" />
     <EmbeddedResource Remove="Services\AppManagerServices\**" />
     <None Remove="Services\AppManagerServices\**" />
   </ItemGroup>
-
   <ItemGroup>
     <Compile Remove="Services\CommonServices\MailMergeService.cs" />
     <Compile Remove="Services\SecurityServices\LogService.cs" />
   </ItemGroup>
-
   <ItemGroup>
     <None Include="..\.editorconfig" Link=".editorconfig" />
   </ItemGroup>
-
   <ItemGroup>
     <PackageReference Include="ClosedXML" Version="0.105.0" />
     <PackageReference Include="Dapper" Version="2.0.123" />
@@ -29,7 +24,6 @@
     <!-- Pinned: IdentityModel.Tokens 8.x still requests Bcl.Cryptography 10.0.2 (GHSA-jhxf-6qff-p2jg). -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
@@ -40,13 +34,10 @@
     <PackageReference Include="Syncfusion.DocIORenderer.Net.Core" Version="35.2.12" />
     <PackageReference Include="Syncfusion.Pdf.Net.Core" Version="35.2.12" />
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\PropertyManagerFL.Application\PropertyManagerFL.Application.csproj" />
   </ItemGroup>
-
   <ItemGroup>
     <Folder Include="Services\StatsService\" />
   </ItemGroup>
-
 </Project>
