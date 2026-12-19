@@ -85,6 +85,8 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected SfGrid<FracaoVM>? unitsObj { get; set; }
         protected SfToast? ToastObj { get; set; }
 
+        private bool _expandFirstRowPending;
+
 
 
         protected bool IsDirty = false;
@@ -139,6 +141,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             allProperties = (await GetAllProperties()).ToList();
             allUnits = (await unitsService!.GetAll() ?? Enumerable.Empty<FracaoVM>()).ToList();
             ApplyPropertyFilter();
+            _expandFirstRowPending = properties?.Any() == true;
 
             if (!properties!.Any())
             {
@@ -148,6 +151,15 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             else
             {
                 WarningVisibility = false;
+            }
+        }
+
+        protected async Task OnGridDataBound()
+        {
+            if (_expandFirstRowPending && propertiesGridObj is not null && properties?.Any() == true)
+            {
+                _expandFirstRowPending = false;
+                await propertiesGridObj.ExpandCollapseDetailRowAsync(nameof(ImovelVM.Id), properties.First().Id);
             }
         }
 

@@ -119,7 +119,8 @@ else
                 <GridEvents OnRecordDoubleClick="OnTenantDoubleClickHandler"
                             RowSelected="RowSelectHandler" RowDeselected="RowDeselectHandler"
                             ContextMenuItemClicked="OnContextMenuClick"
-                            OnToolbarClick="ToolbarClickHandler" CommandClicked="OnTenantCommandClicked" TValue="InquilinoVM" />
+                            OnToolbarClick="ToolbarClickHandler" CommandClicked="OnTenantCommandClicked"
+                            DataBound="OnGridDataBound" TValue="InquilinoVM" />
                 <GridTemplates>
                     <DetailTemplate>
                         <SfTab CssClass="e-outline e-info e-round-corner py-3" HeaderPlacement="HeaderPosition.Top">

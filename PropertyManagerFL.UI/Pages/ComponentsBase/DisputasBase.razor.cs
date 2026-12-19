@@ -149,12 +149,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 .ToList();
         }
 
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected async Task OnGridDataBound()
         {
-            if (_expandPending && DisputesGrid is not null)
+            if (_expandPending && DisputesGrid is not null && GridData.Count > 0)
             {
                 _expandPending = false;
-                await DisputesGrid.ExpandAllDetailRowAsync();
+                await DisputesGrid.ExpandCollapseDetailRowAsync(nameof(DisputaVM.Id), GridData.First().Id);
             }
         }
 
@@ -200,8 +200,9 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 {
                     Selected = GridData.FirstOrDefault(d => d.Estado < 5)
                                ?? GridData.FirstOrDefault();
-                    _expandPending = GridData.Count > 0;
                 }
+
+                _expandPending = GridData.Count > 0;
             }
             catch (Exception ex)
             {

@@ -144,32 +144,11 @@
   <data name="HelpScrollToTop" xml:space="preserve">
     <value>Retour en haut</value>
   </data>
-  <data name="BtnIngresar" xml:space="preserve">
-    <value>Login</value>
-  </data>
   <data name="btnNovo" xml:space="preserve">
     <value>Nouveau</value>
   </data>
-  <data name="btnOK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="btnPesquisar" xml:space="preserve">
-    <value>Rechercher</value>
-  </data>
-  <data name="BtnSalir" xml:space="preserve">
-    <value>Fermer</value>
-  </data>
   <data name="btnSalvar" xml:space="preserve">
     <value>Sauver</value>
-  </data>
-  <data name="chkActive" xml:space="preserve">
-    <value>Actif</value>
-  </data>
-  <data name="lblDescricaoCategoria" xml:space="preserve">
-    <value>Description</value>
-  </data>
-  <data name="lblEmail" xml:space="preserve">
-    <value>EMail: </value>
   </data>
   <data name="lblExplanation" xml:space="preserve">
     <value>Une exception non gérée contrôlée par le programme trouvé.Vous pouvez copier le détail ou signaler le problème par eMaill.</value>
@@ -177,17 +156,38 @@
   <data name="lblNomeAutor" xml:space="preserve">
     <value>Nom</value>
   </data>
+  <data name="lblDescricaoCategoria" xml:space="preserve">
+    <value>Description</value>
+  </data>
   <data name="lblSinopse" xml:space="preserve">
     <value>Synopsis</value>
   </data>
   <data name="lblTitulo" xml:space="preserve">
     <value>Titre</value>
   </data>
+  <data name="BtnIngresar" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="BtnSalir" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
   <data name="lblUtilizador" xml:space="preserve">
     <value>Utilisateur</value>
   </data>
+  <data name="btnOK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btnPesquisar" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
   <data name="rbtDescricao" xml:space="preserve">
     <value>Description</value>
+  </data>
+  <data name="chkActive" xml:space="preserve">
+    <value>Actif</value>
+  </data>
+  <data name="lblEmail" xml:space="preserve">
+    <value>EMail: </value>
   </data>
   <data name="mnuBackup" xml:space="preserve">
     <value>Backup BD</value>
@@ -196,10 +196,10 @@
     <value>Erreur</value>
   </data>
   <data name="FalhaCriacaoRegisto" xml:space="preserve">
-    <value>L&apos;enregistrement n&apos;a pas été créé avec succès</value>
+    <value>L'enregistrement n'a pas été créé avec succès</value>
   </data>
   <data name="FalhaGravacaoRegisto" xml:space="preserve">
-    <value>L&apos;enregistrement n&apos;a pas été mis à jour. Vérifiez les erreurs</value>
+    <value>L'enregistrement n'a pas été mis à jour. Vérifiez les erreurs</value>
   </data>
   <data name="RegistoGravadoSucesso" xml:space="preserve">
     <value>Enregistrement mis à jour avec succès</value>
@@ -253,7 +253,7 @@
     <value>L'enregistrement a été créé avec succès.</value>
   </data>
   <data name="SuccessUpdate" xml:space="preserve">
-    <value>L&apos;enregistrement a été mis à jour avec succès.</value>
+    <value>L'enregistrement a été mis à jour avec succès.</value>
   </data>
   <data name="creationMsg" xml:space="preserve">
     <value>Création de</value>
@@ -261,14 +261,14 @@
   <data name="editionMsg" xml:space="preserve">
     <value>Édition de</value>
   </data>
+  <data name="msgSelect" xml:space="preserve">
+    <value>Sélectionner l'option</value>
+  </data>
   <data name="msgUploadCreationError" xml:space="preserve">
     <value>Enregistrement non créé, le titre existe déjà dans la base de données</value>
   </data>
   <data name="msgUploadSubject" xml:space="preserve">
     <value>Objet</value>
-  </data>
-  <data name="msgSelect" xml:space="preserve">
-    <value>Sélectionner l'option</value>
   </data>
   <data name="updateRecordsMsg" xml:space="preserve">
     <value>Mise à jour des enregistrements</value>
@@ -285,6 +285,9 @@
   <data name="TituloMorada" xml:space="preserve">
     <value>Adresse</value>
   </data>
+  <data name="TituloMoradaAnterior" xml:space="preserve">
+    <value>Ancienne adresse</value>
+  </data>
   <data name="TituloMotivo" xml:space="preserve">
     <value>Raison</value>
   </data>
@@ -299,9 +302,6 @@
   </data>
   <data name="TituloNotas" xml:space="preserve">
     <value>Remarques</value>
-  </data>
-  <data name="TituloObservacoes" xml:space="preserve">
-    <value>Commentaires</value>
   </data>
   <data name="TituloIdentificacao" xml:space="preserve">
     <value>Identification</value>
@@ -389,9 +389,6 @@
   </data>
   <data name="TituloDespesas" xml:space="preserve">
     <value>Dépenses</value>
-  </data>
-  <data name="TituloCategoria" xml:space="preserve">
-    <value>Catégorie</value>
   </data>
   <data name="TituloSubCategoria" xml:space="preserve">
     <value>Sous-catégorie</value>
@@ -519,9 +516,6 @@
   <data name="TituloMenuFracoes" xml:space="preserve">
     <value>Fractions</value>
   </data>
-  <data name="TituloConfirmar" xml:space="preserve">
-    <value>Confirmer</value>
-  </data>
   <data name="TituloInquilino" xml:space="preserve">
     <value>Locataire</value>
   </data>
@@ -531,12 +525,6 @@
   <data name="TituloValorEmFalta" xml:space="preserve">
     <value>Manquante</value>
   </data>
-  <data name="TituloValorPrevisto" xml:space="preserve">
-    <value>Valeur attendue</value>
-  </data>
-  <data name="TituloProcessamentoRendas" xml:space="preserve">
-    <value>Traitement des loyers mensuels</value>
-  </data>
   <data name="TituloValorNaoPago" xml:space="preserve">
     <value>N'a pas payé</value>
   </data>
@@ -545,6 +533,12 @@
   </data>
   <data name="TituloValorPorConfirmar" xml:space="preserve">
     <value>A confirmer</value>
+  </data>
+  <data name="TituloValorPrevisto" xml:space="preserve">
+    <value>Valeur attendue</value>
+  </data>
+  <data name="TituloProcessamentoRendas" xml:space="preserve">
+    <value>Traitement des loyers mensuels</value>
   </data>
   <data name="TituloVerificar" xml:space="preserve">
     <value>Veuillez vérifier</value>
@@ -569,6 +563,9 @@
   </data>
   <data name="TituloProcessamentoRendasCancelado" xml:space="preserve">
     <value>Traitement des loyers annulé</value>
+  </data>
+  <data name="TituloConfirmar" xml:space="preserve">
+    <value>Confirmer</value>
   </data>
   <data name="TituloMarcaRendaComoNaoPaga" xml:space="preserve">
     <value>Marquer le loyer comme impayé</value>
@@ -651,6 +648,9 @@
   <data name="TituloVencimento" xml:space="preserve">
     <value>Salaire</value>
   </data>
+  <data name="TituloCategoria" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
   <data name="TituloPagamentoRendaEmAtraso" xml:space="preserve">
     <value>Paiement des arriérés de loyer</value>
   </data>
@@ -717,21 +717,6 @@
   <data name="TituloPagamentoRendasJaEfetuado" xml:space="preserve">
     <value>Le traitement du loyer pour le mois a déjà été effectué ! Veuillez vérifier.</value>
   </data>
-  <data name="TituloErroProcessarAlteracoes" xml:space="preserve">
-    <value>Erreur lors du traitement des modifications</value>
-  </data>
-  <data name="TituloErroValorRecebidoInvalido" xml:space="preserve">
-    <value>Montant reçu invalide</value>
-  </data>
-  <data name="TituloErroValorRecebidoNaoPositivoRenda" xml:space="preserve">
-    <value>La valeur reçue doit être positive. Amendements refusés</value>
-  </data>
-  <data name="TituloErroValorRecebidoSuperiorARenda" xml:space="preserve">
-    <value>Montant perçu en sus du loyer. Amendements refusés</value>
-  </data>
-  <data name="TituloValorRecebido" xml:space="preserve">
-    <value>Valeur reçue</value>
-  </data>
   <data name="TituloAreaDependente" xml:space="preserve">
     <value>Zone dépendante</value>
   </data>
@@ -773,6 +758,18 @@
   </data>
   <data name="TituloErroImputacaoDespesas" xml:space="preserve">
     <value>Il n'est pas possible de saisir des dépenses lorsqu'il n'y a pas d'enregistrement de propriétés créé. Opération annulée</value>
+  </data>
+  <data name="TituloErroProcessarAlteracoes" xml:space="preserve">
+    <value>Erreur lors du traitement des modifications</value>
+  </data>
+  <data name="TituloErroValorRecebidoInvalido" xml:space="preserve">
+    <value>Montant reçu invalide</value>
+  </data>
+  <data name="TituloErroValorRecebidoNaoPositivoRenda" xml:space="preserve">
+    <value>La valeur reçue doit être positive. Amendements refusés</value>
+  </data>
+  <data name="TituloErroValorRecebidoSuperiorARenda" xml:space="preserve">
+    <value>Montant perçu en sus du loyer. Amendements refusés</value>
   </data>
   <data name="TituloEstacionamento" xml:space="preserve">
     <value>Parking</value>
@@ -828,6 +825,9 @@
   <data name="TituloUltimaAvaliacao" xml:space="preserve">
     <value>Année d'évaluation</value>
   </data>
+  <data name="TituloUltimoPagamento" xml:space="preserve">
+    <value>Dernier paiement</value>
+  </data>
   <data name="TituloUltrapassado" xml:space="preserve">
     <value>Dépassé</value>
   </data>
@@ -839,6 +839,12 @@
   </data>
   <data name="TituloValorMaximoPermitido" xml:space="preserve">
     <value>Valeur maximale autorisée</value>
+  </data>
+  <data name="TituloValorRecebido" xml:space="preserve">
+    <value>Valeur reçue</value>
+  </data>
+  <data name="TituloValorRecebidoAlterado" xml:space="preserve">
+    <value>Montant reçu modifié</value>
   </data>
   <data name="TituloValorRenda" xml:space="preserve">
     <value>Valeur du loyer</value>
@@ -872,9 +878,6 @@
   </data>
   <data name="TituloTipoPagamento" xml:space="preserve">
     <value>Mode de paiement</value>
-  </data>
-  <data name="TituloUltimoPagamento" xml:space="preserve">
-    <value>Dernier paiement</value>
   </data>
   <data name="TituloCategoriaDespesa" xml:space="preserve">
     <value>Catégorie de dépenses</value>
@@ -1034,6 +1037,9 @@
   </data>
   <data name="TituloPagamentosComAlteracoes" xml:space="preserve">
     <value>Paiements de loyers avec changements/ajustements</value>
+  </data>
+  <data name="TituloObservacoes" xml:space="preserve">
+    <value>Commentaires</value>
   </data>
   <data name="TituloNovoValor" xml:space="preserve">
     <value>Nouvelle valeur</value>
@@ -1277,7 +1283,7 @@
     <value>Fichiers</value>
   </data>
   <data name="AuthRegister" xml:space="preserve">
-    <value>S&apos;inscrire</value>
+    <value>S'inscrire</value>
   </data>
   <data name="AuthLogin" xml:space="preserve">
     <value>Se connecter</value>
@@ -1364,7 +1370,7 @@
     <value>Mise à jour du loyer du locataire {0} ({1}) nécessaire</value>
   </data>
   <data name=" - não foi enviada carta de atualização!" xml:space="preserve">
-    <value>- Aucune lettre de mise à jour n&apos;a été envoyée !</value>
+    <value>- Aucune lettre de mise à jour n'a été envoyée !</value>
   </data>
   <data name="Erro na atualização de Arrendamento" xml:space="preserve">
     <value>Erreur lors de la mise à jour de la location</value>
@@ -1391,7 +1397,7 @@
     <value>Enregistrement créé avec succès</value>
   </data>
   <data name="Envio de carta ao inquilino" xml:space="preserve">
-    <value>Envoi d&apos;une lettre au locataire</value>
+    <value>Envoi d'une lettre au locataire</value>
   </data>
   <data name="Inquilino não tem rendas em atraso! Verifique, p.f" xml:space="preserve">
     <value>Le locataire n’a pas de loyers impayés ! Veuillez vérifier.</value>
@@ -1415,7 +1421,9 @@
     <value>Erreur lors de la mise à jour de la date de fin du contrat (Baux)</value>
   </data>
   <data name="Contrato já foi emitido.&#xD;&#xA;&#xD;&#xA;Verifique, p.f" xml:space="preserve">
-    <value>Le contrat a déjà été émis.&#xD;&#xA;&#xD;&#xA;Veuillez vérifier.</value>
+    <value>Le contrat a déjà été émis.
+
+Veuillez vérifier.</value>
   </data>
   <data name="Fração não está livre para arrendamento..." xml:space="preserve">
     <value>Le lot n’est pas disponible à la location...</value>
@@ -1430,19 +1438,19 @@
     <value>Liste des locations</value>
   </data>
   <data name="Não há contratos ativos! Verifique, p.f." xml:space="preserve">
-    <value>Il n&apos;y a pas de contrats actifs ! Veuillez vérifier.</value>
+    <value>Il n'y a pas de contrats actifs ! Veuillez vérifier.</value>
   </data>
   <data name="Carta já foi enviada... Verifique, p.f." xml:space="preserve">
     <value>La lettre a déjà été envoyée... Veuillez vérifier.</value>
   </data>
   <data name="Processo de envio cancelado. Já foi enviada carta, e Inquilino respondeu no prazo definido... " xml:space="preserve">
-    <value>Processus d&apos;envoi annulé. Une lettre a déjà été envoyée, et le locataire a répondu dans le délai imparti...</value>
+    <value>Processus d'envoi annulé. Une lettre a déjà été envoyée, et le locataire a répondu dans le délai imparti...</value>
   </data>
   <data name="Processo de envio cancelado. Já foi enviada carta, e Inquilino respondeu fora do prazo definido (limite: {0})... Verifique Log , p.f." xml:space="preserve">
     <value>Processus d’envoi annulé. Une lettre a déjà été envoyée, et le locataire a répondu hors du délai imparti (limite : {0})... Veuillez consulter le journal.</value>
   </data>
   <data name="Processo de envio cancelado. Já foi enviada carta, Aguarda resposta do Inquilino" xml:space="preserve">
-    <value>Processus d&apos;envoi annulé. Une lettre a déjà été envoyée. En attente de la réponse du locataire.</value>
+    <value>Processus d'envoi annulé. Une lettre a déjà été envoyée. En attente de la réponse du locataire.</value>
   </data>
   <data name="Processo de envio cancelado. Já foi enviada carta. Inquilino não respondeu no prazo (limite: {0})... Verifique, p.f." xml:space="preserve">
     <value>Processus d’envoi annulé. Une lettre a déjà été envoyée. Le locataire n’a pas répondu dans les délais (délai : {0})... Veuillez vérifier.</value>
@@ -1514,7 +1522,7 @@
     <value>Envoi d’une lettre de retard de paiement</value>
   </data>
   <data name="Inquilino não tem contrato de arrendamento! Verifique, p.f" xml:space="preserve">
-    <value>Le locataire n&apos;a pas de contrat de location ! Veuillez vérifier.</value>
+    <value>Le locataire n'a pas de contrat de location ! Veuillez vérifier.</value>
   </data>
   <data name="Envio de carta de revogação" xml:space="preserve">
     <value>Envoi d’une lettre de révocation</value>
@@ -1589,7 +1597,7 @@
     <value>Lettre de révision du loyer destinée au locataire</value>
   </data>
   <data name="Não foi feito qualquer aumento de renda" xml:space="preserve">
-    <value>Aucune augmentation de loyer n&apos;a été effectuée</value>
+    <value>Aucune augmentation de loyer n'a été effectuée</value>
   </data>
   <data name="Operação terminou com sucesso." xml:space="preserve">
     <value>L’opération s’est terminée avec succès.</value>
@@ -1808,7 +1816,7 @@
     <value>Visionneuse de journaux</value>
   </data>
   <data name="Marcou {0} registos para apagar. Não tem reversão! Backup recomendado antes de continuar" xml:space="preserve">
-    <value>Vous avez sélectionné {0} enregistrements à supprimer. Il n&apos;y a pas de retour en arrière ! Une sauvegarde est recommandée avant de continuer.</value>
+    <value>Vous avez sélectionné {0} enregistrements à supprimer. Il n'y a pas de retour en arrière ! Une sauvegarde est recommandée avant de continuer.</value>
   </data>
   <data name="Não há registos para apagar... Verifique, p.f." xml:space="preserve">
     <value>Il n’y a aucun enregistrement à supprimer... Veuillez vérifier.</value>
@@ -2191,7 +2199,7 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Image</value>
   </data>
   <data name="Dados do Seguro" xml:space="preserve">
-    <value>Détails de l&apos;assurance</value>
+    <value>Détails de l'assurance</value>
   </data>
   <data name="Prémio anual" xml:space="preserve">
     <value>Prime annuelle</value>
@@ -2236,7 +2244,7 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Photo</value>
   </data>
   <data name="Dados foram alterados! Confirma cancelamento?" xml:space="preserve">
-    <value>Les données ont été modifiées ! Confirmez-vous l&apos;annulation ?</value>
+    <value>Les données ont été modifiées ! Confirmez-vous l'annulation ?</value>
   </data>
   <data name="Ao confirmar, todas as alterações serão perdidas." xml:space="preserve">
     <value>En confirmant, toutes les modifications seront perdues.</value>
@@ -2389,10 +2397,10 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Serveur SMTP</value>
   </data>
   <data name="Username" xml:space="preserve">
-    <value>Nom d&apos;utilisateur</value>
+    <value>Nom d'utilisateur</value>
   </data>
   <data name="Hostname" xml:space="preserve">
-    <value>Nom d&apos;hôte</value>
+    <value>Nom d'hôte</value>
   </data>
   <data name="Use Ssl" xml:space="preserve">
     <value>Utiliser SSL</value>
@@ -2551,22 +2559,22 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>État civil de la partie 3</value>
   </data>
   <data name="mf-CC_Outorgante_1" xml:space="preserve">
-    <value>Carte d&apos;identité de la partie 1</value>
+    <value>Carte d'identité de la partie 1</value>
   </data>
   <data name="mf-CC_Outorgante_2" xml:space="preserve">
-    <value>Carte d&apos;identité de la partie 2</value>
+    <value>Carte d'identité de la partie 2</value>
   </data>
   <data name="mf-CC_Outorgante_3" xml:space="preserve">
-    <value>Carte d&apos;identité de la partie 3</value>
+    <value>Carte d'identité de la partie 3</value>
   </data>
   <data name="mf-ValidadeCC_Outorgante_1" xml:space="preserve">
-    <value>Validité de la carte d&apos;identité de la partie 1</value>
+    <value>Validité de la carte d'identité de la partie 1</value>
   </data>
   <data name="mf-ValidadeCC_Outorgante_2" xml:space="preserve">
-    <value>Validité de la carte d&apos;identité de la partie 2</value>
+    <value>Validité de la carte d'identité de la partie 2</value>
   </data>
   <data name="mf-ValidadeCC_Outorgante_3" xml:space="preserve">
-    <value>Validité de la carte d&apos;identité de la partie 3</value>
+    <value>Validité de la carte d'identité de la partie 3</value>
   </data>
   <data name="mf-NIF_Outorgante_1" xml:space="preserve">
     <value>NIF de la partie 1</value>
@@ -2599,10 +2607,10 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Article du registre</value>
   </data>
   <data name="mf-LicencaHabitacao" xml:space="preserve">
-    <value>Permis d&apos;habiter</value>
+    <value>Permis d'habiter</value>
   </data>
   <data name="mf-DataLicencaHabitacao" xml:space="preserve">
-    <value>Date du permis d&apos;habiter</value>
+    <value>Date du permis d'habiter</value>
   </data>
   <data name="mf-Quartos" xml:space="preserve">
     <value>Nombre de chambres</value>
@@ -2683,19 +2691,19 @@ Cv : coefficient de vétusté (âge du bien)</value>
     <value>Code postal du locataire</value>
   </data>
   <data name="mf-LocalEmissao" xml:space="preserve">
-    <value>Lieu d&apos;émission</value>
+    <value>Lieu d'émission</value>
   </data>
   <data name="mf-DataEmissao" xml:space="preserve">
-    <value>Date d&apos;émission</value>
+    <value>Date d'émission</value>
   </data>
   <data name="mf-DataPublicacao" xml:space="preserve">
     <value>Date de publication</value>
   </data>
   <data name="mf-DiaAPartirDe" xml:space="preserve">
-    <value>Jour d&apos;effet</value>
+    <value>Jour d'effet</value>
   </data>
   <data name="mf-MesAPartirDe" xml:space="preserve">
-    <value>Mois d&apos;effet</value>
+    <value>Mois d'effet</value>
   </data>
   <data name="mf-AnoAtualizacao" xml:space="preserve">
     <value>Année de mise à jour</value>
@@ -3009,326 +3017,964 @@ Cv : coefficient de vétusté (âge du bien)</value>
   <data name="TituloArrendamentos" xml:space="preserve">
     <value>Locations</value>
   </data>
-  <data name="TituloValorRecebidoAlterado" xml:space="preserve">
-    <value>Montant reçu modifié</value>
+  <data name="Alienar" xml:space="preserve">
+    <value>Retirer du patrimoine</value>
   </data>
-  <data name="Alienar" xml:space="preserve"><value>Retirer du patrimoine</value></data>
-  <data name="Venda" xml:space="preserve"><value>Vente</value></data>
-  <data name="Doacao" xml:space="preserve"><value>Donation</value></data>
-  <data name="Permuta" xml:space="preserve"><value>Échange</value></data>
-  <data name="Outro" xml:space="preserve"><value>Autre</value></data>
-  <data name="DataAlienacao" xml:space="preserve"><value>Date de retrait</value></data>
-  <data name="TipoAlienacao" xml:space="preserve"><value>Type de retrait</value></data>
-  <data name="ValorAlienacao" xml:space="preserve"><value>Valeur du retrait</value></data>
-  <data name="Comprador" xml:space="preserve"><value>Acheteur</value></data>
-  <data name="AlienacaoAviso" xml:space="preserve"><value>La fraction quitte votre patrimoine et passe en historique, en lecture seule. Les contrats, paiements, documents et autres registres sont conservés.</value></data>
-  <data name="AlienacaoCartasConfirmadas" xml:space="preserve"><value>Je confirme que les lettres/communications légales requises ont déjà été traitées par moi.</value></data>
-  <data name="AlienacaoSemRetorno" xml:space="preserve"><value>Je comprends que le retrait du patrimoine est définitif et ne peut pas être annulé.</value></data>
-  <data name="AlienacaoUltimaFracao" xml:space="preserve"><value>C'est la dernière fraction active du bien. Le bien restera uniquement en historique.</value></data>
-  <data name="AlienacaoEscreverNome" xml:space="preserve"><value>Saisissez le nom de la fraction pour confirmer le retrait</value></data>
-  <data name="AlienacaoResumo" xml:space="preserve"><value>Résumé</value></data>
-  <data name="AlienacaoSucesso" xml:space="preserve"><value>Fraction retirée du patrimoine. L'historique est conservé.</value></data>
-  <data name="AlienacaoContratoAtivo" xml:space="preserve"><value>Il existe un bail actif. Terminez-le avant de retirer la fraction du patrimoine.</value></data>
-  <data name="AlienacaoLoteTemporario" xml:space="preserve"><value>Il existe un lot de loyers en attente. Résolvez-le avant de retirer la fraction du patrimoine.</value></data>
-  <data name="AlienacaoComDivida" xml:space="preserve"><value>Il existe des loyers impayés. Réglez-les avant de retirer la fraction du patrimoine.</value></data>
-  <data name="AlienacaoDataInvalida" xml:space="preserve"><value>Date de retrait invalide.</value></data>
-  <data name="AlienacaoTipoInvalido" xml:space="preserve"><value>Type de retrait invalide.</value></data>
-  <data name="AlienacaoFalhou" xml:space="preserve"><value>Impossible de retirer la fraction du patrimoine.</value></data>
-  <data name="FracaoNaoEncontrada" xml:space="preserve"><value>Fraction introuvable.</value></data>
-  <data name="FracaoAlienadaReadOnly" xml:space="preserve"><value>Fraction hors patrimoine. Lecture seule.</value></data>
-  <data name="ImovelHistoricoReadOnly" xml:space="preserve"><value>Bien uniquement en historique. Il ne peut pas être modifié.</value></data>
-  <data name="ImovelComFracoesNaoApagavel" xml:space="preserve"><value>Le bien a des fractions. Il ne peut pas être supprimé.</value></data>
-  <data name="FracaoComHistoricoNaoApagavel" xml:space="preserve"><value>La fraction a un historique. Elle ne peut pas être supprimée.</value></data>
-  <data name="NenhumImovelAlugado" xml:space="preserve"><value>Aucun bien avec des fractions louées. Utilisez Tout afficher.</value></data>
-  <data name="ImoveisAlugados" xml:space="preserve"><value>Loués</value></data>
-  <data name="MostrarTodos" xml:space="preserve"><value>Tout afficher</value></data>
-  <data name="FracaoAlugada" xml:space="preserve"><value>Louées</value></data>
-  <data name="FracoesAtivas" xml:space="preserve"><value>Actives</value></data>
-  <data name="FracoesAlienadas" xml:space="preserve"><value>Hors patrimoine</value></data>
-  <data name="Historico" xml:space="preserve"><value>Historique</value></data>
-  <data name="SemFracoes" xml:space="preserve"><value>Sans fractions</value></data>
-  <data name="Alugado" xml:space="preserve"><value>Loué</value></data>
-  <data name="Vago" xml:space="preserve"><value>Vacant</value></data>
-  <data name="SituacaoAlienada" xml:space="preserve"><value>Hors patrimoine</value></data>
-  <data name="SituacaoLivreEmFalta" xml:space="preserve"><value>Le statut Libre n'est pas configuré.</value></data>
-  <data name="PagamentosAtuais" xml:space="preserve"><value>Actuels</value></data>
-  <data name="PagamentoFracaoAlienadaReadOnly" xml:space="preserve"><value>Paiement d'une fraction hors patrimoine. Lecture seule.</value></data>
-  <data name="SituacaoFracaoSemNovosRegistos" xml:space="preserve"><value>La création de nouveaux statuts de fraction n'est pas autorisée.</value></data>
-  <data name="SituacaoFracaoSemApagarRegistos" xml:space="preserve"><value>La suppression de statuts de fraction n'est pas autorisée.</value></data>
-  <data name="TipoRecebimentoSistemaSemApagar" xml:space="preserve"><value>Ce type de reçu est utilisé par l'application et ne peut pas être supprimé.</value></data>
-  <data name="Vendida" xml:space="preserve"><value>Vendue</value></data>
-  <data name="Doada" xml:space="preserve"><value>Donnée</value></data>
-  <data name="Permutada" xml:space="preserve"><value>Échangée</value></data>
-  <data name="Transferida" xml:space="preserve"><value>Transférée</value></data>
-  <data name="ForaDoPatrimonio" xml:space="preserve"><value>Hors patrimoine</value></data>
-  <data name="TituloMenuLitigios" xml:space="preserve"><value>Litiges</value></data>
-  <data name="TituloLitigios" xml:space="preserve"><value>Litiges</value></data>
-  <data name="NovoLitigio" xml:space="preserve"><value>Nouveau litige</value></data>
-  <data name="LitigioAberto" xml:space="preserve"><value>En litige</value></data>
-  <data name="LitigioResolvido" xml:space="preserve"><value>Résolu</value></data>
-  <data name="EmLitigio" xml:space="preserve"><value>En litige</value></data>
-  <data name="FracaoEmLitigioReadOnly" xml:space="preserve"><value>Lot en litige. Modifications bloquées jusqu''à la résolution.</value></data>
-  <data name="ResolverLitigio" xml:space="preserve"><value>Résoudre le litige</value></data>
-  <data name="ResultadoLitigio" xml:space="preserve"><value>Résultat</value></data>
-  <data name="MantemAlugada" xml:space="preserve"><value>Reste loué</value></data>
-  <data name="FicouLivre" xml:space="preserve"><value>Le lot est devenu libre</value></data>
-  <data name="DataInicio" xml:space="preserve"><value>Date de début</value></data>
-  <data name="DataResolucao" xml:space="preserve"><value>Date de résolution</value></data>
-  <data name="Motivo" xml:space="preserve"><value>Motif</value></data>
-  <data name="Passos" xml:space="preserve"><value>Étapes / historique</value></data>
-  <data name="AdicionarPasso" xml:space="preserve"><value>Ajouter une étape</value></data>
-  <data name="SemLitigios" xml:space="preserve"><value>Aucun litige.</value></data>
-  <data name="ConfirmarResolucao" xml:space="preserve"><value>Confirmer la résolution</value></data>
-  <data name="LitigioCriadoSucesso" xml:space="preserve"><value>Litige créé avec succès.</value></data>
-  <data name="LitigioResolvidoSucesso" xml:space="preserve"><value>Litige résolu.</value></data>
-  <data name="SelecioneFracaoAlugada" xml:space="preserve"><value>Sélectionnez un lot loué.</value></data>
-  <data name="JaExisteLitigioAberto" xml:space="preserve"><value>Il existe déjà un litige ouvert pour ce lot.</value></data>  <data name="Atualizar" xml:space="preserve"><value>Actualiser</value></data>
-  <data name="DescricaoPasso" xml:space="preserve"><value>Description</value></data>
-  <data name="EditarLitigio" xml:space="preserve"><value>Modifier le litige</value></data>
-  <data name="EditarPasso" xml:space="preserve"><value>Modifier l'étape</value></data>
-  <data name="LitigioFechadoPassosReadOnly" xml:space="preserve"><value>Litige résolu : les étapes sont en lecture seule.</value></data>
-  <data name="LitigioGuardadoSucesso" xml:space="preserve"><value>Litige mis à jour.</value></data>
-  <data name="PassoGuardado" xml:space="preserve"><value>Étape enregistrée.</value></data>
-  <data name="SemPassos" xml:space="preserve"><value>Aucune étape enregistrée.</value></data>
-  <data name="VerLitigio" xml:space="preserve"><value>Voir le litige</value></data>
-  <data name="ValLitigioFracaoObrigatoria" xml:space="preserve"><value>Sélectionnez le lot du litige.</value></data>
-  <data name="ValLitigioArrendamentoObrigatorio" xml:space="preserve"><value>Sélectionnez le bail associé au litige.</value></data>
-  <data name="ValLitigioMotivoObrigatorio" xml:space="preserve"><value>Indiquez le motif du litige.</value></data>
-  <data name="ValLitigioMotivoMaximo" xml:space="preserve"><value>Le motif ne peut pas dépasser 200 caractères.</value></data>
-  <data name="ValLitigioNotasMaximo" xml:space="preserve"><value>Les observations ne peuvent pas dépasser 2000 caractères.</value></data>
-  <data name="ValLitigioDataObrigatoria" xml:space="preserve"><value>Indiquez la date de début du litige.</value></data>
-  <data name="ValLitigioDataFutura" xml:space="preserve"><value>La date de début du litige ne peut pas être future.</value></data>
-  <data name="ValLitigioDataAntesArrendamento" xml:space="preserve"><value>La date de début du litige ne peut pas être antérieure au début du bail.</value></data>
-  <data name="ValLitigioDepoisPrimeiroPasso" xml:space="preserve"><value>La date de début du litige ne peut pas être postérieure à l'étape la plus ancienne déjà enregistrée.</value></data>
-  <data name="ValPassoDisputaObrigatoria" xml:space="preserve"><value>Étape sans litige associé.</value></data>
-  <data name="ValPassoDescricaoObrigatoria" xml:space="preserve"><value>Indiquez la description de l'étape.</value></data>
-  <data name="ValPassoDescricaoMaximo" xml:space="preserve"><value>La description de l'étape ne peut pas dépasser 1000 caractères.</value></data>
-  <data name="ValPassoDataObrigatoria" xml:space="preserve"><value>Indiquez la date de l'étape.</value></data>
-  <data name="ValPassoDataAntesInicio" xml:space="preserve"><value>La date de l'étape ne peut pas être antérieure à la date de début du litige.</value></data>
-  <data name="ValResolucaoDataObrigatoria" xml:space="preserve"><value>Indiquez la date de résolution.</value></data>
-  <data name="ValResolucaoDataFutura" xml:space="preserve"><value>La date de résolution ne peut pas être future.</value></data>
-  <data name="ValResolucaoAntesInicio" xml:space="preserve"><value>La date de résolution ne peut pas être antérieure à la date de début du litige.</value></data>
-  <data name="ValResolucaoAntesUltimoPasso" xml:space="preserve"><value>La date de résolution ne peut pas être antérieure à la dernière étape enregistrée.</value></data>
-  <data name="AvisoCartasLitigio" xml:space="preserve"><value>Si le litige découle de loyers impayés ou de la résiliation du contrat, les lettres envoyées au locataire — et les réponses correspondantes — font partie du dossier et sont présentées dans la section « Lettres du bail », avec les dates d'envoi et de réponse.</value></data>
-  <data name="CartasDoArrendamento" xml:space="preserve"><value>Lettres du bail</value></data>
-  <data name="CartaEnviadaEm" xml:space="preserve"><value>Envoyée le</value></data>
-  <data name="CartaRespondidaEm" xml:space="preserve"><value>Réponse le</value></data>
-  <data name="CartaSemResposta" xml:space="preserve"><value>Aucune réponse enregistrée</value></data>
-  <data name="CartaNaoEnviada" xml:space="preserve"><value>Non envoyée</value></data>
-  <data name="SemCartasArrendamento" xml:space="preserve"><value>Aucune lettre de loyers impayés ou de résiliation enregistrée pour ce bail.</value></data>
-  <data name="LitigioSemArrendamento" xml:space="preserve"><value>Litige sans bail associé : aucune lettre à afficher.</value></data>
-  <data name="AvisoFicouLivre" xml:space="preserve"><value>Le lot deviendra libre et le bail associé sera résilié (flux normal de résiliation).</value></data>
-  <data name="AcaoCancelada" xml:space="preserve"><value>Annulée</value></data>
-  <data name="AcaoCancelar" xml:space="preserve"><value>Annuler l'action</value></data>
-  <data name="AcaoConcluida" xml:space="preserve"><value>Terminée</value></data>
-  <data name="AcaoConcluir" xml:space="preserve"><value>Terminer l'action</value></data>
-  <data name="AcaoGuardada" xml:space="preserve"><value>Action enregistrée.</value></data>
-  <data name="AcaoPendente" xml:space="preserve"><value>En attente</value></data>
-  <data name="AcontecimentoAssociado" xml:space="preserve"><value>Événement</value></data>
-  <data name="AcontecimentoAssociadoOpcional" xml:space="preserve"><value>Événement associé (facultatif)</value></data>
-  <data name="SemAcontecimentoAssociado" xml:space="preserve"><value>Aucun événement associé</value></data>
-  <data name="SemAcontecimentosDisponiveis" xml:space="preserve"><value>Aucun événement enregistré. Ajoutez d'abord un événement.</value></data>
-  <data name="Adicionar" xml:space="preserve"><value>Ajouter</value></data>
-  <data name="AnularPasso" xml:space="preserve"><value>Annuler l'événement</value></data>
-  <data name="ArrendamentoInativo" xml:space="preserve"><value>inactif</value></data>
-  <data name="Ativar" xml:space="preserve"><value>Activer</value></data>
-  <data name="AvisoAnularPasso" xml:space="preserve"><value>L'événement n'est pas supprimé : il reste enregistré comme annulé avec le motif indiqué.</value></data>
-  <data name="CategoriaJaExiste" xml:space="preserve"><value>La catégorie existe déjà.</value></data>
-  <data name="ConfirmarAnulacao" xml:space="preserve"><value>Confirmer l'annulation</value></data>
-  <data name="DataFecho" xml:space="preserve"><value>Date de clôture</value></data>
-  <data name="DataLimite" xml:space="preserve"><value>Date limite</value></data>
-  <data name="Desativar" xml:space="preserve"><value>Désactiver</value></data>
-  <data name="DescricaoAcao" xml:space="preserve"><value>Description de l'action</value></data>
-  <data name="DescricaoDocumento" xml:space="preserve"><value>Description du document</value></data>
-  <data name="DocumentoGuardado" xml:space="preserve"><value>Document joint.</value></data>
-  <data name="DocumentoJaExiste" xml:space="preserve"><value>Un document portant ce nom existe déjà dans ce dossier.</value></data>
-  <data name="EditarAcao" xml:space="preserve"><value>Modifier l'action</value></data>
-  <data name="IndiqueMotivoAnulacao" xml:space="preserve"><value>Indiquez le motif de l'annulation.</value></data>
-  <data name="LitigioAcoes" xml:space="preserve"><value>Actions</value></data>
-  <data name="LitigioAcoesPendentes" xml:space="preserve"><value>Actions en attente</value></data>
-  <data name="LitigioAcontecimentos" xml:space="preserve"><value>Événements</value></data>
-  <data name="LitigioAnexarDocumento" xml:space="preserve"><value>Joindre un document</value></data>
-  <data name="LitigioUploadErro" xml:space="preserve"><value>Impossible de joindre le document.</value></data>
-  <data name="LitigioArrasteDocumento" xml:space="preserve"><value>Glissez le fichier ici ou cliquez pour sélectionner (max. 20 Mo).</value></data>
-  <data name="LitigioCategorias" xml:space="preserve"><value>Catégories</value></data>
-  <data name="LitigioDocumentos" xml:space="preserve"><value>Documents</value></data>
-  <data name="LitigioEmAtraso" xml:space="preserve"><value>en retard</value></data>
-  <data name="LitigioEstadoAberto" xml:space="preserve"><value>Ouvert</value></data>
-  <data name="LitigioEstadoAlterado" xml:space="preserve"><value>État du dossier mis à jour.</value></data>
-  <data name="LitigioEstadoJudicial" xml:space="preserve"><value>En phase judiciaire</value></data>
-  <data name="LitigioEstadoNegociacao" xml:space="preserve"><value>En négociation</value></data>
-  <data name="LitigioEstadoTratamento" xml:space="preserve"><value>En traitement</value></data>
-  <data name="LitigioFechadoReadOnly" xml:space="preserve"><value>Dossier clos : données, actions et événements en lecture seule.</value></data>
-  <data name="LitigioNovaAcao" xml:space="preserve"><value>Nouvelle action</value></data>
-  <data name="LitigioPassarPara" xml:space="preserve"><value>Passer à</value></data>
-  <data name="LitigioPendentes" xml:space="preserve"><value>en attente</value></data>
-  <data name="LitigioSemAcoes" xml:space="preserve"><value>Aucune action enregistrée.</value></data>
-  <data name="LitigioSemArrendamentoOpcional" xml:space="preserve"><value>Sans bail (facultatif)</value></data>
-  <data name="LitigioSemDocumentos" xml:space="preserve"><value>Aucun document joint.</value></data>
-  <data name="LitigioSemResolucao" xml:space="preserve"><value>Sans résolution</value></data>
-  <data name="MotivoAnulacao" xml:space="preserve"><value>Motif de l'annulation</value></data>
-  <data name="NotasFecho" xml:space="preserve"><value>Notes de clôture</value></data>
-  <data name="NovaCategoria" xml:space="preserve"><value>Nouvelle catégorie</value></data>
-  <data name="PassoAnulado" xml:space="preserve"><value>Annulé</value></data>
-  <data name="PassoTipoComunicacao" xml:space="preserve"><value>Communication</value></data>
-  <data name="PassoTipoNota" xml:space="preserve"><value>Note</value></data>
-  <data name="PassoTipoOutro" xml:space="preserve"><value>Autre</value></data>
-  <data name="PassoTipoPagamento" xml:space="preserve"><value>Paiement</value></data>
-  <data name="PassoTipoTribunal" xml:space="preserve"><value>Tribunal</value></data>
-  <data name="Referencia" xml:space="preserve"><value>Référence</value></data>
-  <data name="TipoAcontecimento" xml:space="preserve"><value>Type d'événement</value></data>
-  <data name="ValAcaoDescricaoObrigatoria" xml:space="preserve"><value>Indiquez la description de l'action.</value></data>
-  <data name="ValLitigioCategoriaObrigatoria" xml:space="preserve"><value>Sélectionnez la catégorie du dossier.</value></data>
-  <data name="ValLitigioEstadoInvalido" xml:space="preserve"><value>L'état du dossier doit être compris entre Ouvert et En phase judiciaire.</value></data>
-  <data name="ValPassoTipoInvalido" xml:space="preserve"><value>Type d'événement non valide.</value></data>
-  <data name="LitigioFiltroFracao" xml:space="preserve"><value>Dossiers de l'unité affichés</value></data>
-  <data name="LitigioFiltroInquilino" xml:space="preserve"><value>Dossiers du locataire affichés</value></data>
-  <data name="LitigioExportarPdf" xml:space="preserve"><value>Exporter en PDF</value></data>
-  <data name="LitigioExportPdfTitulo" xml:space="preserve"><value>Dossier de litige</value></data>
-  <data name="LitigioExportPdfErro" xml:space="preserve"><value>Impossible de générer le PDF du dossier.</value></data>
-  <data name="AvisoCategoriasPortugues" xml:space="preserve"><value>Les catégories de litige sont en portugais. Vous pouvez les modifier et les traduire dans Catégories.</value></data>
-  <data name="CategoriaAtiva" xml:space="preserve"><value>Active</value></data>
-  <data name="CategoriaInativa" xml:space="preserve"><value>Inactive</value></data>
-  <data name="CategoriaEmUso" xml:space="preserve"><value>Catégorie utilisée dans un litige : elle ne peut pas être désactivée.</value></data>
-  <data name="CategoriaGuardada" xml:space="preserve"><value>Catégorie enregistrée.</value></data>
-  <data name="ValCategoriaDescricaoObrigatoria" xml:space="preserve"><value>Indiquez la description de la catégorie (100 caractères maximum).</value></data>
-  <data name="AvisoFechoLitigioIrreversivel" xml:space="preserve"><value>Une fois le litige clôturé, le dossier devient en lecture seule et ne peut plus être rouvert. Cette action est irréversible.</value></data>
-  <data name="LitigioAcoesPendentesBloqueiamFecho" xml:space="preserve"><value>Il y a des actions en attente dans ce litige. Terminez-les ou annulez-les avant de le clôturer.</value></data>
-  <data name="AvaliacoesAvaliador" xml:space="preserve"><value>Évaluateur</value></data>
-  <data name="AvaliacoesConfirmarEliminar" xml:space="preserve"><value>Supprimer cette évaluation ?</value></data>
-  <data name="AvaliacoesData" xml:space="preserve"><value>Date d'évaluation</value></data>
-  <data name="AvaliacoesEliminada" xml:space="preserve"><value>Évaluation supprimée.</value></data>
-  <data name="AvaliacoesErroData" xml:space="preserve"><value>Indiquez la date d'évaluation.</value></data>
-  <data name="AvaliacoesErroFracao" xml:space="preserve"><value>Sélectionnez une fraction.</value></data>
-  <data name="AvaliacoesErroValor" xml:space="preserve"><value>Indiquez un montant supérieur à zéro.</value></data>
-  <data name="AvaliacoesGuardada" xml:space="preserve"><value>Évaluation enregistrée.</value></data>
-  <data name="AvaliacoesRegistadoEm" xml:space="preserve"><value>Enregistré le</value></data>
-  <data name="AvaliacoesValor" xml:space="preserve"><value>Montant de l'évaluation</value></data>
-  <data name="ContabCodificacao" xml:space="preserve"><value>Encodage</value></data>
-  <data name="ContabConfirmarEliminarPerfil" xml:space="preserve"><value>Supprimer ce profil d'export ?</value></data>
-  <data name="ContabConta" xml:space="preserve"><value>Compte</value></data>
-  <data name="ContabContaDestino" xml:space="preserve"><value>Compte de destination</value></data>
-  <data name="ContabControlo" xml:space="preserve"><value>Contrôle</value></data>
-  <data name="ContabDataExportacao" xml:space="preserve"><value>Exporté le</value></data>
-  <data name="ContabDecimal" xml:space="preserve"><value>Décimal</value></data>
-  <data name="ContabDescricaoDestino" xml:space="preserve"><value>Description dans la destination</value></data>
-  <data name="ContabDespesas" xml:space="preserve"><value>Dépenses</value></data>
-  <data name="ContabDocumento" xml:space="preserve"><value>Document</value></data>
-  <data name="ContabEntidade" xml:space="preserve"><value>Entité</value></data>
-  <data name="ContabErroContaObrigatoria" xml:space="preserve"><value>Renseignez le compte de destination ou effacez la description de cette ligne.</value></data>
-  <data name="ContabErroExportar" xml:space="preserve"><value>Impossible d'exporter.</value></data>
-  <data name="ContabErroNomeObrigatorio" xml:space="preserve"><value>Indiquez le nom du profil.</value></data>
-  <data name="ContabExportacao" xml:space="preserve"><value>Export</value></data>
-  <data name="ContabExportacaoConcluida" xml:space="preserve"><value>Export terminé.</value></data>
-  <data name="ContabExportarCsv" xml:space="preserve"><value>Exporter CSV</value></data>
-  <data name="ContabExportarXlsx" xml:space="preserve"><value>Exporter XLSX</value></data>
-  <data name="ContabFechamentoErro" xml:space="preserve"><value>Les totaux ne correspondent pas à l'application.</value></data>
-  <data name="ContabFechamentoOk" xml:space="preserve"><value>Les totaux correspondent à l'application.</value></data>
-  <data name="ContabFicheiro" xml:space="preserve"><value>Fichier</value></data>
-  <data name="ContabFormato" xml:space="preserve"><value>Format</value></data>
-  <data name="ContabFormatoData" xml:space="preserve"><value>Format de date</value></data>
-  <data name="ContabGuardarPerfil" xml:space="preserve"><value>Enregistrer le profil</value></data>
-  <data name="ContabGuardarPerfilPrimeiro" xml:space="preserve"><value>Enregistrez le profil avant de prévisualiser.</value></data>
-  <data name="ContabHistorico" xml:space="preserve"><value>Historique des exports</value></data>
-  <data name="ContabIncluirDespesas" xml:space="preserve"><value>Inclure les dépenses</value></data>
-  <data name="ContabIncluirRendas" xml:space="preserve"><value>Inclure les loyers/encaissements</value></data>
-  <data name="ContabLinhas" xml:space="preserve"><value>Lignes</value></data>
-  <data name="ContabLinhasResumo" xml:space="preserve"><value>{0} ligne(s) à exporter</value></data>
-  <data name="ContabMapeamento" xml:space="preserve"><value>Mappage comptable</value></data>
-  <data name="ContabMapeamentoAjuda" xml:space="preserve"><value>Associez chaque source à un compte de destination. Les lignes sans compte de destination ne sont pas enregistrées.</value></data>
-  <data name="ContabMensagemFechamento" xml:space="preserve"><value>Les totaux du fichier ne correspondent pas aux totaux de l'application.</value></data>
-  <data name="ContabMensagemNaoMapeados" xml:space="preserve"><value>Certaines sources n'ont pas de mappage. Définissez le compte de destination avant d'exporter.</value></data>
-  <data name="ContabMovimentos" xml:space="preserve"><value>mouvements</value></data>
-  <data name="ContabNaoMapeados" xml:space="preserve"><value>Sources sans mappage</value></data>
-  <data name="ContabNotaExportacao" xml:space="preserve"><value>Seuls les encaissements et dépenses dont le montant est différent de zéro sont exportés.</value></data>
-  <data name="ContabNovoPerfil" xml:space="preserve"><value>Nouveau profil</value></data>
-  <data name="ContabOrigem" xml:space="preserve"><value>Source</value></data>
-  <data name="ContabOrigemCategoriaDespesa" xml:space="preserve"><value>Catégorie de dépense</value></data>
-  <data name="ContabOrigemDescricao" xml:space="preserve"><value>Description de la source</value></data>
-  <data name="ContabOrigemRenda" xml:space="preserve"><value>Revenu (loyers)</value></data>
-  <data name="ContabOrigemTipoDespesa" xml:space="preserve"><value>Type de dépense</value></data>
-  <data name="ContabOrigemTipoRecebimento" xml:space="preserve"><value>Type d'encaissement</value></data>
-  <data name="ContabPerfil" xml:space="preserve"><value>Profil</value></data>
-  <data name="ContabPerfilEliminado" xml:space="preserve"><value>Profil supprimé.</value></data>
-  <data name="ContabPerfilEliminar" xml:space="preserve"><value>Supprimer le profil</value></data>
-  <data name="ContabPerfilGuardado" xml:space="preserve"><value>Profil enregistré.</value></data>
-  <data name="ContabPerfilNome" xml:space="preserve"><value>Nom du profil</value></data>
-  <data name="ContabPeriodo" xml:space="preserve"><value>Période</value></data>
-  <data name="ContabPodeExportar" xml:space="preserve"><value>Prêt à exporter.</value></data>
-  <data name="ContabPreVisualizacaoLinhas" xml:space="preserve"><value>Aperçu (50 premières lignes)</value></data>
-  <data name="ContabPreVisualizar" xml:space="preserve"><value>Prévisualiser</value></data>
-  <data name="ContabRendimentos" xml:space="preserve"><value>Revenus</value></data>
-  <data name="ContabSemMapeamento" xml:space="preserve"><value>Sans mappage</value></data>
-  <data name="ContabSemMovimentos" xml:space="preserve"><value>Aucun mouvement sur la période sélectionnée.</value></data>
-  <data name="ContabSemPerfilSelecionado" xml:space="preserve"><value>Sélectionnez un profil.</value></data>
-  <data name="ContabSeparador" xml:space="preserve"><value>Séparateur</value></data>
-  <data name="ContabTitulo" xml:space="preserve"><value>Export comptable</value></data>
-  <data name="ContabTotaisApp" xml:space="preserve"><value>Totaux dans l'application</value></data>
-  <data name="ContabTotaisFicheiro" xml:space="preserve"><value>Totaux du fichier</value></data>
-  <data name="ContabTotaisPorConta" xml:space="preserve"><value>Totaux par compte</value></data>
-  <data name="ContabUtilizador" xml:space="preserve"><value>Utilisateur</value></data>
-  <data name="DashboardAging" xml:space="preserve"><value>Ancienneté des créances</value></data>
-  <data name="DashboardContratosATerminar" xml:space="preserve"><value>Contrats à échéance (90 jours)</value></data>
-  <data name="DashboardDataPagamento" xml:space="preserve"><value>Date de paiement</value></data>
-  <data name="DashboardDespesas" xml:space="preserve"><value>Dépenses</value></data>
-  <data name="DashboardDiasRestantes" xml:space="preserve"><value>Jours</value></data>
-  <data name="DashboardEscalao" xml:space="preserve"><value>Tranche</value></data>
-  <data name="DashboardEscalao0a30" xml:space="preserve"><value>0–30 jours</value></data>
-  <data name="DashboardEscalao31a60" xml:space="preserve"><value>31–60 jours</value></data>
-  <data name="DashboardEscalao61a90" xml:space="preserve"><value>61–90 jours</value></data>
-  <data name="DashboardEscalaoMais90" xml:space="preserve"><value>Plus de 90 jours</value></data>
-  <data name="DashboardFluxoMensal" xml:space="preserve"><value>Flux mensuel : encaissé vs dépenses</value></data>
-  <data name="DashboardOcupacao" xml:space="preserve"><value>Occupation</value></data>
-  <data name="DashboardProximosVencimentos" xml:space="preserve"><value>Échéances à venir (10 jours)</value></data>
-  <data name="DashboardQuantidade" xml:space="preserve"><value>Qté</value></data>
-  <data name="DashboardRecebido" xml:space="preserve"><value>Encaissé</value></data>
-  <data name="DashboardResumoCarteira" xml:space="preserve"><value>Vue d'ensemble du portefeuille</value></data>
-  <data name="DashboardTopDevedores" xml:space="preserve"><value>Principaux débiteurs par locataire</value></data>
-  <data name="MenuRelatorios" xml:space="preserve"><value>Rapports</value></data>
-  <data name="MenuRelatoriosAvaliacoes" xml:space="preserve"><value>Évaluations</value></data>
-  <data name="MenuRelatoriosExportacao" xml:space="preserve"><value>Export comptable</value></data>
-  <data name="MenuRelatoriosMapaAnual" xml:space="preserve"><value>Carte annuelle</value></data>
-  <data name="MenuRelatoriosRentRoll" xml:space="preserve"><value>Rent roll</value></data>
-  <data name="RelatoriosAvaliacaoEditar" xml:space="preserve"><value>Modifier l'évaluation</value></data>
-  <data name="RelatoriosAvaliacaoNova" xml:space="preserve"><value>Nouvelle évaluation</value></data>
-  <data name="RelatoriosAvaliacoes" xml:space="preserve"><value>Historique des évaluations</value></data>
-  <data name="RelatoriosContratosAtivos" xml:space="preserve"><value>Contrats actifs</value></data>
-  <data name="RelatoriosDespesas" xml:space="preserve"><value>Dépenses</value></data>
-  <data name="RelatoriosDespesasPorCategoria" xml:space="preserve"><value>Dépenses par catégorie</value></data>
-  <data name="RelatoriosEditar" xml:space="preserve"><value>Modifier</value></data>
-  <data name="RelatoriosEliminar" xml:space="preserve"><value>Supprimer</value></data>
-  <data name="RelatoriosExportarCsv" xml:space="preserve"><value>Exporter CSV</value></data>
-  <data name="RelatoriosExportarExcel" xml:space="preserve"><value>Exporter Excel</value></data>
-  <data name="RelatoriosExportarPdf" xml:space="preserve"><value>Exporter PDF</value></data>
-  <data name="RelatoriosMapaAnual" xml:space="preserve"><value>Carte annuelle</value></data>
-  <data name="RelatoriosRendaMensalTotal" xml:space="preserve"><value>Loyer mensuel total</value></data>
-  <data name="RelatoriosRendimentos" xml:space="preserve"><value>Revenus</value></data>
-  <data name="RelatoriosRendimentosPorFracao" xml:space="preserve"><value>Revenus par fraction</value></data>
-  <data name="RelatoriosRentRoll" xml:space="preserve"><value>Rent roll (contrats actifs)</value></data>
-  <data name="RelatoriosSelecionarFracao" xml:space="preserve"><value>Sélectionner une fraction</value></data>
-  <data name="RelatoriosTodasFracao" xml:space="preserve"><value>Toutes les fractions</value></data>
-  <data name="RelatoriosTotaisPorMes" xml:space="preserve"><value>Totaux par mois</value></data>
-  <data name="RentRollAndar" xml:space="preserve"><value>Étage</value></data>
-  <data name="RentRollCaucao" xml:space="preserve"><value>Dépôt de garantie</value></data>
-  <data name="RentRollContacto" xml:space="preserve"><value>Contact</value></data>
-  <data name="RentRollContrato" xml:space="preserve"><value>Contrat</value></data>
-  <data name="RentRollEstadoPagamento" xml:space="preserve"><value>État du paiement</value></data>
-  <data name="RentRollLado" xml:space="preserve"><value>Côté</value></data>
-  <data name="RentRollLocalizacao" xml:space="preserve"><value>Localisation</value></data>
-  <data name="RentRollNIF" xml:space="preserve"><value>NIF</value></data>
-  <data name="RentRollUltimoAumento" xml:space="preserve"><value>Dernière augmentation (année)</value></data>
-  <data name="TituloAcoes" xml:space="preserve"><value>Actions</value></data>
-  <data name="TituloDescricao" xml:space="preserve"><value>Description</value></data>
-  <data name="AvaliacoesEstadoInativa" xml:space="preserve"><value>Inactive</value></data>
-  <data name="AvaliacoesEstadoAlienada" xml:space="preserve"><value>Hors patrimoine</value></data>
-  <data name="AvaliacoesErroFracaoEstado" xml:space="preserve"><value>Les évaluations ne peuvent être enregistrées que pour des fractions actives et toujours dans le patrimoine.</value></data>
-  <data name="ContabAvisoPeriodoJaExportado" xml:space="preserve"><value>Un export est déjà enregistré pour ce profil et cette période. Continuer ?</value></data>
-  <data name="ContabCamposObrigatorios" xml:space="preserve"><value>Renseignez tous les champs obligatoires du profil.</value></data>
-  <data name="ContabCodificacaoInvalida" xml:space="preserve"><value>Encodage non valide. Choisissez utf-8 (BOM) ou utf-8.</value></data>
-  <data name="ContabDataObrigatoria" xml:space="preserve"><value>Indiquez la date de début et la date de fin.</value></data>
-  <data name="ContabDataOrdem" xml:space="preserve"><value>La date de début ne peut pas être postérieure à la date de fin.</value></data>
-  <data name="ContabErroFormato" xml:space="preserve"><value>Format d'export non valide.</value></data>
-  <data name="ContabFormatoDataInvalido" xml:space="preserve"><value>Le format de date n'est pas valide (ex. : dd/MM/yyyy).</value></data>
-  <data name="ContabSeparadorInvalido" xml:space="preserve"><value>Le séparateur doit comporter exactement un caractère (sans guillemets ni saut de ligne) et être différent du séparateur décimal.</value></data>
-  <data name="ContabTipoObrigatorio" xml:space="preserve"><value>Sélectionnez les loyers et/ou les dépenses.</value></data>
+  <data name="Venda" xml:space="preserve">
+    <value>Vente</value>
+  </data>
+  <data name="Doacao" xml:space="preserve">
+    <value>Donation</value>
+  </data>
+  <data name="Permuta" xml:space="preserve">
+    <value>Échange</value>
+  </data>
+  <data name="Outro" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="DataAlienacao" xml:space="preserve">
+    <value>Date de retrait</value>
+  </data>
+  <data name="TipoAlienacao" xml:space="preserve">
+    <value>Type de retrait</value>
+  </data>
+  <data name="ValorAlienacao" xml:space="preserve">
+    <value>Valeur du retrait</value>
+  </data>
+  <data name="Comprador" xml:space="preserve">
+    <value>Acheteur</value>
+  </data>
+  <data name="AlienacaoAviso" xml:space="preserve">
+    <value>La fraction quitte votre patrimoine et passe en historique, en lecture seule. Les contrats, paiements, documents et autres registres sont conservés.</value>
+  </data>
+  <data name="AlienacaoCartasConfirmadas" xml:space="preserve">
+    <value>Je confirme que les lettres/communications légales requises ont déjà été traitées par moi.</value>
+  </data>
+  <data name="AlienacaoSemRetorno" xml:space="preserve">
+    <value>Je comprends que le retrait du patrimoine est définitif et ne peut pas être annulé.</value>
+  </data>
+  <data name="AlienacaoUltimaFracao" xml:space="preserve">
+    <value>C'est la dernière fraction active du bien. Le bien restera uniquement en historique.</value>
+  </data>
+  <data name="AlienacaoEscreverNome" xml:space="preserve">
+    <value>Saisissez le nom de la fraction pour confirmer le retrait</value>
+  </data>
+  <data name="AlienacaoResumo" xml:space="preserve">
+    <value>Résumé</value>
+  </data>
+  <data name="AlienacaoSucesso" xml:space="preserve">
+    <value>Fraction retirée du patrimoine. L'historique est conservé.</value>
+  </data>
+  <data name="AlienacaoContratoAtivo" xml:space="preserve">
+    <value>Il existe un bail actif. Terminez-le avant de retirer la fraction du patrimoine.</value>
+  </data>
+  <data name="AlienacaoLoteTemporario" xml:space="preserve">
+    <value>Il existe un lot de loyers en attente. Résolvez-le avant de retirer la fraction du patrimoine.</value>
+  </data>
+  <data name="AlienacaoComDivida" xml:space="preserve">
+    <value>Il existe des loyers impayés. Réglez-les avant de retirer la fraction du patrimoine.</value>
+  </data>
+  <data name="AlienacaoDataInvalida" xml:space="preserve">
+    <value>Date de retrait invalide.</value>
+  </data>
+  <data name="AlienacaoTipoInvalido" xml:space="preserve">
+    <value>Type de retrait invalide.</value>
+  </data>
+  <data name="AlienacaoFalhou" xml:space="preserve">
+    <value>Impossible de retirer la fraction du patrimoine.</value>
+  </data>
+  <data name="FracaoNaoEncontrada" xml:space="preserve">
+    <value>Fraction introuvable.</value>
+  </data>
+  <data name="FracaoAlienadaReadOnly" xml:space="preserve">
+    <value>Fraction hors patrimoine. Lecture seule.</value>
+  </data>
+  <data name="ImovelHistoricoReadOnly" xml:space="preserve">
+    <value>Bien uniquement en historique. Il ne peut pas être modifié.</value>
+  </data>
+  <data name="ImovelComFracoesNaoApagavel" xml:space="preserve">
+    <value>Le bien a des fractions. Il ne peut pas être supprimé.</value>
+  </data>
+  <data name="FracaoComHistoricoNaoApagavel" xml:space="preserve">
+    <value>La fraction a un historique. Elle ne peut pas être supprimée.</value>
+  </data>
+  <data name="NenhumImovelAlugado" xml:space="preserve">
+    <value>Aucun bien avec des fractions louées. Utilisez Tout afficher.</value>
+  </data>
+  <data name="ImoveisAlugados" xml:space="preserve">
+    <value>Loués</value>
+  </data>
+  <data name="MostrarTodos" xml:space="preserve">
+    <value>Tout afficher</value>
+  </data>
+  <data name="FracaoAlugada" xml:space="preserve">
+    <value>Louées</value>
+  </data>
+  <data name="FracoesAtivas" xml:space="preserve">
+    <value>Actives</value>
+  </data>
+  <data name="FracoesAlienadas" xml:space="preserve">
+    <value>Hors patrimoine</value>
+  </data>
+  <data name="Historico" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="SemFracoes" xml:space="preserve">
+    <value>Sans fractions</value>
+  </data>
+  <data name="Alugado" xml:space="preserve">
+    <value>Loué</value>
+  </data>
+  <data name="Vago" xml:space="preserve">
+    <value>Vacant</value>
+  </data>
+  <data name="SituacaoAlienada" xml:space="preserve">
+    <value>Hors patrimoine</value>
+  </data>
+  <data name="SituacaoLivreEmFalta" xml:space="preserve">
+    <value>Le statut Libre n'est pas configuré.</value>
+  </data>
+  <data name="PagamentosAtuais" xml:space="preserve">
+    <value>Actuels</value>
+  </data>
+  <data name="PagamentoFracaoAlienadaReadOnly" xml:space="preserve">
+    <value>Paiement d'une fraction hors patrimoine. Lecture seule.</value>
+  </data>
+  <data name="SituacaoFracaoSemNovosRegistos" xml:space="preserve">
+    <value>La création de nouveaux statuts de fraction n'est pas autorisée.</value>
+  </data>
+  <data name="SituacaoFracaoSemApagarRegistos" xml:space="preserve">
+    <value>La suppression de statuts de fraction n'est pas autorisée.</value>
+  </data>
+  <data name="TipoRecebimentoSistemaSemApagar" xml:space="preserve">
+    <value>Ce type de reçu est utilisé par l'application et ne peut pas être supprimé.</value>
+  </data>
+  <data name="Vendida" xml:space="preserve">
+    <value>Vendue</value>
+  </data>
+  <data name="Doada" xml:space="preserve">
+    <value>Donnée</value>
+  </data>
+  <data name="Permutada" xml:space="preserve">
+    <value>Échangée</value>
+  </data>
+  <data name="Transferida" xml:space="preserve">
+    <value>Transférée</value>
+  </data>
+  <data name="ForaDoPatrimonio" xml:space="preserve">
+    <value>Hors patrimoine</value>
+  </data>
+  <data name="TituloMenuLitigios" xml:space="preserve">
+    <value>Litiges</value>
+  </data>
+  <data name="TituloLitigios" xml:space="preserve">
+    <value>Litiges</value>
+  </data>
+  <data name="NovoLitigio" xml:space="preserve">
+    <value>Nouveau litige</value>
+  </data>
+  <data name="LitigioAberto" xml:space="preserve">
+    <value>En litige</value>
+  </data>
+  <data name="LitigioResolvido" xml:space="preserve">
+    <value>Résolu</value>
+  </data>
+  <data name="EmLitigio" xml:space="preserve">
+    <value>En litige</value>
+  </data>
+  <data name="FracaoEmLitigioReadOnly" xml:space="preserve">
+    <value>Lot en litige. Modifications bloquées jusqu''à la résolution.</value>
+  </data>
+  <data name="ResolverLitigio" xml:space="preserve">
+    <value>Résoudre le litige</value>
+  </data>
+  <data name="ResultadoLitigio" xml:space="preserve">
+    <value>Résultat</value>
+  </data>
+  <data name="MantemAlugada" xml:space="preserve">
+    <value>Reste loué</value>
+  </data>
+  <data name="FicouLivre" xml:space="preserve">
+    <value>Le lot est devenu libre</value>
+  </data>
+  <data name="DataInicio" xml:space="preserve">
+    <value>Date de début</value>
+  </data>
+  <data name="DataResolucao" xml:space="preserve">
+    <value>Date de résolution</value>
+  </data>
+  <data name="Motivo" xml:space="preserve">
+    <value>Motif</value>
+  </data>
+  <data name="Passos" xml:space="preserve">
+    <value>Étapes / historique</value>
+  </data>
+  <data name="AdicionarPasso" xml:space="preserve">
+    <value>Ajouter une étape</value>
+  </data>
+  <data name="SemLitigios" xml:space="preserve">
+    <value>Aucun litige.</value>
+  </data>
+  <data name="ConfirmarResolucao" xml:space="preserve">
+    <value>Confirmer la résolution</value>
+  </data>
+  <data name="LitigioCriadoSucesso" xml:space="preserve">
+    <value>Litige créé avec succès.</value>
+  </data>
+  <data name="LitigioResolvidoSucesso" xml:space="preserve">
+    <value>Litige résolu.</value>
+  </data>
+  <data name="SelecioneFracaoAlugada" xml:space="preserve">
+    <value>Sélectionnez un lot loué.</value>
+  </data>
+  <data name="JaExisteLitigioAberto" xml:space="preserve">
+    <value>Il existe déjà un litige ouvert pour ce lot.</value>
+  </data>
+  <data name="Atualizar" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="DescricaoPasso" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="EditarLitigio" xml:space="preserve">
+    <value>Modifier le litige</value>
+  </data>
+  <data name="EditarPasso" xml:space="preserve">
+    <value>Modifier l'étape</value>
+  </data>
+  <data name="LitigioFechadoPassosReadOnly" xml:space="preserve">
+    <value>Litige résolu : les étapes sont en lecture seule.</value>
+  </data>
+  <data name="LitigioGuardadoSucesso" xml:space="preserve">
+    <value>Litige mis à jour.</value>
+  </data>
+  <data name="PassoGuardado" xml:space="preserve">
+    <value>Étape enregistrée.</value>
+  </data>
+  <data name="SemPassos" xml:space="preserve">
+    <value>Aucune étape enregistrée.</value>
+  </data>
+  <data name="VerLitigio" xml:space="preserve">
+    <value>Voir le litige</value>
+  </data>
+  <data name="ValLitigioFracaoObrigatoria" xml:space="preserve">
+    <value>Sélectionnez le lot du litige.</value>
+  </data>
+  <data name="ValLitigioArrendamentoObrigatorio" xml:space="preserve">
+    <value>Sélectionnez le bail associé au litige.</value>
+  </data>
+  <data name="ValLitigioMotivoObrigatorio" xml:space="preserve">
+    <value>Indiquez le motif du litige.</value>
+  </data>
+  <data name="ValLitigioMotivoMaximo" xml:space="preserve">
+    <value>Le motif ne peut pas dépasser 200 caractères.</value>
+  </data>
+  <data name="ValLitigioNotasMaximo" xml:space="preserve">
+    <value>Les observations ne peuvent pas dépasser 2000 caractères.</value>
+  </data>
+  <data name="ValLitigioDataObrigatoria" xml:space="preserve">
+    <value>Indiquez la date de début du litige.</value>
+  </data>
+  <data name="ValLitigioDataFutura" xml:space="preserve">
+    <value>La date de début du litige ne peut pas être future.</value>
+  </data>
+  <data name="ValLitigioDataAntesArrendamento" xml:space="preserve">
+    <value>La date de début du litige ne peut pas être antérieure au début du bail.</value>
+  </data>
+  <data name="ValLitigioDepoisPrimeiroPasso" xml:space="preserve">
+    <value>La date de début du litige ne peut pas être postérieure à l'étape la plus ancienne déjà enregistrée.</value>
+  </data>
+  <data name="ValPassoDisputaObrigatoria" xml:space="preserve">
+    <value>Étape sans litige associé.</value>
+  </data>
+  <data name="ValPassoDescricaoObrigatoria" xml:space="preserve">
+    <value>Indiquez la description de l'étape.</value>
+  </data>
+  <data name="ValPassoDescricaoMaximo" xml:space="preserve">
+    <value>La description de l'étape ne peut pas dépasser 1000 caractères.</value>
+  </data>
+  <data name="ValPassoDataObrigatoria" xml:space="preserve">
+    <value>Indiquez la date de l'étape.</value>
+  </data>
+  <data name="ValPassoDataAntesInicio" xml:space="preserve">
+    <value>La date de l'étape ne peut pas être antérieure à la date de début du litige.</value>
+  </data>
+  <data name="ValResolucaoDataObrigatoria" xml:space="preserve">
+    <value>Indiquez la date de résolution.</value>
+  </data>
+  <data name="ValResolucaoDataFutura" xml:space="preserve">
+    <value>La date de résolution ne peut pas être future.</value>
+  </data>
+  <data name="ValResolucaoAntesInicio" xml:space="preserve">
+    <value>La date de résolution ne peut pas être antérieure à la date de début du litige.</value>
+  </data>
+  <data name="ValResolucaoAntesUltimoPasso" xml:space="preserve">
+    <value>La date de résolution ne peut pas être antérieure à la dernière étape enregistrée.</value>
+  </data>
+  <data name="AvisoCartasLitigio" xml:space="preserve">
+    <value>Si le litige découle de loyers impayés ou de la résiliation du contrat, les lettres envoyées au locataire — et les réponses correspondantes — font partie du dossier et sont présentées dans la section « Lettres du bail », avec les dates d'envoi et de réponse.</value>
+  </data>
+  <data name="CartasDoArrendamento" xml:space="preserve">
+    <value>Lettres du bail</value>
+  </data>
+  <data name="CartaEnviadaEm" xml:space="preserve">
+    <value>Envoyée le</value>
+  </data>
+  <data name="CartaRespondidaEm" xml:space="preserve">
+    <value>Réponse le</value>
+  </data>
+  <data name="CartaSemResposta" xml:space="preserve">
+    <value>Aucune réponse enregistrée</value>
+  </data>
+  <data name="CartaNaoEnviada" xml:space="preserve">
+    <value>Non envoyée</value>
+  </data>
+  <data name="SemCartasArrendamento" xml:space="preserve">
+    <value>Aucune lettre de loyers impayés ou de résiliation enregistrée pour ce bail.</value>
+  </data>
+  <data name="LitigioSemArrendamento" xml:space="preserve">
+    <value>Litige sans bail associé : aucune lettre à afficher.</value>
+  </data>
+  <data name="AvisoFicouLivre" xml:space="preserve">
+    <value>Le lot deviendra libre et le bail associé sera résilié (flux normal de résiliation).</value>
+  </data>
+  <data name="AcaoCancelada" xml:space="preserve">
+    <value>Annulée</value>
+  </data>
+  <data name="AcaoCancelar" xml:space="preserve">
+    <value>Annuler l'action</value>
+  </data>
+  <data name="AcaoConcluida" xml:space="preserve">
+    <value>Terminée</value>
+  </data>
+  <data name="AcaoConcluir" xml:space="preserve">
+    <value>Terminer l'action</value>
+  </data>
+  <data name="AcaoGuardada" xml:space="preserve">
+    <value>Action enregistrée.</value>
+  </data>
+  <data name="AcaoPendente" xml:space="preserve">
+    <value>En attente</value>
+  </data>
+  <data name="AcontecimentoAssociado" xml:space="preserve">
+    <value>Événement</value>
+  </data>
+  <data name="AcontecimentoAssociadoOpcional" xml:space="preserve">
+    <value>Événement associé (facultatif)</value>
+  </data>
+  <data name="SemAcontecimentoAssociado" xml:space="preserve">
+    <value>Aucun événement associé</value>
+  </data>
+  <data name="SemAcontecimentosDisponiveis" xml:space="preserve">
+    <value>Aucun événement enregistré. Ajoutez d'abord un événement.</value>
+  </data>
+  <data name="Adicionar" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="AnularPasso" xml:space="preserve">
+    <value>Annuler l'événement</value>
+  </data>
+  <data name="ArrendamentoInativo" xml:space="preserve">
+    <value>inactif</value>
+  </data>
+  <data name="Ativar" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="AvisoAnularPasso" xml:space="preserve">
+    <value>L'événement n'est pas supprimé : il reste enregistré comme annulé avec le motif indiqué.</value>
+  </data>
+  <data name="CategoriaJaExiste" xml:space="preserve">
+    <value>La catégorie existe déjà.</value>
+  </data>
+  <data name="ConfirmarAnulacao" xml:space="preserve">
+    <value>Confirmer l'annulation</value>
+  </data>
+  <data name="DataFecho" xml:space="preserve">
+    <value>Date de clôture</value>
+  </data>
+  <data name="DataLimite" xml:space="preserve">
+    <value>Date limite</value>
+  </data>
+  <data name="Desativar" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="DescricaoAcao" xml:space="preserve">
+    <value>Description de l'action</value>
+  </data>
+  <data name="DescricaoDocumento" xml:space="preserve">
+    <value>Description du document</value>
+  </data>
+  <data name="DocumentoGuardado" xml:space="preserve">
+    <value>Document joint.</value>
+  </data>
+  <data name="DocumentoJaExiste" xml:space="preserve">
+    <value>Un document portant ce nom existe déjà dans ce dossier.</value>
+  </data>
+  <data name="EditarAcao" xml:space="preserve">
+    <value>Modifier l'action</value>
+  </data>
+  <data name="IndiqueMotivoAnulacao" xml:space="preserve">
+    <value>Indiquez le motif de l'annulation.</value>
+  </data>
+  <data name="LitigioAcoes" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="LitigioAcoesPendentes" xml:space="preserve">
+    <value>Actions en attente</value>
+  </data>
+  <data name="LitigioAcontecimentos" xml:space="preserve">
+    <value>Événements</value>
+  </data>
+  <data name="LitigioAnexarDocumento" xml:space="preserve">
+    <value>Joindre un document</value>
+  </data>
+  <data name="LitigioUploadErro" xml:space="preserve">
+    <value>Impossible de joindre le document.</value>
+  </data>
+  <data name="LitigioArrasteDocumento" xml:space="preserve">
+    <value>Glissez le fichier ici ou cliquez pour sélectionner (max. 20 Mo).</value>
+  </data>
+  <data name="LitigioCategorias" xml:space="preserve">
+    <value>Catégories</value>
+  </data>
+  <data name="LitigioDocumentos" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="LitigioEmAtraso" xml:space="preserve">
+    <value>en retard</value>
+  </data>
+  <data name="LitigioEstadoAberto" xml:space="preserve">
+    <value>Ouvert</value>
+  </data>
+  <data name="LitigioEstadoAlterado" xml:space="preserve">
+    <value>État du dossier mis à jour.</value>
+  </data>
+  <data name="LitigioEstadoJudicial" xml:space="preserve">
+    <value>En phase judiciaire</value>
+  </data>
+  <data name="LitigioEstadoNegociacao" xml:space="preserve">
+    <value>En négociation</value>
+  </data>
+  <data name="LitigioEstadoTratamento" xml:space="preserve">
+    <value>En traitement</value>
+  </data>
+  <data name="LitigioFechadoReadOnly" xml:space="preserve">
+    <value>Dossier clos : données, actions et événements en lecture seule.</value>
+  </data>
+  <data name="LitigioNovaAcao" xml:space="preserve">
+    <value>Nouvelle action</value>
+  </data>
+  <data name="LitigioPassarPara" xml:space="preserve">
+    <value>Passer à</value>
+  </data>
+  <data name="LitigioPendentes" xml:space="preserve">
+    <value>en attente</value>
+  </data>
+  <data name="LitigioSemAcoes" xml:space="preserve">
+    <value>Aucune action enregistrée.</value>
+  </data>
+  <data name="LitigioSemArrendamentoOpcional" xml:space="preserve">
+    <value>Sans bail (facultatif)</value>
+  </data>
+  <data name="LitigioSemDocumentos" xml:space="preserve">
+    <value>Aucun document joint.</value>
+  </data>
+  <data name="LitigioSemResolucao" xml:space="preserve">
+    <value>Sans résolution</value>
+  </data>
+  <data name="MotivoAnulacao" xml:space="preserve">
+    <value>Motif de l'annulation</value>
+  </data>
+  <data name="NotasFecho" xml:space="preserve">
+    <value>Notes de clôture</value>
+  </data>
+  <data name="NovaCategoria" xml:space="preserve">
+    <value>Nouvelle catégorie</value>
+  </data>
+  <data name="PassoAnulado" xml:space="preserve">
+    <value>Annulé</value>
+  </data>
+  <data name="PassoTipoComunicacao" xml:space="preserve">
+    <value>Communication</value>
+  </data>
+  <data name="PassoTipoNota" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="PassoTipoOutro" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="PassoTipoPagamento" xml:space="preserve">
+    <value>Paiement</value>
+  </data>
+  <data name="PassoTipoTribunal" xml:space="preserve">
+    <value>Tribunal</value>
+  </data>
+  <data name="Referencia" xml:space="preserve">
+    <value>Référence</value>
+  </data>
+  <data name="TipoAcontecimento" xml:space="preserve">
+    <value>Type d'événement</value>
+  </data>
+  <data name="ValAcaoDescricaoObrigatoria" xml:space="preserve">
+    <value>Indiquez la description de l'action.</value>
+  </data>
+  <data name="ValLitigioCategoriaObrigatoria" xml:space="preserve">
+    <value>Sélectionnez la catégorie du dossier.</value>
+  </data>
+  <data name="ValLitigioEstadoInvalido" xml:space="preserve">
+    <value>L'état du dossier doit être compris entre Ouvert et En phase judiciaire.</value>
+  </data>
+  <data name="ValPassoTipoInvalido" xml:space="preserve">
+    <value>Type d'événement non valide.</value>
+  </data>
+  <data name="LitigioFiltroFracao" xml:space="preserve">
+    <value>Dossiers de l'unité affichés</value>
+  </data>
+  <data name="LitigioFiltroInquilino" xml:space="preserve">
+    <value>Dossiers du locataire affichés</value>
+  </data>
+  <data name="LitigioExportarPdf" xml:space="preserve">
+    <value>Exporter en PDF</value>
+  </data>
+  <data name="LitigioExportPdfTitulo" xml:space="preserve">
+    <value>Dossier de litige</value>
+  </data>
+  <data name="LitigioExportPdfErro" xml:space="preserve">
+    <value>Impossible de générer le PDF du dossier.</value>
+  </data>
+  <data name="AvisoCategoriasPortugues" xml:space="preserve">
+    <value>Les catégories de litige sont en portugais. Vous pouvez les modifier et les traduire dans Catégories.</value>
+  </data>
+  <data name="CategoriaAtiva" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="CategoriaInativa" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="CategoriaEmUso" xml:space="preserve">
+    <value>Catégorie utilisée dans un litige : elle ne peut pas être désactivée.</value>
+  </data>
+  <data name="CategoriaGuardada" xml:space="preserve">
+    <value>Catégorie enregistrée.</value>
+  </data>
+  <data name="ValCategoriaDescricaoObrigatoria" xml:space="preserve">
+    <value>Indiquez la description de la catégorie (100 caractères maximum).</value>
+  </data>
+  <data name="AvisoFechoLitigioIrreversivel" xml:space="preserve">
+    <value>Une fois le litige clôturé, le dossier devient en lecture seule et ne peut plus être rouvert. Cette action est irréversible.</value>
+  </data>
+  <data name="LitigioAcoesPendentesBloqueiamFecho" xml:space="preserve">
+    <value>Il y a des actions en attente dans ce litige. Terminez-les ou annulez-les avant de le clôturer.</value>
+  </data>
+  <data name="AvaliacoesAvaliador" xml:space="preserve">
+    <value>Évaluateur</value>
+  </data>
+  <data name="AvaliacoesConfirmarEliminar" xml:space="preserve">
+    <value>Supprimer cette évaluation ?</value>
+  </data>
+  <data name="AvaliacoesData" xml:space="preserve">
+    <value>Date d'évaluation</value>
+  </data>
+  <data name="AvaliacoesEliminada" xml:space="preserve">
+    <value>Évaluation supprimée.</value>
+  </data>
+  <data name="AvaliacoesErroData" xml:space="preserve">
+    <value>Indiquez la date d'évaluation.</value>
+  </data>
+  <data name="AvaliacoesErroFracao" xml:space="preserve">
+    <value>Sélectionnez une fraction.</value>
+  </data>
+  <data name="AvaliacoesErroValor" xml:space="preserve">
+    <value>Indiquez un montant supérieur à zéro.</value>
+  </data>
+  <data name="AvaliacoesGuardada" xml:space="preserve">
+    <value>Évaluation enregistrée.</value>
+  </data>
+  <data name="AvaliacoesRegistadoEm" xml:space="preserve">
+    <value>Enregistré le</value>
+  </data>
+  <data name="AvaliacoesValor" xml:space="preserve">
+    <value>Montant de l'évaluation</value>
+  </data>
+  <data name="ContabCodificacao" xml:space="preserve">
+    <value>Encodage</value>
+  </data>
+  <data name="ContabConfirmarEliminarPerfil" xml:space="preserve">
+    <value>Supprimer ce profil d'export ?</value>
+  </data>
+  <data name="ContabConta" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="ContabContaDestino" xml:space="preserve">
+    <value>Compte de destination</value>
+  </data>
+  <data name="ContabControlo" xml:space="preserve">
+    <value>Contrôle</value>
+  </data>
+  <data name="ContabDataExportacao" xml:space="preserve">
+    <value>Exporté le</value>
+  </data>
+  <data name="ContabDecimal" xml:space="preserve">
+    <value>Décimal</value>
+  </data>
+  <data name="ContabDescricaoDestino" xml:space="preserve">
+    <value>Description dans la destination</value>
+  </data>
+  <data name="ContabDespesas" xml:space="preserve">
+    <value>Dépenses</value>
+  </data>
+  <data name="ContabDocumento" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="ContabEntidade" xml:space="preserve">
+    <value>Entité</value>
+  </data>
+  <data name="ContabErroContaObrigatoria" xml:space="preserve">
+    <value>Renseignez le compte de destination ou effacez la description de cette ligne.</value>
+  </data>
+  <data name="ContabErroExportar" xml:space="preserve">
+    <value>Impossible d'exporter.</value>
+  </data>
+  <data name="ContabErroNomeObrigatorio" xml:space="preserve">
+    <value>Indiquez le nom du profil.</value>
+  </data>
+  <data name="ContabExportacao" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="ContabExportacaoConcluida" xml:space="preserve">
+    <value>Export terminé.</value>
+  </data>
+  <data name="ContabExportarCsv" xml:space="preserve">
+    <value>Exporter CSV</value>
+  </data>
+  <data name="ContabExportarXlsx" xml:space="preserve">
+    <value>Exporter XLSX</value>
+  </data>
+  <data name="ContabFechamentoErro" xml:space="preserve">
+    <value>Les totaux ne correspondent pas à l'application.</value>
+  </data>
+  <data name="ContabFechamentoOk" xml:space="preserve">
+    <value>Les totaux correspondent à l'application.</value>
+  </data>
+  <data name="ContabFicheiro" xml:space="preserve">
+    <value>Fichier</value>
+  </data>
+  <data name="ContabFormato" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="ContabFormatoData" xml:space="preserve">
+    <value>Format de date</value>
+  </data>
+  <data name="ContabGuardarPerfil" xml:space="preserve">
+    <value>Enregistrer le profil</value>
+  </data>
+  <data name="ContabGuardarPerfilPrimeiro" xml:space="preserve">
+    <value>Enregistrez le profil avant de prévisualiser.</value>
+  </data>
+  <data name="ContabHistorico" xml:space="preserve">
+    <value>Historique des exports</value>
+  </data>
+  <data name="ContabIncluirDespesas" xml:space="preserve">
+    <value>Inclure les dépenses</value>
+  </data>
+  <data name="ContabIncluirRendas" xml:space="preserve">
+    <value>Inclure les loyers/encaissements</value>
+  </data>
+  <data name="ContabLinhas" xml:space="preserve">
+    <value>Lignes</value>
+  </data>
+  <data name="ContabLinhasResumo" xml:space="preserve">
+    <value>{0} ligne(s) à exporter</value>
+  </data>
+  <data name="ContabMapeamento" xml:space="preserve">
+    <value>Mappage comptable</value>
+  </data>
+  <data name="ContabMapeamentoAjuda" xml:space="preserve">
+    <value>Associez chaque source à un compte de destination. Les lignes sans compte de destination ne sont pas enregistrées.</value>
+  </data>
+  <data name="ContabMensagemFechamento" xml:space="preserve">
+    <value>Les totaux du fichier ne correspondent pas aux totaux de l'application.</value>
+  </data>
+  <data name="ContabMensagemNaoMapeados" xml:space="preserve">
+    <value>Certaines sources n'ont pas de mappage. Définissez le compte de destination avant d'exporter.</value>
+  </data>
+  <data name="ContabMovimentos" xml:space="preserve">
+    <value>mouvements</value>
+  </data>
+  <data name="ContabNaoMapeados" xml:space="preserve">
+    <value>Sources sans mappage</value>
+  </data>
+  <data name="ContabNotaExportacao" xml:space="preserve">
+    <value>Seuls les encaissements et dépenses dont le montant est différent de zéro sont exportés.</value>
+  </data>
+  <data name="ContabNovoPerfil" xml:space="preserve">
+    <value>Nouveau profil</value>
+  </data>
+  <data name="ContabOrigem" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="ContabOrigemCategoriaDespesa" xml:space="preserve">
+    <value>Catégorie de dépense</value>
+  </data>
+  <data name="ContabOrigemDescricao" xml:space="preserve">
+    <value>Description de la source</value>
+  </data>
+  <data name="ContabOrigemRenda" xml:space="preserve">
+    <value>Revenu (loyers)</value>
+  </data>
+  <data name="ContabOrigemTipoDespesa" xml:space="preserve">
+    <value>Type de dépense</value>
+  </data>
+  <data name="ContabOrigemTipoRecebimento" xml:space="preserve">
+    <value>Type d'encaissement</value>
+  </data>
+  <data name="ContabPerfil" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="ContabPerfilEliminado" xml:space="preserve">
+    <value>Profil supprimé.</value>
+  </data>
+  <data name="ContabPerfilEliminar" xml:space="preserve">
+    <value>Supprimer le profil</value>
+  </data>
+  <data name="ContabPerfilGuardado" xml:space="preserve">
+    <value>Profil enregistré.</value>
+  </data>
+  <data name="ContabPerfilNome" xml:space="preserve">
+    <value>Nom du profil</value>
+  </data>
+  <data name="ContabPeriodo" xml:space="preserve">
+    <value>Période</value>
+  </data>
+  <data name="ContabPodeExportar" xml:space="preserve">
+    <value>Prêt à exporter.</value>
+  </data>
+  <data name="ContabPreVisualizacaoLinhas" xml:space="preserve">
+    <value>Aperçu (50 premières lignes)</value>
+  </data>
+  <data name="ContabPreVisualizar" xml:space="preserve">
+    <value>Prévisualiser</value>
+  </data>
+  <data name="ContabRendimentos" xml:space="preserve">
+    <value>Revenus</value>
+  </data>
+  <data name="ContabSemMapeamento" xml:space="preserve">
+    <value>Sans mappage</value>
+  </data>
+  <data name="ContabSemMovimentos" xml:space="preserve">
+    <value>Aucun mouvement sur la période sélectionnée.</value>
+  </data>
+  <data name="ContabSemPerfilSelecionado" xml:space="preserve">
+    <value>Sélectionnez un profil.</value>
+  </data>
+  <data name="ContabSeparador" xml:space="preserve">
+    <value>Séparateur</value>
+  </data>
+  <data name="ContabTitulo" xml:space="preserve">
+    <value>Export comptable</value>
+  </data>
+  <data name="ContabTotaisApp" xml:space="preserve">
+    <value>Totaux dans l'application</value>
+  </data>
+  <data name="ContabTotaisFicheiro" xml:space="preserve">
+    <value>Totaux du fichier</value>
+  </data>
+  <data name="ContabTotaisPorConta" xml:space="preserve">
+    <value>Totaux par compte</value>
+  </data>
+  <data name="ContabUtilizador" xml:space="preserve">
+    <value>Utilisateur</value>
+  </data>
+  <data name="DashboardAging" xml:space="preserve">
+    <value>Ancienneté des créances</value>
+  </data>
+  <data name="DashboardContratosATerminar" xml:space="preserve">
+    <value>Contrats à échéance (90 jours)</value>
+  </data>
+  <data name="DashboardDataPagamento" xml:space="preserve">
+    <value>Date de paiement</value>
+  </data>
+  <data name="DashboardDespesas" xml:space="preserve">
+    <value>Dépenses</value>
+  </data>
+  <data name="DashboardDiasRestantes" xml:space="preserve">
+    <value>Jours</value>
+  </data>
+  <data name="DashboardEscalao" xml:space="preserve">
+    <value>Tranche</value>
+  </data>
+  <data name="DashboardEscalao0a30" xml:space="preserve">
+    <value>0–30 jours</value>
+  </data>
+  <data name="DashboardEscalao31a60" xml:space="preserve">
+    <value>31–60 jours</value>
+  </data>
+  <data name="DashboardEscalao61a90" xml:space="preserve">
+    <value>61–90 jours</value>
+  </data>
+  <data name="DashboardEscalaoMais90" xml:space="preserve">
+    <value>Plus de 90 jours</value>
+  </data>
+  <data name="DashboardFluxoMensal" xml:space="preserve">
+    <value>Flux mensuel : encaissé vs dépenses</value>
+  </data>
+  <data name="DashboardOcupacao" xml:space="preserve">
+    <value>Occupation</value>
+  </data>
+  <data name="DashboardProximosVencimentos" xml:space="preserve">
+    <value>Échéances à venir (10 jours)</value>
+  </data>
+  <data name="DashboardQuantidade" xml:space="preserve">
+    <value>Qté</value>
+  </data>
+  <data name="DashboardRecebido" xml:space="preserve">
+    <value>Encaissé</value>
+  </data>
+  <data name="DashboardResumoCarteira" xml:space="preserve">
+    <value>Vue d'ensemble du portefeuille</value>
+  </data>
+  <data name="DashboardTopDevedores" xml:space="preserve">
+    <value>Principaux débiteurs par locataire</value>
+  </data>
+  <data name="MenuRelatorios" xml:space="preserve">
+    <value>Rapports</value>
+  </data>
+  <data name="MenuRelatoriosAvaliacoes" xml:space="preserve">
+    <value>Évaluations</value>
+  </data>
+  <data name="MenuRelatoriosExportacao" xml:space="preserve">
+    <value>Export comptable</value>
+  </data>
+  <data name="MenuRelatoriosMapaAnual" xml:space="preserve">
+    <value>Carte annuelle</value>
+  </data>
+  <data name="MenuRelatoriosRentRoll" xml:space="preserve">
+    <value>Rent roll</value>
+  </data>
+  <data name="RelatoriosAvaliacaoEditar" xml:space="preserve">
+    <value>Modifier l'évaluation</value>
+  </data>
+  <data name="RelatoriosAvaliacaoNova" xml:space="preserve">
+    <value>Nouvelle évaluation</value>
+  </data>
+  <data name="RelatoriosAvaliacoes" xml:space="preserve">
+    <value>Historique des évaluations</value>
+  </data>
+  <data name="RelatoriosContratosAtivos" xml:space="preserve">
+    <value>Contrats actifs</value>
+  </data>
+  <data name="RelatoriosDespesas" xml:space="preserve">
+    <value>Dépenses</value>
+  </data>
+  <data name="RelatoriosDespesasPorCategoria" xml:space="preserve">
+    <value>Dépenses par catégorie</value>
+  </data>
+  <data name="RelatoriosEditar" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="RelatoriosEliminar" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="RelatoriosExportarCsv" xml:space="preserve">
+    <value>Exporter CSV</value>
+  </data>
+  <data name="RelatoriosExportarExcel" xml:space="preserve">
+    <value>Exporter Excel</value>
+  </data>
+  <data name="RelatoriosExportarPdf" xml:space="preserve">
+    <value>Exporter PDF</value>
+  </data>
+  <data name="RelatoriosMapaAnual" xml:space="preserve">
+    <value>Carte annuelle</value>
+  </data>
+  <data name="RelatoriosRendaMensalTotal" xml:space="preserve">
+    <value>Loyer mensuel total</value>
+  </data>
+  <data name="RelatoriosRendimentos" xml:space="preserve">
+    <value>Revenus</value>
+  </data>
+  <data name="RelatoriosRendimentosPorFracao" xml:space="preserve">
+    <value>Revenus par fraction</value>
+  </data>
+  <data name="RelatoriosRentRoll" xml:space="preserve">
+    <value>Rent roll (contrats actifs)</value>
+  </data>
+  <data name="RelatoriosSelecionarFracao" xml:space="preserve">
+    <value>Sélectionner une fraction</value>
+  </data>
+  <data name="RelatoriosTodasFracao" xml:space="preserve">
+    <value>Toutes les fractions</value>
+  </data>
+  <data name="RelatoriosTotaisPorMes" xml:space="preserve">
+    <value>Totaux par mois</value>
+  </data>
+  <data name="RentRollAndar" xml:space="preserve">
+    <value>Étage</value>
+  </data>
+  <data name="RentRollCaucao" xml:space="preserve">
+    <value>Dépôt de garantie</value>
+  </data>
+  <data name="RentRollContacto" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="RentRollContrato" xml:space="preserve">
+    <value>Contrat</value>
+  </data>
+  <data name="RentRollEstadoPagamento" xml:space="preserve">
+    <value>État du paiement</value>
+  </data>
+  <data name="RentRollLado" xml:space="preserve">
+    <value>Côté</value>
+  </data>
+  <data name="RentRollLocalizacao" xml:space="preserve">
+    <value>Localisation</value>
+  </data>
+  <data name="RentRollNIF" xml:space="preserve">
+    <value>NIF</value>
+  </data>
+  <data name="RentRollUltimoAumento" xml:space="preserve">
+    <value>Dernière augmentation (année)</value>
+  </data>
+  <data name="TituloAcoes" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="TituloDescricao" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="AvaliacoesEstadoInativa" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="AvaliacoesEstadoAlienada" xml:space="preserve">
+    <value>Hors patrimoine</value>
+  </data>
+  <data name="AvaliacoesErroFracaoEstado" xml:space="preserve">
+    <value>Les évaluations ne peuvent être enregistrées que pour des fractions actives et toujours dans le patrimoine.</value>
+  </data>
+  <data name="ContabAvisoPeriodoJaExportado" xml:space="preserve">
+    <value>Un export est déjà enregistré pour ce profil et cette période. Continuer ?</value>
+  </data>
+  <data name="ContabCamposObrigatorios" xml:space="preserve">
+    <value>Renseignez tous les champs obligatoires du profil.</value>
+  </data>
+  <data name="ContabCodificacaoInvalida" xml:space="preserve">
+    <value>Encodage non valide. Choisissez utf-8 (BOM) ou utf-8.</value>
+  </data>
+  <data name="ContabDataObrigatoria" xml:space="preserve">
+    <value>Indiquez la date de début et la date de fin.</value>
+  </data>
+  <data name="ContabDataOrdem" xml:space="preserve">
+    <value>La date de début ne peut pas être postérieure à la date de fin.</value>
+  </data>
+  <data name="ContabErroFormato" xml:space="preserve">
+    <value>Format d'export non valide.</value>
+  </data>
+  <data name="ContabFormatoDataInvalido" xml:space="preserve">
+    <value>Le format de date n'est pas valide (ex. : dd/MM/yyyy).</value>
+  </data>
+  <data name="ContabSeparadorInvalido" xml:space="preserve">
+    <value>Le séparateur doit comporter exactement un caractère (sans guillemets ni saut de ligne) et être différent du séparateur décimal.</value>
+  </data>
+  <data name="ContabTipoObrigatorio" xml:space="preserve">
+    <value>Sélectionnez les loyers et/ou les dépenses.</value>
+  </data>
 </root>

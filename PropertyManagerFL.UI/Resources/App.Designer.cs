@@ -19,7 +19,7 @@ namespace PropertyManagerFL.UI.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class App {
@@ -61,29 +61,913 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Acerca de... ....
+        ///   Looks up a localized string similar to  ({0} meses * .
         /// </summary>
-        public static string aboutToolStripMenuItem {
+        public static string ___0__meses___ {
             get {
-                return ResourceManager.GetString("aboutToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString(" ({0} meses * ", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Organizar icons.
+        ///   Looks up a localized string similar to  - não foi enviada carta de atualização!.
         /// </summary>
-        public static string arrangeIconsToolStripMenuItem {
+        public static string ___não_foi_enviada_carta_de_atualização_ {
             get {
-                return ResourceManager.GetString("arrangeIconsToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString(" - não foi enviada carta de atualização!", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Aviso do sistema.
+        ///   Looks up a localized string similar to  (lei permite 3). Verifique também, se cartas de atraso no pagamento, foram enviadas dentro do prazo.
         /// </summary>
-        public static string AvisoSistema {
+        public static string @__lei_permite_3___Verifique_também__se_cartas_de_atraso_no_pagamento__foram_enviadas_dentro_do_prazo {
             get {
-                return ResourceManager.GetString("AvisoSistema", resourceCulture);
+                return ResourceManager.GetString(" (lei permite 3). Verifique também, se cartas de atraso no pagamento, foram envia" +
+                        "das dentro do prazo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1ª tentativa.
+        /// </summary>
+        public static string _1ª_tentativa {
+            get {
+                return ResourceManager.GetString("1ª tentativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2ª tentativa.
+        /// </summary>
+        public static string _2ª_tentativa {
+            get {
+                return ResourceManager.GetString("2ª tentativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 3ª tentativa.
+        /// </summary>
+        public static string _3ª_tentativa {
+            get {
+                return ResourceManager.GetString("3ª tentativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  anos.
+        /// </summary>
+        public static string _anos {
+            get {
+                return ResourceManager.GetString(" anos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (em anos).
+        /// </summary>
+        public static string _em_anos_ {
+            get {
+                return ResourceManager.GetString("(em anos)", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  Há indicação de rendas não pagas, mas ainda faltam {0} meses para terminar o contrato. .
+        /// </summary>
+        public static string _Há_indicação_de_rendas_não_pagas__mas_ainda_faltam__0__meses_para_terminar_o_contrato__ {
+            get {
+                return ResourceManager.GetString(" Há indicação de rendas não pagas, mas ainda faltam {0} meses para terminar o con" +
+                        "trato. ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Abril.
+        /// </summary>
+        public static string Abril {
+            get {
+                return ResourceManager.GetString("Abril", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelada.
+        /// </summary>
+        public static string AcaoCancelada {
+            get {
+                return ResourceManager.GetString("AcaoCancelada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelar ação.
+        /// </summary>
+        public static string AcaoCancelar {
+            get {
+                return ResourceManager.GetString("AcaoCancelar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Concluída.
+        /// </summary>
+        public static string AcaoConcluida {
+            get {
+                return ResourceManager.GetString("AcaoConcluida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Concluir ação.
+        /// </summary>
+        public static string AcaoConcluir {
+            get {
+                return ResourceManager.GetString("AcaoConcluir", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ação guardada..
+        /// </summary>
+        public static string AcaoGuardada {
+            get {
+                return ResourceManager.GetString("AcaoGuardada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pendente.
+        /// </summary>
+        public static string AcaoPendente {
+            get {
+                return ResourceManager.GetString("AcaoPendente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Acertar.
+        /// </summary>
+        public static string Acertar {
+            get {
+                return ResourceManager.GetString("Acertar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Acerto.
+        /// </summary>
+        public static string Acerto {
+            get {
+                return ResourceManager.GetString("Acerto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Acontecimento.
+        /// </summary>
+        public static string AcontecimentoAssociado {
+            get {
+                return ResourceManager.GetString("AcontecimentoAssociado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Acontecimento associado (opcional).
+        /// </summary>
+        public static string AcontecimentoAssociadoOpcional {
+            get {
+                return ResourceManager.GetString("AcontecimentoAssociadoOpcional", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adicionar.
+        /// </summary>
+        public static string Adicionar {
+            get {
+                return ResourceManager.GetString("Adicionar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adicionar passo.
+        /// </summary>
+        public static string AdicionarPasso {
+            get {
+                return ResourceManager.GetString("AdicionarPasso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Agenda.
+        /// </summary>
+        public static string Agenda {
+            get {
+                return ResourceManager.GetString("Agenda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Agosto.
+        /// </summary>
+        public static string Agosto {
+            get {
+                return ResourceManager.GetString("Agosto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ainda faltam {0} meses para terminar o contrato .
+        /// </summary>
+        public static string Ainda_faltam__0__meses_para_terminar_o_contrato_ {
+            get {
+                return ResourceManager.GetString("Ainda faltam {0} meses para terminar o contrato ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A fração sai do seu património e fica em histórico, apenas de leitura. Contratos, pagamentos, documentos e restantes registos mantêm-se..
+        /// </summary>
+        public static string AlienacaoAviso {
+            get {
+                return ResourceManager.GetString("AlienacaoAviso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirmo que as cartas/comunicações legais já foram tratadas por mim..
+        /// </summary>
+        public static string AlienacaoCartasConfirmadas {
+            get {
+                return ResourceManager.GetString("AlienacaoCartasConfirmadas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Existem rendas em dívida. Regularize-as antes de retirar a fração do património..
+        /// </summary>
+        public static string AlienacaoComDivida {
+            get {
+                return ResourceManager.GetString("AlienacaoComDivida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Existe um contrato ativo. Termine o contrato antes de retirar a fração do património..
+        /// </summary>
+        public static string AlienacaoContratoAtivo {
+            get {
+                return ResourceManager.GetString("AlienacaoContratoAtivo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de retirada inválida..
+        /// </summary>
+        public static string AlienacaoDataInvalida {
+            get {
+                return ResourceManager.GetString("AlienacaoDataInvalida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Escreva o nome da fração para confirmar a retirada.
+        /// </summary>
+        public static string AlienacaoEscreverNome {
+            get {
+                return ResourceManager.GetString("AlienacaoEscreverNome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível retirar a fração do património..
+        /// </summary>
+        public static string AlienacaoFalhou {
+            get {
+                return ResourceManager.GetString("AlienacaoFalhou", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Existe um lote de rendas por confirmar. Resolva-o antes de retirar a fração do património..
+        /// </summary>
+        public static string AlienacaoLoteTemporario {
+            get {
+                return ResourceManager.GetString("AlienacaoLoteTemporario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resumo.
+        /// </summary>
+        public static string AlienacaoResumo {
+            get {
+                return ResourceManager.GetString("AlienacaoResumo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compreendo que a retirada do património é definitiva e não pode ser revertida..
+        /// </summary>
+        public static string AlienacaoSemRetorno {
+            get {
+                return ResourceManager.GetString("AlienacaoSemRetorno", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fração retirada do património. O histórico mantém-se..
+        /// </summary>
+        public static string AlienacaoSucesso {
+            get {
+                return ResourceManager.GetString("AlienacaoSucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de retirada inválido..
+        /// </summary>
+        public static string AlienacaoTipoInvalido {
+            get {
+                return ResourceManager.GetString("AlienacaoTipoInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Esta é a última fração ativa do imóvel. O imóvel ficará apenas em histórico..
+        /// </summary>
+        public static string AlienacaoUltimaFracao {
+            get {
+                return ResourceManager.GetString("AlienacaoUltimaFracao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retirar do património.
+        /// </summary>
+        public static string Alienar {
+            get {
+                return ResourceManager.GetString("Alienar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alteração - Entrada já existe na base de dados!.
+        /// </summary>
+        public static string Alteração___Entrada_já_existe_na_base_de_dados_ {
+            get {
+                return ResourceManager.GetString("Alteração - Entrada já existe na base de dados!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alteração do valor da renda.
+        /// </summary>
+        public static string Alteração_do_valor_da_renda {
+            get {
+                return ResourceManager.GetString("Alteração do valor da renda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alugado.
+        /// </summary>
+        public static string Alugado {
+            get {
+                return ResourceManager.GetString("Alugado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Andar.
+        /// </summary>
+        public static string Andar {
+            get {
+                return ResourceManager.GetString("Andar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ano.
+        /// </summary>
+        public static string Ano {
+            get {
+                return ResourceManager.GetString("Ano", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Antes.
+        /// </summary>
+        public static string Antes {
+            get {
+                return ResourceManager.GetString("Antes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anular acontecimento.
+        /// </summary>
+        public static string AnularPasso {
+            get {
+                return ResourceManager.GetString("AnularPasso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ao confirmar, todas as alterações serão perdidas..
+        /// </summary>
+        public static string Ao_confirmar__todas_as_alterações_serão_perdidas_ {
+            get {
+                return ResourceManager.GetString("Ao confirmar, todas as alterações serão perdidas.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apagar entrada - Erro ao apagar registo!.
+        /// </summary>
+        public static string Apagar_entrada___Erro_ao_apagar_registo_ {
+            get {
+                return ResourceManager.GetString("Apagar entrada - Erro ao apagar registo!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apagar Fração.
+        /// </summary>
+        public static string Apagar_Fração {
+            get {
+                return ResourceManager.GetString("Apagar Fração", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apagar registo?.
+        /// </summary>
+        public static string Apagar_registo_ {
+            get {
+                return ResourceManager.GetString("Apagar registo?", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apagar Tipo de Despesa.
+        /// </summary>
+        public static string Apagar_Tipo_de_Despesa {
+            get {
+                return ResourceManager.GetString("Apagar Tipo de Despesa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apagar todos os registos do log!.
+        /// </summary>
+        public static string Apagar_todos_os_registos_do_log_ {
+            get {
+                return ResourceManager.GetString("Apagar todos os registos do log!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apólice.
+        /// </summary>
+        public static string Apólice {
+            get {
+                return ResourceManager.GetString("Apólice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível arquivar: o fiador tem um contrato ativo..
+        /// </summary>
+        public static string ArchiveActiveLeaseGuarantor {
+            get {
+                return ResourceManager.GetString("ArchiveActiveLeaseGuarantor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível arquivar: o inquilino tem um contrato ativo..
+        /// </summary>
+        public static string ArchiveActiveLeaseTenant {
+            get {
+                return ResourceManager.GetString("ArchiveActiveLeaseTenant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Este fiador já está arquivado..
+        /// </summary>
+        public static string ArchiveAlreadyArchivedGuarantor {
+            get {
+                return ResourceManager.GetString("ArchiveAlreadyArchivedGuarantor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Este inquilino já está arquivado..
+        /// </summary>
+        public static string ArchiveAlreadyArchivedTenant {
+            get {
+                return ResourceManager.GetString("ArchiveAlreadyArchivedTenant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível arquivar o registo. Verifique o log, p.f..
+        /// </summary>
+        public static string ArchiveFailed {
+            get {
+                return ResourceManager.GetString("ArchiveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tem a certeza de que pretende arquivar o fiador.
+        /// </summary>
+        public static string ArchiveGuarantorConfirmText {
+            get {
+                return ResourceManager.GetString("ArchiveGuarantorConfirmText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arquivar.
+        /// </summary>
+        public static string ArchiveMsg {
+            get {
+                return ResourceManager.GetString("ArchiveMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registo não encontrado..
+        /// </summary>
+        public static string ArchiveNotFound {
+            get {
+                return ResourceManager.GetString("ArchiveNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fiador arquivado com sucesso..
+        /// </summary>
+        public static string ArchiveSuccessGuarantor {
+            get {
+                return ResourceManager.GetString("ArchiveSuccessGuarantor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inquilino arquivado com sucesso..
+        /// </summary>
+        public static string ArchiveSuccessTenant {
+            get {
+                return ResourceManager.GetString("ArchiveSuccessTenant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tem a certeza de que pretende arquivar o inquilino.
+        /// </summary>
+        public static string ArchiveTenantConfirmText {
+            get {
+                return ResourceManager.GetString("ArchiveTenantConfirmText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Área bruta (A) m².
+        /// </summary>
+        public static string Área_bruta_de_construção {
+            get {
+                return ResourceManager.GetString("Área bruta de construção", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Área Privativa.
+        /// </summary>
+        public static string Área_Privativa {
+            get {
+                return ResourceManager.GetString("Área Privativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arrendamento tem pagamentos associados! Operação cancelada..
+        /// </summary>
+        public static string Arrendamento_tem_pagamentos_associados__Operação_cancelada_ {
+            get {
+                return ResourceManager.GetString("Arrendamento tem pagamentos associados! Operação cancelada.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to inativo.
+        /// </summary>
+        public static string ArrendamentoInativo {
+            get {
+                return ResourceManager.GetString("ArrendamentoInativo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não é possível criar um arrendamento enquanto não existirem proprietário, imóvel, fração e inquilino registados..
+        /// </summary>
+        public static string ArrendamentoPrerequisitosEmFalta {
+            get {
+                return ResourceManager.GetString("ArrendamentoPrerequisitosEmFalta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assunto em falta.
+        /// </summary>
+        public static string Assunto_em_falta {
+            get {
+                return ResourceManager.GetString("Assunto em falta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ativar.
+        /// </summary>
+        public static string Ativar {
+            get {
+                return ResourceManager.GetString("Ativar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atualização de Arrendamento.
+        /// </summary>
+        public static string Atualização_de_Arrendamento {
+            get {
+                return ResourceManager.GetString("Atualização de Arrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atualização de dados do Fiador.
+        /// </summary>
+        public static string Atualização_de_dados_do_Fiador {
+            get {
+                return ResourceManager.GetString("Atualização de dados do Fiador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atualização de dados do inquilino.
+        /// </summary>
+        public static string Atualização_de_dados_do_inquilino {
+            get {
+                return ResourceManager.GetString("Atualização de dados do inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atualização de renda.
+        /// </summary>
+        public static string Atualização_de_renda {
+            get {
+                return ResourceManager.GetString("Atualização de renda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atualização do termo do contrato.
+        /// </summary>
+        public static string Atualização_do_termo_do_contrato {
+            get {
+                return ResourceManager.GetString("Atualização do termo do contrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atualizar.
+        /// </summary>
+        public static string Atualizar {
+            get {
+                return ResourceManager.GetString("Atualizar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atualizar dados do documento.
+        /// </summary>
+        public static string Atualizar_dados_do_documento {
+            get {
+                return ResourceManager.GetString("Atualizar dados do documento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aumento {0}.
+        /// </summary>
+        public static string Aumento__0_ {
+            get {
+                return ResourceManager.GetString("Aumento {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aumento de renda.
+        /// </summary>
+        public static string Aumento_de_renda {
+            get {
+                return ResourceManager.GetString("Aumento de renda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aumentos de renda.
+        /// </summary>
+        public static string Aumentos_de_renda {
+            get {
+                return ResourceManager.GetString("Aumentos de renda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entrar.
+        /// </summary>
+        public static string AuthLogin {
+            get {
+                return ResourceManager.GetString("AuthLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registar.
+        /// </summary>
+        public static string AuthRegister {
+            get {
+                return ResourceManager.GetString("AuthRegister", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avaliador.
+        /// </summary>
+        public static string AvaliacoesAvaliador {
+            get {
+                return ResourceManager.GetString("AvaliacoesAvaliador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eliminar esta avaliação?.
+        /// </summary>
+        public static string AvaliacoesConfirmarEliminar {
+            get {
+                return ResourceManager.GetString("AvaliacoesConfirmarEliminar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data da avaliação.
+        /// </summary>
+        public static string AvaliacoesData {
+            get {
+                return ResourceManager.GetString("AvaliacoesData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avaliação eliminada..
+        /// </summary>
+        public static string AvaliacoesEliminada {
+            get {
+                return ResourceManager.GetString("AvaliacoesEliminada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique a data da avaliação..
+        /// </summary>
+        public static string AvaliacoesErroData {
+            get {
+                return ResourceManager.GetString("AvaliacoesErroData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione uma fração..
+        /// </summary>
+        public static string AvaliacoesErroFracao {
+            get {
+                return ResourceManager.GetString("AvaliacoesErroFracao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Só é possível registar avaliações para frações ativas e não alienadas..
+        /// </summary>
+        public static string AvaliacoesErroFracaoEstado {
+            get {
+                return ResourceManager.GetString("AvaliacoesErroFracaoEstado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique um valor superior a zero..
+        /// </summary>
+        public static string AvaliacoesErroValor {
+            get {
+                return ResourceManager.GetString("AvaliacoesErroValor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fora do património.
+        /// </summary>
+        public static string AvaliacoesEstadoAlienada {
+            get {
+                return ResourceManager.GetString("AvaliacoesEstadoAlienada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inativa.
+        /// </summary>
+        public static string AvaliacoesEstadoInativa {
+            get {
+                return ResourceManager.GetString("AvaliacoesEstadoInativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avaliação guardada..
+        /// </summary>
+        public static string AvaliacoesGuardada {
+            get {
+                return ResourceManager.GetString("AvaliacoesGuardada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registado em.
+        /// </summary>
+        public static string AvaliacoesRegistadoEm {
+            get {
+                return ResourceManager.GetString("AvaliacoesRegistadoEm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor da avaliação.
+        /// </summary>
+        public static string AvaliacoesValor {
+            get {
+                return ResourceManager.GetString("AvaliacoesValor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O acontecimento não é apagado: fica registado como anulado, com o motivo indicado..
+        /// </summary>
+        public static string AvisoAnularPasso {
+            get {
+                return ResourceManager.GetString("AvisoAnularPasso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Se o litígio resultou de rendas em atraso ou de revogação do contrato, as cartas enviadas ao inquilino — e as respetivas respostas — fazem parte do processo e são apresentadas na secção «Cartas do arrendamento» do dossier, com as datas de envio e de resposta..
+        /// </summary>
+        public static string AvisoCartasLitigio {
+            get {
+                return ResourceManager.GetString("AvisoCartasLitigio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to As categorias de litígio estão em português. Pode editá-las e traduzi-las em Categorias..
+        /// </summary>
+        public static string AvisoCategoriasPortugues {
+            get {
+                return ResourceManager.GetString("AvisoCategoriasPortugues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ao fechar o litígio, o processo fica apenas de leitura e não pode ser reaberto. Esta ação é irreversível..
+        /// </summary>
+        public static string AvisoFechoLitigioIrreversivel {
+            get {
+                return ResourceManager.GetString("AvisoFechoLitigioIrreversivel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A fração ficará livre e o arrendamento associado será terminado (fluxo normal de término)..
+        /// </summary>
+        public static string AvisoFicouLivre {
+            get {
+                return ResourceManager.GetString("AvisoFicouLivre", resourceCulture);
             }
         }
         
@@ -93,24 +977,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string btnCancelar {
             get {
                 return ResourceManager.GetString("btnCancelar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Copiar.
-        /// </summary>
-        public static string btnCopiar_error {
-            get {
-                return ResourceManager.GetString("btnCopiar_error", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Excluir.
-        /// </summary>
-        public static string btnExcluir {
-            get {
-                return ResourceManager.GetString("btnExcluir", resourceCulture);
             }
         }
         
@@ -151,33 +1017,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Listagem.
-        /// </summary>
-        public static string btnListar {
-            get {
-                return ResourceManager.GetString("btnListar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pesquisar.
-        /// </summary>
-        public static string btnLocalizar {
-            get {
-                return ResourceManager.GetString("btnLocalizar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Base de dados.
-        /// </summary>
-        public static string btnManutBD {
-            get {
-                return ResourceManager.GetString("btnManutBD", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Novo.
         /// </summary>
         public static string btnNovo {
@@ -196,20 +1035,20 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Guia de operações.
+        /// </summary>
+        public static string btnOperationalGuide {
+            get {
+                return ResourceManager.GetString("btnOperationalGuide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pesquisar.
         /// </summary>
         public static string btnPesquisar {
             get {
                 return ResourceManager.GetString("btnPesquisar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sair.
-        /// </summary>
-        public static string btnSair_error {
-            get {
-                return ResourceManager.GetString("btnSair_error", resourceCulture);
             }
         }
         
@@ -232,38 +1071,363 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Reportar problema.
+        ///   Looks up a localized string similar to Introduza o valor patrimonial e confirme o coeficiente antes de calcular..
         /// </summary>
-        public static string btnSendEmail {
+        public static string CalculadoraDadosInsuficientes {
             get {
-                return ResourceManager.GetString("btnSendEmail", resourceCulture);
+                return ResourceManager.GetString("CalculadoraDadosInsuficientes", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Utilizadores.
+        ///   Looks up a localized string similar to Selecione um imóvel e uma fração para poder calcular..
         /// </summary>
-        public static string btnUsers {
+        public static string CalculadoraSelecioneImovelEFracao {
             get {
-                return ResourceManager.GetString("btnUsers", resourceCulture);
+                return ResourceManager.GetString("CalculadoraSelecioneImovelEFracao", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cancelar marcação.
+        ///   Looks up a localized string similar to O imóvel selecionado não tem frações registadas. Registe uma fração para continuar..
         /// </summary>
-        public static string CancelarMarcacao {
+        public static string CalculadoraSemFracoes {
             get {
-                return ResourceManager.GetString("CancelarMarcacao", resourceCulture);
+                return ResourceManager.GetString("CalculadoraSemFracoes", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Cascata.
+        ///   Looks up a localized string similar to Não há imóveis registados. Registe um imóvel para utilizar a calculadora..
         /// </summary>
-        public static string cascadeToolStripMenuItem {
+        public static string CalculadoraSemImoveis {
             get {
-                return ResourceManager.GetString("cascadeToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString("CalculadoraSemImoveis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirme os dados da fração e os coeficientes antes de calcular..
+        /// </summary>
+        public static string CalculadoraVPTDadosInsuficientes {
+            get {
+                return ResourceManager.GetString("CalculadoraVPTDadosInsuficientes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Calcular IMI.
+        /// </summary>
+        public static string Calcular_IMI {
+            get {
+                return ResourceManager.GetString("Calcular IMI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Calcular VPT.
+        /// </summary>
+        public static string Calcular_VPT {
+            get {
+                return ResourceManager.GetString("Calcular VPT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Campo atualizado com sucesso!.
+        /// </summary>
+        public static string Campo_atualizado_com_sucesso_ {
+            get {
+                return ResourceManager.GetString("Campo atualizado com sucesso!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelamento de Processamento de rendas.
+        /// </summary>
+        public static string Cancelamento_de_Processamento_de_rendas {
+            get {
+                return ResourceManager.GetString("Cancelamento de Processamento de rendas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelar.
+        /// </summary>
+        public static string Cancelar {
+            get {
+                return ResourceManager.GetString("Cancelar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carrega imagem:.
+        /// </summary>
+        public static string Carrega_imagem_ {
+            get {
+                return ResourceManager.GetString("Carrega imagem:", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to carta atualiz. enviada.
+        /// </summary>
+        public static string carta_atualiz__enviada {
+            get {
+                return ResourceManager.GetString("carta atualiz. enviada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de alerta para pagamento em atraso (mês {0}  de {1}) já foi enviada!. Verifique, p.f..
+        /// </summary>
+        public static string Carta_de_alerta_para_pagamento_em_atraso__mês__0___de__1___já_foi_enviada___Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Carta de alerta para pagamento em atraso (mês {0}  de {1}) já foi enviada!. Verif" +
+                        "ique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de atraso de renda enviada em {0}.
+        /// </summary>
+        public static string Carta_de_atraso_de_renda_enviada_em__0_ {
+            get {
+                return ResourceManager.GetString("Carta de atraso de renda enviada em {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to carta de atualização de rendas?.
+        /// </summary>
+        public static string carta_de_atualização_de_rendas_ {
+            get {
+                return ResourceManager.GetString("carta de atualização de rendas?", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de atualização de rendas para o inquilino.
+        /// </summary>
+        public static string Carta_de_atualização_de_rendas_para_o_inquilino {
+            get {
+                return ResourceManager.GetString("Carta de atualização de rendas para o inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to carta de atualização de rendas para o inquilino?.
+        /// </summary>
+        public static string carta_de_atualização_de_rendas_para_o_inquilino_ {
+            get {
+                return ResourceManager.GetString("carta de atualização de rendas para o inquilino?", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de aviso - rendas em atraso.
+        /// </summary>
+        public static string Carta_de_aviso___rendas_em_atraso {
+            get {
+                return ResourceManager.GetString("Carta de aviso - rendas em atraso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to carta de aviso de renda(s) em atraso?.
+        /// </summary>
+        public static string carta_de_aviso_de_renda_s__em_atraso_ {
+            get {
+                return ResourceManager.GetString("carta de aviso de renda(s) em atraso?", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de oposição à renovação do contrato.
+        /// </summary>
+        public static string Carta_de_oposição_à_renovação_do_contrato {
+            get {
+                return ResourceManager.GetString("Carta de oposição à renovação do contrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to carta de oposição à renovação do contrato?.
+        /// </summary>
+        public static string carta_de_oposição_à_renovação_do_contrato_ {
+            get {
+                return ResourceManager.GetString("carta de oposição à renovação do contrato?", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de pagamento em atraso (mês {0}  de {1}) já foi enviada!. Verifique, p.f..
+        /// </summary>
+        public static string Carta_de_pagamento_em_atraso__mês__0___de__1___já_foi_enviada___Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Carta de pagamento em atraso (mês {0}  de {1}) já foi enviada!. Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de revogação enviada em {0}.
+        /// </summary>
+        public static string Carta_de_revogação_enviada_em__0_ {
+            get {
+                return ResourceManager.GetString("Carta de revogação enviada em {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta já foi enviada... Verifique, p.f..
+        /// </summary>
+        public static string Carta_já_foi_enviada____Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Carta já foi enviada... Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enviada em.
+        /// </summary>
+        public static string CartaEnviadaEm {
+            get {
+                return ResourceManager.GetString("CartaEnviadaEm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não enviada.
+        /// </summary>
+        public static string CartaNaoEnviada {
+            get {
+                return ResourceManager.GetString("CartaNaoEnviada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resposta em.
+        /// </summary>
+        public static string CartaRespondidaEm {
+            get {
+                return ResourceManager.GetString("CartaRespondidaEm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cartas de atualização de rendas.
+        /// </summary>
+        public static string Cartas_de_atualização_de_rendas {
+            get {
+                return ResourceManager.GetString("Cartas de atualização de rendas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cartas de atualização de rendas não foram emitidas para o ano corrente.
+        /// </summary>
+        public static string Cartas_de_atualização_de_rendas_não_foram_emitidas_para_o_ano_corrente {
+            get {
+                return ResourceManager.GetString("Cartas de atualização de rendas não foram emitidas para o ano corrente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cartas já foram enviadas para os pagamentos em atraso. Verifique, p.f..
+        /// </summary>
+        public static string Cartas_já_foram_enviadas_para_os_pagamentos_em_atraso__Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Cartas já foram enviadas para os pagamentos em atraso. Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cartas do arrendamento.
+        /// </summary>
+        public static string CartasDoArrendamento {
+            get {
+                return ResourceManager.GetString("CartasDoArrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem resposta registada.
+        /// </summary>
+        public static string CartaSemResposta {
+            get {
+                return ResourceManager.GetString("CartaSemResposta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Casas banho.
+        /// </summary>
+        public static string Casas_banho {
+            get {
+                return ResourceManager.GetString("Casas banho", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Categoria.
+        /// </summary>
+        public static string Categoria {
+            get {
+                return ResourceManager.GetString("Categoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ativa.
+        /// </summary>
+        public static string CategoriaAtiva {
+            get {
+                return ResourceManager.GetString("CategoriaAtiva", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Categoria em uso num litígio: não pode ser desativada..
+        /// </summary>
+        public static string CategoriaEmUso {
+            get {
+                return ResourceManager.GetString("CategoriaEmUso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Categoria guardada..
+        /// </summary>
+        public static string CategoriaGuardada {
+            get {
+                return ResourceManager.GetString("CategoriaGuardada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inativa.
+        /// </summary>
+        public static string CategoriaInativa {
+            get {
+                return ResourceManager.GetString("CategoriaInativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A categoria já existe..
+        /// </summary>
+        public static string CategoriaJaExiste {
+            get {
+                return ResourceManager.GetString("CategoriaJaExiste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Certificados Energéticos.
+        /// </summary>
+        public static string Certificados_Energéticos {
+            get {
+                return ResourceManager.GetString("Certificados Energéticos", resourceCulture);
             }
         }
         
@@ -277,56 +1441,857 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Fechar tudo.
+        ///   Looks up a localized string similar to Fechar.
         /// </summary>
-        public static string closeAllToolStripMenuItem {
+        public static string Close {
             get {
-                return ResourceManager.GetString("closeAllToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString("Close", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Código.
+        ///   Looks up a localized string similar to Cod. Pst..
         /// </summary>
-        public static string columnHeader1 {
+        public static string Cod__Pst_ {
             get {
-                return ResourceManager.GetString("columnHeader1", resourceCulture);
+                return ResourceManager.GetString("Cod. Pst.", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Descrição.
+        ///   Looks up a localized string similar to Código postal não devolveu dados... Inválido?.
         /// </summary>
-        public static string columnHeader2 {
+        public static string Código_postal_não_devolveu_dados____Inválido_ {
             get {
-                return ResourceManager.GetString("columnHeader2", resourceCulture);
+                return ResourceManager.GetString("Código postal não devolveu dados... Inválido?", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Confirma atualização dos registos marcados?.
+        ///   Looks up a localized string similar to Coeficiente.
         /// </summary>
-        public static string ConfirmarAtualizacao {
+        public static string Coeficiente {
             get {
-                return ResourceManager.GetString("ConfirmarAtualizacao", resourceCulture);
+                return ResourceManager.GetString("Coeficiente", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Confirma exclusão do registo?.
+        ///   Looks up a localized string similar to Coeficiente {0} {1}%.
         /// </summary>
-        public static string ConfirmarExclusao {
+        public static string Coeficiente__0___1__ {
             get {
-                return ResourceManager.GetString("ConfirmarExclusao", resourceCulture);
+                return ResourceManager.GetString("Coeficiente {0} {1}%", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Confirmar marcação.
+        ///   Looks up a localized string similar to Coef. afetação (Ca).
         /// </summary>
-        public static string ConfirmarMarcacao {
+        public static string Coeficiente_Afetação {
             get {
-                return ResourceManager.GetString("ConfirmarMarcacao", resourceCulture);
+                return ResourceManager.GetString("Coeficiente Afetação", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coef. localização (Cl).
+        /// </summary>
+        public static string Coeficiente_Localização {
+            get {
+                return ResourceManager.GetString("Coeficiente Localização", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coeficiente para o ano corrente não foi indicado. Verifique, por favor.
+        /// </summary>
+        public static string Coeficiente_para_o_ano_corrente_não_foi_indicado__Verifique__por_favor {
+            get {
+                return ResourceManager.GetString("Coeficiente para o ano corrente não foi indicado. Verifique, por favor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coef. qualidade/conforto (Cq).
+        /// </summary>
+        public static string Coeficiente_Qualidade_Conforto {
+            get {
+                return ResourceManager.GetString("Coeficiente Qualidade Conforto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coef. vetustez (Cv).
+        /// </summary>
+        public static string Coeficiente_Vetustez {
+            get {
+                return ResourceManager.GetString("Coeficiente Vetustez", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coeficientes de atualização de rendas.
+        /// </summary>
+        public static string Coeficientes_de_atualização_de_rendas {
+            get {
+                return ResourceManager.GetString("Coeficientes de atualização de rendas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coeficientes de IMI.
+        /// </summary>
+        public static string Coeficientes_de_IMI {
+            get {
+                return ResourceManager.GetString("Coeficientes de IMI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coeficientes IMI.
+        /// </summary>
+        public static string Coeficientes_IMI {
+            get {
+                return ResourceManager.GetString("Coeficientes IMI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comprador.
+        /// </summary>
+        public static string Comprador {
+            get {
+                return ResourceManager.GetString("Comprador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Concelho.
+        /// </summary>
+        public static string Concelho {
+            get {
+                return ResourceManager.GetString("Concelho", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configuração geral.
+        /// </summary>
+        public static string Configuração_geral {
+            get {
+                return ResourceManager.GetString("Configuração geral", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirma operação?.
+        /// </summary>
+        public static string Confirma_operação_ {
+            get {
+                return ResourceManager.GetString("Confirma operação?", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirmar anulação.
+        /// </summary>
+        public static string ConfirmarAnulacao {
+            get {
+                return ResourceManager.GetString("ConfirmarAnulacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirmar resolução.
+        /// </summary>
+        public static string ConfirmarResolucao {
+            get {
+                return ResourceManager.GetString("ConfirmarResolucao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Conta-corrente (10 ultºs movimentos).
+        /// </summary>
+        public static string Conta_corrente__10_ultºs_movimentos_ {
+            get {
+                return ResourceManager.GetString("Conta-corrente (10 ultºs movimentos)", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já existe uma exportação registada para este perfil e período. Continuar?.
+        /// </summary>
+        public static string ContabAvisoPeriodoJaExportado {
+            get {
+                return ResourceManager.GetString("ContabAvisoPeriodoJaExportado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preencha todos os campos obrigatórios do perfil..
+        /// </summary>
+        public static string ContabCamposObrigatorios {
+            get {
+                return ResourceManager.GetString("ContabCamposObrigatorios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Codificação.
+        /// </summary>
+        public static string ContabCodificacao {
+            get {
+                return ResourceManager.GetString("ContabCodificacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Codificação inválida. Escolha utf-8 (BOM) ou utf-8..
+        /// </summary>
+        public static string ContabCodificacaoInvalida {
+            get {
+                return ResourceManager.GetString("ContabCodificacaoInvalida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eliminar este perfil de exportação?.
+        /// </summary>
+        public static string ContabConfirmarEliminarPerfil {
+            get {
+                return ResourceManager.GetString("ContabConfirmarEliminarPerfil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Conta.
+        /// </summary>
+        public static string ContabConta {
+            get {
+                return ResourceManager.GetString("ContabConta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Conta destino.
+        /// </summary>
+        public static string ContabContaDestino {
+            get {
+                return ResourceManager.GetString("ContabContaDestino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Controlo.
+        /// </summary>
+        public static string ContabControlo {
+            get {
+                return ResourceManager.GetString("ContabControlo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportado em.
+        /// </summary>
+        public static string ContabDataExportacao {
+            get {
+                return ResourceManager.GetString("ContabDataExportacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique a data de início e a data de fim..
+        /// </summary>
+        public static string ContabDataObrigatoria {
+            get {
+                return ResourceManager.GetString("ContabDataObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data de início não pode ser posterior à data de fim..
+        /// </summary>
+        public static string ContabDataOrdem {
+            get {
+                return ResourceManager.GetString("ContabDataOrdem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decimal.
+        /// </summary>
+        public static string ContabDecimal {
+            get {
+                return ResourceManager.GetString("ContabDecimal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Descrição no destino.
+        /// </summary>
+        public static string ContabDescricaoDestino {
+            get {
+                return ResourceManager.GetString("ContabDescricaoDestino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Despesas.
+        /// </summary>
+        public static string ContabDespesas {
+            get {
+                return ResourceManager.GetString("ContabDespesas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Documento.
+        /// </summary>
+        public static string ContabDocumento {
+            get {
+                return ResourceManager.GetString("ContabDocumento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entidade.
+        /// </summary>
+        public static string ContabEntidade {
+            get {
+                return ResourceManager.GetString("ContabEntidade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preencha a conta destino ou limpe a descrição dessa linha..
+        /// </summary>
+        public static string ContabErroContaObrigatoria {
+            get {
+                return ResourceManager.GetString("ContabErroContaObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível exportar..
+        /// </summary>
+        public static string ContabErroExportar {
+            get {
+                return ResourceManager.GetString("ContabErroExportar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Formato de exportação inválido..
+        /// </summary>
+        public static string ContabErroFormato {
+            get {
+                return ResourceManager.GetString("ContabErroFormato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique o nome do perfil..
+        /// </summary>
+        public static string ContabErroNomeObrigatorio {
+            get {
+                return ResourceManager.GetString("ContabErroNomeObrigatorio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportação.
+        /// </summary>
+        public static string ContabExportacao {
+            get {
+                return ResourceManager.GetString("ContabExportacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportação concluída..
+        /// </summary>
+        public static string ContabExportacaoConcluida {
+            get {
+                return ResourceManager.GetString("ContabExportacaoConcluida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportar CSV.
+        /// </summary>
+        public static string ContabExportarCsv {
+            get {
+                return ResourceManager.GetString("ContabExportarCsv", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportar XLSX.
+        /// </summary>
+        public static string ContabExportarXlsx {
+            get {
+                return ResourceManager.GetString("ContabExportarXlsx", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Os totais não coincidem com a aplicação..
+        /// </summary>
+        public static string ContabFechamentoErro {
+            get {
+                return ResourceManager.GetString("ContabFechamentoErro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Totais conferem com a aplicação..
+        /// </summary>
+        public static string ContabFechamentoOk {
+            get {
+                return ResourceManager.GetString("ContabFechamentoOk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ficheiro.
+        /// </summary>
+        public static string ContabFicheiro {
+            get {
+                return ResourceManager.GetString("ContabFicheiro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Formato.
+        /// </summary>
+        public static string ContabFormato {
+            get {
+                return ResourceManager.GetString("ContabFormato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Formato de data.
+        /// </summary>
+        public static string ContabFormatoData {
+            get {
+                return ResourceManager.GetString("ContabFormatoData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O formato de data indicado não é válido (ex.: dd/MM/yyyy)..
+        /// </summary>
+        public static string ContabFormatoDataInvalido {
+            get {
+                return ResourceManager.GetString("ContabFormatoDataInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guardar perfil.
+        /// </summary>
+        public static string ContabGuardarPerfil {
+            get {
+                return ResourceManager.GetString("ContabGuardarPerfil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guarde o perfil antes de pré-visualizar..
+        /// </summary>
+        public static string ContabGuardarPerfilPrimeiro {
+            get {
+                return ResourceManager.GetString("ContabGuardarPerfilPrimeiro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Histórico de exportações.
+        /// </summary>
+        public static string ContabHistorico {
+            get {
+                return ResourceManager.GetString("ContabHistorico", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incluir despesas.
+        /// </summary>
+        public static string ContabIncluirDespesas {
+            get {
+                return ResourceManager.GetString("ContabIncluirDespesas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incluir rendas/recebimentos.
+        /// </summary>
+        public static string ContabIncluirRendas {
+            get {
+                return ResourceManager.GetString("ContabIncluirRendas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Linhas.
+        /// </summary>
+        public static string ContabLinhas {
+            get {
+                return ResourceManager.GetString("ContabLinhas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} linha(s) a exportar.
+        /// </summary>
+        public static string ContabLinhasResumo {
+            get {
+                return ResourceManager.GetString("ContabLinhasResumo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mapeamento contabilístico.
+        /// </summary>
+        public static string ContabMapeamento {
+            get {
+                return ResourceManager.GetString("ContabMapeamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Associe cada origem a uma conta destino. Linhas sem conta destino não são guardadas..
+        /// </summary>
+        public static string ContabMapeamentoAjuda {
+            get {
+                return ResourceManager.GetString("ContabMapeamentoAjuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Os totais do ficheiro não coincidem com os totais da aplicação..
+        /// </summary>
+        public static string ContabMensagemFechamento {
+            get {
+                return ResourceManager.GetString("ContabMensagemFechamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Existem origens sem mapeamento. Defina a conta destino antes de exportar..
+        /// </summary>
+        public static string ContabMensagemNaoMapeados {
+            get {
+                return ResourceManager.GetString("ContabMensagemNaoMapeados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to movimentos.
+        /// </summary>
+        public static string ContabMovimentos {
+            get {
+                return ResourceManager.GetString("ContabMovimentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Origens sem mapeamento.
+        /// </summary>
+        public static string ContabNaoMapeados {
+            get {
+                return ResourceManager.GetString("ContabNaoMapeados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Só são exportados recebimentos e despesas com valor diferente de zero..
+        /// </summary>
+        public static string ContabNotaExportacao {
+            get {
+                return ResourceManager.GetString("ContabNotaExportacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novo perfil.
+        /// </summary>
+        public static string ContabNovoPerfil {
+            get {
+                return ResourceManager.GetString("ContabNovoPerfil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Origem.
+        /// </summary>
+        public static string ContabOrigem {
+            get {
+                return ResourceManager.GetString("ContabOrigem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Categoria de despesa.
+        /// </summary>
+        public static string ContabOrigemCategoriaDespesa {
+            get {
+                return ResourceManager.GetString("ContabOrigemCategoriaDespesa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Descrição da origem.
+        /// </summary>
+        public static string ContabOrigemDescricao {
+            get {
+                return ResourceManager.GetString("ContabOrigemDescricao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rendimento (rendas).
+        /// </summary>
+        public static string ContabOrigemRenda {
+            get {
+                return ResourceManager.GetString("ContabOrigemRenda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de despesa.
+        /// </summary>
+        public static string ContabOrigemTipoDespesa {
+            get {
+                return ResourceManager.GetString("ContabOrigemTipoDespesa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de recebimento.
+        /// </summary>
+        public static string ContabOrigemTipoRecebimento {
+            get {
+                return ResourceManager.GetString("ContabOrigemTipoRecebimento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Perfil.
+        /// </summary>
+        public static string ContabPerfil {
+            get {
+                return ResourceManager.GetString("ContabPerfil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Perfil eliminado..
+        /// </summary>
+        public static string ContabPerfilEliminado {
+            get {
+                return ResourceManager.GetString("ContabPerfilEliminado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eliminar perfil.
+        /// </summary>
+        public static string ContabPerfilEliminar {
+            get {
+                return ResourceManager.GetString("ContabPerfilEliminar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Perfil guardado..
+        /// </summary>
+        public static string ContabPerfilGuardado {
+            get {
+                return ResourceManager.GetString("ContabPerfilGuardado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome do perfil.
+        /// </summary>
+        public static string ContabPerfilNome {
+            get {
+                return ResourceManager.GetString("ContabPerfilNome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Período.
+        /// </summary>
+        public static string ContabPeriodo {
+            get {
+                return ResourceManager.GetString("ContabPeriodo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pronto para exportar..
+        /// </summary>
+        public static string ContabPodeExportar {
+            get {
+                return ResourceManager.GetString("ContabPodeExportar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pré-visualização (primeiras 50 linhas).
+        /// </summary>
+        public static string ContabPreVisualizacaoLinhas {
+            get {
+                return ResourceManager.GetString("ContabPreVisualizacaoLinhas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pré-visualizar.
+        /// </summary>
+        public static string ContabPreVisualizar {
+            get {
+                return ResourceManager.GetString("ContabPreVisualizar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rendimentos.
+        /// </summary>
+        public static string ContabRendimentos {
+            get {
+                return ResourceManager.GetString("ContabRendimentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem mapeamento.
+        /// </summary>
+        public static string ContabSemMapeamento {
+            get {
+                return ResourceManager.GetString("ContabSemMapeamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não existem movimentos no período selecionado..
+        /// </summary>
+        public static string ContabSemMovimentos {
+            get {
+                return ResourceManager.GetString("ContabSemMovimentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione um perfil..
+        /// </summary>
+        public static string ContabSemPerfilSelecionado {
+            get {
+                return ResourceManager.GetString("ContabSemPerfilSelecionado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Separador.
+        /// </summary>
+        public static string ContabSeparador {
+            get {
+                return ResourceManager.GetString("ContabSeparador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O separador tem de ter exatamente um carácter (sem aspas nem mudança de linha) e ser diferente do separador decimal..
+        /// </summary>
+        public static string ContabSeparadorInvalido {
+            get {
+                return ResourceManager.GetString("ContabSeparadorInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione rendas e/ou despesas..
+        /// </summary>
+        public static string ContabTipoObrigatorio {
+            get {
+                return ResourceManager.GetString("ContabTipoObrigatorio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportação para contabilidade.
+        /// </summary>
+        public static string ContabTitulo {
+            get {
+                return ResourceManager.GetString("ContabTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Totais na aplicação.
+        /// </summary>
+        public static string ContabTotaisApp {
+            get {
+                return ResourceManager.GetString("ContabTotaisApp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Totais do ficheiro.
+        /// </summary>
+        public static string ContabTotaisFicheiro {
+            get {
+                return ResourceManager.GetString("ContabTotaisFicheiro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Totais por conta.
+        /// </summary>
+        public static string ContabTotaisPorConta {
+            get {
+                return ResourceManager.GetString("ContabTotaisPorConta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Utilizador.
+        /// </summary>
+        public static string ContabUtilizador {
+            get {
+                return ResourceManager.GetString("ContabUtilizador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contactos.
+        /// </summary>
+        public static string Contactos {
+            get {
+                return ResourceManager.GetString("Contactos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato de arrendamento.
+        /// </summary>
+        public static string Contrato_de_arrendamento {
+            get {
+                return ResourceManager.GetString("Contrato de arrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to contrato de arrendamento?.
+        /// </summary>
+        public static string contrato_de_arrendamento_ {
+            get {
+                return ResourceManager.GetString("contrato de arrendamento?", resourceCulture);
             }
         }
         
@@ -340,11 +2305,371 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cria ficheiros Zip de documentos e imagens.
+        /// </summary>
+        public static string Cria_ficheiros_Zip_de_documentos_e_imagens {
+            get {
+                return ResourceManager.GetString("Cria ficheiros Zip de documentos e imagens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Criação de Arrendamento.
+        /// </summary>
+        public static string Criação_de_Arrendamento {
+            get {
+                return ResourceManager.GetString("Criação de Arrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Criação de Contacto.
+        /// </summary>
+        public static string Criação_de_Contacto {
+            get {
+                return ResourceManager.GetString("Criação de Contacto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Criação de documento.
+        /// </summary>
+        public static string Criação_de_documento {
+            get {
+                return ResourceManager.GetString("Criação de documento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Criar arrendamento.
+        /// </summary>
+        public static string Criar_arrendamento {
+            get {
+                return ResourceManager.GetString("Criar arrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Criar Fiador.
+        /// </summary>
+        public static string Criar_Fiador {
+            get {
+                return ResourceManager.GetString("Criar Fiador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Criar registo de pagamento.
+        /// </summary>
+        public static string Criar_registo_de_pagamento {
+            get {
+                return ResourceManager.GetString("Criar registo de pagamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dados do Seguro.
+        /// </summary>
+        public static string Dados_do_Seguro {
+            get {
+                return ResourceManager.GetString("Dados do Seguro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dados foram alterados! Confirma cancelamento?.
+        /// </summary>
+        public static string Dados_foram_alterados__Confirma_cancelamento_ {
+            get {
+                return ResourceManager.GetString("Dados foram alterados! Confirma cancelamento?", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Operação inválida / Dados inválidos ou em falta.
         /// </summary>
         public static string DadosEmFalta {
             get {
                 return ResourceManager.GetString("DadosEmFalta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Antiguidade da dívida.
+        /// </summary>
+        public static string DashboardAging {
+            get {
+                return ResourceManager.GetString("DashboardAging", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contratos a terminar (90 dias).
+        /// </summary>
+        public static string DashboardContratosATerminar {
+            get {
+                return ResourceManager.GetString("DashboardContratosATerminar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de pagamento.
+        /// </summary>
+        public static string DashboardDataPagamento {
+            get {
+                return ResourceManager.GetString("DashboardDataPagamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Despesas.
+        /// </summary>
+        public static string DashboardDespesas {
+            get {
+                return ResourceManager.GetString("DashboardDespesas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dias.
+        /// </summary>
+        public static string DashboardDiasRestantes {
+            get {
+                return ResourceManager.GetString("DashboardDiasRestantes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Escalão.
+        /// </summary>
+        public static string DashboardEscalao {
+            get {
+                return ResourceManager.GetString("DashboardEscalao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 0–30 dias.
+        /// </summary>
+        public static string DashboardEscalao0a30 {
+            get {
+                return ResourceManager.GetString("DashboardEscalao0a30", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 31–60 dias.
+        /// </summary>
+        public static string DashboardEscalao31a60 {
+            get {
+                return ResourceManager.GetString("DashboardEscalao31a60", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 61–90 dias.
+        /// </summary>
+        public static string DashboardEscalao61a90 {
+            get {
+                return ResourceManager.GetString("DashboardEscalao61a90", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mais de 90 dias.
+        /// </summary>
+        public static string DashboardEscalaoMais90 {
+            get {
+                return ResourceManager.GetString("DashboardEscalaoMais90", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fluxo mensal: recebido vs despesas.
+        /// </summary>
+        public static string DashboardFluxoMensal {
+            get {
+                return ResourceManager.GetString("DashboardFluxoMensal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocupação.
+        /// </summary>
+        public static string DashboardOcupacao {
+            get {
+                return ResourceManager.GetString("DashboardOcupacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Próximos vencimentos (10 dias).
+        /// </summary>
+        public static string DashboardProximosVencimentos {
+            get {
+                return ResourceManager.GetString("DashboardProximosVencimentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Qtd..
+        /// </summary>
+        public static string DashboardQuantidade {
+            get {
+                return ResourceManager.GetString("DashboardQuantidade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recebido.
+        /// </summary>
+        public static string DashboardRecebido {
+            get {
+                return ResourceManager.GetString("DashboardRecebido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resumo da carteira.
+        /// </summary>
+        public static string DashboardResumoCarteira {
+            get {
+                return ResourceManager.GetString("DashboardResumoCarteira", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maiores dívidas por inquilino.
+        /// </summary>
+        public static string DashboardTopDevedores {
+            get {
+                return ResourceManager.GetString("DashboardTopDevedores", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data.
+        /// </summary>
+        public static string Data {
+            get {
+                return ResourceManager.GetString("Data", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de pagamento ({0}) inválida. Já existe movimento com data posterior! ({1}).
+        /// </summary>
+        public static string Data_de_pagamento___0___inválida__Já_existe_movimento_com_data_posterior____1__ {
+            get {
+                return ResourceManager.GetString("Data de pagamento ({0}) inválida. Já existe movimento com data posterior! ({1})", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de resposta em {0}.
+        /// </summary>
+        public static string Data_de_resposta_em__0_ {
+            get {
+                return ResourceManager.GetString("Data de resposta em {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data do último pagamento inválida (posterior à data corrente).....
+        /// </summary>
+        public static string Data_do_último_pagamento_inválida__posterior_à_data_corrente_____ {
+            get {
+                return ResourceManager.GetString("Data do último pagamento inválida (posterior à data corrente)....", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data-fim do contrato ou data do último pagamento inválida.....
+        /// </summary>
+        public static string Data_fim_do_contrato_ou_data_do_último_pagamento_inválida____ {
+            get {
+                return ResourceManager.GetString("Data-fim do contrato ou data do último pagamento inválida....", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data-fim inválida (antes: {0}). Corrija, p.f...
+        /// </summary>
+        public static string Data_fim_inválida__antes___0____Corrija__p_f__ {
+            get {
+                return ResourceManager.GetString("Data-fim inválida (antes: {0}). Corrija, p.f..", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data-início do contrato ou data do último pagamento inválida.....
+        /// </summary>
+        public static string Data_início_do_contrato_ou_data_do_último_pagamento_inválida____ {
+            get {
+                return ResourceManager.GetString("Data-início do contrato ou data do último pagamento inválida....", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data inválida ({0}) deverá ser data mínima.
+        /// </summary>
+        public static string Data_inválida___0___deverá_ser_data_mínima {
+            get {
+                return ResourceManager.GetString("Data inválida ({0}) deverá ser data mínima", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data inválida ({0}) posterior à data-corrente.
+        /// </summary>
+        public static string Data_inválida___0___posterior_à_data_corrente {
+            get {
+                return ResourceManager.GetString("Data inválida ({0}) posterior à data-corrente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data da retirada.
+        /// </summary>
+        public static string DataAlienacao {
+            get {
+                return ResourceManager.GetString("DataAlienacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de fecho.
+        /// </summary>
+        public static string DataFecho {
+            get {
+                return ResourceManager.GetString("DataFecho", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data início.
+        /// </summary>
+        public static string DataInicio {
+            get {
+                return ResourceManager.GetString("DataInicio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data limite.
+        /// </summary>
+        public static string DataLimite {
+            get {
+                return ResourceManager.GetString("DataLimite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data resolução.
+        /// </summary>
+        public static string DataResolucao {
+            get {
+                return ResourceManager.GetString("DataResolucao", resourceCulture);
             }
         }
         
@@ -358,11 +2683,272 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remoção de .
+        ///   Looks up a localized string similar to Depois.
         /// </summary>
-        public static string deletionMsg {
+        public static string Depois {
             get {
-                return ResourceManager.GetString("deletionMsg", resourceCulture);
+                return ResourceManager.GetString("Depois", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Desativar.
+        /// </summary>
+        public static string Desativar {
+            get {
+                return ResourceManager.GetString("Desativar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Descrição.
+        /// </summary>
+        public static string Descrição {
+            get {
+                return ResourceManager.GetString("Descrição", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Descrição da ação.
+        /// </summary>
+        public static string DescricaoAcao {
+            get {
+                return ResourceManager.GetString("DescricaoAcao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Descrição do documento.
+        /// </summary>
+        public static string DescricaoDocumento {
+            get {
+                return ResourceManager.GetString("DescricaoDocumento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Descrição.
+        /// </summary>
+        public static string DescricaoPasso {
+            get {
+                return ResourceManager.GetString("DescricaoPasso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Despesas.
+        /// </summary>
+        public static string Despesas {
+            get {
+                return ResourceManager.GetString("Despesas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destinatário em falta.
+        /// </summary>
+        public static string Destinatário_em_falta {
+            get {
+                return ResourceManager.GetString("Destinatário em falta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deve preencher Categoria e Tipo de documento.
+        /// </summary>
+        public static string Deve_preencher_Categoria_e_Tipo_de_documento {
+            get {
+                return ResourceManager.GetString("Deve preencher Categoria e Tipo de documento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dezembro.
+        /// </summary>
+        public static string Dezembro {
+            get {
+                return ResourceManager.GetString("Dezembro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome a apresentar.
+        /// </summary>
+        public static string Display_Name {
+            get {
+                return ResourceManager.GetString("Display Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Distrito.
+        /// </summary>
+        public static string Distrito {
+            get {
+                return ResourceManager.GetString("Distrito", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Doação.
+        /// </summary>
+        public static string Doacao {
+            get {
+                return ResourceManager.GetString("Doacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Doada.
+        /// </summary>
+        public static string Doada {
+            get {
+                return ResourceManager.GetString("Doada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Documento anexado..
+        /// </summary>
+        public static string DocumentoGuardado {
+            get {
+                return ResourceManager.GetString("DocumentoGuardado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já existe um documento com esse nome neste litígio..
+        /// </summary>
+        public static string DocumentoJaExiste {
+            get {
+                return ResourceManager.GetString("DocumentoJaExiste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Documentos.
+        /// </summary>
+        public static string Documentos {
+            get {
+                return ResourceManager.GetString("Documentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dt, Início.
+        /// </summary>
+        public static string Dt__Início {
+            get {
+                return ResourceManager.GetString("Dt, Início", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E-Mail.
+        /// </summary>
+        public static string E_Mail {
+            get {
+                return ResourceManager.GetString("E-Mail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to e-Mail do Destinatário.
+        /// </summary>
+        public static string e_Mail_do_Destinatário {
+            get {
+                return ResourceManager.GetString("e-Mail do Destinatário", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to e-Mail do Remetente.
+        /// </summary>
+        public static string e_Mail_do_Remetente {
+            get {
+                return ResourceManager.GetString("e-Mail do Remetente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E-mail não consta dos dados do inquilino....
+        /// </summary>
+        public static string E_mail_não_consta_dos_dados_do_inquilino___ {
+            get {
+                return ResourceManager.GetString("E-mail não consta dos dados do inquilino...", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to e-mail não informado!.
+        /// </summary>
+        public static string e_mail_não_informado_ {
+            get {
+                return ResourceManager.GetString("e-mail não informado!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar.
+        /// </summary>
+        public static string Editar {
+            get {
+                return ResourceManager.GetString("Editar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar dados de pagamento.
+        /// </summary>
+        public static string Editar_dados_de_pagamento {
+            get {
+                return ResourceManager.GetString("Editar dados de pagamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar dados do Fiador.
+        /// </summary>
+        public static string Editar_dados_do_Fiador {
+            get {
+                return ResourceManager.GetString("Editar dados do Fiador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar pagamento de renda.
+        /// </summary>
+        public static string Editar_pagamento_de_renda {
+            get {
+                return ResourceManager.GetString("Editar pagamento de renda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar ação.
+        /// </summary>
+        public static string EditarAcao {
+            get {
+                return ResourceManager.GetString("EditarAcao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar litígio.
+        /// </summary>
+        public static string EditarLitigio {
+            get {
+                return ResourceManager.GetString("EditarLitigio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar passo.
+        /// </summary>
+        public static string EditarPasso {
+            get {
+                return ResourceManager.GetString("EditarPasso", resourceCulture);
             }
         }
         
@@ -385,6 +2971,412 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Em dívida.
+        /// </summary>
+        public static string Em_dívida {
+            get {
+                return ResourceManager.GetString("Em dívida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Em falta.
+        /// </summary>
+        public static string Em_falta {
+            get {
+                return ResourceManager.GetString("Em falta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emite {0}.
+        /// </summary>
+        public static string Emite__0_ {
+            get {
+                return ResourceManager.GetString("Emite {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Em litígio.
+        /// </summary>
+        public static string EmLitigio {
+            get {
+                return ResourceManager.GetString("EmLitigio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ativar SSL.
+        /// </summary>
+        public static string Enable_Ssl {
+            get {
+                return ResourceManager.GetString("Enable Ssl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tem a certeza de que pretende terminar o contrato de.
+        /// </summary>
+        public static string EndLeaseConfirmText {
+            get {
+                return ResourceManager.GetString("EndLeaseConfirmText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não existe registo de carta de revogação enviada. O prazo legal é de {0} dias antes do fim do contrato — confirme se foi cumprido antes de continuar..
+        /// </summary>
+        public static string EndLeaseNoRevocationLetter {
+            get {
+                return ResourceManager.GetString("EndLeaseNoRevocationLetter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não existe registo de carta de revogação enviada. Confirme se o prazo legal foi cumprido antes de continuar..
+        /// </summary>
+        public static string EndLeaseNoRevocationLetterNoDeadline {
+            get {
+                return ResourceManager.GetString("EndLeaseNoRevocationLetterNoDeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de revogação enviada em {0}; aguarda resposta até {1} ({2} dias)..
+        /// </summary>
+        public static string EndLeaseRevocationAwaitingResponse {
+            get {
+                return ResourceManager.GetString("EndLeaseRevocationAwaitingResponse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de revogação enviada em {0}; o prazo de resposta de {1} dias terminou em {2}. Confirme a decisão antes de continuar..
+        /// </summary>
+        public static string EndLeaseRevocationResponseOverdue {
+            get {
+                return ResourceManager.GetString("EndLeaseRevocationResponseOverdue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta enviada em {0}, a menos de {1} dias do fim do contrato ({2}). Confirme se o prazo legal foi cumprido..
+        /// </summary>
+        public static string EndLeaseRevocationShortNotice {
+            get {
+                return ResourceManager.GetString("EndLeaseRevocationShortNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione um contrato ativo na grelha..
+        /// </summary>
+        public static string EndLeaseSelectActive {
+            get {
+                return ResourceManager.GetString("EndLeaseSelectActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato terminado e fração libertada com sucesso..
+        /// </summary>
+        public static string EndLeaseSuccess {
+            get {
+                return ResourceManager.GetString("EndLeaseSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato terminado, mas existe dívida pendente:.
+        /// </summary>
+        public static string EndLeaseSuccessWithDebt {
+            get {
+                return ResourceManager.GetString("EndLeaseSuccessWithDebt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Envio de carta ao inquilino.
+        /// </summary>
+        public static string Envio_de_carta_ao_inquilino {
+            get {
+                return ResourceManager.GetString("Envio de carta ao inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Envio de carta de atraso no pagamento.
+        /// </summary>
+        public static string Envio_de_carta_de_atraso_no_pagamento {
+            get {
+                return ResourceManager.GetString("Envio de carta de atraso no pagamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Envio de carta de atualização de renda.
+        /// </summary>
+        public static string Envio_de_carta_de_atualização_de_renda {
+            get {
+                return ResourceManager.GetString("Envio de carta de atualização de renda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Envio de carta de oposição à renovação.
+        /// </summary>
+        public static string Envio_de_carta_de_oposição_à_renovação {
+            get {
+                return ResourceManager.GetString("Envio de carta de oposição à renovação", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Envio de carta de revogação.
+        /// </summary>
+        public static string Envio_de_carta_de_revogação {
+            get {
+                return ResourceManager.GetString("Envio de carta de revogação", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Envio de cartas ao inquilino.
+        /// </summary>
+        public static string Envio_de_cartas_ao_inquilino {
+            get {
+                return ResourceManager.GetString("Envio de cartas ao inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao abrir contrato para visualização.
+        /// </summary>
+        public static string Erro_ao_abrir_contrato_para_visualização {
+            get {
+                return ResourceManager.GetString("Erro ao abrir contrato para visualização", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao acertar pagamento. Verifique log, p.f..
+        /// </summary>
+        public static string Erro_ao_acertar_pagamento__Verifique_log__p_f_ {
+            get {
+                return ResourceManager.GetString("Erro ao acertar pagamento. Verifique log, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao apagar mensagem.
+        /// </summary>
+        public static string Erro_ao_apagar_mensagem {
+            get {
+                return ResourceManager.GetString("Erro ao apagar mensagem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao atualizar dados.
+        /// </summary>
+        public static string Erro_ao_atualizar_dados {
+            get {
+                return ResourceManager.GetString("Erro ao atualizar dados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao atualizar data-fim do contrato (Arrendamentos).
+        /// </summary>
+        public static string Erro_ao_atualizar_data_fim_do_contrato__Arrendamentos_ {
+            get {
+                return ResourceManager.GetString("Erro ao atualizar data-fim do contrato (Arrendamentos)", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao cancelar! Verifique log, p.f..
+        /// </summary>
+        public static string Erro_ao_cancelar__Verifique_log__p_f_ {
+            get {
+                return ResourceManager.GetString("Erro ao cancelar! Verifique log, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao criar mensagem. Verifique log, p.f...
+        /// </summary>
+        public static string Erro_ao_criar_mensagem__Verifique_log__p_f__ {
+            get {
+                return ResourceManager.GetString("Erro ao criar mensagem. Verifique log, p.f..", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao inserir pagamento na base de dados.
+        /// </summary>
+        public static string Erro_ao_inserir_pagamento_na_base_de_dados {
+            get {
+                return ResourceManager.GetString("Erro ao inserir pagamento na base de dados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao ler Api.
+        /// </summary>
+        public static string Erro_ao_ler_Api {
+            get {
+                return ResourceManager.GetString("Erro ao ler Api", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao obter dados para emissão de carta.
+        /// </summary>
+        public static string Erro_ao_obter_dados_para_emissão_de_carta {
+            get {
+                return ResourceManager.GetString("Erro ao obter dados para emissão de carta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao pesquisar API (Inquilinos/AtualizaRendaInquilino).
+        /// </summary>
+        public static string Erro_ao_pesquisar_API__Inquilinos_AtualizaRendaInquilino_ {
+            get {
+                return ResourceManager.GetString("Erro ao pesquisar API (Inquilinos/AtualizaRendaInquilino)", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao pesquisar API (Inquilinos/AtualizaRendaInquilino_Manual).
+        /// </summary>
+        public static string Erro_ao_pesquisar_API__Inquilinos_AtualizaRendaInquilino_Manual_ {
+            get {
+                return ResourceManager.GetString("Erro ao pesquisar API (Inquilinos/AtualizaRendaInquilino_Manual)", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao registar envio de carta na BD ({0}). Processo terminou com erro! Contacte Administrador, p.f..
+        /// </summary>
+        public static string Erro_ao_registar_envio_de_carta_na_BD___0____Processo_terminou_com_erro__Contacte_Administrador__p_f_ {
+            get {
+                return ResourceManager.GetString("Erro ao registar envio de carta na BD ({0}). Processo terminou com erro! Contacte" +
+                        " Administrador, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao remover Arrendamento.
+        /// </summary>
+        public static string Erro_ao_remover_Arrendamento {
+            get {
+                return ResourceManager.GetString("Erro ao remover Arrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro na atualização da mensagem.
+        /// </summary>
+        public static string Erro_na_atualização_da_mensagem {
+            get {
+                return ResourceManager.GetString("Erro na atualização da mensagem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro na atualização de Arrendamento.
+        /// </summary>
+        public static string Erro_na_atualização_de_Arrendamento {
+            get {
+                return ResourceManager.GetString("Erro na atualização de Arrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro na criação de Arrendamento.
+        /// </summary>
+        public static string Erro_na_criação_de_Arrendamento {
+            get {
+                return ResourceManager.GetString("Erro na criação de Arrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro na criação de documento na ficha do Inquilino.
+        /// </summary>
+        public static string Erro_na_criação_de_documento_na_ficha_do_Inquilino {
+            get {
+                return ResourceManager.GetString("Erro na criação de documento na ficha do Inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro na emissão de carta. Verifique log, p.f..
+        /// </summary>
+        public static string Erro_na_emissão_de_carta__Verifique_log__p_f_ {
+            get {
+                return ResourceManager.GetString("Erro na emissão de carta. Verifique log, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro na inicialização. Verifique log, p.f..
+        /// </summary>
+        public static string Erro_na_inicialização__Verifique_log__p_f_ {
+            get {
+                return ResourceManager.GetString("Erro na inicialização. Verifique log, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro na na operação!.
+        /// </summary>
+        public static string Erro_na_na_operação_ {
+            get {
+                return ResourceManager.GetString("Erro na na operação!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro no módulo de Imóveis/Frações: {0}.
+        /// </summary>
+        public static string Erro_no_módulo_de_Imóveis_Frações___0_ {
+            get {
+                return ResourceManager.GetString("Erro no módulo de Imóveis/Frações: {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro no processo. Contacte Admin..
+        /// </summary>
+        public static string Erro_no_processo__Contacte_Admin_ {
+            get {
+                return ResourceManager.GetString("Erro no processo. Contacte Admin.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro no processo (Id não existe)... Verifique, p.f..
+        /// </summary>
+        public static string Erro_no_processo__Id_não_existe_____Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Erro no processo (Id não existe)... Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível gerar o contrato. Verifique os dados do contrato, do proprietário, do inquilino e da fração e tente novamente..
+        /// </summary>
+        public static string ErroGeracaoContrato {
+            get {
+                return ResourceManager.GetString("ErroGeracaoContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Erro.
         /// </summary>
         public static string ErroGeral {
@@ -394,11 +3386,119 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Erro ao listar. Verifique erros, p.f..
+        ///   Looks up a localized string similar to Error.
         /// </summary>
-        public static string ErroListagem {
+        public static string Error {
             get {
-                return ResourceManager.GetString("ErroListagem", resourceCulture);
+                return ResourceManager.GetString("Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error while processings monthly rents! ({0}). Please check log..
+        /// </summary>
+        public static string Error_while_processings_monthly_rents____0____Please_check_log_ {
+            get {
+                return ResourceManager.GetString("Error while processings monthly rents! ({0}). Please check log.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error while processings monthly rents! Check log, please..
+        /// </summary>
+        public static string Error_while_processings_monthly_rents__Check_log__please_ {
+            get {
+                return ResourceManager.GetString("Error while processings monthly rents! Check log, please.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Errors.
+        /// </summary>
+        public static string Errors {
+            get {
+                return ResourceManager.GetString("Errors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Esclareça com Administrador da aplicação, p.f..
+        /// </summary>
+        public static string Esclareça_com_Administrador_da_aplicação__p_f_ {
+            get {
+                return ResourceManager.GetString("Esclareça com Administrador da aplicação, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Escolha foto da propriedade, p.f..
+        /// </summary>
+        public static string Escolha_foto_da_propriedade__p_f_ {
+            get {
+                return ResourceManager.GetString("Escolha foto da propriedade, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Escolha Inquilino.
+        /// </summary>
+        public static string Escolha_Inquilino {
+            get {
+                return ResourceManager.GetString("Escolha Inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estado.
+        /// </summary>
+        public static string Estado {
+            get {
+                return ResourceManager.GetString("Estado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exceção encontrada..
+        /// </summary>
+        public static string Exceção_encontrada_ {
+            get {
+                return ResourceManager.GetString("Exceção encontrada.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Existem despesas com esse Tipo. Confirme, p.f..
+        /// </summary>
+        public static string Existem_despesas_com_esse_Tipo__Confirme__p_f_ {
+            get {
+                return ResourceManager.GetString("Existem despesas com esse Tipo. Confirme, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expandir tudo.
+        /// </summary>
+        public static string Expandir_tudo {
+            get {
+                return ResourceManager.GetString("Expandir tudo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportar pagamentos para Excel.
+        /// </summary>
+        public static string Exportar_pagamentos_para_Excel {
+            get {
+                return ResourceManager.GetString("Exportar pagamentos para Excel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Falha ao atualizar o campo..
+        /// </summary>
+        public static string Falha_ao_atualizar_o_campo_ {
+            get {
+                return ResourceManager.GetString("Falha ao atualizar o campo.", resourceCulture);
             }
         }
         
@@ -430,119 +3530,733 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Listagem de Utilizadores.
+        ///   Looks up a localized string similar to Fechar.
         /// </summary>
-        public static string frmPreviewUtilizadoresGenerico {
+        public static string Fechar {
             get {
-                return ResourceManager.GetString("frmPreviewUtilizadoresGenerico", resourceCulture);
+                return ResourceManager.GetString("Fechar", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Utilizadores.
+        ///   Looks up a localized string similar to Fevereiro.
         /// </summary>
-        public static string frmUsers {
+        public static string Fevereiro {
             get {
-                return ResourceManager.GetString("frmUsers", resourceCulture);
+                return ResourceManager.GetString("Fevereiro", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Acesso ao sistema .
+        ///   Looks up a localized string similar to Fiador não foi encontrado. Verifique, p.f..
         /// </summary>
-        public static string gpLogin {
+        public static string Fiador_não_foi_encontrado__Verifique__p_f_ {
             get {
-                return ResourceManager.GetString("gpLogin", resourceCulture);
+                return ResourceManager.GetString("Fiador não foi encontrado. Verifique, p.f.", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tipo de Pesquisa:.
+        ///   Looks up a localized string similar to Ficheiro {0} não existe no local indicado!.
         /// </summary>
-        public static string gpPesquisaBase {
+        public static string Ficheiro__0__não_existe_no_local_indicado_ {
             get {
-                return ResourceManager.GetString("gpPesquisaBase", resourceCulture);
+                return ResourceManager.GetString("Ficheiro {0} não existe no local indicado!", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ajuda.
+        ///   Looks up a localized string similar to Ficheiro não existe no local indicado! Verifique, p.f..
         /// </summary>
-        public static string helpMenu {
+        public static string Ficheiro_não_existe_no_local_indicado__Verifique__p_f_ {
             get {
-                return ResourceManager.GetString("helpMenu", resourceCulture);
+                return ResourceManager.GetString("Ficheiro não existe no local indicado! Verifique, p.f.", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Índice.
+        ///   Looks up a localized string similar to Ficheiro não existe no local previsto.
         /// </summary>
-        public static string indexToolStripMenuItem {
+        public static string Ficheiro_não_existe_no_local_previsto {
             get {
-                return ResourceManager.GetString("indexToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString("Ficheiro não existe no local previsto", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ano inválido.
+        ///   Looks up a localized string similar to Ficheiros.
         /// </summary>
-        public static string InvalidYear {
+        public static string Ficheiros {
             get {
-                return ResourceManager.GetString("InvalidYear", resourceCulture);
+                return ResourceManager.GetString("Ficheiros", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ano Edição.
+        ///   Looks up a localized string similar to Fração ficou livre.
         /// </summary>
-        public static string lblAnoEdicao {
+        public static string FicouLivre {
             get {
-                return ResourceManager.GetString("lblAnoEdicao", resourceCulture);
+                return ResourceManager.GetString("FicouLivre", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Apelido.
+        ///   Looks up a localized string similar to Fora do património.
         /// </summary>
-        public static string lblApelido {
+        public static string ForaDoPatrimonio {
             get {
-                return ResourceManager.GetString("lblApelido", resourceCulture);
+                return ResourceManager.GetString("ForaDoPatrimonio", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Género.
+        ///   Looks up a localized string similar to Foto.
         /// </summary>
-        public static string lblCategoria {
+        public static string Foto {
             get {
-                return ResourceManager.GetString("lblCategoria", resourceCulture);
+                return ResourceManager.GetString("Foto", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Código.
+        ///   Looks up a localized string similar to Fração.
         /// </summary>
-        public static string lblCodigo {
+        public static string Fração {
             get {
-                return ResourceManager.GetString("lblCodigo", resourceCulture);
+                return ResourceManager.GetString("Fração", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Confirmar Password: .
+        ///   Looks up a localized string similar to Fração não está disponível para arrendamento.
         /// </summary>
-        public static string lblConfirmarPassword {
+        public static string Fração_não_está_disponível_para_arrendamento {
             get {
-                return ResourceManager.GetString("lblConfirmarPassword", resourceCulture);
+                return ResourceManager.GetString("Fração não está disponível para arrendamento", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Digite o texto a ser pesquisado e tecle ENTER.
+        ///   Looks up a localized string similar to Fração não está livre para arrendamento....
         /// </summary>
-        public static string lblDescricao {
+        public static string Fração_não_está_livre_para_arrendamento___ {
             get {
-                return ResourceManager.GetString("lblDescricao", resourceCulture);
+                return ResourceManager.GetString("Fração não está livre para arrendamento...", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fração fora do património. Apenas leitura..
+        /// </summary>
+        public static string FracaoAlienadaReadOnly {
+            get {
+                return ResourceManager.GetString("FracaoAlienadaReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alugadas.
+        /// </summary>
+        public static string FracaoAlugada {
+            get {
+                return ResourceManager.GetString("FracaoAlugada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A fração tem histórico. Não pode ser apagada..
+        /// </summary>
+        public static string FracaoComHistoricoNaoApagavel {
+            get {
+                return ResourceManager.GetString("FracaoComHistoricoNaoApagavel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fração em litígio. Alterações bloqueadas até resolução..
+        /// </summary>
+        public static string FracaoEmLitigioReadOnly {
+            get {
+                return ResourceManager.GetString("FracaoEmLitigioReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fração não encontrada..
+        /// </summary>
+        public static string FracaoNaoEncontrada {
+            get {
+                return ResourceManager.GetString("FracaoNaoEncontrada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fora do património.
+        /// </summary>
+        public static string FracoesAlienadas {
+            get {
+                return ResourceManager.GetString("FracoesAlienadas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ativas.
+        /// </summary>
+        public static string FracoesAtivas {
+            get {
+                return ResourceManager.GetString("FracoesAtivas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to De.
+        /// </summary>
+        public static string From {
+            get {
+                return ResourceManager.GetString("From", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Garagem.
+        /// </summary>
+        public static string Garagem {
+            get {
+                return ResourceManager.GetString("Garagem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gás.
+        /// </summary>
+        public static string Gás {
+            get {
+                return ResourceManager.GetString("Gás", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geração de contrato e criação de documento na ficha do Inquilino.
+        /// </summary>
+        public static string Geração_de_contrato_e_criação_de_documento_na_ficha_do_Inquilino {
+            get {
+                return ResourceManager.GetString("Geração de contrato e criação de documento na ficha do Inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gestão de coeficientes.
+        /// </summary>
+        public static string Gestão_de_coeficientes {
+            get {
+                return ResourceManager.GetString("Gestão de coeficientes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gravar.
+        /// </summary>
+        public static string Gravar {
+            get {
+                return ResourceManager.GetString("Gravar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gravar dados do Documento.
+        /// </summary>
+        public static string Gravar_dados_do_Documento {
+            get {
+                return ResourceManager.GetString("Gravar dados do Documento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gravar dados do Fiador .
+        /// </summary>
+        public static string Gravar_dados_do_Fiador_ {
+            get {
+                return ResourceManager.GetString("Gravar dados do Fiador ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guardar.
+        /// </summary>
+        public static string Guardar {
+            get {
+                return ResourceManager.GetString("Guardar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível carregar o guia: {0}.
+        /// </summary>
+        public static string GuideFileLoadError {
+            get {
+                return ResourceManager.GetString("GuideFileLoadError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível encontrar o guia de operações..
+        /// </summary>
+        public static string GuideFileNotFound {
+            get {
+                return ResourceManager.GetString("GuideFileNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Há cartas de aviso que não foram enviadas!. Verifique, p.f..
+        /// </summary>
+        public static string Há_cartas_de_aviso_que_não_foram_enviadas___Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Há cartas de aviso que não foram enviadas!. Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Há indicação de {0} {1}..
+        /// </summary>
+        public static string Há_indicação_de__0___1__ {
+            get {
+                return ResourceManager.GetString("Há indicação de {0} {1}.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível carregar o manual: {0}.
+        /// </summary>
+        public static string HelpFileLoadError {
+            get {
+                return ResourceManager.GetString("HelpFileLoadError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível encontrar o manual do utilizador..
+        /// </summary>
+        public static string HelpFileNotFound {
+            get {
+                return ResourceManager.GetString("HelpFileNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voltar ao topo.
+        /// </summary>
+        public static string HelpScrollToTop {
+            get {
+                return ResourceManager.GetString("HelpScrollToTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Histórico.
+        /// </summary>
+        public static string Historico {
+            get {
+                return ResourceManager.GetString("Historico", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comparação: {0} / {1}.
+        /// </summary>
+        public static string home_compare_label {
+            get {
+                return ResourceManager.GetString("home-compare-label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Os valores de IMI, IRS e Seguros abaixo são uma estimativa com base nos dados atuais..
+        /// </summary>
+        public static string home_historical_estimate {
+            get {
+                return ResourceManager.GetString("home-historical-estimate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Servidor.
+        /// </summary>
+        public static string Host {
+            get {
+                return ResourceManager.GetString("Host", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome do servidor.
+        /// </summary>
+        public static string Hostname {
+            get {
+                return ResourceManager.GetString("Hostname", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 1.
+        /// </summary>
+        public static string Image_1 {
+            get {
+                return ResourceManager.GetString("Image 1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 2.
+        /// </summary>
+        public static string Image_2 {
+            get {
+                return ResourceManager.GetString("Image 2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 3.
+        /// </summary>
+        public static string Image_3 {
+            get {
+                return ResourceManager.GetString("Image 3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 4.
+        /// </summary>
+        public static string Image_4 {
+            get {
+                return ResourceManager.GetString("Image 4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 5.
+        /// </summary>
+        public static string Image_5 {
+            get {
+                return ResourceManager.GetString("Image 5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 6.
+        /// </summary>
+        public static string Image_6 {
+            get {
+                return ResourceManager.GetString("Image 6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 7.
+        /// </summary>
+        public static string Image_7 {
+            get {
+                return ResourceManager.GetString("Image 7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 8.
+        /// </summary>
+        public static string Image_8 {
+            get {
+                return ResourceManager.GetString("Image 8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image 9.
+        /// </summary>
+        public static string Image_9 {
+            get {
+                return ResourceManager.GetString("Image 9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imagem.
+        /// </summary>
+        public static string Imagem {
+            get {
+                return ResourceManager.GetString("Imagem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imagem_{0}.
+        /// </summary>
+        public static string Imagem__0_ {
+            get {
+                return ResourceManager.GetString("Imagem_{0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imagem da propriedade.
+        /// </summary>
+        public static string Imagem_da_propriedade {
+            get {
+                return ResourceManager.GetString("Imagem da propriedade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imóveis/Frações.
+        /// </summary>
+        public static string Imóveis_Frações {
+            get {
+                return ResourceManager.GetString("Imóveis/Frações", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alugados.
+        /// </summary>
+        public static string ImoveisAlugados {
+            get {
+                return ResourceManager.GetString("ImoveisAlugados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imóvel.
+        /// </summary>
+        public static string Imóvel {
+            get {
+                return ResourceManager.GetString("Imóvel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O imóvel tem frações associadas. Não pode ser apagado..
+        /// </summary>
+        public static string ImovelComFracoesNaoApagavel {
+            get {
+                return ResourceManager.GetString("ImovelComFracoesNaoApagavel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imóvel apenas em histórico. Não pode ser alterado..
+        /// </summary>
+        public static string ImovelHistoricoReadOnly {
+            get {
+                return ResourceManager.GetString("ImovelHistoricoReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imputação de despesas.
+        /// </summary>
+        public static string Imputação_de_despesas {
+            get {
+                return ResourceManager.GetString("Imputação de despesas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique o motivo da anulação..
+        /// </summary>
+        public static string IndiqueMotivoAnulacao {
+            get {
+                return ResourceManager.GetString("IndiqueMotivoAnulacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Info.
+        /// </summary>
+        public static string Info {
+            get {
+                return ResourceManager.GetString("Info", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe valor da renda, p.f..
+        /// </summary>
+        public static string Informe_valor_da_renda__p_f_ {
+            get {
+                return ResourceManager.GetString("Informe valor da renda, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inicializar tabelas.
+        /// </summary>
+        public static string Inicializar_tabelas {
+            get {
+                return ResourceManager.GetString("Inicializar tabelas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inicializar tabelas de pagamentos.
+        /// </summary>
+        public static string Inicializar_tabelas_de_pagamentos {
+            get {
+                return ResourceManager.GetString("Inicializar tabelas de pagamentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inquilino.
+        /// </summary>
+        public static string Inquilino {
+            get {
+                return ResourceManager.GetString("Inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inquilino não tem contrato de arrendamento! Verifique, p.f.
+        /// </summary>
+        public static string Inquilino_não_tem_contrato_de_arrendamento__Verifique__p_f {
+            get {
+                return ResourceManager.GetString("Inquilino não tem contrato de arrendamento! Verifique, p.f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inquilino não tem pagamentos em atraso!. Verifique, p.f..
+        /// </summary>
+        public static string Inquilino_não_tem_pagamentos_em_atraso___Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Inquilino não tem pagamentos em atraso!. Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inquilino não tem rendas em atraso! Verifique, p.f.
+        /// </summary>
+        public static string Inquilino_não_tem_rendas_em_atraso__Verifique__p_f {
+            get {
+                return ResourceManager.GetString("Inquilino não tem rendas em atraso! Verifique, p.f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inquilino tem contrato de arrendamento ativo! Verifique, p.f..
+        /// </summary>
+        public static string Inquilino_tem_contrato_de_arrendamento_ativo__Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Inquilino tem contrato de arrendamento ativo! Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Integrações.
+        /// </summary>
+        public static string Integrações {
+            get {
+                return ResourceManager.GetString("Integrações", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já existe arrendamento ativo para essa fração.
+        /// </summary>
+        public static string Já_existe_arrendamento_ativo_para_essa_fração {
+            get {
+                return ResourceManager.GetString("Já existe arrendamento ativo para essa fração", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f..
+        /// </summary>
+        public static string Já_foi_efetuado_o_aumento_de_renda_para_este_inquilino__Verifique_histórico__p_f_ {
+            get {
+                return ResourceManager.GetString("Já foi efetuado o aumento de renda para este inquilino. Verifique histórico, p.f." +
+                        "", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já foi enviada carta de aumento para o ano corrente.  Verifique histórico, p.f..
+        /// </summary>
+        public static string Já_foi_enviada_carta_de_aumento_para_o_ano_corrente___Verifique_histórico__p_f_ {
+            get {
+                return ResourceManager.GetString("Já foi enviada carta de aumento para o ano corrente.  Verifique histórico, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já foi enviada uma carta de oposição... Verifique, p.f..
+        /// </summary>
+        public static string Já_foi_enviada_uma_carta_de_oposição____Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Já foi enviada uma carta de oposição... Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já foi enviada uma carta de oposição e Inquilino ainda não respondeu (limite: {0})... Verifique, p.f..
+        /// </summary>
+        public static string Já_foi_enviada_uma_carta_de_oposição_e_Inquilino_ainda_não_respondeu__limite___0______Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Já foi enviada uma carta de oposição e Inquilino ainda não respondeu (limite: {0}" +
+                        ")... Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já foi enviada uma carta de oposição e Inquilino já respondeu... Verifique, p.f..
+        /// </summary>
+        public static string Já_foi_enviada_uma_carta_de_oposição_e_Inquilino_já_respondeu____Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Já foi enviada uma carta de oposição e Inquilino já respondeu... Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já existe um litígio aberto para esta fração..
+        /// </summary>
+        public static string JaExisteLitigioAberto {
+            get {
+                return ResourceManager.GetString("JaExisteLitigioAberto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Janeiro.
+        /// </summary>
+        public static string Janeiro {
+            get {
+                return ResourceManager.GetString("Janeiro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Julho.
+        /// </summary>
+        public static string Julho {
+            get {
+                return ResourceManager.GetString("Julho", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Junho.
+        /// </summary>
+        public static string Junho {
+            get {
+                return ResourceManager.GetString("Junho", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lado.
+        /// </summary>
+        public static string Lado {
+            get {
+                return ResourceManager.GetString("Lado", resourceCulture);
             }
         }
         
@@ -556,29 +4270,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Guardado em.
-        /// </summary>
-        public static string lblDescricaoLocalArquivo {
-            get {
-                return ResourceManager.GetString("lblDescricaoLocalArquivo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to e-mail.
         /// </summary>
         public static string lblEmail {
             get {
                 return ResourceManager.GetString("lblEmail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to e-mail.
-        /// </summary>
-        public static string lblEMailEditora {
-            get {
-                return ResourceManager.GetString("lblEMailEditora", resourceCulture);
             }
         }
         
@@ -592,57 +4288,12 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Escolha Role.
-        /// </summary>
-        public static string lblEscolhaRole {
-            get {
-                return ResourceManager.GetString("lblEscolhaRole", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Foi encontrada uma excepção não controlada pelo programa.
         ///Pode copiar o detalhe ou reportar o problema por e-mail..
         /// </summary>
         public static string lblExplanation {
             get {
                 return ResourceManager.GetString("lblExplanation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Exportar.
-        /// </summary>
-        public static string lblExportar {
-            get {
-                return ResourceManager.GetString("lblExportar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Guardado em.
-        /// </summary>
-        public static string lblGuardadoEm {
-            get {
-                return ResourceManager.GetString("lblGuardadoEm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hora.
-        /// </summary>
-        public static string lblHora {
-            get {
-                return ResourceManager.GetString("lblHora", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Lido?.
-        /// </summary>
-        public static string lblLido {
-            get {
-                return ResourceManager.GetString("lblLido", resourceCulture);
             }
         }
         
@@ -665,110 +4316,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to O que aconteceu?.
-        /// </summary>
-        public static string lblMessage {
-            get {
-                return ResourceManager.GetString("lblMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Morada.
-        /// </summary>
-        public static string lblMoradaEditora {
-            get {
-                return ResourceManager.GetString("lblMoradaEditora", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Movimento.
-        /// </summary>
-        public static string lblMovimento {
-            get {
-                return ResourceManager.GetString("lblMovimento", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Dt. Nascº.
-        /// </summary>
-        public static string lblNascAutor {
-            get {
-                return ResourceManager.GetString("lblNascAutor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Nome.
         /// </summary>
         public static string lblNomeAutor {
             get {
                 return ResourceManager.GetString("lblNomeAutor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Descrição.
-        /// </summary>
-        public static string lblNomeEditora {
-            get {
-                return ResourceManager.GetString("lblNomeEditora", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Páginas.
-        /// </summary>
-        public static string lblPaginas {
-            get {
-                return ResourceManager.GetString("lblPaginas", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Password:.
-        /// </summary>
-        public static string lblPassword {
-            get {
-                return ResourceManager.GetString("lblPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Preço.
-        /// </summary>
-        public static string lblPreco {
-            get {
-                return ResourceManager.GetString("lblPreco", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to .
-        /// </summary>
-        public static string lblProcess {
-            get {
-                return ResourceManager.GetString("lblProcess", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Capa.
-        /// </summary>
-        public static string lblPubCover {
-            get {
-                return ResourceManager.GetString("lblPubCover", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Classificação.
-        /// </summary>
-        public static string lblRating {
-            get {
-                return ResourceManager.GetString("lblRating", resourceCulture);
             }
         }
         
@@ -782,38 +4334,20 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to site.
+        ///   Looks up a localized string similar to Tema escuro.
         /// </summary>
-        public static string lblSiteEditora {
+        public static string LblThemeDark {
             get {
-                return ResourceManager.GetString("lblSiteEditora", resourceCulture);
+                return ResourceManager.GetString("LblThemeDark", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Telefone.
+        ///   Looks up a localized string similar to Tema claro.
         /// </summary>
-        public static string lblTelefoneEditora {
+        public static string LblThemeLight {
             get {
-                return ResourceManager.GetString("lblTelefoneEditora", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Telemóvel.
-        /// </summary>
-        public static string lblTelemovel {
-            get {
-                return ResourceManager.GetString("lblTelemovel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Tipo:.
-        /// </summary>
-        public static string lblTipoUtilizador {
-            get {
-                return ResourceManager.GetString("lblTipoUtilizador", resourceCulture);
+                return ResourceManager.GetString("LblThemeLight", resourceCulture);
             }
         }
         
@@ -827,33 +4361,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Últ. alteração Pwd.
-        /// </summary>
-        public static string lblUltAltPassord {
-            get {
-                return ResourceManager.GetString("lblUltAltPassord", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Últ. login.
-        /// </summary>
-        public static string lblUltLogin {
-            get {
-                return ResourceManager.GetString("lblUltLogin", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nome.
-        /// </summary>
-        public static string lblUserName {
-            get {
-                return ResourceManager.GetString("lblUserName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Utilizador.
         /// </summary>
         public static string lblUtilizador {
@@ -863,20 +4370,723 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ler Pdf.
+        ///   Looks up a localized string similar to Contrato do inquilino {0} ({1}) vai chegar ao fim — renovação prevista.
         /// </summary>
-        public static string LerPdf {
+        public static string LeaseEndingAutoRenewal {
             get {
-                return ResourceManager.GetString("LerPdf", resourceCulture);
+                return ResourceManager.GetString("LeaseEndingAutoRenewal", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MenuStrip.
+        ///   Looks up a localized string similar to Ativos.
         /// </summary>
-        public static string MainMenuStrip {
+        public static string LeaseFilterActive {
             get {
-                return ResourceManager.GetString("MainMenuStrip", resourceCulture);
+                return ResourceManager.GetString("LeaseFilterActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Todos.
+        /// </summary>
+        public static string LeaseFilterAll {
+            get {
+                return ResourceManager.GetString("LeaseFilterAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Histórico.
+        /// </summary>
+        public static string LeaseFilterHistory {
+            get {
+                return ResourceManager.GetString("LeaseFilterHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estado.
+        /// </summary>
+        public static string LeaseState {
+            get {
+                return ResourceManager.GetString("LeaseState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ativo.
+        /// </summary>
+        public static string LeaseStateActive {
+            get {
+                return ResourceManager.GetString("LeaseStateActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Histórico.
+        /// </summary>
+        public static string LeaseStateHistorical {
+            get {
+                return ResourceManager.GetString("LeaseStateHistorical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lei vigente.
+        /// </summary>
+        public static string Lei_vigente {
+            get {
+                return ResourceManager.GetString("Lei vigente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leitura de pdf.
+        /// </summary>
+        public static string Leitura_de_pdf {
+            get {
+                return ResourceManager.GetString("Leitura de pdf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Licença de Habitação.
+        /// </summary>
+        public static string Licença_de_Habitação {
+            get {
+                return ResourceManager.GetString("Licença de Habitação", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Limpar.
+        /// </summary>
+        public static string Limpar {
+            get {
+                return ResourceManager.GetString("Limpar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Listagem de arrendamentos.
+        /// </summary>
+        public static string Listagem_de_arrendamentos {
+            get {
+                return ResourceManager.GetString("Listagem de arrendamentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Em litígio.
+        /// </summary>
+        public static string LitigioAberto {
+            get {
+                return ResourceManager.GetString("LitigioAberto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ações.
+        /// </summary>
+        public static string LitigioAcoes {
+            get {
+                return ResourceManager.GetString("LitigioAcoes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ações pendentes.
+        /// </summary>
+        public static string LitigioAcoesPendentes {
+            get {
+                return ResourceManager.GetString("LitigioAcoesPendentes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Existem ações pendentes neste litígio. Conclua-as ou cancele-as antes de o fechar..
+        /// </summary>
+        public static string LitigioAcoesPendentesBloqueiamFecho {
+            get {
+                return ResourceManager.GetString("LitigioAcoesPendentesBloqueiamFecho", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Acontecimentos.
+        /// </summary>
+        public static string LitigioAcontecimentos {
+            get {
+                return ResourceManager.GetString("LitigioAcontecimentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anexar documento.
+        /// </summary>
+        public static string LitigioAnexarDocumento {
+            get {
+                return ResourceManager.GetString("LitigioAnexarDocumento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arraste o ficheiro para aqui ou clique para selecionar (máx. 20 MB)..
+        /// </summary>
+        public static string LitigioArrasteDocumento {
+            get {
+                return ResourceManager.GetString("LitigioArrasteDocumento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Categorias.
+        /// </summary>
+        public static string LitigioCategorias {
+            get {
+                return ResourceManager.GetString("LitigioCategorias", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Litígio criado com sucesso..
+        /// </summary>
+        public static string LitigioCriadoSucesso {
+            get {
+                return ResourceManager.GetString("LitigioCriadoSucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Documentos.
+        /// </summary>
+        public static string LitigioDocumentos {
+            get {
+                return ResourceManager.GetString("LitigioDocumentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to em atraso.
+        /// </summary>
+        public static string LitigioEmAtraso {
+            get {
+                return ResourceManager.GetString("LitigioEmAtraso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aberto.
+        /// </summary>
+        public static string LitigioEstadoAberto {
+            get {
+                return ResourceManager.GetString("LitigioEstadoAberto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estado do litígio atualizado..
+        /// </summary>
+        public static string LitigioEstadoAlterado {
+            get {
+                return ResourceManager.GetString("LitigioEstadoAlterado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Em fase judicial.
+        /// </summary>
+        public static string LitigioEstadoJudicial {
+            get {
+                return ResourceManager.GetString("LitigioEstadoJudicial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Em negociação.
+        /// </summary>
+        public static string LitigioEstadoNegociacao {
+            get {
+                return ResourceManager.GetString("LitigioEstadoNegociacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Em tratamento.
+        /// </summary>
+        public static string LitigioEstadoTratamento {
+            get {
+                return ResourceManager.GetString("LitigioEstadoTratamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportar PDF.
+        /// </summary>
+        public static string LitigioExportarPdf {
+            get {
+                return ResourceManager.GetString("LitigioExportarPdf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível gerar o PDF do dossier..
+        /// </summary>
+        public static string LitigioExportPdfErro {
+            get {
+                return ResourceManager.GetString("LitigioExportPdfErro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dossier de litígio.
+        /// </summary>
+        public static string LitigioExportPdfTitulo {
+            get {
+                return ResourceManager.GetString("LitigioExportPdfTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Litígio resolvido: os passos são apenas de leitura..
+        /// </summary>
+        public static string LitigioFechadoPassosReadOnly {
+            get {
+                return ResourceManager.GetString("LitigioFechadoPassosReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Litígio fechado: dados, ações e acontecimentos são apenas de leitura..
+        /// </summary>
+        public static string LitigioFechadoReadOnly {
+            get {
+                return ResourceManager.GetString("LitigioFechadoReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A mostrar litígios da fração.
+        /// </summary>
+        public static string LitigioFiltroFracao {
+            get {
+                return ResourceManager.GetString("LitigioFiltroFracao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A mostrar litígios do inquilino.
+        /// </summary>
+        public static string LitigioFiltroInquilino {
+            get {
+                return ResourceManager.GetString("LitigioFiltroInquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Litígio atualizado com sucesso..
+        /// </summary>
+        public static string LitigioGuardadoSucesso {
+            get {
+                return ResourceManager.GetString("LitigioGuardadoSucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nova ação.
+        /// </summary>
+        public static string LitigioNovaAcao {
+            get {
+                return ResourceManager.GetString("LitigioNovaAcao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passar para.
+        /// </summary>
+        public static string LitigioPassarPara {
+            get {
+                return ResourceManager.GetString("LitigioPassarPara", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to pendentes.
+        /// </summary>
+        public static string LitigioPendentes {
+            get {
+                return ResourceManager.GetString("LitigioPendentes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resolvido.
+        /// </summary>
+        public static string LitigioResolvido {
+            get {
+                return ResourceManager.GetString("LitigioResolvido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Litígio resolvido..
+        /// </summary>
+        public static string LitigioResolvidoSucesso {
+            get {
+                return ResourceManager.GetString("LitigioResolvidoSucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem ações registadas..
+        /// </summary>
+        public static string LitigioSemAcoes {
+            get {
+                return ResourceManager.GetString("LitigioSemAcoes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Litígio sem arrendamento associado: não há cartas para mostrar..
+        /// </summary>
+        public static string LitigioSemArrendamento {
+            get {
+                return ResourceManager.GetString("LitigioSemArrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem arrendamento (opcional).
+        /// </summary>
+        public static string LitigioSemArrendamentoOpcional {
+            get {
+                return ResourceManager.GetString("LitigioSemArrendamentoOpcional", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem documentos anexados..
+        /// </summary>
+        public static string LitigioSemDocumentos {
+            get {
+                return ResourceManager.GetString("LitigioSemDocumentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem resolução.
+        /// </summary>
+        public static string LitigioSemResolucao {
+            get {
+                return ResourceManager.GetString("LitigioSemResolucao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível anexar o documento..
+        /// </summary>
+        public static string LitigioUploadErro {
+            get {
+                return ResourceManager.GetString("LitigioUploadErro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log Viewer.
+        /// </summary>
+        public static string Log_Viewer {
+            get {
+                return ResourceManager.GetString("Log Viewer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logins.
+        /// </summary>
+        public static string Logins {
+            get {
+                return ResourceManager.GetString("Logins", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tradução de cortesia. A versão portuguesa prevalece; este documento não substitui o original em português..
+        /// </summary>
+        public static string lt_courtesy_banner {
+            get {
+                return ResourceManager.GetString("lt-courtesy-banner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Idioma do documento.
+        /// </summary>
+        public static string lt_doc_language {
+            get {
+                return ResourceManager.GetString("lt-doc-language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao carregar o ficheiro ({0})..
+        /// </summary>
+        public static string lt_file_load_error {
+            get {
+                return ResourceManager.GetString("lt-file-load-error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ficheiro ({0}) não encontrado. Verifique..
+        /// </summary>
+        public static string lt_file_not_found {
+            get {
+                return ResourceManager.GetString("lt-file-not-found", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O ficheiro não foi carregado da localização esperada..
+        /// </summary>
+        public static string lt_file_not_loaded {
+            get {
+                return ResourceManager.GetString("lt-file-not-loaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Modelos de carta.
+        /// </summary>
+        public static string lt_file_not_loaded_title {
+            get {
+                return ResourceManager.GetString("lt-file-not-loaded-title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não existem modelos de carta disponíveis. Verifique a ligação à API e os ficheiros .dotx na pasta Reports/Docs da API..
+        /// </summary>
+        public static string lt_no_templates {
+            get {
+                return ResourceManager.GetString("lt-no-templates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pré-visualizar.
+        /// </summary>
+        public static string lt_preview {
+            get {
+                return ResourceManager.GetString("lt-preview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fechar pré-visualização.
+        /// </summary>
+        public static string lt_preview_close {
+            get {
+                return ResourceManager.GetString("lt-preview-close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível gerar a pré-visualização..
+        /// </summary>
+        public static string lt_preview_error {
+            get {
+                return ResourceManager.GetString("lt-preview-error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pré-visualização da carta.
+        /// </summary>
+        public static string lt_preview_title {
+            get {
+                return ResourceManager.GetString("lt-preview-title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tentar novamente.
+        /// </summary>
+        public static string lt_retry {
+            get {
+                return ResourceManager.GetString("lt-retry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao guardar o modelo.
+        /// </summary>
+        public static string lt_save_error {
+            get {
+                return ResourceManager.GetString("lt-save-error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Modelo guardado com sucesso..
+        /// </summary>
+        public static string lt_save_success {
+            get {
+                return ResourceManager.GetString("lt-save-success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guardar modelo.
+        /// </summary>
+        public static string lt_save_title {
+            get {
+                return ResourceManager.GetString("lt-save-title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aviso de rendas em atraso.
+        /// </summary>
+        public static string lt_template_AvisoRendasEmAtraso {
+            get {
+                return ResourceManager.GetString("lt-template-AvisoRendasEmAtraso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de atualização de rendas.
+        /// </summary>
+        public static string lt_template_CartaAtualizacaoRendas {
+            get {
+                return ResourceManager.GetString("lt-template-CartaAtualizacaoRendas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de atualização de rendas (manual).
+        /// </summary>
+        public static string lt_template_CartaAtualizacaoRendasManual {
+            get {
+                return ResourceManager.GetString("lt-template-CartaAtualizacaoRendasManual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato de arrendamento.
+        /// </summary>
+        public static string lt_template_ContratoArrendamento {
+            get {
+                return ResourceManager.GetString("lt-template-ContratoArrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Revogação de contrato.
+        /// </summary>
+        public static string lt_template_RevogacaoContrato {
+            get {
+                return ResourceManager.GetString("lt-template-RevogacaoContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ({1}).
+        /// </summary>
+        public static string lt_template_with_language {
+            get {
+                return ResourceManager.GetString("lt-template-with-language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao carregar o ficheiro.
+        /// </summary>
+        public static string lt_upload_error_title {
+            get {
+                return ResourceManager.GetString("lt-upload-error-title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maio.
+        /// </summary>
+        public static string Maio {
+            get {
+                return ResourceManager.GetString("Maio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Situação mantém-se (alugada).
+        /// </summary>
+        public static string MantemAlugada {
+            get {
+                return ResourceManager.GetString("MantemAlugada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manutenção.
+        /// </summary>
+        public static string Manutenção {
+            get {
+                return ResourceManager.GetString("Manutenção", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Março.
+        /// </summary>
+        public static string Março {
+            get {
+                return ResourceManager.GetString("Março", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Marcou {0} registos para apagar. Não tem reversão! Backup recomendado antes de continuar.
+        /// </summary>
+        public static string Marcou__0__registos_para_apagar__Não_tem_reversão__Backup_recomendado_antes_de_continuar {
+            get {
+                return ResourceManager.GetString("Marcou {0} registos para apagar. Não tem reversão! Backup recomendado antes de co" +
+                        "ntinuar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mensagem apagada com sucesso.
+        /// </summary>
+        public static string Mensagem_apagada_com_sucesso {
+            get {
+                return ResourceManager.GetString("Mensagem apagada com sucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mensagem atualizada com sucesso.
+        /// </summary>
+        public static string Mensagem_atualizada_com_sucesso {
+            get {
+                return ResourceManager.GetString("Mensagem atualizada com sucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mensagem em falta.
+        /// </summary>
+        public static string Mensagem_em_falta {
+            get {
+                return ResourceManager.GetString("Mensagem em falta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mensagem enviada com sucesso.
+        /// </summary>
+        public static string Mensagem_enviada_com_sucesso {
+            get {
+                return ResourceManager.GetString("Mensagem enviada com sucesso", resourceCulture);
             }
         }
         
@@ -917,20 +5127,803 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tarefas/lembretes.
+        ///   Looks up a localized string similar to Agenda.
         /// </summary>
-        public static string menu_patients_tasks {
+        public static string MenuAgenda {
             get {
-                return ResourceManager.GetString("menu-patients-tasks", resourceCulture);
+                return ResourceManager.GetString("MenuAgenda", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Alterar password.
+        ///   Looks up a localized string similar to Ficheiros.
         /// </summary>
-        public static string mnuAlterarPwd {
+        public static string MenuFiles {
             get {
-                return ResourceManager.GetString("mnuAlterarPwd", resourceCulture);
+                return ResourceManager.GetString("MenuFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logs.
+        /// </summary>
+        public static string MenuLogs {
+            get {
+                return ResourceManager.GetString("MenuLogs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Relatórios.
+        /// </summary>
+        public static string MenuRelatorios {
+            get {
+                return ResourceManager.GetString("MenuRelatorios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avaliações.
+        /// </summary>
+        public static string MenuRelatoriosAvaliacoes {
+            get {
+                return ResourceManager.GetString("MenuRelatoriosAvaliacoes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportação para contabilidade.
+        /// </summary>
+        public static string MenuRelatoriosExportacao {
+            get {
+                return ResourceManager.GetString("MenuRelatoriosExportacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mapa anual.
+        /// </summary>
+        public static string MenuRelatoriosMapaAnual {
+            get {
+                return ResourceManager.GetString("MenuRelatoriosMapaAnual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rent roll.
+        /// </summary>
+        public static string MenuRelatoriosRentRoll {
+            get {
+                return ResourceManager.GetString("MenuRelatoriosRentRoll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mês inválido. Último mês processado: {0}. Verifique, p.f..
+        /// </summary>
+        public static string Mês_inválido__Último_mês_processado___0___Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Mês inválido. Último mês processado: {0}. Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Meses/início.
+        /// </summary>
+        public static string Meses_início {
+            get {
+                return ResourceManager.GetString("Meses/início", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Andar.
+        /// </summary>
+        public static string mf_Andar {
+            get {
+                return ResourceManager.GetString("mf-Andar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ano da atualização.
+        /// </summary>
+        public static string mf_AnoAtualizacao {
+            get {
+                return ResourceManager.GetString("mf-AnoAtualizacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ano de início do contrato.
+        /// </summary>
+        public static string mf_AnoInicioContrato {
+            get {
+                return ResourceManager.GetString("mf-AnoInicioContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ano da publicação.
+        /// </summary>
+        public static string mf_AnoPublicacao {
+            get {
+                return ResourceManager.GetString("mf-AnoPublicacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artigo matriz.
+        /// </summary>
+        public static string mf_Artigo {
+            get {
+                return ResourceManager.GetString("mf-Artigo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voltar ao menu.
+        /// </summary>
+        public static string mf_back_menu {
+            get {
+                return ResourceManager.GetString("mf-back-menu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato.
+        /// </summary>
+        public static string mf_cat_contract {
+            get {
+                return ResourceManager.GetString("mf-cat-contract", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datas.
+        /// </summary>
+        public static string mf_cat_dates {
+            get {
+                return ResourceManager.GetString("mf-cat-dates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geral.
+        /// </summary>
+        public static string mf_cat_general {
+            get {
+                return ResourceManager.GetString("mf-cat-general", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Senhorio.
+        /// </summary>
+        public static string mf_cat_landlord {
+            get {
+                return ResourceManager.GetString("mf-cat-landlord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imóvel.
+        /// </summary>
+        public static string mf_cat_property {
+            get {
+                return ResourceManager.GetString("mf-cat-property", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rendas.
+        /// </summary>
+        public static string mf_cat_rents {
+            get {
+                return ResourceManager.GetString("mf-cat-rents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inquilino.
+        /// </summary>
+        public static string mf_cat_tenant {
+            get {
+                return ResourceManager.GetString("mf-cat-tenant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cartão de cidadão do outorgante 1.
+        /// </summary>
+        public static string mf_CC_Outorgante_1 {
+            get {
+                return ResourceManager.GetString("mf-CC_Outorgante_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cartão de cidadão do outorgante 2.
+        /// </summary>
+        public static string mf_CC_Outorgante_2 {
+            get {
+                return ResourceManager.GetString("mf-CC_Outorgante_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cartão de cidadão do outorgante 3.
+        /// </summary>
+        public static string mf_CC_Outorgante_3 {
+            get {
+                return ResourceManager.GetString("mf-CC_Outorgante_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Código postal do inquilino.
+        /// </summary>
+        public static string mf_CodigoPostalInquilino {
+            get {
+                return ResourceManager.GetString("mf-CodigoPostalInquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Código postal do senhorio.
+        /// </summary>
+        public static string mf_CodigoPostalSenhorio {
+            get {
+                return ResourceManager.GetString("mf-CodigoPostalSenhorio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coeficiente de atualização.
+        /// </summary>
+        public static string mf_Coeficiente {
+            get {
+                return ResourceManager.GetString("mf-Coeficiente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Concelho.
+        /// </summary>
+        public static string mf_Concelho {
+            get {
+                return ResourceManager.GetString("mf-Concelho", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de emissão.
+        /// </summary>
+        public static string mf_DataEmissao {
+            get {
+                return ResourceManager.GetString("mf-DataEmissao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de início do contrato.
+        /// </summary>
+        public static string mf_DataInicioContrato {
+            get {
+                return ResourceManager.GetString("mf-DataInicioContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data da licença de habitação.
+        /// </summary>
+        public static string mf_DataLicencaHabitacao {
+            get {
+                return ResourceManager.GetString("mf-DataLicencaHabitacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de publicação.
+        /// </summary>
+        public static string mf_DataPublicacao {
+            get {
+                return ResourceManager.GetString("mf-DataPublicacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dia a partir de.
+        /// </summary>
+        public static string mf_DiaAPartirDe {
+            get {
+                return ResourceManager.GetString("mf-DiaAPartirDe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dia de início do contrato.
+        /// </summary>
+        public static string mf_DiaInicioContrato {
+            get {
+                return ResourceManager.GetString("mf-DiaInicioContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de nascimento do outorgante 1.
+        /// </summary>
+        public static string mf_DtNasc_O_1 {
+            get {
+                return ResourceManager.GetString("mf-DtNasc_O_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de nascimento do outorgante 2.
+        /// </summary>
+        public static string mf_DtNasc_O_2 {
+            get {
+                return ResourceManager.GetString("mf-DtNasc_O_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de nascimento do outorgante 3.
+        /// </summary>
+        public static string mf_DtNasc_O_3 {
+            get {
+                return ResourceManager.GetString("mf-DtNasc_O_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estado civil do outorgante 1.
+        /// </summary>
+        public static string mf_EC_Outorgante_1 {
+            get {
+                return ResourceManager.GetString("mf-EC_Outorgante_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estado civil do outorgante 2.
+        /// </summary>
+        public static string mf_EC_Outorgante_2 {
+            get {
+                return ResourceManager.GetString("mf-EC_Outorgante_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estado civil do outorgante 3.
+        /// </summary>
+        public static string mf_EC_Outorgante_3 {
+            get {
+                return ResourceManager.GetString("mf-EC_Outorgante_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem campos para este modelo..
+        /// </summary>
+        public static string mf_empty {
+            get {
+                return ResourceManager.GetString("mf-empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novo valor da renda por extenso.
+        /// </summary>
+        public static string mf_ExtensoNovoValor {
+            get {
+                return ResourceManager.GetString("mf-ExtensoNovoValor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fim do contrato.
+        /// </summary>
+        public static string mf_FimContrato {
+            get {
+                return ResourceManager.GetString("mf-FimContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Freguesia.
+        /// </summary>
+        public static string mf_Freguesia {
+            get {
+                return ResourceManager.GetString("mf-Freguesia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ecrã inteiro.
+        /// </summary>
+        public static string mf_fullscreen {
+            get {
+                return ResourceManager.GetString("mf-fullscreen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Início do contrato.
+        /// </summary>
+        public static string mf_InicioContrato {
+            get {
+                return ResourceManager.GetString("mf-InicioContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lado.
+        /// </summary>
+        public static string mf_Lado {
+            get {
+                return ResourceManager.GetString("mf-Lado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lei da atualização.
+        /// </summary>
+        public static string mf_Lei {
+            get {
+                return ResourceManager.GetString("mf-Lei", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Letra da fracção.
+        /// </summary>
+        public static string mf_Letra {
+            get {
+                return ResourceManager.GetString("mf-Letra", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Licença de habitação.
+        /// </summary>
+        public static string mf_LicencaHabitacao {
+            get {
+                return ResourceManager.GetString("mf-LicencaHabitacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Local de emissão.
+        /// </summary>
+        public static string mf_LocalEmissao {
+            get {
+                return ResourceManager.GetString("mf-LocalEmissao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Matriz predial.
+        /// </summary>
+        public static string mf_MatrizPredial {
+            get {
+                return ResourceManager.GetString("mf-MatrizPredial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mês a partir de.
+        /// </summary>
+        public static string mf_MesAPartirDe {
+            get {
+                return ResourceManager.GetString("mf-MesAPartirDe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duração do contrato (meses).
+        /// </summary>
+        public static string mf_MesesContrato {
+            get {
+                return ResourceManager.GetString("mf-MesesContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mês de início do contrato.
+        /// </summary>
+        public static string mf_MesInicioContrato {
+            get {
+                return ResourceManager.GetString("mf-MesInicioContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Montante em atraso.
+        /// </summary>
+        public static string mf_MontanteRendasEmAtraso {
+            get {
+                return ResourceManager.GetString("mf-MontanteRendasEmAtraso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morada da fracção.
+        /// </summary>
+        public static string mf_MoradaFracao {
+            get {
+                return ResourceManager.GetString("mf-MoradaFracao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morada do imóvel.
+        /// </summary>
+        public static string mf_MoradaImovel {
+            get {
+                return ResourceManager.GetString("mf-MoradaImovel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morada do inquilino.
+        /// </summary>
+        public static string mf_MoradaInquilino {
+            get {
+                return ResourceManager.GetString("mf-MoradaInquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morada do outorgante 1.
+        /// </summary>
+        public static string mf_MoradaOutorgante_1 {
+            get {
+                return ResourceManager.GetString("mf-MoradaOutorgante_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morada do outorgante 2.
+        /// </summary>
+        public static string mf_MoradaOutorgante_2 {
+            get {
+                return ResourceManager.GetString("mf-MoradaOutorgante_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morada do outorgante 3.
+        /// </summary>
+        public static string mf_MoradaOutorgante_3 {
+            get {
+                return ResourceManager.GetString("mf-MoradaOutorgante_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Morada do senhorio.
+        /// </summary>
+        public static string mf_MoradaSenhorio {
+            get {
+                return ResourceManager.GetString("mf-MoradaSenhorio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naturalidade do outorgante 1.
+        /// </summary>
+        public static string mf_NaturalidadeOutorgante_1 {
+            get {
+                return ResourceManager.GetString("mf-NaturalidadeOutorgante_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naturalidade do outorgante 2.
+        /// </summary>
+        public static string mf_NaturalidadeOutorgante_2 {
+            get {
+                return ResourceManager.GetString("mf-NaturalidadeOutorgante_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naturalidade do outorgante 3.
+        /// </summary>
+        public static string mf_NaturalidadeOutorgante_3 {
+            get {
+                return ResourceManager.GetString("mf-NaturalidadeOutorgante_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NIF do outorgante 1.
+        /// </summary>
+        public static string mf_NIF_Outorgante_1 {
+            get {
+                return ResourceManager.GetString("mf-NIF_Outorgante_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NIF do outorgante 2.
+        /// </summary>
+        public static string mf_NIF_Outorgante_2 {
+            get {
+                return ResourceManager.GetString("mf-NIF_Outorgante_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NIF do outorgante 3.
+        /// </summary>
+        public static string mf_NIF_Outorgante_3 {
+            get {
+                return ResourceManager.GetString("mf-NIF_Outorgante_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome do inquilino.
+        /// </summary>
+        public static string mf_NomeInquilino {
+            get {
+                return ResourceManager.GetString("mf-NomeInquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome do outorgante 1.
+        /// </summary>
+        public static string mf_NomeOutorgante_1 {
+            get {
+                return ResourceManager.GetString("mf-NomeOutorgante_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome do outorgante 2.
+        /// </summary>
+        public static string mf_NomeOutorgante_2 {
+            get {
+                return ResourceManager.GetString("mf-NomeOutorgante_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome do outorgante 3.
+        /// </summary>
+        public static string mf_NomeOutorgante_3 {
+            get {
+                return ResourceManager.GetString("mf-NomeOutorgante_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome do senhorio.
+        /// </summary>
+        public static string mf_NomeSenhorio {
+            get {
+                return ResourceManager.GetString("mf-NomeSenhorio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novo valor da renda.
+        /// </summary>
+        public static string mf_NovoValorRenda {
+            get {
+                return ResourceManager.GetString("mf-NovoValorRenda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Campos disponíveis.
+        /// </summary>
+        public static string mf_panel_title {
+            get {
+                return ResourceManager.GetString("mf-panel-title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prazo (dias).
+        /// </summary>
+        public static string mf_PrazoEmDias {
+            get {
+                return ResourceManager.GetString("mf-PrazoEmDias", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Número de quartos.
+        /// </summary>
+        public static string mf_Quartos {
+            get {
+                return ResourceManager.GetString("mf-Quartos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rendas em atraso.
+        /// </summary>
+        public static string mf_RendasEmAtraso {
+            get {
+                return ResourceManager.GetString("mf-RendasEmAtraso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pesquisar campo....
+        /// </summary>
+        public static string mf_search {
+            get {
+                return ResourceManager.GetString("mf-search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Campos.
+        /// </summary>
+        public static string mf_toggle {
+            get {
+                return ResourceManager.GetString("mf-toggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validade do cartão de cidadão do outorgante 1.
+        /// </summary>
+        public static string mf_ValidadeCC_Outorgante_1 {
+            get {
+                return ResourceManager.GetString("mf-ValidadeCC_Outorgante_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validade do cartão de cidadão do outorgante 2.
+        /// </summary>
+        public static string mf_ValidadeCC_Outorgante_2 {
+            get {
+                return ResourceManager.GetString("mf-ValidadeCC_Outorgante_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validade do cartão de cidadão do outorgante 3.
+        /// </summary>
+        public static string mf_ValidadeCC_Outorgante_3 {
+            get {
+                return ResourceManager.GetString("mf-ValidadeCC_Outorgante_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Montante em atraso por extenso.
+        /// </summary>
+        public static string mf_ValorExtenso {
+            get {
+                return ResourceManager.GetString("mf-ValorExtenso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor da renda.
+        /// </summary>
+        public static string mf_ValorRenda {
+            get {
+                return ResourceManager.GetString("mf-ValorRenda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor da renda por extenso.
+        /// </summary>
+        public static string mf_ValorRendaExtenso {
+            get {
+                return ResourceManager.GetString("mf-ValorRendaExtenso", resourceCulture);
             }
         }
         
@@ -944,56 +5937,38 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ferramentas.
+        ///   Looks up a localized string similar to Montante de IMI a pagar.
         /// </summary>
-        public static string MnuHerramientas {
+        public static string Montante_de_IMI_a_pagar {
             get {
-                return ResourceManager.GetString("MnuHerramientas", resourceCulture);
+                return ResourceManager.GetString("Montante de IMI a pagar", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Utilizadores.
+        ///   Looks up a localized string similar to Mostrar todos.
         /// </summary>
-        public static string mnuUtilizadores {
+        public static string MostrarTodos {
             get {
-                return ResourceManager.GetString("mnuUtilizadores", resourceCulture);
+                return ResourceManager.GetString("MostrarTodos", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Janelas.
+        ///   Looks up a localized string similar to Motivo.
         /// </summary>
-        public static string MnuVentanas {
+        public static string Motivo {
             get {
-                return ResourceManager.GetString("MnuVentanas", resourceCulture);
+                return ResourceManager.GetString("Motivo", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Ver.
+        ///   Looks up a localized string similar to Motivo da anulação.
         /// </summary>
-        public static string MnuVer {
+        public static string MotivoAnulacao {
             get {
-                return ResourceManager.GetString("MnuVer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Abertura.
-        /// </summary>
-        public static string MSG_Abertura {
-            get {
-                return ResourceManager.GetString("MSG_Abertura", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Alerta.
-        /// </summary>
-        public static string MSG_Alerta {
-            get {
-                return ResourceManager.GetString("MSG_Alerta", resourceCulture);
+                return ResourceManager.GetString("MotivoAnulacao", resourceCulture);
             }
         }
         
@@ -1007,15 +5982,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Data-Fim inválida.
-        /// </summary>
-        public static string MSG_Appt_Validation_EndTime {
-            get {
-                return ResourceManager.GetString("MSG_Appt_Validation_EndTime", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Nota.
         /// </summary>
         public static string MSG_Appt_Validation_Remarks {
@@ -1025,56 +5991,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Data Início deverá ser no futuro.
-        /// </summary>
-        public static string MSG_Appt_Validation_StartTime {
-            get {
-                return ResourceManager.GetString("MSG_Appt_Validation_StartTime", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Data/Horário inválidos ou não preenchidos.
-        /// </summary>
-        public static string MSG_Appt_Validation_StartTimeInvalid {
-            get {
-                return ResourceManager.GetString("MSG_Appt_Validation_StartTimeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Data de Nascimento inválida.
-        /// </summary>
-        public static string MSG_AuthorDOBInvalid {
-            get {
-                return ResourceManager.GetString("MSG_AuthorDOBInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Preencha Descrição, p.f..
-        /// </summary>
-        public static string MSG_CategoryNameRequired {
-            get {
-                return ResourceManager.GetString("MSG_CategoryNameRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Confirma operação?.
         /// </summary>
         public static string MSG_ConfirmarOperacao {
             get {
                 return ResourceManager.GetString("MSG_ConfirmarOperacao", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Consulta.
-        /// </summary>
-        public static string MSG_Consulta {
-            get {
-                return ResourceManager.GetString("MSG_Consulta", resourceCulture);
             }
         }
         
@@ -1097,24 +6018,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Valores deverão ser numéricos.
-        /// </summary>
-        public static string MSG_DadosNaoNumericos {
-            get {
-                return ResourceManager.GetString("MSG_DadosNaoNumericos", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Apagar Despesa.
-        /// </summary>
-        public static string MSG_DeleteExpenseCaption {
-            get {
-                return ResourceManager.GetString("MSG_DeleteExpenseCaption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Duplicar.
         /// </summary>
         public static string MSG_Duplicar {
@@ -1129,24 +6032,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string MSG_E {
             get {
                 return ResourceManager.GetString("MSG_E", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Entre.
-        /// </summary>
-        public static string MSG_Entre {
-            get {
-                return ResourceManager.GetString("MSG_Entre", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Escolha Tipo de documento.
-        /// </summary>
-        public static string MSG_EscolherTipoDocumento {
-            get {
-                return ResourceManager.GetString("MSG_EscolherTipoDocumento", resourceCulture);
             }
         }
         
@@ -1169,6 +6054,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Deseja eliminar a fração selecionada?.
+        /// </summary>
+        public static string MSG_Fracoes {
+            get {
+                return ResourceManager.GetString("MSG_Fracoes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Voltar.
         /// </summary>
         public static string MSG_GoBack {
@@ -1183,6 +6077,24 @@ namespace PropertyManagerFL.UI.Resources {
         public static string MSG_Idade {
             get {
                 return ResourceManager.GetString("MSG_Idade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deseja eliminar o imóvel selecionado?.
+        /// </summary>
+        public static string Msg_Imoveis {
+            get {
+                return ResourceManager.GetString("Msg_Imoveis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deseja eliminar o inquilino selecionado?.
+        /// </summary>
+        public static string Msg_Inquilinos {
+            get {
+                return ResourceManager.GetString("Msg_Inquilinos", resourceCulture);
             }
         }
         
@@ -1205,92 +6117,56 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Profissão.
+        ///   Looks up a localized string similar to Contrato #{0} — {1} ({2}).
         /// </summary>
-        public static string MSG_Profissao {
+        public static string MsgConfirmarEmissaoContrato {
             get {
-                return ResourceManager.GetString("MSG_Profissao", resourceCulture);
+                return ResourceManager.GetString("MsgConfirmarEmissaoContrato", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tipo.
+        ///   Looks up a localized string similar to Contrato #{0} — {1} ({2}) emitido com sucesso. O documento foi registado na ficha do inquilino..
         /// </summary>
-        public static string MSG_Tipo {
+        public static string MsgContratoEmitidoSucesso {
             get {
-                return ResourceManager.GetString("MSG_Tipo", resourceCulture);
+                return ResourceManager.GetString("MsgContratoEmitidoSucesso", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tipo Documento.
+        ///   Looks up a localized string similar to Não foi possível emitir o contrato #{0} — {1} ({2}). {3}.
         /// </summary>
-        public static string MSG_TipoDocumento {
+        public static string MsgErroEmissaoContrato {
             get {
-                return ResourceManager.GetString("MSG_TipoDocumento", resourceCulture);
+                return ResourceManager.GetString("MsgErroEmissaoContrato", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Utilizador {0} já xiste. Escolha outro ID, p.f..
+        ///   Looks up a localized string similar to A gerar o documento do contrato....
         /// </summary>
-        public static string MSG_UserAlreadyExist {
+        public static string MsgGerandoContrato {
             get {
-                return ResourceManager.GetString("MSG_UserAlreadyExist", resourceCulture);
+                return ResourceManager.GetString("MsgGerandoContrato", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Confirme password, p.f..
+        ///   Looks up a localized string similar to A registar o contrato....
         /// </summary>
-        public static string MSG_UserConfirmationPasswordRequired {
+        public static string MsgRegistandoContrato {
             get {
-                return ResourceManager.GetString("MSG_UserConfirmationPasswordRequired", resourceCulture);
+                return ResourceManager.GetString("MsgRegistandoContrato", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ID do utilizador deverá ser preenchido..
+        ///   Looks up a localized string similar to Selecione um contrato na grelha antes de emitir..
         /// </summary>
-        public static string MSG_UserIDRequired {
+        public static string MsgSelecioneContrato {
             get {
-                return ResourceManager.GetString("MSG_UserIDRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nome do utilizador deverá ser preenchido..
-        /// </summary>
-        public static string MSG_UserNameRequired {
-            get {
-                return ResourceManager.GetString("MSG_UserNameRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Introduza password, p.f..
-        /// </summary>
-        public static string MSG_UserPasswordRequired {
-            get {
-                return ResourceManager.GetString("MSG_UserPasswordRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Password&apos;s não são iguais.
-        /// </summary>
-        public static string MSG_UserPasswordsNotEqual {
-            get {
-                return ResourceManager.GetString("MSG_UserPasswordsNotEqual", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Todos.
-        /// </summary>
-        public static string msgAll {
-            get {
-                return ResourceManager.GetString("msgAll", resourceCulture);
+                return ResourceManager.GetString("MsgSelecioneContrato", resourceCulture);
             }
         }
         
@@ -1304,65 +6180,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Importação de ficheiros.
-        /// </summary>
-        public static string msgUpload {
-            get {
-                return ResourceManager.GetString("msgUpload", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Registo criado automáticamente em .
-        /// </summary>
-        public static string msgUploadAuthor_AboutMsg {
-            get {
-                return ResourceManager.GetString("msgUploadAuthor_AboutMsg", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Erro ao contagem de páginas (PDF)..
-        /// </summary>
-        public static string msgUploadCountingPdfPages {
-            get {
-                return ResourceManager.GetString("msgUploadCountingPdfPages", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Registo não foi criado, título já existe na base de dados.
         /// </summary>
         public static string msgUploadCreationError {
             get {
                 return ResourceManager.GetString("msgUploadCreationError", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Processo de Upload concluído..
-        /// </summary>
-        public static string msgUploadCreationSuccess {
-            get {
-                return ResourceManager.GetString("msgUploadCreationSuccess", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ficheiro não tem a extensão Pdf/Docx.
-        /// </summary>
-        public static string msgUploadError {
-            get {
-                return ResourceManager.GetString("msgUploadError", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Palavras-chave.
-        /// </summary>
-        public static string msgUploadKeywords {
-            get {
-                return ResourceManager.GetString("msgUploadKeywords", resourceCulture);
             }
         }
         
@@ -1385,6 +6207,186 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Não é possivel continuar. Não há registo de frações!.
+        /// </summary>
+        public static string Não_é_possivel_continuar__Não_há_registo_de_frações_ {
+            get {
+                return ResourceManager.GetString("Não é possivel continuar. Não há registo de frações!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não escolheu opção.
+        /// </summary>
+        public static string Não_escolheu_opção {
+            get {
+                return ResourceManager.GetString("Não escolheu opção", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não esquecer de retirar em Produção!.
+        /// </summary>
+        public static string Não_esquecer_de_retirar_em_Produção_ {
+            get {
+                return ResourceManager.GetString("Não esquecer de retirar em Produção!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi feito qualquer aumento de renda.
+        /// </summary>
+        public static string Não_foi_feito_qualquer_aumento_de_renda {
+            get {
+                return ResourceManager.GetString("Não foi feito qualquer aumento de renda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi feito qualquer aumento de renda para o ano corrente.
+        /// </summary>
+        public static string Não_foi_feito_qualquer_aumento_de_renda_para_o_ano_corrente {
+            get {
+                return ResourceManager.GetString("Não foi feito qualquer aumento de renda para o ano corrente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi feito qualquer aumento de renda para o Inquilino.
+        /// </summary>
+        public static string Não_foi_feito_qualquer_aumento_de_renda_para_o_Inquilino {
+            get {
+                return ResourceManager.GetString("Não foi feito qualquer aumento de renda para o Inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível concluir operação. {0}.
+        /// </summary>
+        public static string Não_foi_possível_concluir_operação___0_ {
+            get {
+                return ResourceManager.GetString("Não foi possível concluir operação. {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível concluir operação - Erro: {0}.
+        /// </summary>
+        public static string Não_foi_possível_concluir_operação___Erro___0_ {
+            get {
+                return ResourceManager.GetString("Não foi possível concluir operação - Erro: {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível concluir operação. Imóvel com frações associadas!.
+        /// </summary>
+        public static string Não_foi_possível_concluir_operação__Imóvel_com_frações_associadas_ {
+            get {
+                return ResourceManager.GetString("Não foi possível concluir operação. Imóvel com frações associadas!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi registado aumento de renda para este inquilino no ano corrente. Atualize a renda antes de emitir a carta..
+        /// </summary>
+        public static string Não_foi_registado_aumento_de_renda_para_este_inquilino_no_ano_corrente {
+            get {
+                return ResourceManager.GetString("Não foi registado aumento de renda para este inquilino no ano corrente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foram configurados dados dos aumentos para o ano corrente.
+        /// </summary>
+        public static string Não_foram_configurados_dados_dos_aumentos_para_o_ano_corrente {
+            get {
+                return ResourceManager.GetString("Não foram configurados dados dos aumentos para o ano corrente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não há contratos ativos! Verifique, p.f..
+        /// </summary>
+        public static string Não_há_contratos_ativos__Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Não há contratos ativos! Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não há indicação de rendas por pagar .
+        /// </summary>
+        public static string Não_há_indicação_de_rendas_por_pagar_ {
+            get {
+                return ResourceManager.GetString("Não há indicação de rendas por pagar ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não há pagamentos para listar. Verifique, p.f..
+        /// </summary>
+        public static string Não_há_pagamentos_para_listar__Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Não há pagamentos para listar. Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não há registo de Arrendamentos! Verifique, p.f..
+        /// </summary>
+        public static string Não_há_registo_de_Arrendamentos__Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Não há registo de Arrendamentos! Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não há registos para apagar... Verifique, p.f..
+        /// </summary>
+        public static string Não_há_registos_para_apagar____Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Não há registos para apagar... Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não paga.
+        /// </summary>
+        public static string Não_paga {
+            get {
+                return ResourceManager.GetString("Não paga", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Necessário atualizar renda do inquilino {0} ({1}).
+        /// </summary>
+        public static string Necessário_atualizar_renda_do_inquilino__0____1__ {
+            get {
+                return ResourceManager.GetString("Necessário atualizar renda do inquilino {0} ({1})", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não há imóveis com frações alugadas. Use Mostrar todos..
+        /// </summary>
+        public static string NenhumImovelAlugado {
+            get {
+                return ResourceManager.GetString("NenhumImovelAlugado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem inquilinos ativos para mostrar..
+        /// </summary>
+        public static string NenhumInquilinoAtivo {
+            get {
+                return ResourceManager.GetString("NenhumInquilinoAtivo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Novo.
         /// </summary>
         public static string NewMsg {
@@ -1394,11 +6396,578 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Nova janela.
+        ///   Looks up a localized string similar to Nº filhos.
         /// </summary>
-        public static string newWindowToolStripMenuItem {
+        public static string Nº_filhos {
             get {
-                return ResourceManager.GetString("newWindowToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString("Nº filhos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome.
+        /// </summary>
+        public static string Nome {
+            get {
+                return ResourceManager.GetString("Nome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notas.
+        /// </summary>
+        public static string Notas {
+            get {
+                return ResourceManager.GetString("Notas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notas de fecho.
+        /// </summary>
+        public static string NotasFecho {
+            get {
+                return ResourceManager.GetString("NotasFecho", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O contrato está assinalado como emitido mas não tem ficheiro gerado registado..
+        /// </summary>
+        public static string NotificationContractDocumentMissingBody {
+            get {
+                return ResourceManager.GetString("NotificationContractDocumentMissingBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gerar novamente o contrato..
+        /// </summary>
+        public static string NotificationContractDocumentMissingSuggested {
+            get {
+                return ResourceManager.GetString("NotificationContractDocumentMissingSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato emitido sem documento — {0} ({1}).
+        /// </summary>
+        public static string NotificationContractDocumentMissingTitle {
+            get {
+                return ResourceManager.GetString("NotificationContractDocumentMissingTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} meses em dívida e apenas {1} carta(s) registada(s)..
+        /// </summary>
+        public static string NotificationLateLetterMissingBody {
+            get {
+                return ResourceManager.GetString("NotificationLateLetterMissingBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emitir as cartas de aviso em falta antes de avançar com a revogação do contrato..
+        /// </summary>
+        public static string NotificationLateLetterMissingSuggested {
+            get {
+                return ResourceManager.GetString("NotificationLateLetterMissingSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Faltam cartas de aviso de rendas em atraso — {0}.
+        /// </summary>
+        public static string NotificationLateLetterMissingTitle {
+            get {
+                return ResourceManager.GetString("NotificationLateLetterMissingTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O contrato {0} foi terminado em {1}, mas existem rendas em dívida no valor de {2} €..
+        /// </summary>
+        public static string NotificationLeaseEndedWithDebtBody {
+            get {
+                return ResourceManager.GetString("NotificationLeaseEndedWithDebtBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regularizar a dívida antes de considerar o inquilino definitivamente arquivado..
+        /// </summary>
+        public static string NotificationLeaseEndedWithDebtSuggested {
+            get {
+                return ResourceManager.GetString("NotificationLeaseEndedWithDebtSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato terminado com rendas em dívida.
+        /// </summary>
+        public static string NotificationLeaseEndedWithDebtTitle {
+            get {
+                return ResourceManager.GetString("NotificationLeaseEndedWithDebtTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Renovação automática ativa; confirme o termo do contrato..
+        /// </summary>
+        public static string NotificationLeaseEndingAutoRenewalBody {
+            get {
+                return ResourceManager.GetString("NotificationLeaseEndingAutoRenewalBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atualize a data-termo do contrato (1, 3 ou mais anos) ou confirme a renovação..
+        /// </summary>
+        public static string NotificationLeaseEndingAutoRenewalSuggested {
+            get {
+                return ResourceManager.GetString("NotificationLeaseEndingAutoRenewalSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Renovar data-fim, ou enviar carta de revogação.
+        /// </summary>
+        public static string NotificationLeaseEndingBody {
+            get {
+                return ResourceManager.GetString("NotificationLeaseEndingBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Renovar data-fim, ou enviar carta de revogação..
+        /// </summary>
+        public static string NotificationLeaseEndingSuggested {
+            get {
+                return ResourceManager.GetString("NotificationLeaseEndingSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato do inquilino {0} ({1}) está prestes a terminar.
+        /// </summary>
+        public static string NotificationLeaseEndingTitle {
+            get {
+                return ResourceManager.GetString("NotificationLeaseEndingTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enviada em {0}; prazo de {1} dias ultrapassado..
+        /// </summary>
+        public static string NotificationLetterResponseOverdueBody {
+            get {
+                return ResourceManager.GetString("NotificationLetterResponseOverdueBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contactar o inquilino, registar a resposta ou avançar com a oposição à renovação..
+        /// </summary>
+        public static string NotificationLetterResponseOverdueSuggested {
+            get {
+                return ResourceManager.GetString("NotificationLetterResponseOverdueSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carta de revogação sem resposta — {0} ({1}).
+        /// </summary>
+        public static string NotificationLetterResponseOverdueTitle {
+            get {
+                return ResourceManager.GetString("NotificationLetterResponseOverdueTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} pagamento(s) em falta, num total de {1}..
+        /// </summary>
+        public static string NotificationPaymentOverdueBody {
+            get {
+                return ResourceManager.GetString("NotificationPaymentOverdueBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verificar os movimentos em atraso e enviar carta de aviso ao inquilino..
+        /// </summary>
+        public static string NotificationPaymentOverdueSuggested {
+            get {
+                return ResourceManager.GetString("NotificationPaymentOverdueSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rendas em atraso — {0}.
+        /// </summary>
+        public static string NotificationPaymentOverdueTitle {
+            get {
+                return ResourceManager.GetString("NotificationPaymentOverdueTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data de pagamento: {0}..
+        /// </summary>
+        public static string NotificationRentDueSoonBody {
+            get {
+                return ResourceManager.GetString("NotificationRentDueSoonBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirmar a data de pagamento e preparar o movimento de renda..
+        /// </summary>
+        public static string NotificationRentDueSoonSuggested {
+            get {
+                return ResourceManager.GetString("NotificationRentDueSoonSuggested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Renda a vencer — {0} ({1}).
+        /// </summary>
+        public static string NotificationRentDueSoonTitle {
+            get {
+                return ResourceManager.GetString("NotificationRentDueSoonTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diploma é publicado em Outubro; cartas deverão ser enviadas antes do fim do ano..
+        /// </summary>
+        public static string NotificationRentLettersBody {
+            get {
+                return ResourceManager.GetString("NotificationRentLettersBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Necessário envio de carta de atualização.
+        /// </summary>
+        public static string NotificationRentLetterTitle {
+            get {
+                return ResourceManager.GetString("NotificationRentLetterTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to não foi enviada carta de atualização!.
+        /// </summary>
+        public static string NotificationRentUpdateMissingLetter {
+            get {
+                return ResourceManager.GetString("NotificationRentUpdateMissingLetter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Todas.
+        /// </summary>
+        public static string NotificationsAll {
+            get {
+                return ResourceManager.GetString("NotificationsAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fechar lista.
+        /// </summary>
+        public static string NotificationsCloseList {
+            get {
+                return ResourceManager.GetString("NotificationsCloseList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Concluir.
+        /// </summary>
+        public static string NotificationsComplete {
+            get {
+                return ResourceManager.GetString("NotificationsComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Concluído.
+        /// </summary>
+        public static string NotificationsCompleted {
+            get {
+                return ResourceManager.GetString("NotificationsCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tem a certeza de que pretende marcar todas as notificações pendentes como concluídas?.
+        /// </summary>
+        public static string NotificationsConfirmMarkAllComplete {
+            get {
+                return ResourceManager.GetString("NotificationsConfirmMarkAllComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} d.
+        /// </summary>
+        public static string NotificationsDaysShort {
+            get {
+                return ResourceManager.GetString("NotificationsDaysShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não há notificações.
+        /// </summary>
+        public static string NotificationsEmpty {
+            get {
+                return ResourceManager.GetString("NotificationsEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} h.
+        /// </summary>
+        public static string NotificationsHoursShort {
+            get {
+                return ResourceManager.GetString("NotificationsHoursShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Marcar todas como concluídas.
+        /// </summary>
+        public static string NotificationsMarkAllComplete {
+            get {
+                return ResourceManager.GetString("NotificationsMarkAllComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notificações marcadas como concluídas.
+        /// </summary>
+        public static string NotificationsMarkedAllComplete {
+            get {
+                return ResourceManager.GetString("NotificationsMarkedAllComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notificação concluída.
+        /// </summary>
+        public static string NotificationsMarkedComplete {
+            get {
+                return ResourceManager.GetString("NotificationsMarkedComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} min.
+        /// </summary>
+        public static string NotificationsMinutesShort {
+            get {
+                return ResourceManager.GetString("NotificationsMinutesShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Abrir lista completa.
+        /// </summary>
+        public static string NotificationsOpenFull {
+            get {
+                return ResourceManager.GetString("NotificationsOpenFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Por tratar.
+        /// </summary>
+        public static string NotificationsPending {
+            get {
+                return ResourceManager.GetString("NotificationsPending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reabrir.
+        /// </summary>
+        public static string NotificationsReopen {
+            get {
+                return ResourceManager.GetString("NotificationsReopen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notificação reaberta.
+        /// </summary>
+        public static string NotificationsReopened {
+            get {
+                return ResourceManager.GetString("NotificationsReopened", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sugestão:.
+        /// </summary>
+        public static string NotificationsSuggestedAction {
+            get {
+                return ResourceManager.GetString("NotificationsSuggestedAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notificações.
+        /// </summary>
+        public static string NotificationsTitle {
+            get {
+                return ResourceManager.GetString("NotificationsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hoje.
+        /// </summary>
+        public static string NotificationsToday {
+            get {
+                return ResourceManager.GetString("NotificationsToday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ontem.
+        /// </summary>
+        public static string NotificationsYesterday {
+            get {
+                return ResourceManager.GetString("NotificationsYesterday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nova entrada ({0}) já existe na base de dados!.
+        /// </summary>
+        public static string Nova_entrada___0___já_existe_na_base_de_dados_ {
+            get {
+                return ResourceManager.GetString("Nova entrada ({0}) já existe na base de dados!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nova entrada - Erro na inserção! Verifique, p.f..
+        /// </summary>
+        public static string Nova_entrada___Erro_na_inserção__Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Nova entrada - Erro na inserção! Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nova categoria.
+        /// </summary>
+        public static string NovaCategoria {
+            get {
+                return ResourceManager.GetString("NovaCategoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novembro.
+        /// </summary>
+        public static string Novembro {
+            get {
+                return ResourceManager.GetString("Novembro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novo.
+        /// </summary>
+        public static string Novo {
+            get {
+                return ResourceManager.GetString("Novo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novo Fiador.
+        /// </summary>
+        public static string Novo_Fiador {
+            get {
+                return ResourceManager.GetString("Novo Fiador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novo pagamento.
+        /// </summary>
+        public static string Novo_pagamento {
+            get {
+                return ResourceManager.GetString("Novo pagamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Novo litígio.
+        /// </summary>
+        public static string NovoLitigio {
+            get {
+                return ResourceManager.GetString("NovoLitigio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não.
+        /// </summary>
+        public static string Off {
+            get {
+                return ResourceManager.GetString("Off", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sim.
+        /// </summary>
+        public static string On {
+            get {
+                return ResourceManager.GetString("On", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opções.
+        /// </summary>
+        public static string Opções {
+            get {
+                return ResourceManager.GetString("Opções", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operação terminada com sucesso.
+        /// </summary>
+        public static string Operação_terminada_com_sucesso {
+            get {
+                return ResourceManager.GetString("Operação terminada com sucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operação terminou com erro ({0}).
+        /// </summary>
+        public static string Operação_terminou_com_erro___0__ {
+            get {
+                return ResourceManager.GetString("Operação terminou com erro ({0})", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operação terminou com sucesso..
+        /// </summary>
+        public static string Operação_terminou_com_sucesso_ {
+            get {
+                return ResourceManager.GetString("Operação terminou com sucesso.", resourceCulture);
             }
         }
         
@@ -1412,20 +6981,348 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Escolher especialidade.
+        ///   Looks up a localized string similar to Oposição de renovação do contrato.
         /// </summary>
-        public static string PesquisarEspecialidades {
+        public static string Oposição_de_renovação_do_contrato {
             get {
-                return ResourceManager.GetString("PesquisarEspecialidades", resourceCulture);
+                return ResourceManager.GetString("Oposição de renovação do contrato", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Código.
+        ///   Looks up a localized string similar to Os dados sobre o Senhorio são requeridos para a criação de um Arrendamento.
         /// </summary>
-        public static string rbtCodigo {
+        public static string Os_dados_sobre_o_Senhorio_são_requeridos_para_a_criação_de_um_Arrendamento {
             get {
-                return ResourceManager.GetString("rbtCodigo", resourceCulture);
+                return ResourceManager.GetString("Os dados sobre o Senhorio são requeridos para a criação de um Arrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outro.
+        /// </summary>
+        public static string Outro {
+            get {
+                return ResourceManager.GetString("Outro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outro Recebimento.
+        /// </summary>
+        public static string Outro_Recebimento {
+            get {
+                return ResourceManager.GetString("Outro Recebimento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outros.
+        /// </summary>
+        public static string Outros {
+            get {
+                return ResourceManager.GetString("Outros", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outubro.
+        /// </summary>
+        public static string Outubro {
+            get {
+                return ResourceManager.GetString("Outubro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pagamento de fração fora do património. Apenas leitura..
+        /// </summary>
+        public static string PagamentoFracaoAlienadaReadOnly {
+            get {
+                return ResourceManager.GetString("PagamentoFracaoAlienadaReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pagamentos em dia.
+        /// </summary>
+        public static string Pagamentos_em_dia {
+            get {
+                return ResourceManager.GetString("Pagamentos em dia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pagamentos estão dia..
+        /// </summary>
+        public static string Pagamentos_estão_dia_ {
+            get {
+                return ResourceManager.GetString("Pagamentos estão dia.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Atuais.
+        /// </summary>
+        public static string PagamentosAtuais {
+            get {
+                return ResourceManager.GetString("PagamentosAtuais", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to país.
+        /// </summary>
+        public static string país {
+            get {
+                return ResourceManager.GetString("país", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anulado.
+        /// </summary>
+        public static string PassoAnulado {
+            get {
+                return ResourceManager.GetString("PassoAnulado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passo guardado com sucesso..
+        /// </summary>
+        public static string PassoGuardado {
+            get {
+                return ResourceManager.GetString("PassoGuardado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passos / historial.
+        /// </summary>
+        public static string Passos {
+            get {
+                return ResourceManager.GetString("Passos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comunicação.
+        /// </summary>
+        public static string PassoTipoComunicacao {
+            get {
+                return ResourceManager.GetString("PassoTipoComunicacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nota.
+        /// </summary>
+        public static string PassoTipoNota {
+            get {
+                return ResourceManager.GetString("PassoTipoNota", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outro.
+        /// </summary>
+        public static string PassoTipoOutro {
+            get {
+                return ResourceManager.GetString("PassoTipoOutro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pagamento.
+        /// </summary>
+        public static string PassoTipoPagamento {
+            get {
+                return ResourceManager.GetString("PassoTipoPagamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tribunal.
+        /// </summary>
+        public static string PassoTipoTribunal {
+            get {
+                return ResourceManager.GetString("PassoTipoTribunal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Palavra-passe.
+        /// </summary>
+        public static string Password {
+            get {
+                return ResourceManager.GetString("Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Período inválido ({0}/{1}). Último processamento: {2} / {3}.
+        /// </summary>
+        public static string Período_inválido___0___1____Último_processamento___2_____3_ {
+            get {
+                return ResourceManager.GetString("Período inválido ({0}/{1}). Último processamento: {2} / {3}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Período inválido. Verifique, p.f..
+        /// </summary>
+        public static string Período_inválido__Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Período inválido. Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Permuta.
+        /// </summary>
+        public static string Permuta {
+            get {
+                return ResourceManager.GetString("Permuta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Permutada.
+        /// </summary>
+        public static string Permutada {
+            get {
+                return ResourceManager.GetString("Permutada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plano de Pagamentos.
+        /// </summary>
+        public static string Plano_de_Pagamentos {
+            get {
+                return ResourceManager.GetString("Plano de Pagamentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preço base (Vc) €/m².
+        /// </summary>
+        public static string Preço_Construção_m2 {
+            get {
+                return ResourceManager.GetString("Preço Construção m2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prémio anual.
+        /// </summary>
+        public static string Prémio_anual {
+            get {
+                return ResourceManager.GetString("Prémio anual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Previsto.
+        /// </summary>
+        public static string Previsto {
+            get {
+                return ResourceManager.GetString("Previsto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Problema no acesso à API do Google Maps. Ìnternet indisponível?.
+        /// </summary>
+        public static string Problema_no_acesso_à_API_do_Google_Maps__Ìnternet_indisponível_ {
+            get {
+                return ResourceManager.GetString("Problema no acesso à API do Google Maps. Ìnternet indisponível?", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processo de envio cancelado. Erro ao gerar pdf... Verifique log, p.f..
+        /// </summary>
+        public static string Processo_de_envio_cancelado__Erro_ao_gerar_pdf____Verifique_log__p_f_ {
+            get {
+                return ResourceManager.GetString("Processo de envio cancelado. Erro ao gerar pdf... Verifique log, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processo de envio cancelado. Erro ao obter dados para a carta! Verifique log, p.f..
+        /// </summary>
+        public static string Processo_de_envio_cancelado__Erro_ao_obter_dados_para_a_carta__Verifique_log__p_f_ {
+            get {
+                return ResourceManager.GetString("Processo de envio cancelado. Erro ao obter dados para a carta! Verifique log, p.f" +
+                        ".", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processo de envio cancelado. Erro ao registar carta. Verifique log, p.f..
+        /// </summary>
+        public static string Processo_de_envio_cancelado__Erro_ao_registar_carta__Verifique_log__p_f_ {
+            get {
+                return ResourceManager.GetString("Processo de envio cancelado. Erro ao registar carta. Verifique log, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processo de envio cancelado. Já foi enviada carta, Aguarda resposta do Inquilino.
+        /// </summary>
+        public static string Processo_de_envio_cancelado__Já_foi_enviada_carta__Aguarda_resposta_do_Inquilino {
+            get {
+                return ResourceManager.GetString("Processo de envio cancelado. Já foi enviada carta, Aguarda resposta do Inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processo de envio cancelado. Já foi enviada carta, e Inquilino respondeu fora do prazo definido (limite: {0})... Verifique Log , p.f..
+        /// </summary>
+        public static string Processo_de_envio_cancelado__Já_foi_enviada_carta__e_Inquilino_respondeu_fora_do_prazo_definido__limite___0______Verifique_Log___p_f_ {
+            get {
+                return ResourceManager.GetString("Processo de envio cancelado. Já foi enviada carta, e Inquilino respondeu fora do " +
+                        "prazo definido (limite: {0})... Verifique Log , p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processo de envio cancelado. Já foi enviada carta, e Inquilino respondeu no prazo definido... .
+        /// </summary>
+        public static string Processo_de_envio_cancelado__Já_foi_enviada_carta__e_Inquilino_respondeu_no_prazo_definido____ {
+            get {
+                return ResourceManager.GetString("Processo de envio cancelado. Já foi enviada carta, e Inquilino respondeu no prazo" +
+                        " definido... ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processo de envio cancelado. Já foi enviada carta. Inquilino não respondeu no prazo (limite: {0})... Verifique, p.f..
+        /// </summary>
+        public static string Processo_de_envio_cancelado__Já_foi_enviada_carta__Inquilino_não_respondeu_no_prazo__limite___0______Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Processo de envio cancelado. Já foi enviada carta. Inquilino não respondeu no pra" +
+                        "zo (limite: {0})... Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Processo terminou com sucesso.
+        /// </summary>
+        public static string Processo_terminou_com_sucesso {
+            get {
+                return ResourceManager.GetString("Processo terminou com sucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quartos.
+        /// </summary>
+        public static string Quartos {
+            get {
+                return ResourceManager.GetString("Quartos", resourceCulture);
             }
         }
         
@@ -1439,11 +7336,128 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reativar.
+        /// </summary>
+        public static string Reactivate {
+            get {
+                return ResourceManager.GetString("Reactivate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Este fiador já está ativo..
+        /// </summary>
+        public static string ReactivateAlreadyActiveGuarantor {
+            get {
+                return ResourceManager.GetString("ReactivateAlreadyActiveGuarantor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Este inquilino já está ativo..
+        /// </summary>
+        public static string ReactivateAlreadyActiveTenant {
+            get {
+                return ResourceManager.GetString("ReactivateAlreadyActiveTenant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tem a certeza de que pretende reativar o fiador.
+        /// </summary>
+        public static string ReactivateGuarantorConfirmText {
+            get {
+                return ResourceManager.GetString("ReactivateGuarantorConfirmText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fiador reativado com sucesso..
+        /// </summary>
+        public static string ReactivateSuccessGuarantor {
+            get {
+                return ResourceManager.GetString("ReactivateSuccessGuarantor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inquilino reativado com sucesso..
+        /// </summary>
+        public static string ReactivateSuccessTenant {
+            get {
+                return ResourceManager.GetString("ReactivateSuccessTenant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tem a certeza de que pretende reativar o inquilino.
+        /// </summary>
+        public static string ReactivateTenantConfirmText {
+            get {
+                return ResourceManager.GetString("ReactivateTenantConfirmText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recebido.
+        /// </summary>
+        public static string Recebido {
+            get {
+                return ResourceManager.GetString("Recebido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recolher tudo.
+        /// </summary>
+        public static string Recolher_tudo {
+            get {
+                return ResourceManager.GetString("Recolher tudo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Registo.
         /// </summary>
         public static string Record {
             get {
                 return ResourceManager.GetString("Record", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Referência.
+        /// </summary>
+        public static string Referencia {
+            get {
+                return ResourceManager.GetString("Referencia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registar resposta do inquilino.
+        /// </summary>
+        public static string Registar_resposta_do_inquilino {
+            get {
+                return ResourceManager.GetString("Registar resposta do inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registo atualizado com sucesso.
+        /// </summary>
+        public static string Registo_atualizado_com_sucesso {
+            get {
+                return ResourceManager.GetString("Registo atualizado com sucesso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registo criado com sucesso.
+        /// </summary>
+        public static string Registo_criado_com_sucesso {
+            get {
+                return ResourceManager.GetString("Registo criado com sucesso", resourceCulture);
             }
         }
         
@@ -1457,15 +7471,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Registo inserido com sucesso.
-        /// </summary>
-        public static string RegistoCriadoSucesso {
-            get {
-                return ResourceManager.GetString("RegistoCriadoSucesso", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Registo atualizado com sucesso.
         /// </summary>
         public static string RegistoGravadoSucesso {
@@ -1475,38 +7480,525 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to registos encontrados com a palavra.
+        ///   Looks up a localized string similar to Editar avaliação.
         /// </summary>
-        public static string RegistosEncontrados {
+        public static string RelatoriosAvaliacaoEditar {
             get {
-                return ResourceManager.GetString("RegistosEncontrados", resourceCulture);
+                return ResourceManager.GetString("RelatoriosAvaliacaoEditar", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Quer mesmo sair do programa?.
+        ///   Looks up a localized string similar to Nova avaliação.
         /// </summary>
-        public static string SaidaAplicacao {
+        public static string RelatoriosAvaliacaoNova {
             get {
-                return ResourceManager.GetString("SaidaAplicacao", resourceCulture);
+                return ResourceManager.GetString("RelatoriosAvaliacaoNova", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Quer mesmo sair da aplicação?.
+        ///   Looks up a localized string similar to Histórico de avaliações.
         /// </summary>
-        public static string SaidaPrograma {
+        public static string RelatoriosAvaliacoes {
             get {
-                return ResourceManager.GetString("SaidaPrograma", resourceCulture);
+                return ResourceManager.GetString("RelatoriosAvaliacoes", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sair.
+        ///   Looks up a localized string similar to Contratos ativos.
         /// </summary>
-        public static string salirToolStripMenuItem {
+        public static string RelatoriosContratosAtivos {
             get {
-                return ResourceManager.GetString("salirToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString("RelatoriosContratosAtivos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Despesas.
+        /// </summary>
+        public static string RelatoriosDespesas {
+            get {
+                return ResourceManager.GetString("RelatoriosDespesas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Despesas por categoria.
+        /// </summary>
+        public static string RelatoriosDespesasPorCategoria {
+            get {
+                return ResourceManager.GetString("RelatoriosDespesasPorCategoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar.
+        /// </summary>
+        public static string RelatoriosEditar {
+            get {
+                return ResourceManager.GetString("RelatoriosEditar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eliminar.
+        /// </summary>
+        public static string RelatoriosEliminar {
+            get {
+                return ResourceManager.GetString("RelatoriosEliminar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportar CSV.
+        /// </summary>
+        public static string RelatoriosExportarCsv {
+            get {
+                return ResourceManager.GetString("RelatoriosExportarCsv", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportar Excel.
+        /// </summary>
+        public static string RelatoriosExportarExcel {
+            get {
+                return ResourceManager.GetString("RelatoriosExportarExcel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exportar PDF.
+        /// </summary>
+        public static string RelatoriosExportarPdf {
+            get {
+                return ResourceManager.GetString("RelatoriosExportarPdf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mapa anual.
+        /// </summary>
+        public static string RelatoriosMapaAnual {
+            get {
+                return ResourceManager.GetString("RelatoriosMapaAnual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Renda mensal total.
+        /// </summary>
+        public static string RelatoriosRendaMensalTotal {
+            get {
+                return ResourceManager.GetString("RelatoriosRendaMensalTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rendimentos.
+        /// </summary>
+        public static string RelatoriosRendimentos {
+            get {
+                return ResourceManager.GetString("RelatoriosRendimentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rendimentos por fração.
+        /// </summary>
+        public static string RelatoriosRendimentosPorFracao {
+            get {
+                return ResourceManager.GetString("RelatoriosRendimentosPorFracao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rent roll (contratos ativos).
+        /// </summary>
+        public static string RelatoriosRentRoll {
+            get {
+                return ResourceManager.GetString("RelatoriosRentRoll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecionar fração.
+        /// </summary>
+        public static string RelatoriosSelecionarFracao {
+            get {
+                return ResourceManager.GetString("RelatoriosSelecionarFracao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Todas as frações.
+        /// </summary>
+        public static string RelatoriosTodasFracao {
+            get {
+                return ResourceManager.GetString("RelatoriosTodasFracao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Totais por mês.
+        /// </summary>
+        public static string RelatoriosTotaisPorMes {
+            get {
+                return ResourceManager.GetString("RelatoriosTotaisPorMes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remetente em falta.
+        /// </summary>
+        public static string Remetente_em_falta {
+            get {
+                return ResourceManager.GetString("Remetente em falta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remover.
+        /// </summary>
+        public static string Remover {
+            get {
+                return ResourceManager.GetString("Remover", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Renda.
+        /// </summary>
+        public static string Renda {
+            get {
+                return ResourceManager.GetString("Renda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to renda não paga.
+        /// </summary>
+        public static string renda_não_paga {
+            get {
+                return ResourceManager.GetString("renda não paga", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rendas.
+        /// </summary>
+        public static string Rendas {
+            get {
+                return ResourceManager.GetString("Rendas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to rendas não pagas.
+        /// </summary>
+        public static string rendas_não_pagas {
+            get {
+                return ResourceManager.GetString("rendas não pagas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O contrato terminou em {0} e o prazo de envio era de {1} dias antes do fim. Pode continuar, mas confirme a situação..
+        /// </summary>
+        public static string RentIncreaseLetterExpired {
+            get {
+                return ResourceManager.GetString("RentIncreaseLetterExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A carta está a ser enviada demasiado cedo: o prazo é de {0} dias antes do fim do contrato ({1}). Pode continuar, mas confirme a situação..
+        /// </summary>
+        public static string RentIncreaseLetterTooEarly {
+            get {
+                return ResourceManager.GetString("RentIncreaseLetterTooEarly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Andar.
+        /// </summary>
+        public static string RentRollAndar {
+            get {
+                return ResourceManager.GetString("RentRollAndar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Caução.
+        /// </summary>
+        public static string RentRollCaucao {
+            get {
+                return ResourceManager.GetString("RentRollCaucao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contacto.
+        /// </summary>
+        public static string RentRollContacto {
+            get {
+                return ResourceManager.GetString("RentRollContacto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrato.
+        /// </summary>
+        public static string RentRollContrato {
+            get {
+                return ResourceManager.GetString("RentRollContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estado do pagamento.
+        /// </summary>
+        public static string RentRollEstadoPagamento {
+            get {
+                return ResourceManager.GetString("RentRollEstadoPagamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lado.
+        /// </summary>
+        public static string RentRollLado {
+            get {
+                return ResourceManager.GetString("RentRollLado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Localização.
+        /// </summary>
+        public static string RentRollLocalizacao {
+            get {
+                return ResourceManager.GetString("RentRollLocalizacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NIF.
+        /// </summary>
+        public static string RentRollNIF {
+            get {
+                return ResourceManager.GetString("RentRollNIF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Último aumento (ano).
+        /// </summary>
+        public static string RentRollUltimoAumento {
+            get {
+                return ResourceManager.GetString("RentRollUltimoAumento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Requisitos iniciais não foram preenchidos (Proprietário, Imóvel, Fração / Inquilino)..
+        /// </summary>
+        public static string Requisitos_iniciais_não_foram_preenchidos__Proprietário__Imóvel__Fração___Inquilino_e_Fiador__ {
+            get {
+                return ResourceManager.GetString("Requisitos iniciais não foram preenchidos (Proprietário, Imóvel, Fração / Inquili" +
+                        "no e Fiador).", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resolver litígio.
+        /// </summary>
+        public static string ResolverLitigio {
+            get {
+                return ResourceManager.GetString("ResolverLitigio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resultado da simulação.
+        /// </summary>
+        public static string Resultado_da_simulação {
+            get {
+                return ResourceManager.GetString("Resultado da simulação", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resultado para {0} ({1}).
+        /// </summary>
+        public static string Resultado_para__0____1__ {
+            get {
+                return ResourceManager.GetString("Resultado para {0} ({1})", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resultado.
+        /// </summary>
+        public static string ResultadoLitigio {
+            get {
+                return ResourceManager.GetString("ResultadoLitigio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saldo corrente do Inquilino.
+        /// </summary>
+        public static string Saldo_corrente_do_Inquilino {
+            get {
+                return ResourceManager.GetString("Saldo corrente do Inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saldo Corrente Inquilino.
+        /// </summary>
+        public static string Saldo_Corrente_Inquilino {
+            get {
+                return ResourceManager.GetString("Saldo Corrente Inquilino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione Imóvel, p.f..
+        /// </summary>
+        public static string Selecione_Imóvel__p_f_ {
+            get {
+                return ResourceManager.GetString("Selecione Imóvel, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione uma fração alugada..
+        /// </summary>
+        public static string SelecioneFracaoAlugada {
+            get {
+                return ResourceManager.GetString("SelecioneFracaoAlugada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem dados para mostrar.
+        /// </summary>
+        public static string Sem_dados_para_mostrar {
+            get {
+                return ResourceManager.GetString("Sem dados para mostrar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem documentos para mostrar.
+        /// </summary>
+        public static string Sem_documentos_para_mostrar {
+            get {
+                return ResourceManager.GetString("Sem documentos para mostrar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem acontecimento associado.
+        /// </summary>
+        public static string SemAcontecimentoAssociado {
+            get {
+                return ResourceManager.GetString("SemAcontecimentoAssociado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem acontecimentos registados. Adicione primeiro um acontecimento..
+        /// </summary>
+        public static string SemAcontecimentosDisponiveis {
+            get {
+                return ResourceManager.GetString("SemAcontecimentosDisponiveis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem cartas de atraso de renda ou de revogação registadas neste arrendamento..
+        /// </summary>
+        public static string SemCartasArrendamento {
+            get {
+                return ResourceManager.GetString("SemCartasArrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem fiador.
+        /// </summary>
+        public static string SemFiador {
+            get {
+                return ResourceManager.GetString("SemFiador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem frações.
+        /// </summary>
+        public static string SemFracoes {
+            get {
+                return ResourceManager.GetString("SemFracoes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem litígios..
+        /// </summary>
+        public static string SemLitigios {
+            get {
+                return ResourceManager.GetString("SemLitigios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sem passos registados..
+        /// </summary>
+        public static string SemPassos {
+            get {
+                return ResourceManager.GetString("SemPassos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Setembro.
+        /// </summary>
+        public static string Setembro {
+            get {
+                return ResourceManager.GetString("Setembro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gestão.
+        /// </summary>
+        public static string SidebarManagement {
+            get {
+                return ResourceManager.GetString("SidebarManagement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Menu principal.
+        /// </summary>
+        public static string SidebarNavLabel {
+            get {
+                return ResourceManager.GetString("SidebarNavLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Abrir menu.
+        /// </summary>
+        public static string SidebarOpen {
+            get {
+                return ResourceManager.GetString("SidebarOpen", resourceCulture);
             }
         }
         
@@ -1538,47 +8030,65 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Aceder (Login).
+        ///   Looks up a localized string similar to Situação da Fração.
         /// </summary>
-        public static string Site_Menu_Login {
+        public static string Situação_da_Fração {
             get {
-                return ResourceManager.GetString("Site_Menu_Login", resourceCulture);
+                return ResourceManager.GetString("Situação da Fração", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Quem somos.
+        ///   Looks up a localized string similar to Fora do património.
         /// </summary>
-        public static string Site_Menu_QuemSomos {
+        public static string SituacaoAlienada {
             get {
-                return ResourceManager.GetString("Site_Menu_QuemSomos", resourceCulture);
+                return ResourceManager.GetString("SituacaoAlienada", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Acerca desta clínica.
+        ///   Looks up a localized string similar to Não é permitido apagar estados de fração..
         /// </summary>
-        public static string Site_Menu_QuemSomos_Descricao {
+        public static string SituacaoFracaoSemApagarRegistos {
             get {
-                return ResourceManager.GetString("Site_Menu_QuemSomos_Descricao", resourceCulture);
+                return ResourceManager.GetString("SituacaoFracaoSemApagarRegistos", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &amp;Barra de estado.
+        ///   Looks up a localized string similar to Não é permitido criar novos estados de fração..
         /// </summary>
-        public static string statusBarToolStripMenuItem {
+        public static string SituacaoFracaoSemNovosRegistos {
             get {
-                return ResourceManager.GetString("statusBarToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString("SituacaoFracaoSemNovosRegistos", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to StatusStrip.
+        ///   Looks up a localized string similar to O estado Livre não está configurado..
         /// </summary>
-        public static string statusStrip {
+        public static string SituacaoLivreEmFalta {
             get {
-                return ResourceManager.GetString("statusStrip", resourceCulture);
+                return ResourceManager.GetString("SituacaoLivreEmFalta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Servidor SMTP.
+        /// </summary>
+        public static string SMTP_Server {
+            get {
+                return ResourceManager.GetString("SMTP Server", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        public static string Status {
+            get {
+                return ResourceManager.GetString("Status", resourceCulture);
             }
         }
         
@@ -1610,29 +8120,101 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Registo(s) atualizado(s) com sucesso..
+        ///   Looks up a localized string similar to Tabela de Formas de Pagamento.
         /// </summary>
-        public static string SuccessUpdates {
+        public static string Tabela_de_Formas_de_Pagamento {
             get {
-                return ResourceManager.GetString("SuccessUpdates", resourceCulture);
+                return ResourceManager.GetString("Tabela de Formas de Pagamento", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mosaico &amp;horizontal.
+        ///   Looks up a localized string similar to Ativos.
         /// </summary>
-        public static string tileHorizontalToolStripMenuItem {
+        public static string TenantFilterActive {
             get {
-                return ResourceManager.GetString("tileHorizontalToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString("TenantFilterActive", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mosaico &amp;vertical.
+        ///   Looks up a localized string similar to Todos.
         /// </summary>
-        public static string tileVerticalToolStripMenuItem {
+        public static string TenantFilterAll {
             get {
-                return ResourceManager.GetString("tileVerticalToolStripMenuItem", resourceCulture);
+                return ResourceManager.GetString("TenantFilterAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo.
+        /// </summary>
+        public static string Tipo {
+            get {
+                return ResourceManager.GetString("Tipo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de Imóvel.
+        /// </summary>
+        public static string Tipo_de_Imóvel {
+            get {
+                return ResourceManager.GetString("Tipo de Imóvel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de Propriedade.
+        /// </summary>
+        public static string Tipo_de_Propriedade {
+            get {
+                return ResourceManager.GetString("Tipo de Propriedade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de Recebimento.
+        /// </summary>
+        public static string Tipo_de_Recebimento {
+            get {
+                return ResourceManager.GetString("Tipo de Recebimento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de acontecimento.
+        /// </summary>
+        public static string TipoAcontecimento {
+            get {
+                return ResourceManager.GetString("TipoAcontecimento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de retirada.
+        /// </summary>
+        public static string TipoAlienacao {
+            get {
+                return ResourceManager.GetString("TipoAlienacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Este tipo de recebimento é usado pela aplicação e não pode ser apagado..
+        /// </summary>
+        public static string TipoRecebimentoSistemaSemApagar {
+            get {
+                return ResourceManager.GetString("TipoRecebimentoSistemaSemApagar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Título.
+        /// </summary>
+        public static string Título {
+            get {
+                return ResourceManager.GetString("Título", resourceCulture);
             }
         }
         
@@ -1642,6 +8224,24 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloAcertarPagamento {
             get {
                 return ResourceManager.GetString("TituloAcertarPagamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Só é possível acertar rendas em dívida ou pagas parcialmente..
+        /// </summary>
+        public static string TituloAcertarSoEmDivida {
+            get {
+                return ResourceManager.GetString("TituloAcertarSoEmDivida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ações.
+        /// </summary>
+        public static string TituloAcoes {
+            get {
+                return ResourceManager.GetString("TituloAcoes", resourceCulture);
             }
         }
         
@@ -1709,15 +8309,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Alterações não serão guardadas. Confirma?.
-        /// </summary>
-        public static string TituloAlteracoesNaoSeraoGuardadas {
-            get {
-                return ResourceManager.GetString("TituloAlteracoesNaoSeraoGuardadas", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Andar.
         /// </summary>
         public static string TituloAndar {
@@ -1763,15 +8354,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Aplicar filtro.
-        /// </summary>
-        public static string TituloAplicarFiltro {
-            get {
-                return ResourceManager.GetString("TituloAplicarFiltro", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Apólice.
         /// </summary>
         public static string TituloApolice {
@@ -1813,6 +8395,15 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloArrendamento {
             get {
                 return ResourceManager.GetString("TituloArrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arrendamentos.
+        /// </summary>
+        public static string TituloArrendamentos {
+            get {
+                return ResourceManager.GetString("TituloArrendamentos", resourceCulture);
             }
         }
         
@@ -1898,11 +8489,29 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Calculadora IMI.
+        /// </summary>
+        public static string TituloCalculadoraIMI {
+            get {
+                return ResourceManager.GetString("TituloCalculadoraIMI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Calculadoras.
         /// </summary>
         public static string TituloCalculadoras {
             get {
                 return ResourceManager.GetString("TituloCalculadoras", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Calculadora VPT.
+        /// </summary>
+        public static string TituloCalculadoraVPT {
+            get {
+                return ResourceManager.GetString("TituloCalculadoraVPT", resourceCulture);
             }
         }
         
@@ -1916,65 +8525,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Último acesso.
-        /// </summary>
-        public static string TituloCampo2Utilizadores {
-            get {
-                return ResourceManager.GetString("TituloCampo2Utilizadores", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Contacto.
         /// </summary>
         public static string TituloCampo3Editoras {
             get {
                 return ResourceManager.GetString("TituloCampo3Editoras", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Últ. alter. pwd..
-        /// </summary>
-        public static string TituloCampo3Utilizadores {
-            get {
-                return ResourceManager.GetString("TituloCampo3Utilizadores", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Função.
-        /// </summary>
-        public static string TituloCampo4Utilizadores {
-            get {
-                return ResourceManager.GetString("TituloCampo4Utilizadores", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ano.
-        /// </summary>
-        public static string TituloCampo5Livros {
-            get {
-                return ResourceManager.GetString("TituloCampo5Livros", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cancelada.
-        /// </summary>
-        public static string TituloCancelada {
-            get {
-                return ResourceManager.GetString("TituloCancelada", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cancelamento de Processamento de rendas.
-        /// </summary>
-        public static string TituloCancelamentoProcessamentoRendas {
-            get {
-                return ResourceManager.GetString("TituloCancelamentoProcessamentoRendas", resourceCulture);
             }
         }
         
@@ -2033,15 +8588,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Casa.
-        /// </summary>
-        public static string TituloCasa {
-            get {
-                return ResourceManager.GetString("TituloCasa", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Casas banho.
         /// </summary>
         public static string TituloCasasBanho {
@@ -2096,6 +8642,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Certificado energético - data de emissão.
+        /// </summary>
+        public static string TituloCertificadoEnergeticoEmissao {
+            get {
+                return ResourceManager.GetString("TituloCertificadoEnergeticoEmissao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Chave Api.
         /// </summary>
         public static string TituloChaveApi {
@@ -2128,6 +8683,15 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloCoeficiente {
             get {
                 return ResourceManager.GetString("TituloCoeficiente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comodidades.
+        /// </summary>
+        public static string TituloComodidades {
+            get {
+                return ResourceManager.GetString("TituloComodidades", resourceCulture);
             }
         }
         
@@ -2224,9 +8788,9 @@ namespace PropertyManagerFL.UI.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Contrato emitido.
         /// </summary>
-        public static string TituloContratoEmitido {
+        public static string TituloContratoEmitidoSucesso {
             get {
-                return ResourceManager.GetString("TituloContratoEmitido", resourceCulture);
+                return ResourceManager.GetString("TituloContratoEmitidoSucesso", resourceCulture);
             }
         }
         
@@ -2330,6 +8894,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Data de saída.
+        /// </summary>
+        public static string TituloDataSaida {
+            get {
+                return ResourceManager.GetString("TituloDataSaida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Linguagem.
         /// </summary>
         public static string TituloDefaultLanguage {
@@ -2353,6 +8926,15 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloDepois {
             get {
                 return ResourceManager.GetString("TituloDepois", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Descrição.
+        /// </summary>
+        public static string TituloDescricao {
+            get {
+                return ResourceManager.GetString("TituloDescricao", resourceCulture);
             }
         }
         
@@ -2429,15 +9011,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nº Documento.
-        /// </summary>
-        public static string TituloDespesasNumeroDocumento {
-            get {
-                return ResourceManager.GetString("TituloDespesasNumeroDocumento", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Despesas por Categoria.
         /// </summary>
         public static string TituloDespesasPorCategoria {
@@ -2456,15 +9029,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Despesas por Mês.
-        /// </summary>
-        public static string TituloDespesasPorMes {
-            get {
-                return ResourceManager.GetString("TituloDespesasPorMes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Todas as despesas (previstas e atuais) por Tipo.
         /// </summary>
         public static string TituloDespesasPorTipo {
@@ -2474,7 +9038,7 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Categoria com mais gastos.
+        ///   Looks up a localized string similar to 2.ª categoria com mais gastos.
         /// </summary>
         public static string TituloDespesasSegundaCategoriaComMaisGastos {
             get {
@@ -2497,15 +9061,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloDestinatarioMensagem {
             get {
                 return ResourceManager.GetString("TituloDestinatarioMensagem", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Dias.
-        /// </summary>
-        public static string TituloDias {
-            get {
-                return ResourceManager.GetString("TituloDias", resourceCulture);
             }
         }
         
@@ -2600,6 +9155,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Emitir contrato.
+        /// </summary>
+        public static string TituloEmitirContrato {
+            get {
+                return ResourceManager.GetString("TituloEmitirContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Entregou caução.
         /// </summary>
         public static string TituloEntregaCaucao {
@@ -2650,6 +9214,24 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloErroCriacaoPagamentos {
             get {
                 return ResourceManager.GetString("TituloErroCriacaoPagamentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erro ao emitir contrato.
+        /// </summary>
+        public static string TituloErroEmissaoContrato {
+            get {
+                return ResourceManager.GetString("TituloErroEmissaoContrato", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível gerar os pagamentos de rendas. Verifique os registos, p.f..
+        /// </summary>
+        public static string TituloErroGeracaoPagamentosRendas {
+            get {
+                return ResourceManager.GetString("TituloErroGeracaoPagamentosRendas", resourceCulture);
             }
         }
         
@@ -2744,24 +9326,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Feminino.
-        /// </summary>
-        public static string TituloFeminino {
-            get {
-                return ResourceManager.GetString("TituloFeminino", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Feriado.
-        /// </summary>
-        public static string TituloFeriado {
-            get {
-                return ResourceManager.GetString("TituloFeriado", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Fiador.
         /// </summary>
         public static string TituloFiador {
@@ -2825,6 +9389,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Frações.
+        /// </summary>
+        public static string TituloFracoes {
+            get {
+                return ResourceManager.GetString("TituloFracoes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Freguesia.
         /// </summary>
         public static string TituloFreguesia {
@@ -2866,15 +9439,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloGestaoTabelas {
             get {
                 return ResourceManager.GetString("TituloGestaoTabelas", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Grupo.
-        /// </summary>
-        public static string TituloGrupo {
-            get {
-                return ResourceManager.GetString("TituloGrupo", resourceCulture);
             }
         }
         
@@ -2978,15 +9542,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Importante.
-        /// </summary>
-        public static string TituloImportante {
-            get {
-                return ResourceManager.GetString("TituloImportante", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Imprimir.
         /// </summary>
         public static string TituloImprimir {
@@ -3041,6 +9596,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to IRS retido.
+        /// </summary>
+        public static string TituloIRSRetido {
+            get {
+                return ResourceManager.GetString("TituloIRSRetido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lado.
         /// </summary>
         public static string TituloLado {
@@ -3059,38 +9623,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Licença de Habitação.
+        ///   Looks up a localized string similar to Litígios.
         /// </summary>
-        public static string TituloLicencaHabitacao {
+        public static string TituloLitigios {
             get {
-                return ResourceManager.GetString("TituloLicencaHabitacao", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Lista de Pagamentos.
-        /// </summary>
-        public static string TituloListagemPagamentos {
-            get {
-                return ResourceManager.GetString("TituloListagemPagamentos", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Listagem geral de Utilizadores.
-        /// </summary>
-        public static string TituloListagemUtilizadores {
-            get {
-                return ResourceManager.GetString("TituloListagemUtilizadores", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Listagens.
-        /// </summary>
-        public static string TituloListagens {
-            get {
-                return ResourceManager.GetString("TituloListagens", resourceCulture);
+                return ResourceManager.GetString("TituloLitigios", resourceCulture);
             }
         }
         
@@ -3122,11 +9659,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Masculino.
+        ///   Looks up a localized string similar to Perfil de mercado (PT/ES/FR/EN).
         /// </summary>
-        public static string TituloMasculino {
+        public static string TituloMarketProfile {
             get {
-                return ResourceManager.GetString("TituloMasculino", resourceCulture);
+                return ResourceManager.GetString("TituloMarketProfile", resourceCulture);
             }
         }
         
@@ -3212,6 +9749,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Litígios.
+        /// </summary>
+        public static string TituloMenuLitigios {
+            get {
+                return ResourceManager.GetString("TituloMenuLitigios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mensagens.
         /// </summary>
         public static string TituloMenuMensagens {
@@ -3275,6 +9821,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Meses de caução.
+        /// </summary>
+        public static string TituloMesesCaucao {
+            get {
+                return ResourceManager.GetString("TituloMesesCaucao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Meses decorridos.
         /// </summary>
         public static string TituloMesesDecorridos {
@@ -3298,15 +9853,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloMesesQueFaltam {
             get {
                 return ResourceManager.GetString("TituloMesesQueFaltam", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Método de Pagamento.
-        /// </summary>
-        public static string TituloMetodoPagamento {
-            get {
-                return ResourceManager.GetString("TituloMetodoPagamento", resourceCulture);
             }
         }
         
@@ -3338,6 +9884,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Morada anterior.
+        /// </summary>
+        public static string TituloMoradaAnterior {
+            get {
+                return ResourceManager.GetString("TituloMoradaAnterior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Motivo.
         /// </summary>
         public static string TituloMotivo {
@@ -3365,7 +9920,7 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Não há pagamentos de rendas a processar. Verifique, p.f..
+        ///   Looks up a localized string similar to Não há pagamentos de rendas a processar para {0}/{1}. Verifique as datas de fim ou saída dos contratos ativos, p.f..
         /// </summary>
         public static string TituloNaoHaPagamentosAProcessar {
             get {
@@ -3388,15 +9943,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloNome {
             get {
                 return ResourceManager.GetString("TituloNome", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Normal.
-        /// </summary>
-        public static string TituloNormal {
-            get {
-                return ResourceManager.GetString("TituloNormal", resourceCulture);
             }
         }
         
@@ -3464,6 +10010,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Opções e integrações.
+        /// </summary>
+        public static string TituloOpcoesIntegracoes {
+            get {
+                return ResourceManager.GetString("TituloOpcoesIntegracoes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reveja os valores gerados, antes de finalizar processo. Em caso de necessidade, altere coluna &apos;Valor Pago&apos; e escolha opção &apos;Atualizar&apos;&apos;.
         /// </summary>
         public static string TituloOperacaoBatch {
@@ -3500,15 +10055,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Origem.
-        /// </summary>
-        public static string TituloOrigem {
-            get {
-                return ResourceManager.GetString("TituloOrigem", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Outras.
         /// </summary>
         public static string TituloOutrasPatologias {
@@ -3541,15 +10087,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloPagamento {
             get {
                 return ResourceManager.GetString("TituloPagamento", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pagamento integral.
-        /// </summary>
-        public static string TituloPagamentoIntegral {
-            get {
-                return ResourceManager.GetString("TituloPagamentoIntegral", resourceCulture);
             }
         }
         
@@ -3626,15 +10163,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Este ano.
-        /// </summary>
-        public static string TituloPagamentosEsteAno {
-            get {
-                return ResourceManager.GetString("TituloPagamentosEsteAno", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Outros pagamentos.
         /// </summary>
         public static string TituloPagamentosOutrosPagamentos {
@@ -3649,15 +10177,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloPagamentosTodosPagamentos {
             get {
                 return ResourceManager.GetString("TituloPagamentosTodosPagamentos", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Painel.
-        /// </summary>
-        public static string TituloPainel {
-            get {
-                return ResourceManager.GetString("TituloPainel", resourceCulture);
             }
         }
         
@@ -3680,15 +10199,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pendentes.
-        /// </summary>
-        public static string TituloPendentes {
-            get {
-                return ResourceManager.GetString("TituloPendentes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Multa por atraso pagamento renda (%).
         /// </summary>
         public static string TituloPercentagemMultaPorAtrasoPagamento {
@@ -3698,47 +10208,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Periodo.
-        /// </summary>
-        public static string TituloPeriodo {
-            get {
-                return ResourceManager.GetString("TituloPeriodo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pesquisa.
-        /// </summary>
-        public static string TituloPesquisa {
-            get {
-                return ResourceManager.GetString("TituloPesquisa", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pesquisa de Utilizadores.
-        /// </summary>
-        public static string TituloPesquisaUtilizadores {
-            get {
-                return ResourceManager.GetString("TituloPesquisaUtilizadores", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Pessoais.
         /// </summary>
         public static string TituloPessoais {
             get {
                 return ResourceManager.GetString("TituloPessoais", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Plano de Consultas.
-        /// </summary>
-        public static string TituloPlanoConsultas {
-            get {
-                return ResourceManager.GetString("TituloPlanoConsultas", resourceCulture);
             }
         }
         
@@ -3833,6 +10307,15 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Prazos e valores.
+        /// </summary>
+        public static string TituloPrazosValores {
+            get {
+                return ResourceManager.GetString("TituloPrazosValores", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Prémio.
         /// </summary>
         public static string TituloPremio {
@@ -3878,15 +10361,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Profissões.
-        /// </summary>
-        public static string TituloProfissoes {
-            get {
-                return ResourceManager.GetString("TituloProfissoes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Propriedade.
         /// </summary>
         public static string TituloPropriedade {
@@ -3919,15 +10393,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloPublicadoEm {
             get {
                 return ResourceManager.GetString("TituloPublicadoEm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Qtd.
-        /// </summary>
-        public static string TituloQuantidadeAbr {
-            get {
-                return ResourceManager.GetString("TituloQuantidadeAbr", resourceCulture);
             }
         }
         
@@ -4094,11 +10559,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sem classificação.
+        ///   Looks up a localized string similar to Não há arrendamentos ativos. Verifique, p.f..
         /// </summary>
-        public static string TituloSemClassificacao {
+        public static string TituloSemArrendamentosAtivos {
             get {
-                return ResourceManager.GetString("TituloSemClassificacao", resourceCulture);
+                return ResourceManager.GetString("TituloSemArrendamentosAtivos", resourceCulture);
             }
         }
         
@@ -4108,15 +10573,6 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloSemDadosParaMostrar {
             get {
                 return ResourceManager.GetString("TituloSemDadosParaMostrar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Género.
-        /// </summary>
-        public static string TituloSexo {
-            get {
-                return ResourceManager.GetString("TituloSexo", resourceCulture);
             }
         }
         
@@ -4171,6 +10627,24 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloTarefa {
             get {
                 return ResourceManager.GetString("TituloTarefa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Taxa de IRS (%).
+        /// </summary>
+        public static string TituloTaxaIRS {
+            get {
+                return ResourceManager.GetString("TituloTaxaIRS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Terminar contrato.
+        /// </summary>
+        public static string TituloTerminarContrato {
+            get {
+                return ResourceManager.GetString("TituloTerminarContrato", resourceCulture);
             }
         }
         
@@ -4265,24 +10739,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Totais.
-        /// </summary>
-        public static string TituloTotais {
-            get {
-                return ResourceManager.GetString("TituloTotais", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Estatísticas.
-        /// </summary>
-        public static string TituloTotaisEstatisticas {
-            get {
-                return ResourceManager.GetString("TituloTotaisEstatisticas", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Total de despesas.
         /// </summary>
         public static string TituloTotalDespesas {
@@ -4292,7 +10748,7 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Última avaliação.
+        ///   Looks up a localized string similar to Ano de avaliação.
         /// </summary>
         public static string TituloUltimaAvaliacao {
             get {
@@ -4337,20 +10793,20 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Gestão de Utilizadores.
-        /// </summary>
-        public static string TituloUsers {
-            get {
-                return ResourceManager.GetString("TituloUsers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Validade.
         /// </summary>
         public static string TituloValidade {
             get {
                 return ResourceManager.GetString("TituloValidade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validade do certificado (anos).
+        /// </summary>
+        public static string TituloValidadeCertificadoAnos {
+            get {
+                return ResourceManager.GetString("TituloValidadeCertificadoAnos", resourceCulture);
             }
         }
         
@@ -4373,20 +10829,11 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Valor avaliação.
+        ///   Looks up a localized string similar to Valor VPT.
         /// </summary>
         public static string TituloValorAvaliacao {
             get {
                 return ResourceManager.GetString("TituloValorAvaliacao", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Valor corrente.
-        /// </summary>
-        public static string TituloValorCorrente {
-            get {
-                return ResourceManager.GetString("TituloValorCorrente", resourceCulture);
             }
         }
         
@@ -4414,6 +10861,15 @@ namespace PropertyManagerFL.UI.Resources {
         public static string TituloValoresEmDivida {
             get {
                 return ResourceManager.GetString("TituloValoresEmDivida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor líquido.
+        /// </summary>
+        public static string TituloValorLiquido {
+            get {
+                return ResourceManager.GetString("TituloValorLiquido", resourceCulture);
             }
         }
         
@@ -4463,7 +10919,7 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Valor patrimonial.
+        ///   Looks up a localized string similar to VPT.
         /// </summary>
         public static string TituloValorPatrimonial {
             get {
@@ -4535,15 +10991,6 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ver Anexo.
-        /// </summary>
-        public static string TituloVerAnexo {
-            get {
-                return ResourceManager.GetString("TituloVerAnexo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Verifique, por favor.
         /// </summary>
         public static string TituloVerificar {
@@ -4571,11 +11018,101 @@ namespace PropertyManagerFL.UI.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Código.
+        ///   Looks up a localized string similar to Visualizar fração.
         /// </summary>
-        public static string txtCodigo {
+        public static string TituloVisualizarFracao {
             get {
-                return ResourceManager.GetString("txtCodigo", resourceCulture);
+                return ResourceManager.GetString("TituloVisualizarFracao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Visualizar imóvel.
+        /// </summary>
+        public static string TituloVisualizarImovel {
+            get {
+                return ResourceManager.GetString("TituloVisualizarImovel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPT.
+        /// </summary>
+        public static string TituloVPT {
+            get {
+                return ResourceManager.GetString("TituloVPT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Terminar sessão.
+        /// </summary>
+        public static string TopBarLogout {
+            get {
+                return ResourceManager.GetString("TopBarLogout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gerir conta.
+        /// </summary>
+        public static string TopBarManageAccount {
+            get {
+                return ResourceManager.GetString("TopBarManageAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total.
+        /// </summary>
+        public static string Total {
+            get {
+                return ResourceManager.GetString("Total", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transação: {0} / {1} .
+        /// </summary>
+        public static string Transação___0_____1__ {
+            get {
+                return ResourceManager.GetString("Transação: {0} / {1} ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transação não terminou com sucesso. Verifique (erro: {0}).
+        /// </summary>
+        public static string Transação_não_terminou_com_sucesso__Verifique__erro___0__ {
+            get {
+                return ResourceManager.GetString("Transação não terminou com sucesso. Verifique (erro: {0})", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transferida.
+        /// </summary>
+        public static string Transferida {
+            get {
+                return ResourceManager.GetString("Transferida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Último ano pago inválido.
+        /// </summary>
+        public static string Último_ano_pago_inválido {
+            get {
+                return ResourceManager.GetString("Último ano pago inválido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Último mês pago.
+        /// </summary>
+        public static string Último_mês_pago {
+            get {
+                return ResourceManager.GetString("Último mês pago", resourceCulture);
             }
         }
         
@@ -4585,6 +11122,491 @@ namespace PropertyManagerFL.UI.Resources {
         public static string updateRecordsMsg {
             get {
                 return ResourceManager.GetString("updateRecordsMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Url do site.
+        /// </summary>
+        public static string Url_do_site {
+            get {
+                return ResourceManager.GetString("Url do site", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usar SSL.
+        /// </summary>
+        public static string Use_Ssl {
+            get {
+                return ResourceManager.GetString("Use Ssl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nome de utilizador.
+        /// </summary>
+        public static string Username {
+            get {
+                return ResourceManager.GetString("Username", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vago.
+        /// </summary>
+        public static string Vago {
+            get {
+                return ResourceManager.GetString("Vago", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique a descrição da ação..
+        /// </summary>
+        public static string ValAcaoDescricaoObrigatoria {
+            get {
+                return ResourceManager.GetString("ValAcaoDescricaoObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique a descrição da categoria (máximo 100 caracteres)..
+        /// </summary>
+        public static string ValCategoriaDescricaoObrigatoria {
+            get {
+                return ResourceManager.GetString("ValCategoriaDescricaoObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione o arrendamento associado ao litígio..
+        /// </summary>
+        public static string ValLitigioArrendamentoObrigatorio {
+            get {
+                return ResourceManager.GetString("ValLitigioArrendamentoObrigatorio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione a categoria do litígio..
+        /// </summary>
+        public static string ValLitigioCategoriaObrigatoria {
+            get {
+                return ResourceManager.GetString("ValLitigioCategoriaObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data de início do litígio não pode ser anterior ao início do arrendamento..
+        /// </summary>
+        public static string ValLitigioDataAntesArrendamento {
+            get {
+                return ResourceManager.GetString("ValLitigioDataAntesArrendamento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data de início do litígio não pode ser futura..
+        /// </summary>
+        public static string ValLitigioDataFutura {
+            get {
+                return ResourceManager.GetString("ValLitigioDataFutura", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique a data de início do litígio..
+        /// </summary>
+        public static string ValLitigioDataObrigatoria {
+            get {
+                return ResourceManager.GetString("ValLitigioDataObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data de início do litígio não pode ser posterior ao passo mais antigo já registado..
+        /// </summary>
+        public static string ValLitigioDepoisPrimeiroPasso {
+            get {
+                return ResourceManager.GetString("ValLitigioDepoisPrimeiroPasso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O estado do litígio tem de estar entre Aberto e Em fase judicial..
+        /// </summary>
+        public static string ValLitigioEstadoInvalido {
+            get {
+                return ResourceManager.GetString("ValLitigioEstadoInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecione a fração do litígio..
+        /// </summary>
+        public static string ValLitigioFracaoObrigatoria {
+            get {
+                return ResourceManager.GetString("ValLitigioFracaoObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O motivo não pode exceder 200 caracteres..
+        /// </summary>
+        public static string ValLitigioMotivoMaximo {
+            get {
+                return ResourceManager.GetString("ValLitigioMotivoMaximo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique o motivo do litígio..
+        /// </summary>
+        public static string ValLitigioMotivoObrigatorio {
+            get {
+                return ResourceManager.GetString("ValLitigioMotivoObrigatorio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to As observações não podem exceder 2000 caracteres..
+        /// </summary>
+        public static string ValLitigioNotasMaximo {
+            get {
+                return ResourceManager.GetString("ValLitigioNotasMaximo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor Calculado.
+        /// </summary>
+        public static string Valor_Calculado {
+            get {
+                return ResourceManager.GetString("Valor Calculado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor corrente {0}.
+        /// </summary>
+        public static string Valor_corrente__0_ {
+            get {
+                return ResourceManager.GetString("Valor corrente {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor esperado {0}.
+        /// </summary>
+        public static string Valor_esperado__0_ {
+            get {
+                return ResourceManager.GetString("Valor esperado {0}", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPT existente na ficha da fração ({0}).
+        /// </summary>
+        public static string Valor_existente___0__ {
+            get {
+                return ResourceManager.GetString("Valor existente ({0})", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor não foi alterado.
+        /// </summary>
+        public static string Valor_não_foi_alterado {
+            get {
+                return ResourceManager.GetString("Valor não foi alterado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor não pode ser inferior ao corrente.
+        /// </summary>
+        public static string Valor_não_pode_ser_inferior_ao_corrente {
+            get {
+                return ResourceManager.GetString("Valor não pode ser inferior ao corrente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor não pode ser superior a 10% do valor corrente.
+        /// </summary>
+        public static string Valor_não_pode_ser_superior_a_10__do_valor_corrente {
+            get {
+                return ResourceManager.GetString("Valor não pode ser superior a 10% do valor corrente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor Pago.
+        /// </summary>
+        public static string Valor_Pago {
+            get {
+                return ResourceManager.GetString("Valor Pago", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor pago é inferior ao previsto!.
+        /// </summary>
+        public static string Valor_pago_é_inferior_ao_previsto_ {
+            get {
+                return ResourceManager.GetString("Valor pago é inferior ao previsto!", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPT.
+        /// </summary>
+        public static string Valor_Patrimonial {
+            get {
+                return ResourceManager.GetString("Valor Patrimonial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor Patrimonial Tributário (VPT).
+        /// </summary>
+        public static string Valor_patrimonial_tributável {
+            get {
+                return ResourceManager.GetString("Valor patrimonial tributável", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valor da retirada.
+        /// </summary>
+        public static string ValorAlienacao {
+            get {
+                return ResourceManager.GetString("ValorAlienacao", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Valores das cauções não podem ser removidos.
+        /// </summary>
+        public static string Valores_das_cauções_não_podem_ser_removidos {
+            get {
+                return ResourceManager.GetString("Valores das cauções não podem ser removidos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data do passo não pode ser anterior à data de início do litígio..
+        /// </summary>
+        public static string ValPassoDataAntesInicio {
+            get {
+                return ResourceManager.GetString("ValPassoDataAntesInicio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique a data do passo..
+        /// </summary>
+        public static string ValPassoDataObrigatoria {
+            get {
+                return ResourceManager.GetString("ValPassoDataObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A descrição do passo não pode exceder 1000 caracteres..
+        /// </summary>
+        public static string ValPassoDescricaoMaximo {
+            get {
+                return ResourceManager.GetString("ValPassoDescricaoMaximo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique a descrição do passo..
+        /// </summary>
+        public static string ValPassoDescricaoObrigatoria {
+            get {
+                return ResourceManager.GetString("ValPassoDescricaoObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passo sem litígio associado..
+        /// </summary>
+        public static string ValPassoDisputaObrigatoria {
+            get {
+                return ResourceManager.GetString("ValPassoDisputaObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tipo de acontecimento inválido..
+        /// </summary>
+        public static string ValPassoTipoInvalido {
+            get {
+                return ResourceManager.GetString("ValPassoTipoInvalido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data de resolução não pode ser anterior à data de início do litígio..
+        /// </summary>
+        public static string ValResolucaoAntesInicio {
+            get {
+                return ResourceManager.GetString("ValResolucaoAntesInicio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data de resolução não pode ser anterior ao último passo registado..
+        /// </summary>
+        public static string ValResolucaoAntesUltimoPasso {
+            get {
+                return ResourceManager.GetString("ValResolucaoAntesUltimoPasso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data de resolução não pode ser futura..
+        /// </summary>
+        public static string ValResolucaoDataFutura {
+            get {
+                return ResourceManager.GetString("ValResolucaoDataFutura", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indique a data de resolução..
+        /// </summary>
+        public static string ValResolucaoDataObrigatoria {
+            get {
+                return ResourceManager.GetString("ValResolucaoDataObrigatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Venda.
+        /// </summary>
+        public static string Venda {
+            get {
+                return ResourceManager.GetString("Venda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vendida.
+        /// </summary>
+        public static string Vendida {
+            get {
+                return ResourceManager.GetString("Vendida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ver dados da entrada no Log.
+        /// </summary>
+        public static string Ver_dados_da_entrada_no_Log {
+            get {
+                return ResourceManager.GetString("Ver dados da entrada no Log", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verifique, p.f..
+        /// </summary>
+        public static string Verifique__p_f_ {
+            get {
+                return ResourceManager.GetString("Verifique, p.f.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ver litígio.
+        /// </summary>
+        public static string VerLitigio {
+            get {
+                return ResourceManager.GetString("VerLitigio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Visualizar Log.
+        /// </summary>
+        public static string Visualizar_Log {
+            get {
+                return ResourceManager.GetString("Visualizar Log", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voltar.
+        /// </summary>
+        public static string Voltar {
+            get {
+                return ResourceManager.GetString("Voltar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preenchido automaticamente a partir da fração/imóvel..
+        /// </summary>
+        public static string VPTCampoAutomatico {
+            get {
+                return ResourceManager.GetString("VPTCampoAutomatico", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vt = Vc × A × Ca × Cl × Cq × Cv
+        ///
+        ///Vt: VPT (valor patrimonial tributário)
+        ///Vc: valor base dos prédios edificados (preço de construção por m²)
+        ///A: área bruta de construção
+        ///Ca: coeficiente de afetação (fim a que se destina)
+        ///Cl: coeficiente de localização (zona envolvente)
+        ///Cq: coeficiente de qualidade e conforto
+        ///Cv: coeficiente de vetustez (idade do imóvel).
+        /// </summary>
+        public static string VPTCamposAjuda {
+            get {
+                return ResourceManager.GetString("VPTCamposAjuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Como é calculado o VPT?.
+        /// </summary>
+        public static string VPTCamposAjudaTitulo {
+            get {
+                return ResourceManager.GetString("VPTCamposAjudaTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O VPT é o valor fiscal usado como base do IMI. Costuma ser inferior ao valor de mercado e esta calculadora produz apenas uma estimativa; o valor oficial consta na Caderneta Predial..
+        /// </summary>
+        public static string VPTNota {
+            get {
+                return ResourceManager.GetString("VPTNota", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Introduza o VPT, não o preço de compra..
+        /// </summary>
+        public static string VPTNotaCurta {
+            get {
+                return ResourceManager.GetString("VPTNotaCurta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warnings.
+        /// </summary>
+        public static string Warnings {
+            get {
+                return ResourceManager.GetString("Warnings", resourceCulture);
             }
         }
     }

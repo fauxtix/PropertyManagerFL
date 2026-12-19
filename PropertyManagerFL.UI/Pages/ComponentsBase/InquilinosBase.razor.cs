@@ -124,6 +124,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected bool IsDirty = false;
         protected bool IsDocumentDirty = false;
+        private bool _expandFirstRowPending;
 
         protected bool CheckDirtyForNavigation()
         {
@@ -193,6 +194,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             AllTenants = await GetAllTenants();
             ApplyTenantFilter();
+            _expandFirstRowPending = Tenants?.Any() == true;
             TenantUpdatedRents = GetTenantRentUpdates();
             //if (!Tenants.Any())
             //{
@@ -228,6 +230,16 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         {
             TenantFilter = filter;
             ApplyTenantFilter();
+            _expandFirstRowPending = Tenants?.Any() == true;
+        }
+
+        protected async Task OnGridDataBound()
+        {
+            if (_expandFirstRowPending && tenantsGridObj is not null && Tenants?.Any() == true)
+            {
+                _expandFirstRowPending = false;
+                await tenantsGridObj.ExpandCollapseDetailRowAsync(nameof(InquilinoVM.Id), Tenants.First().Id);
+            }
         }
 
         protected IEnumerable<HistoricoAtualizacaoRendasVM> GetTenantRentUpdates()

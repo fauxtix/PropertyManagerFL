@@ -33,7 +33,7 @@ else
                     </div>
                     <div class="form-group mt-2">
                         <SfTextBox Enabled="@CanEdit"
-                                   Placeholder="@L["TituloMorada"]"
+                                   Placeholder="@L["TituloMoradaAnterior"]"
                                    CssClass="e-field  e-corner"
                                    FloatLabelType="FloatLabelType.Always"
                                    @bind-Value="@Tenant!.Morada">
@@ -49,18 +49,18 @@ else
                     </div>
                     <div class="group-box">
 
-                        @*                    <SfDatePicker Enabled="true" Placeholder="@L["TituloDtNascimento"]"
-                    CssClass="e-align-middle e-corner"
-                    FloatLabelType="FloatLabelType.Always"
-                    @bind-Value="@Tenant.DataNascimento">
-                    <DatePickerEvents TValue="DateTime" ValueChange="DtNascChanged"></DatePickerEvents>
-                    </SfDatePicker>
+                        <SfDatePicker Enabled="true" Placeholder="@L["TituloDtNascimento"]"
+                                      CssClass="e-align-middle e-corner"
+                                      FloatLabelType="FloatLabelType.Always"
+                                      @bind-Value="@Tenant.DataNascimento">
+                            <DatePickerEvents TValue="DateTime" ValueChange="DtNascChanged"></DatePickerEvents>
+                        </SfDatePicker>
 
-                    <SfTextBox Placeholder="@L["MSG_Idade"]" Readonly="true"
-                    CssClass="e-field e-corner custom-class"
-                    Width="200px"
-                    FloatLabelType="FloatLabelType.Always"
-                    Value="@IdadeInquilino.ToString()" /> *@
+                        <SfTextBox Placeholder="@L["MSG_Idade"]" Readonly="true"
+                                   CssClass="e-field e-corner custom-class"
+                                   Width="200px"
+                                   FloatLabelType="FloatLabelType.Always"
+                                   Value="@IdadeInquilino.ToString()" />
                         @if (MaritalStatus is not null)
                         {
                             <SfDropDownList TValue="int" TItem="LookupTableVM" AllowFiltering="true" CssClass="e-dropdown-popup ml-5"
@@ -83,12 +83,12 @@ else
                                    @bind-Value="@Tenant!.Identificacao">
                         </SfTextBox>
 
-                        @*                     <SfDatePicker Enabled="true" Placeholder="@L["TituloValidade"]"
-                    CssClass="e-corner"
-                    FloatLabelType="FloatLabelType.Always"
-                    @bind-Value="@Tenant.ValidadeCC">
-                    <DatePickerEvents TValue="DateTime"></DatePickerEvents>
-                    </SfDatePicker> *@
+                        <SfDatePicker Enabled="true" Placeholder="@L["TituloValidade"]"
+                                      CssClass="e-corner"
+                                      FloatLabelType="FloatLabelType.Always"
+                                      @bind-Value="@Tenant.ValidadeCC">
+                            <DatePickerEvents TValue="DateTime"></DatePickerEvents>
+                        </SfDatePicker>
 
                         <SfTextBox Placeholder="NIF"
                                    Enabled="@CanEdit"
@@ -124,7 +124,7 @@ else
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div>                      
+                    <div>
                         <div class="group-box-left">
                             <SfNumericTextBox Placeholder="@L["TituloIrsAnual"]" @bind-Value="@Tenant.IRSAnual"
                                               Enabled="@CanEdit"
@@ -300,10 +300,10 @@ else
     .group-box-left {
         display: flex;
         gap: 8px;
-        justify-content:space-between;
-        align-items:center;
+        justify-content: space-between;
+        align-items: center;
         vertical-align: middle;
-        margin-top:0;
+        margin-top: 0;
     }
 
 </style>
