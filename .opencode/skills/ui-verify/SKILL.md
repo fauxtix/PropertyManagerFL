@@ -1,5 +1,5 @@
 ---
-name: UI verify
+name: ui-verify
 description: Verify a UI fix or shared component change in the browser. Use when touching PdfViewer or other components used by multiple pages, or when a layout/scroll/zoom issue is reported.
 ---
 

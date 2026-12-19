@@ -1,5 +1,5 @@
 ---
-name: Release check
+name: release-check
 description: Prepare a safe release: review the diff, build, run tests, smoke the touched flow and one untouched flow, check docs/secrets, then stop for explicit approval before commit, push or CD.
 ---
 

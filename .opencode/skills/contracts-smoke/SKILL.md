@@ -1,5 +1,5 @@
 ---
-name: Contracts smoke
+name: contracts-smoke
 description: Verify contract issue flow, optional guarantor, NIF merge fields and contract PDF viewing. Use when touching Arrendamentos, ContractDocumentProcessor, MailMergeController or contract templates.
 ---
 
@@ -10,10 +10,10 @@ description: Verify contract issue flow, optional guarantor, NIF merge fields an
    - `dotnet build PropertyManagerFL.sln`
    - `dotnet test PropertyManagerFL.Tests/PropertyManagerFL.Tests.csproj`
 3. Confirm the issue action targets the row actually selected: select one lease, then another, and
-   check the confirmation shows `#id â€” tenant (unit)` for the second one.
+   check the confirmation shows `#id — tenant (unit)` for the second one.
 4. Generate one contract **with** a guarantor and one **without** (`ID_Fiador=0`), in at least two
    template languages. Inspect the DOCX/PDF text:
-   - NIF value present and `Â«NIF_Outorgante_3Â»` absent;
+   - NIF value present and `«NIF_Outorgante_3»` absent;
    - without guarantor: no third-party heading/identification/clause/declaration/signature and no
      "com fiador"/"con fiador"/"avec un garant"/"with a guarantor";
    - with guarantor: the block remains.
