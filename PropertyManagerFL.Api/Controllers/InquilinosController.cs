@@ -45,7 +45,6 @@ namespace PropertyManagerFL.Api.Controllers
         // GET: api/<InquilinosController>
         [HttpGet("GetInquilinos")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
 
         public async Task<IActionResult> GetInquilinos()
@@ -54,14 +53,12 @@ namespace PropertyManagerFL.Api.Controllers
             try
             {
                 var tenants = await _repoInquilinos.GetAll();
-                if (tenants.Any())
+                if (tenants is null)
                 {
-                    return Ok(tenants);
+                    return InternalError($"{location}: falha ao obter inquilinos");
                 }
-                else
-                {
-                    return NoContent();
-                }
+
+                return Ok(tenants);
             }
             catch (Exception e)
             {
@@ -434,7 +431,7 @@ namespace PropertyManagerFL.Api.Controllers
                     return BadRequest();
                 }
                 var insertedId = await _repoInquilinos.InsereInquilino(novoInquilino);
-                var viewInquilino = _repoInquilinos.GetInquilino_ById(insertedId);
+                var viewInquilino = await _repoInquilinos.GetInquilino_ById(insertedId);
                 var actionReturned = CreatedAtAction(nameof(GetInquilinoById), new { id = viewInquilino.Id }, viewInquilino);
                 return actionReturned;
             }

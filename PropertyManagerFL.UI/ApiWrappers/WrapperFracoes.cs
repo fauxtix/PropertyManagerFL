@@ -119,8 +119,15 @@ namespace PropertyManagerFL.UI.ApiWrappers
         {
             try
             {
-                var units = await _httpClient.GetFromJsonAsync<IEnumerable<FracaoVM>>($"{_uri}/GetFracoes");
-                return units!.ToList();
+                using var response = await _httpClient.GetAsync($"{_uri}/GetFracoes");
+                if (response.StatusCode is System.Net.HttpStatusCode.NoContent or System.Net.HttpStatusCode.NotFound)
+                {
+                    return Enumerable.Empty<FracaoVM>();
+                }
+
+                response.EnsureSuccessStatusCode();
+                var units = await response.Content.ReadFromJsonAsync<IEnumerable<FracaoVM>>();
+                return units?.ToList() ?? Enumerable.Empty<FracaoVM>();
             }
             catch (Exception exc)
             {
@@ -181,8 +188,15 @@ namespace PropertyManagerFL.UI.ApiWrappers
         {
             try
             {
-                var units = await _httpClient.GetFromJsonAsync<IEnumerable<FracaoVM>>($"{_uri}/GetFracoes_Imovel/{id}");
-                return units!.ToList();
+                using var response = await _httpClient.GetAsync($"{_uri}/GetFracoes_Imovel/{id}");
+                if (response.StatusCode is System.Net.HttpStatusCode.NoContent or System.Net.HttpStatusCode.NotFound)
+                {
+                    return Enumerable.Empty<FracaoVM>();
+                }
+
+                response.EnsureSuccessStatusCode();
+                var units = await response.Content.ReadFromJsonAsync<IEnumerable<FracaoVM>>();
+                return units?.ToList() ?? Enumerable.Empty<FracaoVM>();
             }
             catch (Exception exc)
             {

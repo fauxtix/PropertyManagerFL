@@ -254,8 +254,15 @@ namespace PropertyManagerFL.UI.ApiWrappers
         {
             try
             {
-                var tenants = await _httpClient.GetFromJsonAsync<IEnumerable<InquilinoVM>>($"{_uri}/GetInquilinos");
-                return tenants!.ToList();
+                using var response = await _httpClient.GetAsync($"{_uri}/GetInquilinos");
+                if (response.StatusCode is System.Net.HttpStatusCode.NoContent or System.Net.HttpStatusCode.NotFound)
+                {
+                    return Enumerable.Empty<InquilinoVM>();
+                }
+
+                response.EnsureSuccessStatusCode();
+                var tenants = await response.Content.ReadFromJsonAsync<IEnumerable<InquilinoVM>>();
+                return tenants?.ToList() ?? Enumerable.Empty<InquilinoVM>();
             }
             catch (Exception exc)
             {

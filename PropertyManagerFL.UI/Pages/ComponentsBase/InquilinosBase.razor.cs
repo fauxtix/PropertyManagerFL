@@ -595,6 +595,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         public async Task OnContextMenuClick(ContextMenuClickEventArgs<InquilinoVM> args)
         {
+            if (SelectedTenant is null)
+            {
+                return;
+            }
+
             var hasActiveLease = await TenantHasLease();
             if (hasActiveLease == false)
             {
@@ -1464,6 +1469,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected async Task<bool> TenantHasUnpaidRents()
         {
+            if (SelectedTenant is null)
+            {
+                return false;
+            }
+
             // Verificar se inquilino tem rendas em atraso
             var _payments = await recebimentosService.GetAll();
             var _tenantId = SelectedTenant!.Id;
@@ -1473,6 +1483,11 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
         protected async Task<bool> TenantHasLease()
         {
+            if (SelectedTenant is null)
+            {
+                return false;
+            }
+
             // Verificar se inquilino tem arrendamento ativo
             var tenantsWithNoleases = (await inquilinoService.GetInquilinos_SemContrato()).ToList();
             if (tenantsWithNoleases.Any())

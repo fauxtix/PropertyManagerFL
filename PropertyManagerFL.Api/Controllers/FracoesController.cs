@@ -362,7 +362,6 @@ namespace PropertyManagerFL.Api.Controllers
         /// <returns></returns>
         [HttpGet("GetFracoes")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
 
         public async Task<IActionResult> GetFracoes()
@@ -371,14 +370,12 @@ namespace PropertyManagerFL.Api.Controllers
             try
             {
                 var fracoes = await _repoFracoes.GetAll();
-                if (fracoes.Any())
+                if (fracoes is null)
                 {
-                    return Ok(fracoes);
+                    return InternalError($"{location}: falha ao obter frações");
                 }
-                else
-                {
-                    return NotFound();
-                }
+
+                return Ok(fracoes);
             }
             catch (Exception e)
             {
@@ -508,7 +505,6 @@ namespace PropertyManagerFL.Api.Controllers
         /// <returns>Lista de frações</returns>
         [HttpGet("GetFracoes_Imovel/{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
 
@@ -522,14 +518,12 @@ namespace PropertyManagerFL.Api.Controllers
                     return BadRequest();
                 }
                 var fracoes_Imovel = await _repoFracoes.GetFracoes_Imovel(id);
-                if (fracoes_Imovel.Any())
+                if (fracoes_Imovel is null)
                 {
-                    return Ok(fracoes_Imovel);
+                    return InternalError($"{location}: falha ao obter frações do imóvel");
                 }
-                else
-                {
-                    return NotFound($"Imóvel {id} não tem inserida qualquer fração");
-                }
+
+                return Ok(fracoes_Imovel);
             }
             catch (Exception e)
             {
