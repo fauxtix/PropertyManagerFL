@@ -35,6 +35,13 @@ builder.Host.ConfigureAppConfiguration((hostingContext, config) =>
             SchemaName = "dbo",
             AutoCreateSqlTable = true,
             TableName = "PMLogs"
+        },
+        columnOptions: new ColumnOptions
+        {
+            // PMLogs schema: Message nvarchar(256), MessageTemplate nvarchar(128).
+            // Truncate client-side so a long message does not fail the whole SqlBulkCopy batch.
+            Message = { DataLength = 256 },
+            MessageTemplate = { DataLength = 128 }
         })
         //        .WriteTo.Console()
         .CreateLogger();
