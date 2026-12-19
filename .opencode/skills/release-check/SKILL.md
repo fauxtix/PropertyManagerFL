@@ -12,8 +12,9 @@ Use this before committing, pushing, opening a PR or dispatching CD.
    - `git status --short`
    - `git diff --stat`
    - `git diff --check`
-3. Confirm only intended files changed. Flag generated files, tenant data, secrets or unrelated
-   edits; do not clean user data to make the check pass.
+3. Confirm only intended files changed. Flag generated files (`*.Designer.cs`, `UI/Data/Scheduler/ScheduleData.cs`), compile-excluded files (see `AGENTS.md` Code traps), tenant data, secrets or unrelated edits; do not clean user data to make the check pass.
+   - If `Api/Configuration/*` changed (AutoMapper/DI/FluentValidation), confirm the matching `UI/Configuration/*` is in sync (UI registers only a subset).
+   - Confirm new/changed API endpoints do not rely on `[Authorize]` alone; `ApiKeyMiddleware` is the real gate (JWT is mostly unused/misconfigured).
 4. Run:
    - `dotnet build PropertyManagerFL.sln`
    - `dotnet test PropertyManagerFL.Tests/PropertyManagerFL.Tests.csproj`

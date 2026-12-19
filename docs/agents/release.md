@@ -5,7 +5,9 @@ Read this before preparing a commit, pushing, or triggering the IIS deployment. 
 
 ## Definition of done
 
-- `git status --short` reviewed and only intended files changed.
+- `git status --short` reviewed and only intended files changed. Flag generated files (`*.Designer.cs`, `UI/Data/Scheduler/ScheduleData.cs`), compile-excluded files (see `AGENTS.md` Code traps), tenant data, secrets or unrelated edits.
+- If `Api/Configuration/*` changed (AutoMapper/DI/FluentValidation), confirm the matching `UI/Configuration/*` is in sync (UI registers only a subset).
+- New/changed API endpoints do not rely on `[Authorize]` alone; `ApiKeyMiddleware` is the real gate (JWT is mostly unused/misconfigured).
 - `dotnet build PropertyManagerFL.sln` — 0 errors / 0 warnings.
 - `dotnet test PropertyManagerFL.Tests/PropertyManagerFL.Tests.csproj` — all passing.
 - Manual smoke of the touched flow **and one untouched related flow** (login, contract/PDF,
