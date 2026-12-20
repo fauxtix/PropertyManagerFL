@@ -373,3 +373,7 @@ FodyWeavers.xsd
 /PropertyManagerFL.Api/Reports/pdfs/
 /PropertyManagerFL.Api/uploads/
 /PropertyManagerFL.UI/wwwroot/uploads/litigios/
+
+# Local Playwright/dev tooling manifests (not part of the app build)
+/package.json
+/package-lock.json
