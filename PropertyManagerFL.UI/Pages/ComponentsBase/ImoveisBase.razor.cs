@@ -642,7 +642,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 "ALREADY_ALIENATED" => L["FracaoAlienadaReadOnly"],
                 "INVALID_DATE" => L["AlienacaoDataInvalida"],
                 "INVALID_TYPE" => L["AlienacaoTipoInvalido"],
-                _ => string.IsNullOrWhiteSpace(fallback) ? L["AlienacaoFalhou"] : fallback
+                _ => string.IsNullOrWhiteSpace(fallback) ? L["AlienacaoFalhou"] : MessageLocalizer.Localize(L, fallback)
             };
         }
 
@@ -678,7 +678,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 return;
             }
 
-            ValidationsMessages = validatorService!.ValidatePropertyEntries(SelectedProperty!);
+            ValidationsMessages = MessageLocalizer.LocalizeAll(L, validatorService!.ValidatePropertyEntries(SelectedProperty!));
 
             if (ValidationsMessages == null)
             {
@@ -770,7 +770,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 return;
             }
 
-            ValidationsMessages = validatorService!.ValidateUnitEntries(SelectedUnit!);
+            ValidationsMessages = MessageLocalizer.LocalizeAll(L, validatorService!.ValidateUnitEntries(SelectedUnit!));
 
             if (ValidationsMessages == null)
             {
@@ -1049,7 +1049,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         catch (Exception ex)
                         {
                             ToastCss = "e-toast-danger";
-                            ToastMessage = L["Não foi possível concluir operação - Erro: {0}", ex.Message];
+                            ToastMessage = L["Não foi possível concluir operação - Erro: {0}", MessageLocalizer.Localize(L, ex.Message)];
                             ToastIcon = "fas fa-exclamation";
                         }
                         break;

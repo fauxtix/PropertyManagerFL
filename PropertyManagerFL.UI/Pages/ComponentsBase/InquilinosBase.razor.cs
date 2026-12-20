@@ -16,6 +16,7 @@ using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Popups;
 using Syncfusion.Blazor.Spinner;
+using PropertyManagerFL.UI.Services;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 
@@ -808,13 +809,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             if (RecordMode == OpcoesRegisto.Gravar && SelectedTenant?.Ativo == false)
             {
                 AlertVisibility = true;
-                alertTitle = L["Atualiza��ǜo de dados do inquilino"];
+                alertTitle = L["Atualização de dados do inquilino"];
                 WarningMessage = L["ArchiveAlreadyArchivedTenant"];
                 return;
             }
 
             var tenantEx = await MapTenantDataForValidation();
-            ValidationsMessages = validatorService.ValidateTenantEntries(tenantEx);
+            ValidationsMessages = MessageLocalizer.LocalizeAll(L, validatorService.ValidateTenantEntries(tenantEx));
 
             if (ValidationsMessages == null)
             {
@@ -888,12 +889,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             if (RecordMode == OpcoesRegisto.Gravar && SelectedGuarantor?.Ativo == false)
             {
                 AlertVisibility = true;
-                alertTitle = L["Atualiza��ǜo de dados do Fiador"];
+                alertTitle = L["Atualização de dados do Fiador"];
                 WarningMessage = L["ArchiveAlreadyArchivedGuarantor"];
                 return;
             }
 
-            ValidationsMessages = validatorService.ValidateFiadorEntries(SelectedGuarantor!);
+            ValidationsMessages = MessageLocalizer.LocalizeAll(L, validatorService.ValidateFiadorEntries(SelectedGuarantor!));
 
             if (ValidationsMessages == null)
             {
@@ -1349,7 +1350,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 result.Message.Contains("Failed", StringComparison.OrdinalIgnoreCase))
                 return L["ArchiveFailed"];
 
-            return string.IsNullOrWhiteSpace(result.Message) ? L["ArchiveFailed"] : result.Message;
+            return string.IsNullOrWhiteSpace(result.Message) ? L["ArchiveFailed"] : MessageLocalizer.Localize(L, result.Message);
         }
 
         public void ConfirmArchiveNo()
@@ -1860,7 +1861,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         catch (Exception ex)
                         {
                             _logger.LogError(ex, "Operation failed");
-                            ToastMessage = L["Erro ao registar envio de carta na BD ({0}). Processo terminou com erro! Contacte Administrador, p.f.", ex.Message];
+                            ToastMessage = L["Erro ao registar envio de carta na BD ({0}). Processo terminou com erro! Contacte Administrador, p.f.", MessageLocalizer.Localize(L, ex.Message)];
                             ToastCss = "e-toast-danger";
                         }
                     }

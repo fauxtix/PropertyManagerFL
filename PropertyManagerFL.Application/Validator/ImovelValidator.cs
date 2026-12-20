@@ -10,42 +10,42 @@ namespace PropertyManagerFL.Application.Validator
         {
             RuleFor(p => p.Descricao)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Descrição do Imóvel")
-                .Length(4, 60).WithMessage("Tamanho do campo Descrição ({MinLength}, {MaxLength}) inválido.");
+                .NotEmpty().WithMessage("ValImovelDescricaoObrigatoria")
+                .Length(4, 60).WithMessage("ValImovelDescricaoTamanho");
             RuleFor(p => p.Morada)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha campo Morada")
-                .MaximumLength(60).WithMessage("Tamanho do campo Morada ({MaxLength}) inválido.");
+                .NotEmpty().WithMessage("ValImovelMoradaObrigatoria")
+                .MaximumLength(60).WithMessage("ValImovelMoradaTamanho");
             RuleFor(p => p.AnoConstrucao)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Ano de Construção do Imóvel")
-                .Length(4).WithMessage("Ano deve conter 4 caracteres...")
-                .Must(BeAValidYear).WithMessage("Ano de avaliação inválido");
+                .NotEmpty().WithMessage("ValImovelAnoConstrucaoObrigatorio")
+                .Length(4).WithMessage("ValAnoQuatroDigitos")
+                .Must(BeAValidYear).WithMessage("ValAnoInvalido");
             RuleFor(p => p.Numero)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha nº da porta, p.f.");
+                .NotEmpty().WithMessage("ValImovelNumeroPortaObrigatorio");
             RuleFor(p => p.CodPst)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Código Postal")
-                .Length(4).WithMessage("Cod. Pst. deve conter 4 caracteres...")
-                .Must(BeANumber).WithMessage("Código Postal inválido (não numérico)");
+                .NotEmpty().WithMessage("ValImovelCodPostalObrigatorio")
+                .Length(4).WithMessage("ValImovelCodPostalQuatroDigitos")
+                .Must(BeANumber).WithMessage("ValImovelCodPostalNumerico");
             RuleFor(p => p.CodPstEx)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Sub Código Postal")
-                .Length(3).WithMessage("Cod. Pst. deve conter 3 caracteres...")
-                .Must(BeANumber).WithMessage("Código Postal inválido (não numérico)");
+                .NotEmpty().WithMessage("ValImovelSubCodPostalObrigatorio")
+                .Length(3).WithMessage("ValImovelSubCodPostalTresDigitos")
+                .Must(BeANumber).WithMessage("ValImovelCodPostalNumerico");
             RuleFor(p => p.FreguesiaImovel)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Freguesia, p.f.");
+                .NotEmpty().WithMessage("ValImovelFreguesiaObrigatoria");
             RuleFor(p => p.ConcelhoImovel)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Concelho, p.f.");
+                .NotEmpty().WithMessage("ValImovelConcelhoObrigatorio");
             RuleFor(p => p.Conservacao)
-                .NotNull().WithMessage("Estado de Conservação requerido");
+                .NotNull().WithMessage("ValImovelConservacaoObrigatoria");
             RuleFor(p => p.DataUltimaInspecaoGas)
-                .Must(BeAValidDate).WithMessage("Data da última inspeção do gás inválida.")
+                .Must(BeAValidDate).WithMessage("ValImovelDataInspecaoGasInvalida")
                 .LessThan(x => DateTime.Today)
-                .WithMessage("Data da última inspeção do gás inválida.");
+                .WithMessage("ValImovelDataInspecaoGasInvalida");
 
         }
 

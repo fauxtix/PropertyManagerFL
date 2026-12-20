@@ -201,7 +201,7 @@ else
                     <ul class="mb-0 mt-1">
                         @foreach (var item in _preview.NaoMapeados)
                         {
-                            <li>@OriginTypeLabel(item.OrigemTipo): @item.Descricao â€” @item.Quantidade @L["ContabMovimentos"] â€” @item.Valor.ToString("C2")</li>
+                            <li>@OriginTypeLabel(item.OrigemTipo): @item.Descricao — @item.Quantidade @L["ContabMovimentos"] — @item.Valor.ToString("C2")</li>
                         }
                     </ul>
                 </div>
@@ -301,7 +301,7 @@ else
                             <tr>
                                 <td>@lote.DataExportacao.ToString("dd/MM/yyyy HH:mm")</td>
                                 <td>@lote.PerfilNome</td>
-                                <td>@lote.DataInicio.ToString("dd/MM/yyyy") â€“ @lote.DataFim.ToString("dd/MM/yyyy")</td>
+                                <td>@lote.DataInicio.ToString("dd/MM/yyyy") – @lote.DataFim.ToString("dd/MM/yyyy")</td>
                                 <td>@lote.Formato</td>
                                 <td class="text-end">@lote.NumeroLinhas</td>
                                 <td class="text-end">@lote.TotalRendimentos.ToString("C2")</td>

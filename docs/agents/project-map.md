@@ -23,7 +23,7 @@ specialized playbooks. User-facing documentation remains `README*` and `Property
 |---|---|---|
 | Home / stats | `/`, `/summarydashboard` | `Pages/Index.razor`, `StatsController` |
 | Properties / units | `/imoveis`, `/properties`, `/fracoes/viewunits`, `/fracoes/imagesmanager` | `Imoveis*`, `Fracoes*`, `ImoveisController`, `FracoesController`, `ImagesController` |
-| Owner | `/Proprietario`, `/ProprietarioPage` | `ProprietariosController` |
+| Owner | `/ProprietarioPage` (`/Proprietario` redirects) | `ProprietariosController` |
 | Tenants / guarantors | `/inquilinos`, `/Inquilinos/Detalhe` | `Inquilinos*`, `Fiadores*`, corresponding controllers |
 | Leases | `/arrendamentos`, `/updatecoefficients`, `/updaterentsletter`, `/updaterentvalue/{id}` | `Arrendamentos*`, `ArrendamentosController` |
 | Rents / payments | `/monthlyrentprocessing`, `/recebimentos/manutencao`, `/payments/dashboard` | `Recebimentos*`, `PaymentsDashboardController`, `RecebimentosController` |
@@ -38,6 +38,7 @@ specialized playbooks. User-facing documentation remains `README*` and `Property
 ## Data model (high level)
 
 ```
+Proprietario (1 row, single landlord / sender of letters, first outorgante of contracts)
 Imovel 1─N Fracao 1─N Arrendamento N─1 Inquilino
                          └─N Recebimento
                          └─1 Fiador (optional)

@@ -977,7 +977,7 @@ namespace PropertyManagerFL.Api.Controllers
                 if (coeficienteAtualizacaoRendas is null)
                 {
                     _logger.LogWarning("{Location}: coeficiente não fornecido. CorrelationId={CorrelationId}", location, correlationId);
-                    return BadRequest(new { message = "Dados do coeficiente inválidos.", correlationId });
+                    return BadRequest(new { message = "ApiCoefDadosInvalidos", correlationId });
                 }
 
                 var ano = coeficienteAtualizacaoRendas.Ano?.Trim();
@@ -987,7 +987,7 @@ namespace PropertyManagerFL.Api.Controllers
                         "{Location}: ano inválido. CorrelationId={CorrelationId}; Ano={Ano}",
                         location, correlationId, coeficienteAtualizacaoRendas.Ano);
 
-                    return BadRequest(new { message = "O ano deve ter 4 dígitos (ex.: 2026).", correlationId });
+                    return BadRequest(new { message = "ApiCoefAnoInvalido", correlationId });
                 }
 
                 // Limite superior protege contra separadores decimais trocados (ex.: "1,02" lido como 102).
@@ -999,7 +999,7 @@ namespace PropertyManagerFL.Api.Controllers
                         "{Location}: coeficiente inválido. CorrelationId={CorrelationId}; Coeficiente={Coeficiente}",
                         location, correlationId, coeficienteAtualizacaoRendas.Coeficiente);
 
-                    return BadRequest(new { message = "O coeficiente deve estar entre 0 e 10 (ex.: 1,02).", correlationId });
+                    return BadRequest(new { message = "ApiCoefValorInvalido", correlationId });
                 }
 
                 int insertedId = await _repoArrendamentos.InsertRentCoefficient(coeficienteAtualizacaoRendas);
@@ -1008,7 +1008,7 @@ namespace PropertyManagerFL.Api.Controllers
                     _logger.LogError(
                         "{Location}: erro no Insert (coeficiente). CorrelationId={CorrelationId}", location, correlationId);
 
-                    return CoefficientError("Erro no Insert (coeficiente). Verifique o log, p.f.", correlationId);
+                    return CoefficientError("ApiCoefErroInsert", correlationId);
                 }
 
                 var viewRentCoefficient = await _repoArrendamentos.GetRentUpdatingCoefficient_ById(insertedId);
@@ -1018,7 +1018,7 @@ namespace PropertyManagerFL.Api.Controllers
                         "{Location}: coeficiente gravado mas não encontrado na leitura. CorrelationId={CorrelationId}; Id={Id}",
                         location, correlationId, insertedId);
 
-                    return CoefficientError($"O coeficiente com o Id {insertedId} não foi encontrado após a gravação.", correlationId);
+                    return CoefficientError("ApiCoefNaoEncontradoAposGravacao", correlationId);
                 }
 
                 return CreatedAtAction(nameof(Get_RentCoefficient_ById), new { id = viewRentCoefficient.Id }, viewRentCoefficient);
@@ -1046,35 +1046,35 @@ namespace PropertyManagerFL.Api.Controllers
             {
                 if (coeficienteAtualizacaoRendas == null)
                 {
-                    string msg = "O Coeficiente passado como paràmetro é incorreto.";
+                    string msg = "ApiCoefParametroIncorreto";
                     _logger.LogWarning(msg);
                     return BadRequest(msg);
                 }
 
                 if (id != coeficienteAtualizacaoRendas.Id)
                 {
-                    return BadRequest($"O id ({id}) passado como paràmetro é incorreto");
+                    return BadRequest("ApiCoefIdIncorreto");
                 }
 
                 var ano = coeficienteAtualizacaoRendas.Ano?.Trim();
                 if (!int.TryParse(ano, out var anoNumero) || ano!.Length != 4 || anoNumero < 1900 || anoNumero > 2100)
-                    return BadRequest("O ano deve ter 4 dígitos (ex.: 2026).");
+                    return BadRequest("ApiCoefAnoInvalido");
 
                 if (!float.IsFinite(coeficienteAtualizacaoRendas.Coeficiente) ||
                     coeficienteAtualizacaoRendas.Coeficiente <= 0 ||
                     coeficienteAtualizacaoRendas.Coeficiente > 10)
-                    return BadRequest("O coeficiente deve estar entre 0 e 10 (ex.: 1,02).");
+                    return BadRequest("ApiCoefValorInvalido");
 
                 var coefficientToUpdate = await _repoArrendamentos.GetRentUpdatingCoefficient_ById(id);
 
                 if (coefficientToUpdate == null)
                 {
-                    return NotFound($"O Coeficiente com o Id {id} não foi encontrado");
+                    return NotFound("ApiCoefNaoEncontrado");
                 }
 
                 var updateOk = await _repoArrendamentos.UpdateRentCoefficient(coeficienteAtualizacaoRendas);
                 if (!updateOk)
-                    return BadRequest("Coefficient not updated");
+                    return BadRequest("ApiCoefNaoAtualizado");
 
                 return NoContent();
             }
@@ -1175,7 +1175,7 @@ namespace PropertyManagerFL.Api.Controllers
             {
                 if (year < 1) return NotFound();
 
-                if (year > DateTime.Now.Year) return BadRequest("Ano inválido");
+                if (year > DateTime.Now.Year) return BadRequest("ApiAnoInvalido");
 
                 var rentCoefficient = await _repoArrendamentos.GetCoefficient_ByYear(year);
                 if (rentCoefficient is not null)
@@ -1240,7 +1240,7 @@ namespace PropertyManagerFL.Api.Controllers
             try
             {
                 if (request is null || id <= 0)
-                    return BadRequest("Id de arrendamento inválido.");
+                    return BadRequest("ApiEndLeaseIdInvalido");
 
                 var leaveDate = request.LeaveDate == default ? DateTime.Today : request.LeaveDate;
                 var result = await _repoArrendamentos.EndLeaseAsync(

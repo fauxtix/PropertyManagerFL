@@ -34,6 +34,23 @@ screens or their repositories.
   `4 Vendida`, `5 Em contencioso`): the admin blocks new/deleted rows, allows description edits,
   and all logic uses the stable IDs. `TipoRecebimento` keeps its stable IDs (`11 PAGAMENTO_RENDA`,
   `14 CAUCAO`, etc.) for the same reason.
+- **Proprietário é o senhorio único** (o utilizador real da app): existe **um só** registo em
+  `Proprietarios`, carregado via `GetFirstId()`/`Id = 1` (o formulário assume o primeiro registo e
+  nunca deve criar um segundo). É a pessoa proprietária dos imóveis e o **remetente** de todas as
+  cartas e o **primeiro outorgante** dos contratos — configurar os seus dados é o primeiro passo de
+  uma instalação nova (`/ProprietarioPage`, com `/Proprietario` a redirecionar para lá). Os campos
+  usados nos documentos são validados por `ProprietarioValidator`: `Nome`, `Morada` (máx. 60) e
+  `CodPostal` são obrigatórios (bloco remetente) — o `CodPostal` é texto livre e o formato **não**
+  é validado, para permitir incluir a localidade (ex.: `2870-348 Montijo`), que sai nas
+  cartas/contratos tal como foi escrita (risco assumido pelo utilizador); `Naturalidade`, `NIF`,
+  `Identificacao`, `ValidadeCC` e `ID_EstadoCivil` são obrigatórios para o contrato; `IBAN` é
+  validado (formato + dígito de controlo) quando preenchido; `Contacto`/`eMail` têm limites de
+  coluna. As mensagens do validador são chaves de recursos dos quatro `App*.resx` e são traduzidas
+  na UI. «Gravar» valida e, se estiver tudo bem, mostra um diálogo de confirmação com o resumo dos
+  dados (criação/alteração); só grava se o utilizador confirmar e, em caso de sucesso, regressa às
+  Definições (`/admin/appsettings`) — tal como ao sair/descartar alterações (nunca à raiz `/`).
+  `ArrendamentoRepository.RequirementsMet()` exige o remetente completo (nome, morada, código
+  postal), não apenas a existência da linha.
 - Images: `ImagemFracao` / `Fracao.Fotos`. Uploads go to the `uploads` folder through
   `ImagesController.Save`/`upload`, which use `SafePath` to keep the path inside the root. Keep that
   guard when adding upload endpoints.

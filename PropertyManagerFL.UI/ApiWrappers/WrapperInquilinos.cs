@@ -172,7 +172,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 {
                     var data = await result.Content.ReadAsStringAsync();
                     var archiveResult = JsonConvert.DeserializeObject<ArchiveResult>(data)
-                                        ?? new ArchiveResult { Code = "ERROR", Message = "Empty API response." };
+                                        ?? new ArchiveResult { Code = "ERROR", Message = "ApiRespostaInvalida" };
                     archiveResult.Success = archiveResult.Success && result.IsSuccessStatusCode;
                     return archiveResult;
                 }
@@ -195,7 +195,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 {
                     var data = await result.Content.ReadAsStringAsync();
                     var archiveResult = JsonConvert.DeserializeObject<ArchiveResult>(data)
-                                        ?? new ArchiveResult { Code = "ERROR", Message = "Empty API response." };
+                                        ?? new ArchiveResult { Code = "ERROR", Message = "ApiRespostaInvalida" };
                     archiveResult.Success = archiveResult.Success && result.IsSuccessStatusCode;
                     return archiveResult;
                 }
@@ -677,7 +677,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 // A API converte com CultureInfo.InvariantCulture: enviar sempre '.' como separador decimal.
                 if (!DecimalFormat.TryParseDecimal(oldValue, out var oldValueParsed) ||
                     !DecimalFormat.TryParseDecimal(newValue, out var newValueParsed))
-                    return "Valor da renda inválido.";
+                    return "ApiValorAtualizarInvalido";
 
                 var oldValueInvariant = DecimalFormat.ToInvariantString(oldValueParsed);
                 var newValueInvariant = DecimalFormat.ToInvariantString(newValueParsed);

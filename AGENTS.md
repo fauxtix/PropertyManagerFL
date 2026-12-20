@@ -84,6 +84,11 @@ PII in them.
   commit a key.
 - UI culture is DB-driven (`ApplicationSettings.DefaultLanguage`) and persisted in
   `.AspNetCore.Culture`; details in `docs/agents/localization.md`.
+- **Proprietário (senhorio único)**: configure first at `/ProprietarioPage` — it is the real person
+  behind the login, the sender of all letters (`NomeSenhorio`, `MoradaSenhorio`,
+  `CodigoPostalSenhorio`) and the first outorgante of contracts. One row in `Proprietarios`; never
+  create a second. Validation and document rules: `docs/agents/core-data.md` and
+  `docs/agents/operations.md`.
 - SDK is pinned by `global.json` to 10.0.404 (`rollForward: latestPatch`); solution projects target
   `net10.0`; the 5 orphan projects still target `net6.0`.
 

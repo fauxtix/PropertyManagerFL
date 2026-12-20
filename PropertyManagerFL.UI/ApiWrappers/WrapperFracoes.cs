@@ -352,7 +352,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 using var response = await _httpClient.PostAsJsonAsync($"{_uri}/AlienarFracao/{request.Id}", request);
                 var data = await response.Content.ReadAsStringAsync();
                 var result = JsonConvert.DeserializeObject<AlienacaoResult>(data)
-                             ?? new AlienacaoResult { Code = "ERROR", Message = "Empty API response." };
+                             ?? new AlienacaoResult { Code = "ERROR", Message = "ApiRespostaInvalida" };
                 result.Success = result.Success && response.IsSuccessStatusCode;
                 return result;
             }

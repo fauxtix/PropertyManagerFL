@@ -10,6 +10,7 @@ using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Popups;
 using Syncfusion.Blazor.Spinner;
+using PropertyManagerFL.UI.Services;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 namespace PropertyManagerFL.UI.Pages.ComponentsBase
@@ -181,12 +182,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
         }
 
-        protected List<PdfHeaderFooterContent> HeaderContent = new List<PdfHeaderFooterContent>
+        protected List<PdfHeaderFooterContent> HeaderContent => new List<PdfHeaderFooterContent>
         {
             new PdfHeaderFooterContent()
             {
                 Type = ContentType.Text,
-                Value =  "Listagem de contactos",
+                Value = L["PdfTituloListaContactos"],
                 Position = new PdfPosition()
                  {
                         X = 0,
@@ -253,7 +254,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             WarningMessage = string.Empty;
             WarningVisibility = false;
 
-            ValidationMessages = validatorService?.ValidateContactsEntries(SelectedContact!);
+            ValidationMessages = MessageLocalizer.LocalizeAll(L, validatorService?.ValidateContactsEntries(SelectedContact!));
 
             if (ValidationMessages == null)
             {

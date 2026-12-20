@@ -70,39 +70,52 @@
 >
 > 📄 **Idioma de la interfaz ≠ idioma de los documentos.** Los contratos y cartas emitidos son siempre en **portugués**, que es la versión que prevalece. El idioma de la interfaz solo cambia los menús y los textos de pantalla. En **Plantillas de cartas** puede consultar cada plantilla en PT/EN/ES/FR; las versiones traducidas aparecen marcadas como **traducción de cortesía** (marca de agua y pie de página) y no sustituyen a la versión portuguesa.
 
-### 1.3 Crear el primer inmueble
+### 1.3 Configurar el Propietario (arrendador)
+
+El **Propietario** es el arrendador único: el usuario real de la aplicación. Es la persona propietaria de los inmuebles, el **remitente** de todas las cartas y el **primer otorgante** de los contratos. En una instalación nueva, empiece por aquí: mientras falten el nombre, la dirección o el código postal, la creación de arrendamientos queda bloqueada.
+
+1. En el menú lateral, abra **Propietario** (`/ProprietarioPage`).
+2. Rellene los datos personales: **Nombre**, **Dirección**, **Código postal** (texto libre, p. ej. `2870-348 Montijo`), **Naturalidad**, **Fecha de nacimiento**, **Estado Civil**, **Documentación**, **Caducidad**, **NIF** y, si procede, **IBAN**, **Contactos** y **email**.
+3. Haga clic en **Guardar**. Si los campos son válidos, se pide la confirmación de los datos (creación/modificación); **Sí** guarda, **No** vuelve al formulario.
+4. Si falta algún campo o no es válido, aparece una ventana de validación con los errores; corrija los campos indicados y vuelva a guardar.
+5. Cuando la grabación termina correctamente, vuelve a **Ajustes** (`/admin/appsettings`).
+
+> 💡 Existe un solo registro de Propietario. No cree un segundo: estos datos son el remitente de todas las cartas (`NomeSenhorio`, `MoradaSenhorio`, `CodigoPostalSenhorio`) y el otorgante del contrato.
+
+### 1.4 Crear el primer inmueble
 
 1. En el menú lateral, abra **Inmuebles** (`/imoveis`).
 2. Haga clic en **Nuevo** (el botón verde con `+`).
 3. Rellene los datos de identificación y la **dirección** del inmueble.
 4. Haga clic en **Guardar**.
 
-### 1.4 Crear la primera unidad
+### 1.5 Crear la primera unidad
 
 1. Abra **Inmuebles** y seleccione el inmueble deseado.
 2. Añada una **unidad**, por ejemplo un apartamento o un local.
 3. Rellene la identificación de la unidad, la **renta**, el **tipo** y la **situación**.
 4. Puede cargar **imágenes** de la unidad en el gestor de imágenes (`/fracoes/imagesmanager`).
 
-### 1.5 Crear el primer inquilino
+### 1.6 Crear el primer inquilino
 
 1. En el menú lateral, abra **Inquilinos** (`/inquilinos`).
 2. Haga clic en **Nuevo** y rellene los datos personales y de contacto.
 3. Si procede, asocie un **garante**.
 4. Guarde.
 
-### 1.6 Crear el primer arrendamiento
+### 1.7 Crear el primer arrendamiento
 
 1. Abra **Arrendamientos** (`/arrendamentos`).
 2. Haga clic en **Nuevo**.
 3. Asocie la **unidad** y el **inquilino**, e indique la fecha de inicio, el plazo y el importe de la renta.
 4. Guarde. A partir de aquí podrá generar el contrato y las cartas relacionadas.
 
-### 1.7 Tabla «quiero hacer X → voy a Y»
+### 1.8 Tabla «quiero hacer X → voy a Y»
 
 | Quiero… | Voy a… | Ruta |
 |---|---|---|
 | Ver el resumen general | Inicio | `/` |
+| Configurar los datos del arrendador | Propietario | `/ProprietarioPage` |
 | Gestionar inmuebles | Inmuebles | `/imoveis` |
 | Gestionar unidades e imágenes | Inmuebles → unidad | `/fracoes/viewunits` |
 | Gestionar inquilinos | Inquilinos | `/inquilinos` |
@@ -271,7 +284,7 @@ El menú contextual del inquilino permite generar directamente:
 
 ### 6.6 Retirar una fracción del patrimonio
 
-En **Inmuebles**, use **Retirar del patrimonio** en la fracción. La fracción pasa a historial, solo lectura; no se elimina nada. Contratos, inquilinos, pagos, gastos y documentos se mantienen, y las rentas recibidas siguen contando en las estadísticas. Solo se permite sin contrato activo, deuda o lote pendiente. Es definitivo y no se puede revertir. La cuadr�cula de Inmuebles muestra todos los inmuebles e indica si est�n **Activos** o en **Hist�rico** (patrimonio); la ocupaci�n se indica a nivel de la fracci�n. Las fracciones fuera del patrimonio quedan solo de lectura.
+En **Inmuebles**, use **Retirar del patrimonio** en la fracción. La fracción pasa a historial, solo lectura; no se elimina nada. Contratos, inquilinos, pagos, gastos y documentos se mantienen, y las rentas recibidas siguen contando en las estadísticas. Solo se permite sin contrato activo, deuda o lote pendiente. Es definitivo y no se puede revertir. La cuadrícula de Inmuebles muestra todos los inmuebles e indica si están **Activos** o en **Histórico** (patrimonio); la ocupación se indica a nivel de la fracción. Las fracciones fuera del patrimonio quedan solo de lectura.
 
 ---
 
@@ -494,7 +507,12 @@ Página: `/contactos`. Guarda contactos útiles (administradores, comunidades, p
 
 ### 10.2 Propietario
 
-Páginas: `/Proprietario` y `/ProprietarioPage`. Reúnen los datos del propietario del inmueble.
+Página: **Propietario** (`/ProprietarioPage`; la ruta antigua `/Proprietario` redirige allí). Reúne los datos del **arrendador único** — el usuario real de la aplicación y propietario de los inmuebles.
+
+- **Remitente y otorgante:** con estos datos la aplicación rellena el bloque del remitente de todas las cartas (`NomeSenhorio`, `MoradaSenhorio`, `CodigoPostalSenhorio`) y el primer otorgante de los contratos. Configúrelos antes de crear inmuebles, unidades e inquilinos; sin **nombre**, **dirección** y **código postal** no es posible crear arrendamientos.
+- **Campos obligatorios:** **Nombre** (5 a 60 caracteres), **Dirección** (hasta 60), **Código postal** (texto libre; puede incluir la localidad, p. ej. `2870-348 Montijo`; el formato no se valida), **Naturalidad** (hasta 50), **Fecha de nacimiento** (anterior a hoy), **Estado Civil**, **Documentación** (hasta 75), **Caducidad** y **NIF** (9 dígitos válidos). **Contactos** (hasta 20), **email** (hasta 128) e **IBAN** son opcionales; si rellena el IBAN, se valida (formato y dígito de control). El código postal se usa en las cartas y contratos tal como se escriba (incluida la localidad); el riesgo del formato lo asume el usuario.
+- **Guardar:** el botón **Guardar** valida los campos y muestra los errores en una ventana propia; si algo falta o no es válido, no se guarda nada. Si son válidos, se pide confirmar el resumen de los datos a crear/modificar; solo guarda tras **Sí** y, si tiene éxito, vuelve a **Ajustes** (`/admin/appsettings`).
+- **Un solo registro:** la aplicación asume el primer registro de `Proprietarios`; nunca cree un segundo. Si existen duplicados en la base de datos, no los elimine sin confirmar antes.
 
 ### 10.3 Documentos
 
@@ -582,7 +600,7 @@ Son archivos `.dotx` usados para generar automáticamente cartas y contratos (av
 
 ### 12.3 Campos de combinación
 
-Las plantillas contienen **campos de combinación** (por ejemplo `«NomeInquilino»`) que se rellenan con los datos del contrato o del inquilino al generar la carta. No elimine estos campos sin necesidad.
+Las plantillas contienen **campos de combinación** (por ejemplo `«NomeInquilino»`) que se rellenan con los datos del contrato o del inquilino al generar la carta. El bloque del remitente usa `«NomeSenhorio»`, `«MoradaSenhorio»` y `«CodigoPostalSenhorio»`, rellenados a partir de la ficha del **Propietario**. No elimine estos campos sin necesidad.
 
 > ⚠️ Eliminar una plantilla es permanente. Confirme siempre antes de borrar.
 
@@ -642,6 +660,7 @@ El **Perfil de mercado** (PT/ES/FR/EN) define el mercado de la aplicación: fuer
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
 | «Acceso denegado a la ruta…» al cargar archivos | La carpeta de carga del servidor no tiene permisos de escritura | Pida al administrador que corrija los permisos en IIS |
+| Al guardar el Propietario aparece una ventana de validación | Faltan campos obligatorios (nombre, dirección, código postal, naturalidad, NIF, identificación, caducidad, estado civil) o hay valores no válidos (NIF, IBAN, email) | Corrija los campos indicados en la ventana y vuelva a guardar |
 | La rejilla no carga | API no disponible o error de conexión con la base de datos | Revise los registros (`/admin/viewapplogs`) e inténtelo de nuevo |
 | El manual no se abre | Falta el archivo `docs/Help*.md` en el servidor | Compruebe que la carpeta `docs` se publicó con la aplicación |
 | Los datos «desaparecieron» | Filtro activo en la rejilla o usuario diferente | Limpie los filtros y confirme con qué cuenta inició sesión |
@@ -692,6 +711,7 @@ Sí. El archivo se lee del disco cada vez que abre el diálogo.
 | Pagos | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Gastos | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |
 | Contactos | `/contactos` |
+| Propietario | `/ProprietarioPage` (la ruta antigua `/Proprietario` redirige) |
 | Documentos | `/documentos` |
 | Mensajes | `/messages-modern`, `/messages` |
 | Notificaciones | `/notifications` |

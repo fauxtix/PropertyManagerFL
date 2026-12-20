@@ -4,7 +4,7 @@
 
 > Para um PC novo, seguir o guia linear [INSTALL-NEW-PC.md](INSTALL-NEW-PC.md); este ficheiro é a referência detalhada dos scripts SQL.
 
-> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix, rent-update reference year, litigation module, accounting export and valuation history); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `AccountingExportAndReports.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
+> **TL;DR (EN):** Install **SQL Server Express** (free, allowed in production with limits) or **Developer** (free, development/test only), plus SSMS or `sqlcmd`. Fresh install: run the generated all-in-one `SqlData_Script/PropertyManagerDB.sql` (it creates `PropertyManagerDB` if missing, but must be run on a **new/empty** database — it fails fast if core application tables already exist). The full script includes the complete schema plus the idempotent migrations (EndLease/archiving, TaxaIRS/net values, MarketFields, dev logging fix, rent-update reference year, litigation module, accounting export and valuation history); it creates the `[Identity]` schema itself and contains **no operational/sample data**. The 3 `PK_UserLogins/UserRoles/UserTokens` “maximum key length 900 bytes” messages are expected Identity-schema warnings, not errors. Existing Dev/test databases need the idempotent migrations described in section 4 (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `AccountingExportAndReports.sql`, `FixOwnerUpdateProcedure.sql`, and optionally `DevelopmentInitializeLoggingFix.sql`) plus, possibly, the one-time `SuggestedAction` upgrade below. Production is created/updated outside CD by whoever administers SQL Server — for a local deploy, that is you — always with a backup. The CD publishes the apps only; it never runs SQL. See the [local setup](LOCAL-SETUP.md) and [Syncfusion licences](SYNCFUSION-LICENSES.md) guides.
 
 ## Índice
 
@@ -60,11 +60,12 @@ Resumo para quem faz `clone` (uma pergunta decide tudo: **a BD `PropertyManagerD
 | `EndLeaseAndArchiving.sql` | **Migração idempotente** para bases de dados Dev/test já existentes: arquivamento de inquilino/fiador, `ID_Arrendamento` nos movimentos de renda, `HistoricoArrendamentos`, `usp_Arrendamentos_EndLease`, `usp_Inquilinos_Archive` e `usp_Fiadores_Archive` |
 | `TaxaIRSAndNetValues.sql` | **Migração idempotente**: `TaxaIRS` em `ApplicationSettings` (percentagem, default 25) e em `ProcessamentoRendas` (com `ValorLiquido`), backfill dos meses processados e atualização das procedures de configuração, processamento de rendas, IRS e resumo de frações |
 | `MarketFields.sql` | **Migração idempotente**: `Proprietarios.IBAN`, `Fracoes.DataEmissaoCertificadoEnergetico`, `ApplicationSettings.MesesCaucao` (default 1), `ApplicationSettings.ValidadeCertificadoEnergeticoEmAnos` (default 10) e `ApplicationSettings.MarketProfile` (default `PT`) — usados no contrato e no perfil de mercado |
+| `FixOwnerUpdateProcedure.sql` | **Migração idempotente** (`CREATE OR ALTER`): corrige `usp_Proprietarios_Update`, que não tinha `WHERE [Id] = @Id` e sobrescrevia todas as linhas de `Proprietarios` ao gravar o Proprietário |
 | `RentUpdateReferenceYear.sql` | **Migração idempotente**: `HistoricoAtualizacaoRendas.ReferenceYear` (ano do coeficiente aplicado, com *backfill* por `YEAR(DateProcessed)`) e atualização das procedures de inserção/consulta de aumentos de renda, para que "já atualizado" seja verificado por ano de referência |
 | `AccountingExportAndReports.sql` | **Migração idempotente**: tabelas `ContabilidadeExportPerfis`, `ContabilidadeExportMapeamentos`, `ContabilidadeExportLotes` e `FracoesAvaliacoes`, respetivos índices e perfil de exportação `Padrão` (mapeamentos vazios). Não altera tabelas nem dados existentes |
 | `DevelopmentInitializeLoggingFix.sql` | **Opcional, apenas Dev/test**: corrige `usp_Development_initializeRentPaymentTables` para não apagar `dbo.PMLogs` ao reiniciar os dados de pagamentos |
 
-> Os ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `FractionAlienation`, `LitigationModule`, `LitigationDossierFixes`, `AccountingExportAndReports`, `DevelopmentInitializeLoggingFix`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
+> Os ficheiros de migração (`EndLeaseAndArchiving`, `TaxaIRSAndNetValues`, `MarketFields`, `RentUpdateReferenceYear`, `FractionAlienation`, `LitigationModule`, `LitigationDossierFixes`, `AccountingExportAndReports`, `DevelopmentInitializeLoggingFix`, `FixOwnerUpdateProcedure`) **não são passos da instalação fresca**: as suas alterações já estão incluídas no snapshot. Ficam porque o snapshot é um `CREATE` completo (não idempotente) e não pode ser reaplicado a uma BD com dados; servem para atualizar BDs Dev/test já existentes (e Produção, com backup e autorização) sem recriar a BD. `UsersAndSchemas.sql`/`Login_*.sql` são apenas para IIS.
 
 ### `SqlData_Script/PropertyManagerDB.sql`
 
@@ -218,6 +219,24 @@ sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB -f 65001 `
 
 Cria `ContabilidadeExportPerfis`, `ContabilidadeExportMapeamentos`, `ContabilidadeExportLotes` e `FracoesAvaliacoes`, os respetivos índices e o perfil de exportação `Padrão` (com mapeamentos vazios; o utilizador define as contas destino na página **Exportação para contabilidade**). O CD não aplica SQL; em Produção, só com autorização e backup prévio.
 
+### Gravação do Proprietário (`usp_Proprietarios_Update`)
+
+A gravação da ficha do **Proprietário** usa `usp_Proprietarios_Update`. A definição antiga não tinha `WHERE [Id] = @Id`, pelo que atualizar o senhorio sobrescrevia todas as linhas de `Proprietarios`. Aplicar a correção idempotente (`CREATE OR ALTER`) nas BDs já existentes, após backup:
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -d PropertyManagerDB -f 65001 `
+  -i PropertyManagerFL.Infrastructure\Database\FixOwnerUpdateProcedure.sql -b
+```
+
+Em `PropertyManagerDB_Production`, usar o mesmo comando com `-d PropertyManagerDB_Production`, sempre após backup. Verificar com:
+
+```sql
+SELECT CASE WHEN CHARINDEX('WHERE [Id] = @Id', OBJECT_DEFINITION(OBJECT_ID('dbo.usp_Proprietarios_Update'))) > 0
+            THEN 'OK' ELSE 'DESATUALIZADA' END AS usp_Proprietarios_Update;
+```
+
+O script só altera a procedure `usp_Proprietarios_Update`; pode ser executado mais de uma vez e não apaga dados. Instalações frescas já incluem a versão corrigida no snapshot. O CD não aplica SQL.
+
 ## 5. Verificação
 
 Depois da instalação, executar na `PropertyManagerDB`:
@@ -246,6 +265,10 @@ SELECT COL_LENGTH('dbo.Proprietarios','IBAN')                              AS IB
        COL_LENGTH('dbo.ApplicationSettings','MesesCaucao')                 AS MesesCaucao,   -- 1
        COL_LENGTH('dbo.ApplicationSettings','ValidadeCertificadoEnergeticoEmAnos') AS Anos, -- 1
        COL_LENGTH('dbo.ApplicationSettings','MarketProfile')               AS MarketProfile; -- 20
+
+-- Proprietário (a procedure de atualização tem de filtrar por Id)
+SELECT CASE WHEN CHARINDEX('WHERE [Id] = @Id', OBJECT_DEFINITION(OBJECT_ID('dbo.usp_Proprietarios_Update'))) > 0
+            THEN 'OK' ELSE 'DESATUALIZADA' END AS usp_Proprietarios_Update;
 
 -- Aumentos de renda (ano de referência do coeficiente)
 SELECT COL_LENGTH('dbo.HistoricoAtualizacaoRendas','ReferenceYear') AS ReferenceYear; -- 4

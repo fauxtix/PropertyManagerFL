@@ -34,7 +34,7 @@ else if (_data is not null)
 {
     <div class="report-panel p-3 mb-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-            <h6 class="mb-0">@L["RelatoriosRendimentosPorFracao"] â€” @_data.Ano</h6>
+            <h6 class="mb-0">@L["RelatoriosRendimentosPorFracao"] — @_data.Ano</h6>
             <div class="d-flex gap-2">
                 <span class="fw-semibold">@L["Total"]: @_data.TotalRendimentos.ToString("C2")</span>
                 <SfButton CssClass="e-btn e-outline e-small e-round-corner" IconCss="fas fa-file-excel"
@@ -86,7 +86,7 @@ else if (_data is not null)
 
     <div class="report-panel p-3 mb-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-            <h6 class="mb-0">@L["RelatoriosDespesasPorCategoria"] â€” @_data.Ano</h6>
+            <h6 class="mb-0">@L["RelatoriosDespesasPorCategoria"] — @_data.Ano</h6>
             <div class="d-flex gap-2">
                 <span class="fw-semibold">@L["Total"]: @_data.TotalDespesas.ToString("C2")</span>
                 <SfButton CssClass="e-btn e-outline e-small e-round-corner" IconCss="fas fa-file-excel"
@@ -136,7 +136,7 @@ else if (_data is not null)
     </div>
 
     <div class="report-panel p-3 mb-3">
-        <h6 class="mb-2">@L["RelatoriosTotaisPorMes"] â€” @_data.Ano</h6>
+        <h6 class="mb-2">@L["RelatoriosTotaisPorMes"] — @_data.Ano</h6>
         <div class="table-responsive">
             <table class="table table-sm table-striped text-end align-middle">
                 <thead>

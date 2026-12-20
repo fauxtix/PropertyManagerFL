@@ -20,6 +20,11 @@ templates or the contract PDF viewer.
   responses and `WrapperContratos.EmiteContrato` must return `string.Empty` (never `"Error"`) so a
   failure can never be treated as a generated document. Do not notify via the bell: this is a
   synchronous flow, the result dialog is the notification.
+- The first outorgante of the contract is the single owner (`Proprietarios`): `NomeOutorgante_1`,
+  `DataNascimento`, `MoradaOutorgante_1`, `Naturalidade`, `EstadoCivil`, `Identificacao`,
+  `ValidadeCC`, `NIF_Outorgante_1` and `IBAN` (stored in `Contrato.IBAN`, not a merge field). These
+  fields are validated in `ProprietarioValidator` (see [core-data.md](core-data.md)); the sender
+  block of letters is documented in [operations.md](operations.md).
 - `ContractDocumentProcessor` handles the optional guarantor and unresolved placeholders; do not
   create a second template or edit the `.dotx` for this.
 

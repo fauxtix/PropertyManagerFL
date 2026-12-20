@@ -18,6 +18,12 @@
 <div hidden="@EditMode == false">
     <SfMessage Severity="MessageSeverity.Info" ShowCloseIcon=false ShowIcon=true Variant="MessageVariant.Text">@L["Os dados sobre o Senhorio são requeridos para a criação de um Arrendamento"]</SfMessage>
 </div>
+@if (!string.IsNullOrWhiteSpace(StatusMessage))
+{
+    <div class="my-2" role="status">
+        <SfMessage Severity="@(StatusIsError ? MessageSeverity.Error : MessageSeverity.Success)" ShowCloseIcon="false" ShowIcon="true">@StatusMessage</SfMessage>
+    </div>
+}
 <div>
     <EditForm Model="Owner" style="margin:auto;padding:10px;">
         <div class="row">
@@ -82,12 +88,12 @@
                               @bind-Value="@Owner.ValidadeCC">
                     <DatePickerEvents TValue="DateTime"></DatePickerEvents>
                 </SfDatePicker>
-                <SfTextBox Placeholder="NIF"
+                <SfTextBox Placeholder="@L["TituloNIF"]"
                            CssClass="e-field  e-corner custom-class" Width="150px"
                            FloatLabelType="FloatLabelType.Always"
                            @bind-Value="@Owner!.NIF">
                 </SfTextBox>
-                <SfTextBox Placeholder="IBAN"
+                <SfTextBox Placeholder="@L["TituloIBAN"]"
                            CssClass="e-field  e-corner custom-class" Width="220px"
                            FloatLabelType="FloatLabelType.Always"
                            @bind-Value="@Owner!.IBAN">
@@ -100,7 +106,7 @@
                            @bind-Value="@Owner!.Contacto">
                 </SfTextBox>
                 <SfTextBox Enabled="true"
-                           Placeholder="e-mail"
+                           Placeholder="@L["TituloEmail"]"
                            CssClass="e-field e-corner"
                            FloatLabelType="FloatLabelType.Always"
                            @bind-Value="@Owner!.eMail">
@@ -126,6 +132,8 @@
     [Parameter] public ProprietarioVM? Owner { get; set; }
     [Parameter] public OpcoesRegisto EditMode { get; set; }
     [Parameter] public string? HeaderCaption { get; set; }
+    [Parameter] public string? StatusMessage { get; set; }
+    [Parameter] public bool StatusIsError { get; set; }
 
     protected int idxEstadoCivil;
 

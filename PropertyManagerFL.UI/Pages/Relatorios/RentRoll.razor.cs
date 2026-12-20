@@ -33,7 +33,7 @@ public partial class RentRoll
         catch (Exception ex)
         {
             Logger.LogError(ex, "Could not load the rent roll.");
-            _errorMessage = ex.Message;
+            _errorMessage = MessageLocalizer.Localize(L, ex.Message);
         }
         finally
         {

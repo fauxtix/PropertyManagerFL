@@ -28,7 +28,7 @@ public class ContabilidadeExportService : IContabilidadeExportService
 
         var others = await _repo.GetPerfisAsync();
         if (others.Any(p => p.Id != perfil.Id && string.Equals(p.Nome.Trim(), perfil.Nome.Trim(), StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidOperationException("Já existe um perfil com esse nome.");
+            throw new InvalidOperationException("ContabPerfilNomeDuplicado");
 
         perfil.Nome = perfil.Nome.Trim();
         perfil.Formato = perfil.Formato.Trim().ToUpperInvariant();
@@ -65,7 +65,7 @@ public class ContabilidadeExportService : IContabilidadeExportService
             {
                 return new ContabilidadeExportResultadoVM
                 {
-                    Erro = preview.MensagemBloqueio ?? "Não é possível exportar com os dados atuais."
+                    Erro = preview.MensagemBloqueio ?? "ContabNaoExportavelDadosAtuais"
                 };
             }
 
@@ -134,20 +134,20 @@ public class ContabilidadeExportService : IContabilidadeExportService
         ContabilidadeExportFiltro filtro)
     {
         if (filtro is null)
-            throw new InvalidOperationException("Pedido de exportação inválido.");
+            throw new InvalidOperationException("ContabPedidoExportacaoInvalido");
         if (filtro.DataInicio == default || filtro.DataFim == default)
-            throw new InvalidOperationException("Indique o período da exportação.");
+            throw new InvalidOperationException("ContabPeriodoObrigatorio");
         if (filtro.DataInicio.Date > filtro.DataFim.Date)
-            throw new InvalidOperationException("A data de início não pode ser posterior à data de fim.");
+            throw new InvalidOperationException("ContabDataOrdem");
         if (!filtro.IncluirRendas && !filtro.IncluirDespesas)
-            throw new InvalidOperationException("Selecione rendas e/ou despesas.");
+            throw new InvalidOperationException("ContabTipoObrigatorio");
         if (filtro.Formato is not null && NormalizeFormato(filtro.Formato) is null)
-            throw new InvalidOperationException("Formato de exportação inválido.");
+            throw new InvalidOperationException("ContabErroFormato");
 
         var perfis = await _repo.GetPerfisAsync();
         var perfil = perfis.FirstOrDefault(p => p.Id == filtro.PerfilId);
         if (perfil is null)
-            throw new InvalidOperationException("Selecione um perfil de exportação.");
+            throw new InvalidOperationException("ContabSemPerfilSelecionado");
 
         // A profile stored directly in the database could still be malformed: validate it again
         // before previewing/exporting instead of producing a file with invalid separators/dates.
@@ -163,44 +163,44 @@ public class ContabilidadeExportService : IContabilidadeExportService
     private static void ValidatePerfil(ExportacaoContabilPerfilVM perfil)
     {
         if (perfil is null)
-            throw new InvalidOperationException("Perfil inválido.");
+            throw new InvalidOperationException("ContabPerfilInvalido");
         if (string.IsNullOrWhiteSpace(perfil.Nome))
-            throw new InvalidOperationException("Indique o nome do perfil.");
+            throw new InvalidOperationException("ContabErroNomeObrigatorio");
         if (perfil.Nome.Trim().Length > 100)
-            throw new InvalidOperationException("O nome do perfil não pode exceder 100 caracteres.");
+            throw new InvalidOperationException("ContabNomePerfilMax");
         if (!ContabilidadeExportRules.IsValidFormato(perfil.Formato))
-            throw new InvalidOperationException("Formato de exportação inválido.");
+            throw new InvalidOperationException("ContabErroFormato");
         if (!ContabilidadeExportRules.IsValidSeparador(perfil.Separador))
-            throw new InvalidOperationException("O separador de campos tem de ter exatamente um carácter (sem aspas nem mudança de linha).");
+            throw new InvalidOperationException("ContabSeparadorCamposInvalido");
         if (!ContabilidadeExportRules.IsValidDecimalSeparador(perfil.DecimalSeparador))
-            throw new InvalidOperationException("O separador decimal tem de ser vírgula (,) ou ponto (.).");
+            throw new InvalidOperationException("ContabSeparadorDecimalInvalido");
         if (perfil.Separador == perfil.DecimalSeparador)
-            throw new InvalidOperationException("O separador de campos e o separador decimal têm de ser diferentes.");
+            throw new InvalidOperationException("ContabSeparadoresIguais");
         if (!ContabilidadeExportRules.IsValidCodificacao(perfil.Codificacao))
-            throw new InvalidOperationException("A codificação indicada é inválida.");
+            throw new InvalidOperationException("ContabCodificacaoInvalida");
         if (!ContabilidadeExportRules.IsValidFormatoData(perfil.FormatoData))
-            throw new InvalidOperationException("O formato de data indicado é inválido.");
+            throw new InvalidOperationException("ContabFormatoDataInvalido");
 
         foreach (var mapping in perfil.Mapeamentos)
         {
             if (!IsValidOrigemTipo(mapping.OrigemTipo))
-                throw new InvalidOperationException("Mapeamento com origem inválida.");
+                throw new InvalidOperationException("ContabMapeamentoOrigemInvalida");
             if (string.Equals(mapping.OrigemTipo, ContabilidadeExportOrigemTipos.Renda, StringComparison.OrdinalIgnoreCase))
             {
                 if (mapping.OrigemId != 0)
-                    throw new InvalidOperationException("Mapeamento com origem inválida.");
+                    throw new InvalidOperationException("ContabMapeamentoOrigemInvalida");
             }
             else if (mapping.OrigemId <= 0)
             {
-                throw new InvalidOperationException("Mapeamento com origem inválida.");
+                throw new InvalidOperationException("ContabMapeamentoOrigemInvalida");
             }
 
             if (string.IsNullOrWhiteSpace(mapping.ContaDestino))
-                throw new InvalidOperationException("Indique a conta destino em todos os mapeamentos guardados.");
+                throw new InvalidOperationException("ContabIndiqueContaDestinoMapeamentos");
             if (mapping.ContaDestino.Trim().Length > 60)
-                throw new InvalidOperationException("A conta destino não pode exceder 60 caracteres.");
+                throw new InvalidOperationException("ContabContaDestinoMax");
             if (mapping.DescricaoDestino is not null && mapping.DescricaoDestino.Trim().Length > 200)
-                throw new InvalidOperationException("A descrição da conta não pode exceder 200 caracteres.");
+                throw new InvalidOperationException("ContabDescricaoContaMax");
         }
     }
 

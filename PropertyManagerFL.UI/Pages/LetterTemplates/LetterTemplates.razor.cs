@@ -80,8 +80,8 @@ public partial class LetterTemplates
         DocumentCulture.GetCultureInfo(documentCulture).TwoLetterISOLanguageName != "pt";
 
 
-    protected List<Object> Items => new List<Object> { "New", new CustomToolbarItemModel(){ Id="save", Text=L?["Guardar"] ?? "Save", PrefixIcon="saveIcon"},
-        new CustomToolbarItemModel(){ Id="preview", Text=L?["lt-preview"] ?? "Pré-visualizar", PrefixIcon="fa fa-eye"}, "Undo",
+    protected List<Object> Items => new List<Object> { "New", new CustomToolbarItemModel(){ Id="save", Text=Localized("Guardar"), PrefixIcon="saveIcon"},
+        new CustomToolbarItemModel(){ Id="preview", Text=Localized("lt-preview"), PrefixIcon="fa fa-eye"}, "Undo",
         "Redo", "Comments", "Image", "Table", "Hyperlink", "Bookmark", "Header",
         "Footer", "PageSetup", "PageNumber", "Find", "LocalClipboard", "RestrictEditing"
     };
@@ -105,8 +105,8 @@ public partial class LetterTemplates
             Logger?.LogError(ex, "Could not load the letter template preview in the PDF viewer.");
             PreviewVisible = false;
             PreviewPdfBytes = null;
-            DisplayResult(L?["lt-preview-title"] ?? "Preview",
-                L?["lt-preview-error"] ?? "Could not generate the preview.", AlertMessageType.Error);
+            DisplayResult(Localized("lt-preview-title"),
+                Localized("lt-preview-error"), AlertMessageType.Error);
         }
     }
 
@@ -358,8 +358,8 @@ public partial class LetterTemplates
             if (pdf is null || pdf.Length == 0)
             {
                 PreviewVisible = false;
-                DisplayResult(L?["lt-preview-title"] ?? "Preview",
-                    L?["lt-preview-error"] ?? "Could not generate the preview.", AlertMessageType.Error);
+                DisplayResult(Localized("lt-preview-title"),
+                    Localized("lt-preview-error"), AlertMessageType.Error);
                 return;
             }
 

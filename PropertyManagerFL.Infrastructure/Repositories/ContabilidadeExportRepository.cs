@@ -107,7 +107,7 @@ public class ContabilidadeExportRepository : IContabilidadeExportRepository
         catch (SqlException ex) when (ex.Number == 2601 || ex.Number == 2627)
         {
             transaction.Rollback();
-            throw new InvalidOperationException("Já existe um perfil com esse nome.", ex);
+            throw new InvalidOperationException("ContabPerfilNomeDuplicado", ex);
         }
         catch
         {

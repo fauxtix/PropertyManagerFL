@@ -76,7 +76,7 @@ public class AppSettingsController : ControllerBase
         {
             if (settings == null)
             {
-                string msg = "As definições passadas são incorretas.";
+                string msg = "AppSettingsApiDefinicoesInvalidas";
                 _logger?.LogWarning("As definições passadas são incorretas.");
                 return BadRequest(msg);
             }
@@ -111,7 +111,7 @@ public class AppSettingsController : ControllerBase
         {
             if (settings == null)
             {
-                string msg = "As definições passadas são incorretas.";
+                string msg = "AppSettingsApiDefinicoesInvalidas";
                 _logger?.LogWarning("As definições passadas são incorretas.");
                 return BadRequest(msg);
             }
@@ -144,7 +144,7 @@ public class AppSettingsController : ControllerBase
 
         if (string.IsNullOrEmpty(languageToUpdate))
         {
-            string msg = "Campo 'Idioma' incorreto (Api AppSettings)";
+            string msg = "AppSettingsApiIdiomaIncorreto";
             _logger?.LogWarning(msg);
             return BadRequest(msg);
         }
@@ -227,7 +227,7 @@ public class AppSettingsController : ControllerBase
     private ObjectResult InternalError(string message)
     {
         _logger?.LogError(message);
-        return StatusCode(500, "Algo de errado ocorreu. Contacte o Administrador");
+        return StatusCode(500, "MailMergeErroGeral");
     }
 
 }

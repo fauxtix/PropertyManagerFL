@@ -9,6 +9,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Localization;
+using PropertyManagerFL.UI.Services;
 
 namespace Web.Blazor.Areas.Identity.Pages.Account
 {
@@ -16,10 +18,12 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
     public class ResetPasswordModel : PageModel
     {
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly IStringLocalizer<PropertyManagerFL.UI.App> _localizer;
 
-        public ResetPasswordModel(UserManager<IdentityUser> userManager)
+        public ResetPasswordModel(UserManager<IdentityUser> userManager, IStringLocalizer<PropertyManagerFL.UI.App> localizer)
         {
             _userManager = userManager;
+            _localizer = localizer;
         }
 
         [BindProperty]
@@ -27,18 +31,17 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.FieldRequired))]
+            [EmailAddress(ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.FieldInvalidEmail))]
             public string Email { get; set; } = default!;
 
-            [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [Required(ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.FieldRequired))]
+            [StringLength(100, ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.PasswordLength), MinimumLength = 6)]
             [DataType(DataType.Password)]
             public string Password { get; set; } = default!;
 
             [DataType(DataType.Password)]
-            [Display(Name = "Confirm password")]
-            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            [Compare("Password", ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.PasswordsDoNotMatch))]
             public string ConfirmPassword { get; set; } = default!;
 
             public string Code { get; set; } = default!;
@@ -48,7 +51,7 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
         {
             if (code == null)
             {
-                return BadRequest("A code must be supplied for password reset.");
+                return BadRequest(_localizer["IdentityResetCodeMissing"].Value);
             }
             else
             {

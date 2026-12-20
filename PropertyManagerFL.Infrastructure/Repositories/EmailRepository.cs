@@ -57,28 +57,5 @@ namespace PropertyManagerFL.Infrastructure.Repositories
         {
             return new EmailAddressAttribute().IsValid(EmailName);
         }
-
-        private string GetEmailContent(string Title, EventModel Data)
-        {
-            string HTMLBody = string.Empty;
-
-            using (FileStream fs = File.Open(Directory.GetCurrentDirectory() + "/Email_Template.html", FileMode.Open, FileAccess.ReadWrite))
-            {
-                using (StreamReader sr = new StreamReader(fs))
-                {
-                    HTMLBody = sr.ReadToEnd();
-                }
-            }
-
-            HTMLBody = HTMLBody.Replace("###EMAILTITLE###", Title);
-            HTMLBody = HTMLBody.Replace("###EVENTSUBJECT###", Data.Subject ?? "(No Title)");
-            HTMLBody = HTMLBody.Replace("###EVENTSTART###", Data.StartTime.ToString());
-            HTMLBody = HTMLBody.Replace("###EVENTEND###", Data.EndTime.ToString());
-            HTMLBody = HTMLBody.Replace("###EVENTLOCATION###", Data.Location ?? "NA");
-            HTMLBody = HTMLBody.Replace("###EVENTDETAILS###", Data.Description ?? "NA");
-            HTMLBody = HTMLBody.Replace("###CURRENTYEAR###", DateTime.Now.Year.ToString());
-
-            return HTMLBody;
-        }
     }
 }

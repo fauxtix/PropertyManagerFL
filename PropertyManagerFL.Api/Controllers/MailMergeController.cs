@@ -97,7 +97,7 @@ namespace PropertyManagerFL.Api.Controllers
                 if (!System.IO.File.Exists(sSourceDoc))
                 {
                     _logger.LogWarning("MailMerge template ({Template}) not found", templateFileName);
-                    return BadRequest($"Template do documento não encontrado ({templateFileName}). Verifique, p.f.");
+                    return BadRequest("MailMergeTemplateNaoEncontrado");
                 }
 
                 FileStream fileStreamPath = new FileStream(sSourceDoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
@@ -161,12 +161,12 @@ namespace PropertyManagerFL.Api.Controllers
             try
             {
                 if (model is null || string.IsNullOrWhiteSpace(model.TemplateBase64))
-                    return BadRequest("Modelo de carta não fornecido.");
+                    return BadRequest("MailMergeModeloNaoFornecido");
 
                 string[] fields = model.MergeFields ?? Array.Empty<string>();
                 string[] values = model.ValuesFields ?? Array.Empty<string>();
                 if (fields.Length != values.Length)
-                    return BadRequest("A quantidade de campos e valores não coincide.");
+                    return BadRequest("MailMergeCamposValoresNaoCoincidem");
 
                 byte[] templateBytes = Convert.FromBase64String(model.TemplateBase64);
                 using MemoryStream templateStream = new(templateBytes);
@@ -260,7 +260,7 @@ namespace PropertyManagerFL.Api.Controllers
         private ObjectResult InternalError(string message)
         {
             _logger.LogError(message);
-            return StatusCode(500, "Algo de errado ocorreu. Contacte o Administrador");
+            return StatusCode(500, "MailMergeErroGeral");
         }
     }
 }

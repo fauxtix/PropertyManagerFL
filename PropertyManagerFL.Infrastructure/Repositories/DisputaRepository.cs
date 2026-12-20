@@ -138,7 +138,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     {
                         Success = false,
                         Message = string.IsNullOrWhiteSpace(leaseResult?.Message)
-                            ? "Não foi possível terminar o contrato."
+                            ? "ApiEndLeaseNaoTerminado"
                             : leaseResult!.Message
                     };
                 }
@@ -163,7 +163,7 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                     return new DisputaResolveResult
                     {
                         Success = false,
-                        Message = "Não foi possível fechar o litígio: os dados do processo não cumprem as regras."
+                        Message = "ApiDisputaFechoRegras"
                     };
                 }
 

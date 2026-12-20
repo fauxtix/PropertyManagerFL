@@ -9,6 +9,7 @@ using PropertyManagerFL.Application.ViewModels.Proprietarios;
 using PropertyManagerFL.UI.DirtyTracking;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Spinner;
+using PropertyManagerFL.UI.Services;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 namespace PropertyManagerFL.UI.Pages.ComponentsBase
@@ -42,6 +43,19 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         protected bool IsDirty = false;
         protected ProprietarioVM? OriginalOwnerData;
 
+        /// <summary>Mensagem de resultado da gravação mostrada dentro do diálogo.</summary>
+        protected string? StatusMessage { get; set; }
+        protected bool StatusIsError { get; set; }
+
+        /// <summary>Diálogo de confirmação dos dados antes de gravar.</summary>
+        protected bool ConfirmSaveVisibility { get; set; }
+
+        protected string OwnerMaritalStatusDescricao =>
+            MaritalStatus?.FirstOrDefault(item => item.Id == Owner?.ID_EstadoCivil)?.Descricao ?? "";
+
+        protected static string FormatOwnerDate(DateTime? date) =>
+            date.HasValue && date.Value != default ? date.Value.ToString("dd/MM/yyyy") : "";
+
         protected bool CheckDirtyForNavigation()
         {
             return AddEditVisibility && DirtyState.HasChanges(Owner, OriginalOwnerData);
@@ -71,9 +85,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                 if (landlordCreated)
                 {
+                    var ownerId = await OwnerService.GetFirstId();
+                    if (ownerId <= 0) ownerId = 1;
+
                     RecordMode = OpcoesRegisto.Gravar;
                     HeaderCaption = L["EditMsg"] + " " + L["TituloMenuProprietario"];
-                    Owner = await OwnerService!.GetProprietario_ById(1);
+                    Owner = await OwnerService!.GetProprietario_ById(ownerId);
 
                     idxEstadoCivil = Owner!.ID_EstadoCivil;
                 }
@@ -82,8 +99,10 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     Owner = new()
                     {
                         Contacto = "",
-                        DataNascimento = DateTime.Now,
+                        CodPostal = "",
+                        DataNascimento = default,
                         eMail = "",
+                        IBAN = "",
                         Identificacao = "",
                         ID_EstadoCivil = 1,
                         Morada = "",
@@ -91,7 +110,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                         NIF = "",
                         Nome = "",
                         Notas = "",
-                        ValidadeCC = DateTime.Now.AddYears(2)
+                        ValidadeCC = DateTime.Today.AddYears(2)
                     };
                     RecordMode = OpcoesRegisto.Inserir;
                     HeaderCaption = L["NewMsg"] + " " + L["TituloMenuProprietario"];
@@ -114,61 +133,109 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
         }
 
 
-        public async Task SaveLandlordData()
+        /// <summary>
+        /// Botão «Gravar»: valida os campos e, se estiverem corretos, pede confirmação
+        /// dos dados (criados/alterados) antes de gravar de facto.
+        /// </summary>
+        public Task SaveLandlordData()
         {
-            ValidationsMessages = validatorService.ValidateLandlordEntry(Owner!);
+            StatusMessage = null;
+            StatusIsError = false;
+            ConfirmSaveVisibility = false;
 
-            if (ValidationsMessages == null)
+            var validationErrors = validatorService.ValidateLandlordEntry(Owner!);
+
+            if (validationErrors != null)
             {
-                if (RecordMode == OpcoesRegisto.Gravar)
-                {
-                    var updateOk = await OwnerService!.Update(Owner!.Id, Owner);
-                    if (updateOk)
-                    {
-                        ToastTitle = L["editionMsg"] + " " + L["Record"] + " " + L["TituloMenuProprietario"];
-                        ToastCss = "e-toast-success";
-                        ToastMessage = L["TituloOperacaoOk"];
-                        ToastIcon = "fas fa-check";
-                    }
-                    else
-                    {
-                        ToastCss = "e-toast-danger";
-                        ToastMessage = L["FalhaGravacaoRegisto"];
-                        ToastIcon = "fas fa-exclamation";
-                    }
+                // O validator devolve chaves de recursos; traduzir aqui antes de mostrar.
+                ValidationsMessages = MessageLocalizer.LocalizeAll(L, validationErrors)!;
+                ErrorVisibility = true;
+                StateHasChanged();
+                return Task.CompletedTask;
+            }
 
+            ConfirmSaveVisibility = true;
+            StateHasChanged();
+            return Task.CompletedTask;
+        }
+
+        protected void CancelSaveLandlordData()
+        {
+            ConfirmSaveVisibility = false;
+            StateHasChanged();
+        }
+
+        /// <summary>
+        /// Executa a gravação depois de o utilizador confirmar os dados no diálogo.
+        /// Em caso de sucesso volta às Definições (/admin/appsettings).
+        /// </summary>
+        protected async Task ConfirmSaveLandlordData()
+        {
+            ConfirmSaveVisibility = false;
+
+            if (RecordMode == OpcoesRegisto.Gravar)
+            {
+                var updateOk = await OwnerService!.Update(Owner!.Id, Owner);
+                if (updateOk)
+                {
+                    ToastTitle = L["editionMsg"] + " " + L["Record"] + " " + L["TituloMenuProprietario"];
+                    ToastCss = "e-toast-success";
+                    ToastMessage = L["TituloOperacaoOk"];
+                    ToastIcon = "fas fa-check";
+                    StatusIsError = false;
+                    StatusMessage = ToastMessage;
                 }
                 else
                 {
-                    OwnerId = await OwnerService!.Insert(Owner!);
-                    if (OwnerId > 0)
-                    {
-                        ToastTitle = L["creationMsg"] + " " + L["Record"] + " " + L["TituloMenuProprietario"];
-                        ToastCss = "e-toast-success";
-                        ToastMessage = L["TituloOperacaoOk"];
-                        ToastIcon = "fas fa-check";
-                    }
-                    else
-                    {
-                        ToastCss = "e-toast-danger";
-                        ToastMessage = L["FalhaCriacaoRegisto"];
-                        ToastIcon = "fas fa-exclamation";
-                    }
+                    ToastCss = "e-toast-danger";
+                    ToastMessage = L["FalhaGravacaoRegisto"];
+                    ToastIcon = "fas fa-exclamation";
+                    StatusIsError = true;
+                    StatusMessage = ToastMessage;
                 }
-
-                IsDirty = false;
-                OriginalOwnerData = DirtyState.Snapshot(Owner);
-                AddEditVisibility = false;
-                StateHasChanged();
-                await Task.Delay(100);
-                await ToastObj!.ShowAsync();
-                await Task.Delay(2000);
-
-                await GotoIndex();
             }
             else
             {
-                ErrorVisibility = true;
+                OwnerId = await OwnerService!.Insert(Owner!);
+                if (OwnerId > 0)
+                {
+                    Owner!.Id = OwnerId;
+                    RecordMode = OpcoesRegisto.Gravar;
+                    HeaderCaption = L["EditMsg"] + " " + L["TituloMenuProprietario"];
+
+                    ToastTitle = L["creationMsg"] + " " + L["Record"] + " " + L["TituloMenuProprietario"];
+                    ToastCss = "e-toast-success";
+                    ToastMessage = L["TituloOperacaoOk"];
+                    ToastIcon = "fas fa-check";
+                    StatusIsError = false;
+                    StatusMessage = ToastMessage;
+                }
+                else
+                {
+                    ToastCss = "e-toast-danger";
+                    ToastMessage = L["FalhaCriacaoRegisto"];
+                    ToastIcon = "fas fa-exclamation";
+                    StatusIsError = true;
+                    StatusMessage = ToastMessage;
+                }
+            }
+
+            if (!StatusIsError)
+            {
+                IsDirty = false;
+                OriginalOwnerData = DirtyState.Snapshot(Owner);
+            }
+
+            StateHasChanged();
+            if (ToastObj is not null)
+            {
+                await ToastObj.ShowAsync();
+            }
+
+            if (!StatusIsError)
+            {
+                await Task.Delay(1500);
+                nav?.NavigateTo("/admin/appsettings");
             }
         }
 
@@ -204,7 +271,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             ErrorVisibility = false;
             AddEditVisibility = false;
             await Task.Delay(100);
-            nav?.NavigateTo("/");
+            nav?.NavigateTo("/admin/appsettings");
         }
 
         protected async Task HideToast()

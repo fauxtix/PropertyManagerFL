@@ -77,37 +77,38 @@
                     <GridFilterSettings></GridFilterSettings>
                     <GridEvents CommandClicked="OnCommandClicked" OnToolbarClick="OnToolbarClick" TValue="TItem"></GridEvents>
                     <GridColumns>
+                        <GridColumn Field=@ValuePropertyName IsPrimaryKey="true"
+                                    HeaderText="ID#" Width="100" TextAlign="TextAlign.Center"></GridColumn>
+                        <GridColumn Field=@TextPropertyName HeaderText="@L["rbtDescricao"]"></GridColumn>
                         <GridColumn HeaderText="@L["Opções"]" Width="120" AllowFiltering="false" AllowSorting="false" TextAlign="TextAlign.Center">
                             <GridCommandColumns>
                                 @if (AllowManagement)
                                 {
                                     <GridCommandColumn Type=CommandButtonType.Edit Title="@L["EditMsg"]"
-                                                   ButtonOption="@(new CommandButtonOptions()
-                                                                       {
-                                                                           Content = "",
-                                                                           CssClass = "e-outline e-primary e-round-corner",
-                                                                           IconCss = "fa fa-edit",
-                                                                           IconPosition = @IconPosition.Right
-                                                                       })">
+                                                       ButtonOption="@(new CommandButtonOptions()
+                                                       {
+                                                           Content = "",
+                                                           CssClass = "e-outline e-primary e-round-corner",
+                                                           IconCss = "fa fa-edit",
+                                                           IconPosition = @IconPosition.Right
+                                                       })">
                                     </GridCommandColumn>
                                     @if (AllowDelete)
                                     {
                                         <GridCommandColumn Type=CommandButtonType.Delete Title="@L["DeleteMsg"]"
-                                                       ButtonOption="@(new CommandButtonOptions()
-                                                                           {
-                                                                               Content = "",
-                                                                               CssClass = "e-outline e-danger e-round-corner",
-                                                                               IconCss = "fa fa-trash",
-                                                                               IconPosition = @IconPosition.Right
-                                                                           })">
+                                                           ButtonOption="@(new CommandButtonOptions()
+                                                           {
+                                                               Content = "",
+                                                               CssClass = "e-outline e-danger e-round-corner",
+                                                               IconCss = "fa fa-trash",
+                                                               IconPosition = @IconPosition.Right
+                                                           })">
                                         </GridCommandColumn>
                                     }
                                 }
                             </GridCommandColumns>
                         </GridColumn>
-                        <GridColumn Field=@ValuePropertyName IsPrimaryKey="true"
-                                    HeaderText="ID#" Width="100" TextAlign="TextAlign.Center"></GridColumn>
-                        <GridColumn Field=@TextPropertyName HeaderText="@L["rbtDescricao"]"></GridColumn>
+
                     </GridColumns>
                 </SfGrid>
             </div>
@@ -538,7 +539,7 @@
 
     public async Task SaveData()
     {
-        lstErrorMsg = validatorService.ValidateTableEntries(SelectedRecord);
+        lstErrorMsg = PropertyManagerFL.UI.Services.MessageLocalizer.LocalizeAll(L, validatorService.ValidateTableEntries(SelectedRecord));
 
         // TODO - implementar validação para ver se descrição já existe
 

@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Localization;
+using PropertyManagerFL.UI.Services;
 
 namespace Web.Blazor.Areas.Identity.Pages.Account
 {
@@ -18,11 +20,13 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IEmailSender _emailSender;
+        private readonly IStringLocalizer<PropertyManagerFL.UI.App> _localizer;
 
-        public ResendEmailConfirmationModel(UserManager<IdentityUser> userManager, IEmailSender emailSender)
+        public ResendEmailConfirmationModel(UserManager<IdentityUser> userManager, IEmailSender emailSender, IStringLocalizer<PropertyManagerFL.UI.App> localizer)
         {
             _userManager = userManager;
             _emailSender = emailSender;
+            _localizer = localizer;
         }
 
         [BindProperty]
@@ -30,8 +34,8 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.FieldRequired))]
+            [EmailAddress(ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.FieldInvalidEmail))]
             public string Email { get; set; } = default!;
         }
 
@@ -49,7 +53,7 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
             var user = await _userManager.FindByEmailAsync(Input.Email);
             if (user == null)
             {
-                ModelState.AddModelError(string.Empty, "Verification email sent. Please check your email.");
+                ModelState.AddModelError(string.Empty, _localizer["IdentityVerificationEmailSent"].Value);
                 return Page();
             }
 
@@ -63,10 +67,10 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
                 protocol: Request.Scheme);
             await _emailSender.SendEmailAsync(
                 Input.Email,
-                "Confirm your email",
-                $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl!)}'>clicking here</a>.");
+                _localizer["IdentityEmailConfirmSubject"].Value,
+                string.Format(_localizer["IdentityEmailConfirmBody"].Value, HtmlEncoder.Default.Encode(callbackUrl!)));
 
-            ModelState.AddModelError(string.Empty, "Verification email sent. Please check your email.");
+            ModelState.AddModelError(string.Empty, _localizer["IdentityVerificationEmailSent"].Value);
             return Page();
         }
     }

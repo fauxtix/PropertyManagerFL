@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
+using PropertyManagerFL.UI.Services;
 using System.ComponentModel.DataAnnotations;
 
 namespace Web.Blazor.Areas.Identity.Pages.Account
@@ -12,12 +14,15 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
     {
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly ILogger<LoginModel> _logger;
+        private readonly IStringLocalizer<PropertyManagerFL.UI.App> _localizer;
 
         public LoginModel(SignInManager<IdentityUser> signInManager,
-            ILogger<LoginModel> logger)
+            ILogger<LoginModel> logger,
+            IStringLocalizer<PropertyManagerFL.UI.App> localizer)
         {
             _signInManager = signInManager;
             _logger = logger;
+            _localizer = localizer;
         }
 
         [BindProperty]
@@ -32,15 +37,14 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.FieldRequired))]
+            [EmailAddress(ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.FieldInvalidEmail))]
             public string? Email { get; set; }
 
-            [Required]
+            [Required(ErrorMessageResourceType = typeof(IdentityValidationResources), ErrorMessageResourceName = nameof(IdentityValidationResources.FieldRequired))]
             [DataType(DataType.Password)]
             public string? Password { get; set; }
 
-            [Display(Name = "Remember me?")]
             public bool RememberMe { get; set; }
         }
 
@@ -90,7 +94,7 @@ namespace Web.Blazor.Areas.Identity.Pages.Account
                 else
                 {
                     _logger.LogWarning("Invalid login attempt.");
-                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    ModelState.AddModelError(string.Empty, _localizer["LoginCredenciaisInvalidas"].Value);
                     return Page();
                 }
             }

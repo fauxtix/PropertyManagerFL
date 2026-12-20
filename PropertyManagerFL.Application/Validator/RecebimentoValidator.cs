@@ -8,18 +8,18 @@ namespace PropertyManagerFL.Application.Validator
         public RecebimentoValidator()
         {
             RuleFor(p => p.ID_TipoRecebimento)
-                .NotNull().WithMessage("Deve selecionar Tipo de Recebimento");
+                .NotNull().WithMessage("ValRecebimentoTipoObrigatorio");
             RuleFor(p => p.ID_Propriedade)
                 .NotNull().NotEmpty()
-                .GreaterThan(0).WithMessage("Deve selecionar Fração");
+                .GreaterThan(0).WithMessage("ValRecebimentoFracaoObrigatoria");
             RuleFor(p => p.ValorRecebido)
                 .NotNull()
-                .NotEmpty().WithMessage("Deve preencher Valor Recebido")
-                .GreaterThanOrEqualTo(0).WithMessage("Valor Recebido deve ser um valor positivo");
+                .NotEmpty().WithMessage("ValRecebimentoValorObrigatorio")
+                .GreaterThanOrEqualTo(0).WithMessage("ValRecebimentoValorPositivo");
             RuleFor(p => p.ValorRecebido)
                 .NotNull()
-                .NotEmpty().WithMessage("Deve preencher Valor Recebido")
-                .LessThanOrEqualTo(p=>p.ValorPrevisto).WithMessage("Valor Recebido deve ser inferior ao valor da renda")
+                .NotEmpty().WithMessage("ValRecebimentoValorObrigatorio")
+                .LessThanOrEqualTo(p=>p.ValorPrevisto).WithMessage("ValRecebimentoValorInferiorRenda")
                 .When(p=>p.Renda);
         }
 

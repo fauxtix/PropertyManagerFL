@@ -70,39 +70,52 @@
 >
 > 📄 **UI language ≠ document language.** Issued contracts and letters are always in **Portuguese**, which is the version that prevails. The UI language only changes menus and on-screen text. In **Letter Templates** you can view each template in PT/EN/ES/FR; translated versions are marked as **courtesy translations** (watermark and footer) and do not replace the Portuguese version.
 
-### 1.3 Creating your first property
+### 1.3 Configuring the Owner (landlord)
+
+The **Owner** is the single landlord — the real user of the application. They are the person who owns the properties, the **sender** of every letter and the **first party** in contracts. In a new installation, start here: while the name, address or postcode is missing, creating leases is blocked.
+
+1. In the sidebar, open **Landlord** (`/ProprietarioPage`).
+2. Fill in the personal details: **Name**, **Address**, **Postcode** (free text, e.g. `2870-348 Montijo`), **Birthplace**, **Date of Birth**, **Marital Status**, **Documentation**, **Expiration date**, **NIF** and, if applicable, **IBAN**, **Contacts** and **email**.
+3. Click **Save**. If the fields are valid, you are asked to confirm the data (creation/change); **Yes** saves, **No** returns to the form.
+4. If any field is missing or invalid, a validation window lists the errors; correct the indicated fields and save again.
+5. When saving succeeds, you return to **Settings** (`/admin/appsettings`).
+
+> 💡 There is only **one** Owner record. Do not create a second one: these details are the sender of all letters (`NomeSenhorio`, `MoradaSenhorio`, `CodigoPostalSenhorio`) and the first party in the contract.
+
+### 1.4 Creating your first property
 
 1. In the sidebar, open **Properties** (`/imoveis`).
 2. Click **New** (the green `+` button).
 3. Fill in the identification details and the **address** of the property.
 4. Click **Save**.
 
-### 1.4 Creating your first unit
+### 1.5 Creating your first unit
 
 1. Open **Properties** and select the property.
 2. Add a **unit** — for example an apartment or a shop.
 3. Fill in the unit identification, the **rent**, the **type** and the **status**.
 4. You can upload **images** of the unit in the image manager (`/fracoes/imagesmanager`).
 
-### 1.5 Creating your first tenant
+### 1.6 Creating your first tenant
 
 1. In the sidebar, open **Tenants** (`/inquilinos`).
 2. Click **New** and fill in the personal and contact details.
 3. If applicable, associate a **guarantor**.
 4. Save.
 
-### 1.6 Creating your first lease
+### 1.7 Creating your first lease
 
 1. Open **Leases** (`/arrendamentos`).
 2. Click **New**.
 3. Associate the **unit** and the **tenant**, then enter the start date, term and rent amount.
 4. Save. From here you can generate the contract and related letters.
 
-### 1.7 «I want to do X → I go to Y» table
+### 1.8 «I want to do X → I go to Y» table
 
 | I want to… | Go to… | Route |
 |---|---|---|
 | See the general summary | Home | `/` |
+| Configure the landlord's details | Landlord | `/ProprietarioPage` |
 | Manage properties | Properties | `/imoveis` |
 | Manage units and images | Properties → unit | `/fracoes/viewunits` |
 | Manage tenants | Tenants | `/inquilinos` |
@@ -493,7 +506,12 @@ Page: `/contactos`. Stores useful contacts (administrators, condominiums, suppli
 
 ### 10.2 Owner
 
-Pages: `/Proprietario` and `/ProprietarioPage`. Contain the property owner's details.
+Page: **Landlord** (`/ProprietarioPage`; the old `/Proprietario` route redirects there). Holds the details of the **single landlord** — the real user of the application and owner of the properties.
+
+- **Sender and first party:** these details fill the sender block of every letter (`NomeSenhorio`, `MoradaSenhorio`, `CodigoPostalSenhorio`) and the first party of contracts. Set them up before creating properties, units and tenants; without a **name**, **address** and **postcode** you cannot create leases.
+- **Required fields:** **Name** (5 to 60 characters), **Address** (up to 60), **Postcode** (free text; may include the locality, e.g. `2870-348 Montijo`; the format is not validated), **Birthplace** (up to 50), **Date of Birth** (before today), **Marital Status**, **Documentation** (up to 75), **Expiration date** and **NIF** (9 valid digits). **Contacts** (up to 20), **email** (up to 128) and **IBAN** are optional; if you fill in the IBAN it is validated (format and check digit). The postcode is used in letters and contracts exactly as entered (including the locality); the user assumes the risk of the format.
+- **Save:** the **Save** button validates the fields and lists the errors in its own window; if anything is missing or invalid, nothing is saved. If valid, you are asked to confirm a summary of the data to create/change; it only saves after **Yes** and, on success, returns to **Settings** (`/admin/appsettings`).
+- **Single record:** the application assumes the first `Proprietarios` row; never create a second one. If duplicates exist in the database, do not delete them without confirming first.
 
 ### 10.3 Documents
 
@@ -581,7 +599,7 @@ They are `.dotx` files used to automatically generate letters and contracts (lat
 
 ### 12.3 Merge fields
 
-Templates contain **merge fields** (for example `«NomeInquilino»`) that are filled with the lease/tenant data when the letter is generated. Do not delete these fields unless necessary.
+Templates contain **merge fields** (for example `«NomeInquilino»`) that are filled with the lease/tenant data when the letter is generated. The sender block uses `«NomeSenhorio»`, `«MoradaSenhorio»` and `«CodigoPostalSenhorio»`, filled from the **Owner** record. Do not delete these fields unless necessary.
 
 > ⚠️ Deleting a template is permanent. Always confirm before deleting.
 
@@ -641,6 +659,7 @@ The **Market profile** (PT/ES/FR/EN) sets the app's market: outside `PT`, the **
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | «Access to the path ... is denied» when uploading files | The server upload folder is not writable | Ask the administrator to fix the IIS permissions |
+| Saving the Owner shows a validation window | Required fields are missing (name, address, postcode, birthplace, NIF, identification, expiry, marital status) or values are invalid (NIF, IBAN, email) | Correct the fields listed in the window and save again |
 | Grid does not load | API unavailable or database connection failed | Check the logs (`/admin/viewapplogs`) and try again |
 | Manual does not open | `docs/Help*.md` file missing on the server | Make sure the `docs` folder was published with the application |
 | Data «disappeared» | Active grid filter or a different user | Clear the filters and confirm which account you signed in with |
@@ -691,6 +710,7 @@ Yes. The file is read from disk each time you open the dialog.
 | Payments | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Expenses | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |
 | Contacts | `/contactos` |
+| Owner | `/ProprietarioPage` (the old `/Proprietario` route redirects) |
 | Documents | `/documentos` |
 | Messages | `/messages-modern`, `/messages` |
 | Notifications | `/notifications` |

@@ -10,7 +10,7 @@ public class ApointmentValidator : AbstractValidator<AppointmentVM>
         RuleFor(p => p.Subject)
             .NotEmpty()
             .NotNull()
-            .WithMessage("Please fill in ''Subject'");
+            .WithMessage("ValAgendamentoAssuntoObrigatorio");
         //RuleFor(p => p.Location)
         //    .NotEmpty()
         //    .NotNull()

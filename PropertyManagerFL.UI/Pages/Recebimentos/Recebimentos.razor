@@ -205,7 +205,7 @@ else
                                     if (currentTransaction!.ValorPrevisto > 0 && currentTransaction.ValorRecebido == currentTransaction.ValorPrevisto)
                                     {
                                         chipCss = "e-success";
-                                        tranStatus = "Ok";
+                                        tranStatus = L["EstadoPagoOk"];
                                     }
                                     else if (currentTransaction.ValorPrevisto > 0 && currentTransaction.ValorRecebido < currentTransaction.ValorPrevisto)
                                     {

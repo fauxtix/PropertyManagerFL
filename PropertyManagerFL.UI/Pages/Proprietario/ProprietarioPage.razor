@@ -21,7 +21,8 @@ else
         <DialogTemplates>
             <Content>
                 <AddEditProprietario EditMode="@RecordMode"
-                                 HeaderCaption="@HeaderCaption" Owner="@Owner" />
+                                 HeaderCaption="@HeaderCaption" Owner="@Owner"
+                                 StatusMessage="@StatusMessage" StatusIsError="@StatusIsError" />
             </Content>
             <FooterTemplate>
                 <div>
@@ -31,6 +32,69 @@ else
                     <SfButton CssClass="e-outline e-round-corner" IconCss="fas fa-times"
                           @onclick="GotoIndex" Content="@L["BtnSalir"]">
                     </SfButton>
+                </div>
+            </FooterTemplate>
+        </DialogTemplates>
+        <DialogAnimationSettings Effect="DialogEffect.FadeZoom" Duration=600></DialogAnimationSettings>
+    </SfDialog>
+
+    @*Confirmação dos dados (criados/alterados) antes de gravar.*@
+    <SfDialog CssClass="responsive-dialog-50"
+          IsModal="true"
+          ShowCloseIcon="false"
+          CloseOnEscape="false"
+          @bind-Visible="ConfirmSaveVisibility">
+        <DialogTemplates>
+            <Header>@L["TituloConfirmarDadosSenhorio"]</Header>
+            <Content>
+                <div class="mb-2">
+                    <SfMessage Severity="MessageSeverity.Info" ShowIcon="true" ShowCloseIcon="false">
+                        @(RecordMode == OpcoesRegisto.Inserir ? L["MSG_ConfirmaCriacaoSenhorio"] : L["MSG_ConfirmaAlteracaoSenhorio"])
+                    </SfMessage>
+                </div>
+                <dl class="row mb-0" data-testid="owner-confirm-summary">
+                    <dt class="col-4">@L["TituloNome"]</dt>
+                    <dd class="col-8">@Owner.Nome</dd>
+                    <dt class="col-4">@L["TituloMorada"]</dt>
+                    <dd class="col-8">@Owner.Morada</dd>
+                    <dt class="col-4">@L["TituloCodigoPostal"]</dt>
+                    <dd class="col-8">@Owner.CodPostal</dd>
+                    <dt class="col-4">@L["TituloNaturalidade"]</dt>
+                    <dd class="col-8">@Owner.Naturalidade</dd>
+                    <dt class="col-4">@L["TituloDtNascimento"]</dt>
+                    <dd class="col-8">@FormatOwnerDate(Owner.DataNascimento)</dd>
+                    <dt class="col-4">@L["MSG_EstadoCivil"]</dt>
+                    <dd class="col-8">@OwnerMaritalStatusDescricao</dd>
+                    <dt class="col-4">@L["TituloDocumentacao"]</dt>
+                    <dd class="col-8">@Owner.Identificacao</dd>
+                    <dt class="col-4">@L["TituloValidade"]</dt>
+                    <dd class="col-8">@FormatOwnerDate(Owner.ValidadeCC)</dd>
+                    <dt class="col-4">@L["TituloNIF"]</dt>
+                    <dd class="col-8">@Owner.NIF</dd>
+                    <dt class="col-4">@L["TituloIBAN"]</dt>
+                    <dd class="col-8">@Owner.IBAN</dd>
+                    <dt class="col-4">@L["Site_Menu_Contactos"]</dt>
+                    <dd class="col-8">@Owner.Contacto</dd>
+                    <dt class="col-4">@L["TituloEmail"]</dt>
+                    <dd class="col-8">@Owner.eMail</dd>
+                    @if (!string.IsNullOrWhiteSpace(Owner.Notas))
+                    {
+                        <dt class="col-4">@L["TituloObservacoes"]</dt>
+                        <dd class="col-8" style="white-space: pre-wrap">@Owner.Notas</dd>
+                    }
+                </dl>
+                <div class="mt-2">
+                    <SfMessage Severity="MessageSeverity.Warning" ShowIcon="true" ShowCloseIcon="false">
+                        @L["MSG_CodigoPostalSenhorioConfirmacao"]
+                    </SfMessage>
+                </div>
+            </Content>
+            <FooterTemplate>
+                <div>
+                    <SfButton CssClass="e-primary e-round-corner" IconCss="fas fa-check"
+                          @onclick="ConfirmSaveLandlordData" Content="@L["Sim"]"></SfButton>
+                    <SfButton CssClass="e-outline e-round-corner ms-2" IconCss="fas fa-times"
+                          @onclick="CancelSaveLandlordData" Content="@L["Nao"]"></SfButton>
                 </div>
             </FooterTemplate>
         </DialogTemplates>

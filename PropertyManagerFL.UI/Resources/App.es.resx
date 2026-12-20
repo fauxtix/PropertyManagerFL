@@ -3978,4 +3978,1453 @@ Cv: coeficiente de antigüedad (edad del inmueble)</value>
   <data name="ContabTipoObrigatorio" xml:space="preserve">
     <value>Seleccione rentas y/o gastos.</value>
   </data>
+  <data name="ValProprietarioEstadoCivilObrigatorio" xml:space="preserve">
+    <value>Seleccione el Estado Civil, por favor.</value>
+  </data>
+  <data name="ValProprietarioIbanInvalido" xml:space="preserve">
+    <value>IBAN no válido.</value>
+  </data>
+  <data name="ValProprietarioDataNascimentoObrigatoria" xml:space="preserve">
+    <value>Rellene la Fecha de Nacimiento, por favor.</value>
+  </data>
+  <data name="ValProprietarioNifTamanho" xml:space="preserve">
+    <value>El NIF debe tener 9 dígitos.</value>
+  </data>
+  <data name="ValProprietarioEmailInvalido" xml:space="preserve">
+    <value>e-mail no válido.</value>
+  </data>
+  <data name="ValProprietarioNomeObrigatorio" xml:space="preserve">
+    <value>Rellene el Nombre, por favor.</value>
+  </data>
+  <data name="ValProprietarioNomeCaracteresInvalidos" xml:space="preserve">
+    <value>El Nombre contiene caracteres no válidos.</value>
+  </data>
+  <data name="ValProprietarioCodPostalObrigatorio" xml:space="preserve">
+    <value>Rellene el Código Postal, por favor.</value>
+  </data>
+  <data name="ValProprietarioValidadeCCObrigatoria" xml:space="preserve">
+    <value>Rellene la Validez del documento de identificación, por favor.</value>
+  </data>
+  <data name="ValProprietarioNomeTamanho" xml:space="preserve">
+    <value>Longitud del Nombre no válida (5 a 60 caracteres).</value>
+  </data>
+  <data name="ValProprietarioDataNascimentoInvalida" xml:space="preserve">
+    <value>Fecha de Nacimiento no válida (formato: dd/mm/aaaa).</value>
+  </data>
+  <data name="ValProprietarioIdentificacaoMax" xml:space="preserve">
+    <value>La Identificación no puede superar los 75 caracteres.</value>
+  </data>
+  <data name="ValProprietarioMoradaObrigatoria" xml:space="preserve">
+    <value>Rellene la Dirección, por favor.</value>
+  </data>
+  <data name="ValProprietarioNaturalidadeMax" xml:space="preserve">
+    <value>La Naturalidad no puede superar los 50 caracteres.</value>
+  </data>
+  <data name="ValProprietarioIdentificacaoObrigatoria" xml:space="preserve">
+    <value>Rellene el n.º de Identificación, por favor.</value>
+  </data>
+  <data name="ValProprietarioContactoMax" xml:space="preserve">
+    <value>El Contacto no puede superar los 20 caracteres.</value>
+  </data>
+  <data name="ValProprietarioEmailMax" xml:space="preserve">
+    <value>El e-mail no puede superar los 128 caracteres.</value>
+  </data>
+  <data name="ValProprietarioNifInvalido" xml:space="preserve">
+    <value>NIF no válido.</value>
+  </data>
+  <data name="ValProprietarioValidadeCCInvalida" xml:space="preserve">
+    <value>Validez del documento no válida (formato: dd/mm/aaaa).</value>
+  </data>
+  <data name="ValProprietarioNifObrigatorio" xml:space="preserve">
+    <value>Rellene el NIF, por favor.</value>
+  </data>
+  <data name="ValProprietarioDataNascimentoFutura" xml:space="preserve">
+    <value>Fecha de Nacimiento no válida (en el futuro).</value>
+  </data>
+  <data name="ValProprietarioNaturalidadeObrigatoria" xml:space="preserve">
+    <value>Rellene la Naturalidad, por favor.</value>
+  </data>
+  <data name="ValProprietarioMoradaMax" xml:space="preserve">
+    <value>La Dirección no puede superar los 60 caracteres.</value>
+  </data>
+  <data name="TituloConfirmarDadosSenhorio" xml:space="preserve">
+    <value>Confirmar datos del Propietario</value>
+  </data>
+  <data name="MSG_ConfirmaCriacaoSenhorio" xml:space="preserve">
+    <value>¿Confirma la creación de los datos del Propietario?</value>
+  </data>
+  <data name="MSG_ConfirmaAlteracaoSenhorio" xml:space="preserve">
+    <value>¿Confirma la modificación de los datos del Propietario?</value>
+  </data>
+  <data name="MSG_CodigoPostalSenhorioConfirmacao" xml:space="preserve">
+    <value>El Código postal se utiliza en las cartas y contratos tal como se introdujo, incluida la localidad (p. ej.: 2870-348 Montijo).</value>
+  </data>
+  <data name="ContactosEditarContacto" xml:space="preserve">
+    <value>Editar contacto</value>
+  </data>
+  <data name="ContactosSemRegistos" xml:space="preserve">
+    <value>No hay contactos registrados.</value>
+  </data>
+  <data name="ContactosSemInquilinos" xml:space="preserve">
+    <value>No hay contactos de inquilinos.</value>
+  </data>
+  <data name="BackupBaseDadosTitulo" xml:space="preserve">
+    <value>Copia de seguridad de la base de datos</value>
+  </data>
+  <data name="BackupFullMensagem" xml:space="preserve">
+    <value>Copia de seguridad completa</value>
+  </data>
+  <data name="BackupRecursosTitulo" xml:space="preserve">
+    <value>Copia de seguridad de los recursos de la aplicación</value>
+  </data>
+  <data name="BackupDialogTitulo" xml:space="preserve">
+    <value>Copia de seguridad</value>
+  </data>
+  <data name="BackupFicheirosEstaticosTitulo" xml:space="preserve">
+    <value>Copia de seguridad de archivos estáticos</value>
+  </data>
+  <data name="LogsInfo" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="LogsWarnings" xml:space="preserve">
+    <value>Avisos</value>
+  </data>
+  <data name="LogsErrors" xml:space="preserve">
+    <value>Errores</value>
+  </data>
+  <data name="LogsColunaNivel" xml:space="preserve">
+    <value>Nivel</value>
+  </data>
+  <data name="LogsColunaID" xml:space="preserve">
+    <value>ID#</value>
+  </data>
+  <data name="EstadoPagoOk" xml:space="preserve">
+    <value>Pagado</value>
+  </data>
+  <data name="PdfTituloListaContactos" xml:space="preserve">
+    <value>Listado de contactos</value>
+  </data>
+  <data name="PdfTituloListaDocumentos" xml:space="preserve">
+    <value>Lista de documentos</value>
+  </data>
+  <data name="PdfTituloSubCategoriasDespesas" xml:space="preserve">
+    <value>Subcategorías de gastos</value>
+  </data>
+  <data name="PdfResumoImovelTitulo" xml:space="preserve">
+    <value>RESUMEN DEL INMUEBLE</value>
+  </data>
+  <data name="PdfEmissaoRodape" xml:space="preserve">
+    <value>Emisión: {0}</value>
+  </data>
+  <data name="TituloEmail" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="TituloNIF" xml:space="preserve">
+    <value>NIF</value>
+  </data>
+  <data name="TituloIBAN" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="AppLayoutTitulo" xml:space="preserve">
+    <value>Gestión de Propiedades</value>
+  </data>
+  <data name="AppLayoutDescricao" xml:space="preserve">
+    <value>Aplicación de gestión de propiedades inmobiliarias, arrendamientos, inquilinos y documentos.</value>
+  </data>
+  <data name="AppLayoutPalavrasChave" xml:space="preserve">
+    <value>propietario, propiedad, propiedades, gestión, arrendamiento, alquiler, renta</value>
+  </data>
+  <data name="LoginDescricao" xml:space="preserve">
+    <value>Gestión de propiedades, inquilinos y documentos.</value>
+  </data>
+  <data name="LoginSubtitulo" xml:space="preserve">
+    <value>Inicia sesión para continuar.</value>
+  </data>
+  <data name="LoginLembrarMe" xml:space="preserve">
+    <value>Recordarme</value>
+  </data>
+  <data name="LoginEsqueciPassword" xml:space="preserve">
+    <value>He olvidado la contraseña</value>
+  </data>
+  <data name="LoginSemConta" xml:space="preserve">
+    <value>¿Aún no tienes cuenta?</value>
+  </data>
+  <data name="LoginRegisto" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="LoginCredenciaisInvalidas" xml:space="preserve">
+    <value>Intento de inicio de sesión no válido.</value>
+  </data>
+  <data name="LoginEmailPlaceholder" xml:space="preserve">
+    <value>correo electrónico</value>
+  </data>
+  <data name="ValAgendamentoAssuntoObrigatorio" xml:space="preserve">
+    <value>Rellene el asunto, p.f.</value>
+  </data>
+  <data name="ValArrendamentoInquilinoObrigatorio" xml:space="preserve">
+    <value>Debe seleccionar un Inquilino.</value>
+  </data>
+  <data name="ValArrendamentoFracaoObrigatoria" xml:space="preserve">
+    <value>Debe seleccionar una Fracción.</value>
+  </data>
+  <data name="ValArrendamentoRendaObrigatoria" xml:space="preserve">
+    <value>Rellene el Valor de la Renta.</value>
+  </data>
+  <data name="ValArrendamentoRendaPositiva" xml:space="preserve">
+    <value>El Valor de la renta debe ser positivo.</value>
+  </data>
+  <data name="ValArrendamentoPrazoPositivo" xml:space="preserve">
+    <value>El Plazo del contrato debe ser positivo.</value>
+  </data>
+  <data name="ValArrendamentoDataInicioInvalida" xml:space="preserve">
+    <value>Fecha de inicio no válida (debe ser anterior a la fecha de fin).</value>
+  </data>
+  <data name="ValArrendamentoDataInicioNovoInvalida" xml:space="preserve">
+    <value>Fecha de inicio no válida para contratos nuevos (debe ser futura).</value>
+  </data>
+  <data name="ValArrendamentoDataInicioExistenteInvalida" xml:space="preserve">
+    <value>Fecha de inicio no válida para contratos existentes (debe ser pasada).</value>
+  </data>
+  <data name="ValArrendamentoDataFimInvalida" xml:space="preserve">
+    <value>Fecha de fin no válida o plazo incorrecto (menos de un año).</value>
+  </data>
+  <data name="ValArrendamentoFormaPagamentoObrigatoria" xml:space="preserve">
+    <value>Debe seleccionar una Forma de Pago.</value>
+  </data>
+  <data name="ValArrendamentoLeiVigenteObrigatoria" xml:space="preserve">
+    <value>Debe rellenar la Ley vigente.</value>
+  </data>
+  <data name="ValDescricaoObrigatoria" xml:space="preserve">
+    <value>Rellene la descripción, p.f.</value>
+  </data>
+  <data name="ValDescricaoTamanho" xml:space="preserve">
+    <value>Longitud de la descripción no válida (2 a 256 caracteres).</value>
+  </data>
+  <data name="ValDescricaoCaracteresInvalidos" xml:space="preserve">
+    <value>La descripción contiene caracteres no válidos.</value>
+  </data>
+  <data name="ValTabelaAuxDescricaoTamanho" xml:space="preserve">
+    <value>Número de caracteres no válido (entre 2 y 100).</value>
+  </data>
+  <data name="ValNomeObrigatorio" xml:space="preserve">
+    <value>Rellene Nombre, p.f.</value>
+  </data>
+  <data name="ValNomeTamanho" xml:space="preserve">
+    <value>Longitud del Nombre no válida (5 a 60 caracteres).</value>
+  </data>
+  <data name="ValNomeCaracteresInvalidos" xml:space="preserve">
+    <value>El Nombre contiene caracteres no válidos.</value>
+  </data>
+  <data name="ValMoradaObrigatoria" xml:space="preserve">
+    <value>Rellene Dirección, p.f.</value>
+  </data>
+  <data name="ValMoradaTamanho" xml:space="preserve">
+    <value>Longitud de la Dirección no válida (5 a 60 caracteres).</value>
+  </data>
+  <data name="ValMoradaCaracteresInvalidos" xml:space="preserve">
+    <value>La Dirección contiene caracteres no válidos.</value>
+  </data>
+  <data name="ValContactoObrigatorio" xml:space="preserve">
+    <value>Rellene el Contacto, p.f.</value>
+  </data>
+  <data name="ValContactoNoveDigitos" xml:space="preserve">
+    <value>El Contacto debe contener 9 caracteres.</value>
+  </data>
+  <data name="ValContactoNumerico" xml:space="preserve">
+    <value>El Contacto debe ser numérico.</value>
+  </data>
+  <data name="ValEmailInvalido" xml:space="preserve">
+    <value>e-mail no válido.</value>
+  </data>
+  <data name="ValIdentificacaoObrigatoria" xml:space="preserve">
+    <value>Rellene el nº de Identificación, p.f.</value>
+  </data>
+  <data name="ValNifObrigatorio" xml:space="preserve">
+    <value>Rellene el NIF, p.f.</value>
+  </data>
+  <data name="ValNifTamanho" xml:space="preserve">
+    <value>El NIF debe tener 9 dígitos.</value>
+  </data>
+  <data name="ValNifInvalido" xml:space="preserve">
+    <value>NIF no válido.</value>
+  </data>
+  <data name="ValIrsAnualObrigatorio" xml:space="preserve">
+    <value>Rellene el Valor del IRS anual, p.f.</value>
+  </data>
+  <data name="ValIrsAnualMinimo" xml:space="preserve">
+    <value>Valor del IRS anual inferior al mínimo exigido.</value>
+  </data>
+  <data name="ValVencimentoMensalObrigatorio" xml:space="preserve">
+    <value>Rellene el Valor del salario mensual, p.f.</value>
+  </data>
+  <data name="ValVencimentoMensalMinimo" xml:space="preserve">
+    <value>Valor del salario mensual inferior al mínimo exigido.</value>
+  </data>
+  <data name="ValDataNascimentoInvalida" xml:space="preserve">
+    <value>Fecha de Nacimiento no válida.</value>
+  </data>
+  <data name="ValDespesaCategoriaObrigatoria" xml:space="preserve">
+    <value>Debe seleccionar una Categoría.</value>
+  </data>
+  <data name="ValDespesaTipoObrigatorio" xml:space="preserve">
+    <value>Debe seleccionar un Tipo de Gasto.</value>
+  </data>
+  <data name="ValDespesaValorObrigatorio" xml:space="preserve">
+    <value>Rellene el Valor del gasto.</value>
+  </data>
+  <data name="ValDespesaValorPositivo" xml:space="preserve">
+    <value>El Valor del gasto debe ser positivo.</value>
+  </data>
+  <data name="ValDespesaDataInvalida" xml:space="preserve">
+    <value>Fecha de pago no válida.</value>
+  </data>
+  <data name="ValDocumentoTituloObrigatorio" xml:space="preserve">
+    <value>Rellene el Título, p.f.</value>
+  </data>
+  <data name="ValDocumentoTituloTamanho" xml:space="preserve">
+    <value>Longitud del Título no válida (5 a 256 caracteres).</value>
+  </data>
+  <data name="ValDocumentoDescricaoObrigatoria" xml:space="preserve">
+    <value>Rellene la Descripción, p.f.</value>
+  </data>
+  <data name="ValDocumentoDescricaoTamanhoMinimo" xml:space="preserve">
+    <value>Longitud mínima de la Descripción no válida (5 caracteres).</value>
+  </data>
+  <data name="ValDocumentoFicheiroObrigatorio" xml:space="preserve">
+    <value>Elija el documento, p.f.</value>
+  </data>
+  <data name="ValFracaoDescricaoObrigatoria" xml:space="preserve">
+    <value>Rellene la descripción.</value>
+  </data>
+  <data name="ValFracaoDescricaoTamanho" xml:space="preserve">
+    <value>Longitud del campo Descripción no válida (5 a 60 caracteres).</value>
+  </data>
+  <data name="ValFracaoAndarObrigatorio" xml:space="preserve">
+    <value>Campo 'Piso' requerido.</value>
+  </data>
+  <data name="ValFracaoLadoObrigatorio" xml:space="preserve">
+    <value>Campo 'Lado' requerido.</value>
+  </data>
+  <data name="ValFracaoMatrizObrigatoria" xml:space="preserve">
+    <value>Campo 'Matriz' requerido.</value>
+  </data>
+  <data name="ValFracaoMatrizTamanho" xml:space="preserve">
+    <value>Longitud del campo Matriz no válida (4 a 8 caracteres).</value>
+  </data>
+  <data name="ValFracaoAnoAvaliacaoObrigatorio" xml:space="preserve">
+    <value>Rellene el año de la última valoración.</value>
+  </data>
+  <data name="ValAnoQuatroDigitos" xml:space="preserve">
+    <value>El año debe contener 4 caracteres.</value>
+  </data>
+  <data name="ValAnoInvalido" xml:space="preserve">
+    <value>Año no válido.</value>
+  </data>
+  <data name="ValFracaoLicencaHabitacaoObrigatoria" xml:space="preserve">
+    <value>Rellene la Licencia de Habitación, p.f.</value>
+  </data>
+  <data name="ValFracaoDataLicencaInvalida" xml:space="preserve">
+    <value>Fecha de emisión de la Licencia no válida.</value>
+  </data>
+  <data name="ValFracaoTipoPropriedadeObrigatorio" xml:space="preserve">
+    <value>Debe seleccionar un Tipo de Propiedad.</value>
+  </data>
+  <data name="ValFracaoTipologiaObrigatoria" xml:space="preserve">
+    <value>Debe seleccionar una Tipología.</value>
+  </data>
+  <data name="ValFracaoImovelObrigatorio" xml:space="preserve">
+    <value>Debe seleccionar un Inmueble.</value>
+  </data>
+  <data name="ValFracaoSituacaoObrigatoria" xml:space="preserve">
+    <value>Debe seleccionar una Situación.</value>
+  </data>
+  <data name="ValFracaoConservacaoObrigatoria" xml:space="preserve">
+    <value>Debe seleccionar una Conservación.</value>
+  </data>
+  <data name="ValFracaoAreaPrivativaObrigatoria" xml:space="preserve">
+    <value>Debe rellenar la Superficie Bruta Privativa.</value>
+  </data>
+  <data name="ValFracaoAreaPrivativaPositiva" xml:space="preserve">
+    <value>La Superficie Bruta Privativa debe ser positiva.</value>
+  </data>
+  <data name="ValFracaoAreaPrivativaMaiorDependente" xml:space="preserve">
+    <value>La Superficie Bruta Privativa debe ser mayor que la Superficie Bruta Dependiente.</value>
+  </data>
+  <data name="ValFracaoAreaDependenteNegativa" xml:space="preserve">
+    <value>La Superficie Bruta Dependiente no puede ser negativa.</value>
+  </data>
+  <data name="ValFracaoAreaDependenteMenorPrivativa" xml:space="preserve">
+    <value>La Superficie Bruta Dependiente debe ser menor que la Superficie Bruta Privativa.</value>
+  </data>
+  <data name="ValFracaoValorAvaliacaoInvalido" xml:space="preserve">
+    <value>Valor de la Valoración no válido.</value>
+  </data>
+  <data name="ValFracaoCertificadoEnergeticoObrigatorio" xml:space="preserve">
+    <value>Certificado Energético requerido.</value>
+  </data>
+  <data name="ValFracaoApoliceObrigatoria" xml:space="preserve">
+    <value>Rellene el número de póliza.</value>
+  </data>
+  <data name="ValFracaoPremioApoliceObrigatorio" xml:space="preserve">
+    <value>Valor de la prima de la póliza requerido.</value>
+  </data>
+  <data name="ValImovelDescricaoObrigatoria" xml:space="preserve">
+    <value>Rellene la Descripción del Inmueble.</value>
+  </data>
+  <data name="ValImovelDescricaoTamanho" xml:space="preserve">
+    <value>Longitud del campo Descripción no válida (4 a 60 caracteres).</value>
+  </data>
+  <data name="ValImovelMoradaObrigatoria" xml:space="preserve">
+    <value>Rellene el campo Dirección.</value>
+  </data>
+  <data name="ValImovelMoradaTamanho" xml:space="preserve">
+    <value>Longitud del campo Dirección no válida (máx. 60 caracteres).</value>
+  </data>
+  <data name="ValImovelAnoConstrucaoObrigatorio" xml:space="preserve">
+    <value>Rellene el Año de Construcción del Inmueble.</value>
+  </data>
+  <data name="ValImovelNumeroPortaObrigatorio" xml:space="preserve">
+    <value>Rellene el nº de puerta, p.f.</value>
+  </data>
+  <data name="ValImovelCodPostalObrigatorio" xml:space="preserve">
+    <value>Rellene el Código Postal.</value>
+  </data>
+  <data name="ValImovelCodPostalQuatroDigitos" xml:space="preserve">
+    <value>El Código Postal debe contener 4 caracteres.</value>
+  </data>
+  <data name="ValImovelCodPostalNumerico" xml:space="preserve">
+    <value>Código Postal no válido (no numérico).</value>
+  </data>
+  <data name="ValImovelSubCodPostalObrigatorio" xml:space="preserve">
+    <value>Rellene el Subcódigo Postal.</value>
+  </data>
+  <data name="ValImovelSubCodPostalTresDigitos" xml:space="preserve">
+    <value>El Subcódigo Postal debe contener 3 caracteres.</value>
+  </data>
+  <data name="ValImovelFreguesiaObrigatoria" xml:space="preserve">
+    <value>Rellene la Freguesia, p.f.</value>
+  </data>
+  <data name="ValImovelConcelhoObrigatorio" xml:space="preserve">
+    <value>Rellene el Municipio, p.f.</value>
+  </data>
+  <data name="ValImovelConservacaoObrigatoria" xml:space="preserve">
+    <value>Estado de Conservación requerido.</value>
+  </data>
+  <data name="ValImovelDataInspecaoGasInvalida" xml:space="preserve">
+    <value>Fecha de la última inspección de gas no válida.</value>
+  </data>
+  <data name="ValRecebimentoTipoObrigatorio" xml:space="preserve">
+    <value>Debe seleccionar un Tipo de Ingreso.</value>
+  </data>
+  <data name="ValRecebimentoFracaoObrigatoria" xml:space="preserve">
+    <value>Debe seleccionar una Fracción.</value>
+  </data>
+  <data name="ValRecebimentoValorObrigatorio" xml:space="preserve">
+    <value>Debe rellenar el Importe Recibido.</value>
+  </data>
+  <data name="ValRecebimentoValorPositivo" xml:space="preserve">
+    <value>El Importe Recibido debe ser positivo.</value>
+  </data>
+  <data name="ValRecebimentoValorInferiorRenda" xml:space="preserve">
+    <value>El Importe Recibido debe ser inferior al valor de la renta.</value>
+  </data>
+  <data name="ValUtilizadorRoleObrigatoria" xml:space="preserve">
+    <value>Rellene el perfil (Role), p.f.</value>
+  </data>
+  <data name="ValUtilizadorUsernameObrigatorio" xml:space="preserve">
+    <value>Rellene el nombre de usuario, p.f.</value>
+  </data>
+  <data name="ValUtilizadorUsernameTamanho" xml:space="preserve">
+    <value>Longitud del nombre de usuario no válida (5 a 50 caracteres).</value>
+  </data>
+  <data name="ValUtilizadorUsernameCaracteresInvalidos" xml:space="preserve">
+    <value>El nombre de usuario contiene caracteres no válidos.</value>
+  </data>
+  <data name="ValUtilizadorPrimeiroNomeObrigatorio" xml:space="preserve">
+    <value>Rellene el nombre, p.f.</value>
+  </data>
+  <data name="ValUtilizadorPrimeiroNomeTamanho" xml:space="preserve">
+    <value>Longitud del nombre no válida (8 a 50 caracteres).</value>
+  </data>
+  <data name="ValUtilizadorPrimeiroNomeCaracteresInvalidos" xml:space="preserve">
+    <value>El nombre contiene caracteres no válidos.</value>
+  </data>
+  <data name="ValUtilizadorPasswordObrigatoria" xml:space="preserve">
+    <value>Rellene la contraseña, p.f.</value>
+  </data>
+  <data name="ValUtilizadorPasswordTamanho" xml:space="preserve">
+    <value>Longitud de la contraseña no válida (8 a 50 caracteres).</value>
+  </data>
+  <data name="ValUtilizadorPasswordCaracteresInvalidos" xml:space="preserve">
+    <value>La contraseña contiene caracteres no válidos.</value>
+  </data>
+  <data name="ValUtilizadorConfirmacaoPasswordObrigatoria" xml:space="preserve">
+    <value>Rellene la confirmación de la contraseña, p.f.</value>
+  </data>
+  <data name="ValUtilizadorConfirmacaoPasswordTamanho" xml:space="preserve">
+    <value>Longitud de la confirmación de la contraseña no válida (8 a 50 caracteres).</value>
+  </data>
+  <data name="ValUtilizadorConfirmacaoPasswordCaracteresInvalidos" xml:space="preserve">
+    <value>La confirmación de la contraseña contiene caracteres no válidos.</value>
+  </data>
+  <data name="ValUtilizadorPasswordsDiferentes" xml:space="preserve">
+    <value>Las contraseñas deben coincidir.</value>
+  </data>
+  <data name="ApiDadosInvalidos" xml:space="preserve">
+    <value>Datos no válidos.</value>
+  </data>
+  <data name="ApiAnoInvalido" xml:space="preserve">
+    <value>Año no válido.</value>
+  </data>
+  <data name="ApiErroDesconhecido" xml:space="preserve">
+    <value>Error desconocido en la API.</value>
+  </data>
+  <data name="ApiDisputaCategoriaDescricaoInvalida" xml:space="preserve">
+    <value>Indique la descripción de la categoría (máximo 100 caracteres).</value>
+  </data>
+  <data name="ApiDisputaCategoriaJaExiste" xml:space="preserve">
+    <value>La categoría ya existe.</value>
+  </data>
+  <data name="ApiDisputaCategoriaEmUso" xml:space="preserve">
+    <value>Categoría en uso en un litigio: no puede desactivarse.</value>
+  </data>
+  <data name="ApiDisputaArrendamentoInvalido" xml:space="preserve">
+    <value>Arrendamiento no válido.</value>
+  </data>
+  <data name="ApiDisputaArrendamentoNaoPertenceFracao" xml:space="preserve">
+    <value>El arrendamiento no pertenece a la fracción.</value>
+  </data>
+  <data name="ApiDisputaDataInicioAnteriorArrendamento" xml:space="preserve">
+    <value>La fecha de inicio del litigio no puede ser anterior al inicio del arrendamiento.</value>
+  </data>
+  <data name="ApiDisputaJaExisteAberto" xml:space="preserve">
+    <value>Ya existe un litigio abierto para esta fracción e inquilino.</value>
+  </data>
+  <data name="ApiDisputaNaoFoiPossivelCriar" xml:space="preserve">
+    <value>No se pudo crear el litigio.</value>
+  </data>
+  <data name="ApiDisputaFechadoLeitura" xml:space="preserve">
+    <value>Litigio cerrado: los datos son solo de lectura.</value>
+  </data>
+  <data name="ApiDisputaEstadoFechoInvalido" xml:space="preserve">
+    <value>Estado no válido. El cierre se realiza mediante la operación de resolución.</value>
+  </data>
+  <data name="ApiDisputaDataInicioPosteriorPasso" xml:space="preserve">
+    <value>La fecha de inicio del litigio no puede ser posterior al paso más antiguo ya registrado.</value>
+  </data>
+  <data name="ApiDisputaMotivoObrigatorio" xml:space="preserve">
+    <value>El motivo es obligatorio y no puede superar 200 caracteres.</value>
+  </data>
+  <data name="ApiDisputaObservacoesMax" xml:space="preserve">
+    <value>Las observaciones no pueden superar 2000 caracteres.</value>
+  </data>
+  <data name="ApiDisputaSelecioneCategoria" xml:space="preserve">
+    <value>Seleccione la categoría del litigio.</value>
+  </data>
+  <data name="ApiDisputaDataInicioObrigatoria" xml:space="preserve">
+    <value>La fecha de inicio del litigio es obligatoria.</value>
+  </data>
+  <data name="ApiDisputaDataInicioNaoFutura" xml:space="preserve">
+    <value>La fecha de inicio del litigio no puede ser futura.</value>
+  </data>
+  <data name="ApiDisputaCategoriaInvalida" xml:space="preserve">
+    <value>Categoría no válida.</value>
+  </data>
+  <data name="ApiDisputaCategoriaInativa" xml:space="preserve">
+    <value>La categoría seleccionada está inactiva.</value>
+  </data>
+  <data name="ApiDisputaJaFechado" xml:space="preserve">
+    <value>Litigio ya cerrado.</value>
+  </data>
+  <data name="ApiDisputaResultadoObrigatorio" xml:space="preserve">
+    <value>Indique el resultado del litigio.</value>
+  </data>
+  <data name="ApiDisputaNotasFechoMax2000" xml:space="preserve">
+    <value>Las notas de cierre no pueden superar 2000 caracteres.</value>
+  </data>
+  <data name="ApiDisputaDataFechoAnteriorInicio" xml:space="preserve">
+    <value>La fecha de cierre no puede ser anterior a la fecha de inicio del litigio.</value>
+  </data>
+  <data name="ApiDisputaDataFechoNaoFutura" xml:space="preserve">
+    <value>La fecha de cierre no puede ser futura.</value>
+  </data>
+  <data name="ApiDisputaDataFechoAnteriorUltimoPasso" xml:space="preserve">
+    <value>La fecha de cierre no puede ser anterior al último acontecimiento registrado.</value>
+  </data>
+  <data name="ApiDisputaAcoesPendentes" xml:space="preserve">
+    <value>Existen acciones pendientes: complételas o cancélelas antes de cerrar el litigio.</value>
+  </data>
+  <data name="ApiDisputaMotivoFechoMax" xml:space="preserve">
+    <value>El motivo del cierre no puede superar 64 caracteres.</value>
+  </data>
+  <data name="ApiDisputaNotasFechoMax4000" xml:space="preserve">
+    <value>Las notas del cierre no pueden superar 4000 caracteres.</value>
+  </data>
+  <data name="ApiDisputaFicarLivrePrecisaArrendamento" xml:space="preserve">
+    <value>Para quedar libre es necesario indicar/tener un arrendamiento asociado para terminar.</value>
+  </data>
+  <data name="ApiDisputaDataSaidaNaoFutura" xml:space="preserve">
+    <value>La fecha de salida no puede ser futura.</value>
+  </data>
+  <data name="ApiDisputaNaoFoiPossivelFechar" xml:space="preserve">
+    <value>No se pudo cerrar el litigio.</value>
+  </data>
+  <data name="ApiDisputaFechoDossierAlterado" xml:space="preserve">
+    <value>No se pudo cerrar el litigio: el expediente fue modificado entretanto.</value>
+  </data>
+  <data name="ApiDisputaFechoRegras" xml:space="preserve">
+    <value>No se pudo cerrar el litigio: los datos del proceso no cumplen las reglas.</value>
+  </data>
+  <data name="ApiDisputaPassoDescricaoMax" xml:space="preserve">
+    <value>La descripción del acontecimiento no puede superar 1000 caracteres.</value>
+  </data>
+  <data name="ApiDisputaPassoTipoInvalido" xml:space="preserve">
+    <value>Tipo de acontecimiento no válido.</value>
+  </data>
+  <data name="ApiDisputaLitigioInvalido" xml:space="preserve">
+    <value>Litigio no válido.</value>
+  </data>
+  <data name="ApiDisputaEventosLeitura" xml:space="preserve">
+    <value>Litigio cerrado: los acontecimientos son solo de lectura.</value>
+  </data>
+  <data name="ApiDisputaPassoDataObrigatoria" xml:space="preserve">
+    <value>La fecha del acontecimiento es obligatoria.</value>
+  </data>
+  <data name="ApiDisputaPassoDataAnteriorInicio" xml:space="preserve">
+    <value>La fecha del acontecimiento no puede ser anterior a la fecha de inicio del litigio.</value>
+  </data>
+  <data name="ApiDisputaPassoNaoEncontrado" xml:space="preserve">
+    <value>Acontecimiento no encontrado, anulado o litigio cerrado.</value>
+  </data>
+  <data name="ApiDisputaIndiqueMotivoAnulacao" xml:space="preserve">
+    <value>Indique el motivo de la anulación.</value>
+  </data>
+  <data name="ApiDisputaMotivoAnulacaoMax" xml:space="preserve">
+    <value>El motivo de la anulación no puede superar 500 caracteres.</value>
+  </data>
+  <data name="ApiDisputaPassoJaAnulado" xml:space="preserve">
+    <value>Acontecimiento no encontrado, ya anulado o litigio cerrado.</value>
+  </data>
+  <data name="ApiDisputaAcaoDescricaoMax" xml:space="preserve">
+    <value>La descripción de la acción no puede superar 500 caracteres.</value>
+  </data>
+  <data name="ApiDisputaAcoesLeitura" xml:space="preserve">
+    <value>Litigio cerrado: las acciones son solo de lectura.</value>
+  </data>
+  <data name="ApiDisputaNaoFoiPossivelCriarAcao" xml:space="preserve">
+    <value>No se pudo crear la acción.</value>
+  </data>
+  <data name="ApiDisputaAcaoNaoEncontradaFechada" xml:space="preserve">
+    <value>Acción no encontrada, cerrada o litigio cerrado.</value>
+  </data>
+  <data name="ApiDisputaPassoNaoPertence" xml:space="preserve">
+    <value>El acontecimiento asociado no pertenece a este litigio.</value>
+  </data>
+  <data name="ApiDisputaPassoAnulado" xml:space="preserve">
+    <value>El acontecimiento asociado está anulado.</value>
+  </data>
+  <data name="ApiDisputaEstadoAcaoInvalido" xml:space="preserve">
+    <value>Estado de la acción no válido.</value>
+  </data>
+  <data name="ApiDisputaAcaoNaoEncontrada" xml:space="preserve">
+    <value>Acción no encontrada o litigio cerrado.</value>
+  </data>
+  <data name="ApiDisputaDocumentoDescricaoMax" xml:space="preserve">
+    <value>La descripción del documento no puede superar 500 caracteres.</value>
+  </data>
+  <data name="ApiDisputaDocumentoCaminhoInvalido" xml:space="preserve">
+    <value>Ruta del documento no válida.</value>
+  </data>
+  <data name="ApiDisputaDocumentosLeitura" xml:space="preserve">
+    <value>Litigio cerrado: los documentos son solo de lectura.</value>
+  </data>
+  <data name="ApiDisputaNaoFoiPossivelRegistarDocumento" xml:space="preserve">
+    <value>No se pudo registrar el documento.</value>
+  </data>
+  <data name="ApiCoefDadosInvalidos" xml:space="preserve">
+    <value>Datos del coeficiente no válidos.</value>
+  </data>
+  <data name="ApiCoefAnoInvalido" xml:space="preserve">
+    <value>El año debe tener 4 dígitos (p. ej.: 2026).</value>
+  </data>
+  <data name="ApiCoefValorInvalido" xml:space="preserve">
+    <value>El coeficiente debe estar entre 0 y 10 (p. ej.: 1,02).</value>
+  </data>
+  <data name="ApiCoefErroInsert" xml:space="preserve">
+    <value>Error en el Insert (coeficiente). Revise el log, p.f.</value>
+  </data>
+  <data name="ApiCoefNaoEncontradoAposGravacao" xml:space="preserve">
+    <value>El coeficiente no se encontró tras la grabación.</value>
+  </data>
+  <data name="ApiCoefParametroIncorreto" xml:space="preserve">
+    <value>El Coeficiente pasado como parámetro es incorrecto.</value>
+  </data>
+  <data name="ApiCoefIdIncorreto" xml:space="preserve">
+    <value>El id del Coeficiente es incorrecto.</value>
+  </data>
+  <data name="ApiCoefNaoEncontrado" xml:space="preserve">
+    <value>No se encontró el Coeficiente.</value>
+  </data>
+  <data name="ApiCoefNaoAtualizado" xml:space="preserve">
+    <value>El coeficiente no se actualizó.</value>
+  </data>
+  <data name="ApiEndLeaseIdInvalido" xml:space="preserve">
+    <value>Id de arrendamiento no válido.</value>
+  </data>
+  <data name="ApiEndLeaseRespostaInvalida" xml:space="preserve">
+    <value>Respuesta no válida de la API.</value>
+  </data>
+  <data name="ApiEndLeaseFalha" xml:space="preserve">
+    <value>Falló la finalización del contrato. Revise el log.</value>
+  </data>
+  <data name="ApiEndLeaseNaoTerminado" xml:space="preserve">
+    <value>No se pudo terminar el contrato.</value>
+  </data>
+  <data name="ApiInquilinoNaoEncontrado" xml:space="preserve">
+    <value>Inquilino no encontrado.</value>
+  </data>
+  <data name="ApiFracaoNaoArrendada" xml:space="preserve">
+    <value>La fracción no está arrendada.</value>
+  </data>
+  <data name="ApiRendaCorrenteInvalida" xml:space="preserve">
+    <value>Valor actual de la renta no válido.</value>
+  </data>
+  <data name="ApiValorAtualizarInvalido" xml:space="preserve">
+    <value>Valor a actualizar no válido.</value>
+  </data>
+  <data name="ApiAnoReferenciaInvalido" xml:space="preserve">
+    <value>Año de referencia no válido.</value>
+  </data>
+  <data name="ContabPerfilNomeDuplicado" xml:space="preserve">
+    <value>Ya existe un perfil con ese nombre.</value>
+  </data>
+  <data name="ContabNaoExportavelDadosAtuais" xml:space="preserve">
+    <value>No se puede exportar con los datos actuales.</value>
+  </data>
+  <data name="ContabPedidoExportacaoInvalido" xml:space="preserve">
+    <value>Solicitud de exportación no válida.</value>
+  </data>
+  <data name="ContabPeriodoObrigatorio" xml:space="preserve">
+    <value>Indique el período de la exportación.</value>
+  </data>
+  <data name="ContabPerfilInvalido" xml:space="preserve">
+    <value>Perfil no válido.</value>
+  </data>
+  <data name="ContabSeparadorCamposInvalido" xml:space="preserve">
+    <value>El separador de campos debe tener exactamente un carácter (sin comillas ni saltos de línea).</value>
+  </data>
+  <data name="ContabSeparadorDecimalInvalido" xml:space="preserve">
+    <value>El separador decimal debe ser coma (,) o punto (.).</value>
+  </data>
+  <data name="ContabSeparadoresIguais" xml:space="preserve">
+    <value>El separador de campos y el separador decimal deben ser diferentes.</value>
+  </data>
+  <data name="ContabMapeamentoOrigemInvalida" xml:space="preserve">
+    <value>Mapeo con origen no válido.</value>
+  </data>
+  <data name="ContabIndiqueContaDestinoMapeamentos" xml:space="preserve">
+    <value>Indique la cuenta destino en todos los mapeos guardados.</value>
+  </data>
+  <data name="ContabContaDestinoMax" xml:space="preserve">
+    <value>La cuenta destino no puede superar 60 caracteres.</value>
+  </data>
+  <data name="ContabDescricaoContaMax" xml:space="preserve">
+    <value>La descripción de la cuenta no puede superar 200 caracteres.</value>
+  </data>
+  <data name="ContabMapeamentoPendente" xml:space="preserve">
+    <value>Existen orígenes sin mapeo. Defina la cuenta destino antes de exportar.</value>
+  </data>
+  <data name="ContabTotaisNaoCoincidem" xml:space="preserve">
+    <value>Los totales del archivo no coinciden con los totales de la aplicación.</value>
+  </data>
+  <data name="ContabApiErroCarregarPerfis" xml:space="preserve">
+    <value>No se pudieron cargar los perfiles de exportación.</value>
+  </data>
+  <data name="ContabApiErroGuardarPerfil" xml:space="preserve">
+    <value>No se pudo guardar el perfil de exportación.</value>
+  </data>
+  <data name="ContabApiErroEliminarPerfil" xml:space="preserve">
+    <value>No se pudo eliminar el perfil de exportación.</value>
+  </data>
+  <data name="ContabApiErroCarregarOrigens" xml:space="preserve">
+    <value>No se pudieron cargar los orígenes de mapeo.</value>
+  </data>
+  <data name="ContabApiErroCarregarLotes" xml:space="preserve">
+    <value>No se pudo cargar el historial de exportaciones.</value>
+  </data>
+  <data name="ContabApiErroPreVisualizar" xml:space="preserve">
+    <value>No se pudo previsualizar la exportación.</value>
+  </data>
+  <data name="ContabApiErroGerarExportacao" xml:space="preserve">
+    <value>No se pudo generar la exportación.</value>
+  </data>
+  <data name="ContabApiSemLigacao" xml:space="preserve">
+    <value>No se pudo contactar con la API para exportar los datos.</value>
+  </data>
+  <data name="RelatoriosApiErroRentRoll" xml:space="preserve">
+    <value>No se pudo cargar el rent roll.</value>
+  </data>
+  <data name="RelatoriosApiErroMapaAnual" xml:space="preserve">
+    <value>No se pudo cargar el mapa anual.</value>
+  </data>
+  <data name="RelatoriosApiErroAvaliacoes" xml:space="preserve">
+    <value>No se pudieron cargar las valoraciones.</value>
+  </data>
+  <data name="RelatoriosApiErroGuardarAvaliacao" xml:space="preserve">
+    <value>No se pudo guardar la valoración.</value>
+  </data>
+  <data name="RelatoriosApiErroAtualizarAvaliacao" xml:space="preserve">
+    <value>No se pudo actualizar la valoración.</value>
+  </data>
+  <data name="RelatoriosApiErroEliminarAvaliacao" xml:space="preserve">
+    <value>No se pudo eliminar la valoración.</value>
+  </data>
+  <data name="RelatoriosApiErroDashboard" xml:space="preserve">
+    <value>No se pudo cargar el resumen de la cartera.</value>
+  </data>
+  <data name="AvaliacoesApiDadosInvalidos" xml:space="preserve">
+    <value>Datos de la valoración no válidos.</value>
+  </data>
+  <data name="AvaliacoesErroDataInvalida" xml:space="preserve">
+    <value>Fecha de la valoración no válida.</value>
+  </data>
+  <data name="AvaliacoesErroAvaliadorMax" xml:space="preserve">
+    <value>El nombre del tasador no puede superar 150 caracteres.</value>
+  </data>
+  <data name="AvaliacoesErroNotasMax" xml:space="preserve">
+    <value>Las notas no pueden superar 1000 caracteres.</value>
+  </data>
+  <data name="AvaliacoesErroFracaoNaoEncontrada" xml:space="preserve">
+    <value>Fracción no encontrada.</value>
+  </data>
+  <data name="UploadSemFicheiros" xml:space="preserve">
+    <value>No se indicaron archivos para subir.</value>
+  </data>
+  <data name="UploadFicheiroInvalido" xml:space="preserve">
+    <value>Archivo no válido.</value>
+  </data>
+  <data name="UploadNomeFicheiroInvalido" xml:space="preserve">
+    <value>Nombre de archivo no válido.</value>
+  </data>
+  <data name="UploadFicheiroEnviado" xml:space="preserve">
+    <value>Archivo subido correctamente.</value>
+  </data>
+  <data name="UploadFicheiroRemovido" xml:space="preserve">
+    <value>Archivo eliminado correctamente.</value>
+  </data>
+  <data name="UploadFicheiroNaoEncontrado" xml:space="preserve">
+    <value>Archivo no encontrado.</value>
+  </data>
+  <data name="UploadSemFicheirosRemocao" xml:space="preserve">
+    <value>No se indicaron archivos para eliminar.</value>
+  </data>
+  <data name="UploadFalhaRemocao" xml:space="preserve">
+    <value>Error al eliminar el archivo.</value>
+  </data>
+  <data name="UploadSemFicheiro" xml:space="preserve">
+    <value>No se indicó ningún archivo.</value>
+  </data>
+  <data name="UploadPastaInvalida" xml:space="preserve">
+    <value>Carpeta no válida.</value>
+  </data>
+  <data name="UploadLitigioDossierInvalido" xml:space="preserve">
+    <value>Expediente no válido.</value>
+  </data>
+  <data name="UploadLitigioLimite20MB" xml:space="preserve">
+    <value>El archivo supera el límite de 20 MB.</value>
+  </data>
+  <data name="UploadLitigioTipoNaoPermitido" xml:space="preserve">
+    <value>Tipo de archivo no permitido.</value>
+  </data>
+  <data name="AppSettingsApiDefinicoesInvalidas" xml:space="preserve">
+    <value>Los ajustes proporcionados no son válidos.</value>
+  </data>
+  <data name="AppSettingsApiIdiomaIncorreto" xml:space="preserve">
+    <value>Campo 'Idioma' incorrecto.</value>
+  </data>
+  <data name="MailMergeTemplateNaoEncontrado" xml:space="preserve">
+    <value>Plantilla del documento no encontrada. Verifique, p.f.</value>
+  </data>
+  <data name="MailMergeModeloNaoFornecido" xml:space="preserve">
+    <value>Modelo de carta no proporcionado.</value>
+  </data>
+  <data name="MailMergeCamposValoresNaoCoincidem" xml:space="preserve">
+    <value>La cantidad de campos y valores no coincide.</value>
+  </data>
+  <data name="MailMergeErroGeral" xml:space="preserve">
+    <value>Algo salió mal. Contacte con el Administrador.</value>
+  </data>
+  <data name="ArchiveInvalidGuarantorId" xml:space="preserve">
+    <value>Id de fiador no válido.</value>
+  </data>
+  <data name="ArchiveInvalidTenantId" xml:space="preserve">
+    <value>Id de inquilino no válido.</value>
+  </data>
+  <data name="ContabNomePerfilMax" xml:space="preserve">
+    <value>El nombre del perfil no puede superar 100 caracteres.</value>
+  </data>
+  <data name="MapaSyncBounds" xml:space="preserve">
+    <value>Sincronizar límites del mapa</value>
+  </data>
+  <data name="MapaSyncCenter" xml:space="preserve">
+    <value>Sincronizar centro del mapa</value>
+  </data>
+  <data name="MapaDefinirOrientacao" xml:space="preserve">
+    <value>Definir orientación del mapa</value>
+  </data>
+  <data name="MapaAlternarTipo" xml:space="preserve">
+    <value>Cambiar tipo de mapa</value>
+  </data>
+  <data name="MapaAlternarInclinacao" xml:space="preserve">
+    <value>Alternar inclinación del mapa</value>
+  </data>
+  <data name="MapaAproximar" xml:space="preserve">
+    <value>Acercar mapa</value>
+  </data>
+  <data name="TituloTimestamp" xml:space="preserve">
+    <value>Fecha/hora</value>
+  </data>
+  <data name="TituloExcecao" xml:space="preserve">
+    <value>Excepción</value>
+  </data>
+  <data name="TituloPastaArmazenamento" xml:space="preserve">
+    <value>Carpeta de almacenamiento</value>
+  </data>
+  <data name="IdentityAccessDeniedTitle" xml:space="preserve">
+    <value>Acceso denegado</value>
+  </data>
+  <data name="IdentityAccessDeniedMessage" xml:space="preserve">
+    <value>No tiene acceso a este recurso.</value>
+  </data>
+  <data name="IdentityConfirmEmailTitle" xml:space="preserve">
+    <value>Confirmar correo electrónico</value>
+  </data>
+  <data name="IdentityConfirmEmailSuccess" xml:space="preserve">
+    <value>Gracias por confirmar su correo electrónico.</value>
+  </data>
+  <data name="IdentityConfirmEmailError" xml:space="preserve">
+    <value>Error al confirmar el correo electrónico.</value>
+  </data>
+  <data name="IdentityConfirmEmailChangeTitle" xml:space="preserve">
+    <value>Confirmar cambio de correo electrónico</value>
+  </data>
+  <data name="IdentityConfirmEmailChangeErrorEmail" xml:space="preserve">
+    <value>Error al cambiar el correo electrónico.</value>
+  </data>
+  <data name="IdentityConfirmEmailChangeErrorUserName" xml:space="preserve">
+    <value>Error al cambiar el nombre de usuario.</value>
+  </data>
+  <data name="IdentityConfirmEmailChangeSuccess" xml:space="preserve">
+    <value>Gracias por confirmar el cambio de su correo electrónico.</value>
+  </data>
+  <data name="IdentityExternalAssociate" xml:space="preserve">
+    <value>Asocie su cuenta {0}.</value>
+  </data>
+  <data name="IdentityExternalAuthenticated" xml:space="preserve">
+    <value>Se ha autenticado correctamente con {0}. Introduzca a continuación una dirección de correo electrónico para este sitio y haga clic en el botón Registro para finalizar el inicio de sesión.</value>
+  </data>
+  <data name="IdentityExternalErrorProvider" xml:space="preserve">
+    <value>Error del proveedor externo: {0}</value>
+  </data>
+  <data name="IdentityExternalErrorLoading" xml:space="preserve">
+    <value>Error al cargar la información de inicio de sesión externo.</value>
+  </data>
+  <data name="IdentityExternalErrorLoadingConfirmation" xml:space="preserve">
+    <value>Error al cargar la información de inicio de sesión externo durante la confirmación.</value>
+  </data>
+  <data name="IdentityRegisterCreateAccount" xml:space="preserve">
+    <value>Crear una cuenta nueva.</value>
+  </data>
+  <data name="IdentityRegisterOtherService" xml:space="preserve">
+    <value>Usar otro servicio para registrarse.</value>
+  </data>
+  <data name="IdentityRegisterNoExternal" xml:space="preserve">
+    <value>No hay servicios de autenticación externa configurados. Consulte este artículo para obtener detalles sobre cómo configurar esta aplicación ASP.NET para admitir el inicio de sesión a través de servicios externos.</value>
+  </data>
+  <data name="IdentityRegisterProviderTitle" xml:space="preserve">
+    <value>Iniciar sesión con su cuenta {0}</value>
+  </data>
+  <data name="IdentityForgotPasswordTitle" xml:space="preserve">
+    <value>¿Ha olvidado su contraseña?</value>
+  </data>
+  <data name="IdentityEnterEmail" xml:space="preserve">
+    <value>Introduzca su correo electrónico.</value>
+  </data>
+  <data name="IdentitySubmit" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="IdentityForgotPasswordConfirmationTitle" xml:space="preserve">
+    <value>Confirmación de recuperación de contraseña</value>
+  </data>
+  <data name="IdentityForgotPasswordConfirmationMessage" xml:space="preserve">
+    <value>Revise su correo electrónico para restablecer su contraseña.</value>
+  </data>
+  <data name="IdentityResendEmailConfirmationTitle" xml:space="preserve">
+    <value>Reenviar confirmación de correo electrónico</value>
+  </data>
+  <data name="IdentityResend" xml:space="preserve">
+    <value>Reenviar</value>
+  </data>
+  <data name="IdentityVerificationEmailSent" xml:space="preserve">
+    <value>Correo electrónico de verificación enviado. Revise su correo electrónico.</value>
+  </data>
+  <data name="IdentityLockoutTitle" xml:space="preserve">
+    <value>Cuenta bloqueada</value>
+  </data>
+  <data name="IdentityLockoutMessage" xml:space="preserve">
+    <value>Esta cuenta ha sido bloqueada. Inténtelo de nuevo más tarde.</value>
+  </data>
+  <data name="IdentityLogOutTitle" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="IdentityTwoFactorTitle" xml:space="preserve">
+    <value>Autenticación de dos factores</value>
+  </data>
+  <data name="IdentityTwoFactorIntro" xml:space="preserve">
+    <value>Su inicio de sesión está protegido con una aplicación autenticadora. Introduzca el código de autenticación a continuación.</value>
+  </data>
+  <data name="IdentityLoginButton" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="IdentityTwoFactorNoDevice" xml:space="preserve">
+    <value>¿No tiene acceso a su dispositivo autenticador? Puede</value>
+  </data>
+  <data name="IdentityTwoFactorRecoveryLink" xml:space="preserve">
+    <value>iniciar sesión con un código de recuperación</value>
+  </data>
+  <data name="IdentityAuthenticatorCode" xml:space="preserve">
+    <value>Código del autenticador</value>
+  </data>
+  <data name="IdentityRememberMachine" xml:space="preserve">
+    <value>Recordar este dispositivo</value>
+  </data>
+  <data name="IdentityInvalidAuthenticatorCode" xml:space="preserve">
+    <value>Código del autenticador no válido.</value>
+  </data>
+  <data name="IdentityRecoveryCodeTitle" xml:space="preserve">
+    <value>Verificación con código de recuperación</value>
+  </data>
+  <data name="IdentityRecoveryCodeIntro" xml:space="preserve">
+    <value>Ha solicitado iniciar sesión con un código de recuperación. Este inicio de sesión no se recordará hasta que proporcione un código de la aplicación autenticadora al iniciar sesión o desactive la autenticación de dos factores y vuelva a iniciar sesión.</value>
+  </data>
+  <data name="IdentityRecoveryCode" xml:space="preserve">
+    <value>Código de recuperación</value>
+  </data>
+  <data name="IdentityInvalidRecoveryCode" xml:space="preserve">
+    <value>Código de recuperación no válido.</value>
+  </data>
+  <data name="IdentityRegisterConfirmationTitle" xml:space="preserve">
+    <value>Confirmación de registro</value>
+  </data>
+  <data name="IdentityRegisterConfirmationNoSender" xml:space="preserve">
+    <value>Esta aplicación no tiene actualmente un remitente de correo electrónico real registrado; consulte esta documentación para saber cómo configurar un remitente real. Normalmente se enviaría por correo electrónico:</value>
+  </data>
+  <data name="IdentityRegisterConfirmationClickHere" xml:space="preserve">
+    <value>Haga clic aquí para confirmar su cuenta</value>
+  </data>
+  <data name="IdentityRegisterConfirmationCheckEmail" xml:space="preserve">
+    <value>Revise su correo electrónico para confirmar su cuenta.</value>
+  </data>
+  <data name="IdentityResetPasswordTitle" xml:space="preserve">
+    <value>Restablecer contraseña</value>
+  </data>
+  <data name="IdentityResetPasswordIntro" xml:space="preserve">
+    <value>Restablezca su contraseña.</value>
+  </data>
+  <data name="IdentityResetButton" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="IdentityEmail" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="IdentityConfirmPassword" xml:space="preserve">
+    <value>Confirmar contraseña</value>
+  </data>
+  <data name="IdentityPasswordsDoNotMatch" xml:space="preserve">
+    <value>La contraseña y su confirmación no coinciden.</value>
+  </data>
+  <data name="IdentityPasswordLength" xml:space="preserve">
+    <value>La contraseña debe tener entre {2} y {1} caracteres.</value>
+  </data>
+  <data name="IdentityResetPasswordConfirmationTitle" xml:space="preserve">
+    <value>Confirmación de restablecimiento de contraseña</value>
+  </data>
+  <data name="IdentityResetPasswordConfirmationMessage" xml:space="preserve">
+    <value>Su contraseña ha sido restablecida. Por favor,</value>
+  </data>
+  <data name="IdentityClickHereLogin" xml:space="preserve">
+    <value>haga clic aquí para iniciar sesión</value>
+  </data>
+  <data name="IdentityClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="IdentityRegisterExternalArticle" xml:space="preserve">
+    <value>este artículo</value>
+  </data>
+  <data name="IdentityEmailResetPasswordSubject" xml:space="preserve">
+    <value>Restablecer contraseña</value>
+  </data>
+  <data name="IdentityEmailResetPasswordBody" xml:space="preserve">
+    <value>Restablezca su contraseña &lt;a href='{0}'&gt;haciendo clic aquí&lt;/a&gt;.</value>
+  </data>
+  <data name="IdentityEmailConfirmSubject" xml:space="preserve">
+    <value>Confirme su correo electrónico</value>
+  </data>
+  <data name="IdentityEmailConfirmBody" xml:space="preserve">
+    <value>Confirme su cuenta &lt;a href='{0}'&gt;haciendo clic aquí&lt;/a&gt;.</value>
+  </data>
+  <data name="IdentityFieldRequired" xml:space="preserve">
+    <value>Campo obligatorio.</value>
+  </data>
+  <data name="IdentityFieldInvalidEmail" xml:space="preserve">
+    <value>Dirección de correo electrónico no válida.</value>
+  </data>
+  <data name="IdentityAuthenticatorCodeLength" xml:space="preserve">
+    <value>El código del autenticador debe tener entre {2} y {1} caracteres.</value>
+  </data>
+  <data name="IdentityResetCodeMissing" xml:space="preserve">
+    <value>Debe proporcionarse un código para restablecer la contraseña.</value>
+  </data>
+  <data name="ApiRespostaInvalida" xml:space="preserve">
+    <value>Respuesta no válida de la API.</value>
+  </data>
+  <data name="Ativo" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="SemFracoesAlugadasDisponiveis" xml:space="preserve">
+    <value>No es posible continuar. No hay fracciones alquiladas disponibles.</value>
+  </data>
+  <data name="SchedulerResourceFinancas" xml:space="preserve">
+    <value>Finanzas</value>
+  </data>
+  <data name="ManageTitle" xml:space="preserve">
+    <value>Administrar su cuenta</value>
+  </data>
+  <data name="ManageSubtitle" xml:space="preserve">
+    <value>Cambiar la configuración de su cuenta</value>
+  </data>
+  <data name="ManageNavProfile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="ManageNavExternalLogins" xml:space="preserve">
+    <value>Inicios de sesión externos</value>
+  </data>
+  <data name="ManageNavPersonalData" xml:space="preserve">
+    <value>Datos personales</value>
+  </data>
+  <data name="ManageChangePasswordTitle" xml:space="preserve">
+    <value>Cambiar contraseña</value>
+  </data>
+  <data name="ManageUpdatePassword" xml:space="preserve">
+    <value>Actualizar contraseña</value>
+  </data>
+  <data name="ManageCurrentPassword" xml:space="preserve">
+    <value>Contraseña actual</value>
+  </data>
+  <data name="ManageNewPassword" xml:space="preserve">
+    <value>Nueva contraseña</value>
+  </data>
+  <data name="ManageConfirmNewPassword" xml:space="preserve">
+    <value>Confirmar nueva contraseña</value>
+  </data>
+  <data name="ManagePasswordChanged" xml:space="preserve">
+    <value>Su contraseña ha sido cambiada.</value>
+  </data>
+  <data name="ManageDeletePersonalDataTitle" xml:space="preserve">
+    <value>Eliminar datos personales</value>
+  </data>
+  <data name="ManageDeleteWarning" xml:space="preserve">
+    <value>Eliminar estos datos suprimirá permanentemente su cuenta y no podrá recuperarse.</value>
+  </data>
+  <data name="ManageDeleteAccountButton" xml:space="preserve">
+    <value>Eliminar datos y cerrar mi cuenta</value>
+  </data>
+  <data name="ManageIncorrectPassword" xml:space="preserve">
+    <value>Contraseña incorrecta.</value>
+  </data>
+  <data name="ManageDisable2faTitle" xml:space="preserve">
+    <value>Desactivar la autenticación de dos factores (2FA)</value>
+  </data>
+  <data name="ManageDisable2faWarningStrong" xml:space="preserve">
+    <value>Esta acción solo desactiva la 2FA.</value>
+  </data>
+  <data name="ManageDisable2faInfo" xml:space="preserve">
+    <value>Desactivar la 2FA no cambia las claves usadas en las aplicaciones autenticadoras. Si desea cambiar la clave usada en una aplicación autenticadora, debe</value>
+  </data>
+  <data name="ManageResetAuthenticatorLink" xml:space="preserve">
+    <value>restablecer las claves del autenticador.</value>
+  </data>
+  <data name="ManageDisable2faButton" xml:space="preserve">
+    <value>Desactivar 2FA</value>
+  </data>
+  <data name="ManageGenerateRecoveryCodesTitle" xml:space="preserve">
+    <value>Generar códigos de recuperación de autenticación de dos factores (2FA)</value>
+  </data>
+  <data name="ManagePutCodesSafe" xml:space="preserve">
+    <value>Guarde estos códigos en un lugar seguro.</value>
+  </data>
+  <data name="ManageLoseDeviceWarning" xml:space="preserve">
+    <value>Si pierde su dispositivo y no tiene los códigos de recuperación, perderá el acceso a su cuenta.</value>
+  </data>
+  <data name="ManageRecoveryCodesNotChangeKeys" xml:space="preserve">
+    <value>Generar nuevos códigos de recuperación no cambia las claves usadas en las aplicaciones autenticadoras. Si desea cambiar la clave usada en una aplicación autenticadora, debe</value>
+  </data>
+  <data name="ManageGenerateRecoveryCodesButton" xml:space="preserve">
+    <value>Generar códigos de recuperación</value>
+  </data>
+  <data name="ManageResetAuthenticatorTitle" xml:space="preserve">
+    <value>Restablecer clave del autenticador</value>
+  </data>
+  <data name="ManageResetAuthenticatorStrong" xml:space="preserve">
+    <value>Si restablece su clave de autenticador, su aplicación autenticadora no funcionará hasta que la vuelva a configurar.</value>
+  </data>
+  <data name="ManageResetAuthenticatorInfo" xml:space="preserve">
+    <value>Este proceso desactiva la 2FA hasta que verifique su aplicación autenticadora. Si no completa la configuración de la aplicación autenticadora, podría perder el acceso a su cuenta.</value>
+  </data>
+  <data name="ManageResetAuthenticatorButton" xml:space="preserve">
+    <value>Restablecer clave del autenticador</value>
+  </data>
+  <data name="ManageRecoveryCodesTitle" xml:space="preserve">
+    <value>Códigos de recuperación</value>
+  </data>
+  <data name="ManageTwoFactorTitle" xml:space="preserve">
+    <value>Autenticación de dos factores (2FA)</value>
+  </data>
+  <data name="ManageNoRecoveryCodesLeft" xml:space="preserve">
+    <value>No le quedan códigos de recuperación.</value>
+  </data>
+  <data name="ManageOneRecoveryCodeLeft" xml:space="preserve">
+    <value>Le queda 1 código de recuperación.</value>
+  </data>
+  <data name="ManageRecoveryCodesLeft" xml:space="preserve">
+    <value>Le quedan {0} códigos de recuperación.</value>
+  </data>
+  <data name="ManageYouMust" xml:space="preserve">
+    <value>Debe</value>
+  </data>
+  <data name="ManageYouCan" xml:space="preserve">
+    <value>Puede</value>
+  </data>
+  <data name="ManageYouShould" xml:space="preserve">
+    <value>Debe</value>
+  </data>
+  <data name="ManageGenerateNewCodesLink" xml:space="preserve">
+    <value>generar un nuevo conjunto de códigos de recuperación</value>
+  </data>
+  <data name="ManageBeforeRecoveryLogin" xml:space="preserve">
+    <value>antes de poder iniciar sesión con un código de recuperación.</value>
+  </data>
+  <data name="ManageForgetBrowser" xml:space="preserve">
+    <value>Olvidar este navegador</value>
+  </data>
+  <data name="ManageResetRecoveryCodes" xml:space="preserve">
+    <value>Restablecer códigos de recuperación</value>
+  </data>
+  <data name="ManageAuthenticatorAppHeading" xml:space="preserve">
+    <value>Aplicación autenticadora</value>
+  </data>
+  <data name="ManageAddAuthenticatorApp" xml:space="preserve">
+    <value>Añadir aplicación autenticadora</value>
+  </data>
+  <data name="ManageSetupAuthenticatorApp" xml:space="preserve">
+    <value>Configurar aplicación autenticadora</value>
+  </data>
+  <data name="ManageResetAuthenticatorApp" xml:space="preserve">
+    <value>Restablecer aplicación autenticadora</value>
+  </data>
+  <data name="ManageEmailTitle" xml:space="preserve">
+    <value>Administrar correo electrónico</value>
+  </data>
+  <data name="ManageNewEmail" xml:space="preserve">
+    <value>Nuevo correo electrónico</value>
+  </data>
+  <data name="ManageSendVerificationEmail" xml:space="preserve">
+    <value>Enviar correo electrónico de verificación</value>
+  </data>
+  <data name="ManageChangeEmail" xml:space="preserve">
+    <value>Cambiar correo electrónico</value>
+  </data>
+  <data name="ManageConfirmEmailChangeSent" xml:space="preserve">
+    <value>Enlace de confirmación para cambiar el correo electrónico enviado. Revise su correo electrónico.</value>
+  </data>
+  <data name="ManageEmailUnchanged" xml:space="preserve">
+    <value>Su correo electrónico no ha cambiado.</value>
+  </data>
+  <data name="ManageConfigureAuthenticatorTitle" xml:space="preserve">
+    <value>Configurar aplicación autenticadora</value>
+  </data>
+  <data name="ManageEnableAuthenticatorIntro" xml:space="preserve">
+    <value>Para usar una aplicación autenticadora, siga los pasos siguientes:</value>
+  </data>
+  <data name="ManageDownloadAuthenticator" xml:space="preserve">
+    <value>Descargue una aplicación autenticadora de dos factores como Microsoft Authenticator o Google Authenticator para</value>
+  </data>
+  <data name="ManageAnd" xml:space="preserve">
+    <value>y</value>
+  </data>
+  <data name="ManageScanQrCodeBeforeKey" xml:space="preserve">
+    <value>Escanee el código QR o introduzca esta clave</value>
+  </data>
+  <data name="ManageScanQrCodeAfterKey" xml:space="preserve">
+    <value>en su aplicación autenticadora de dos factores. Los espacios y las mayúsculas/minúsculas no importan.</value>
+  </data>
+  <data name="ManageLearnEnableQr" xml:space="preserve">
+    <value>Aprenda a</value>
+  </data>
+  <data name="ManageEnableQrLink" xml:space="preserve">
+    <value>activar la generación de códigos QR</value>
+  </data>
+  <data name="ManageAuthenticatorFinishInstructions" xml:space="preserve">
+    <value>Una vez escaneado el código QR o introducida la clave anterior, su aplicación de autenticación de dos factores le proporcionará un código único. Introduzca el código en el cuadro de confirmación siguiente.</value>
+  </data>
+  <data name="ManageVerificationCode" xml:space="preserve">
+    <value>Código de verificación</value>
+  </data>
+  <data name="ManageVerifyButton" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="ManageAuthenticatorVerified" xml:space="preserve">
+    <value>Su aplicación autenticadora ha sido verificada.</value>
+  </data>
+  <data name="ManageInvalidVerificationCode" xml:space="preserve">
+    <value>El código de verificación no es válido.</value>
+  </data>
+  <data name="ManageExternalLoginsTitle" xml:space="preserve">
+    <value>Administrar sus inicios de sesión externos</value>
+  </data>
+  <data name="ManageRegisteredLogins" xml:space="preserve">
+    <value>Inicios de sesión registrados</value>
+  </data>
+  <data name="ManageRemoveLoginTitle" xml:space="preserve">
+    <value>Eliminar este inicio de sesión {0} de su cuenta</value>
+  </data>
+  <data name="ManageRemoveButton" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="ManageAddAnotherService" xml:space="preserve">
+    <value>Añadir otro servicio para iniciar sesión.</value>
+  </data>
+  <data name="ManageExternalLoginNotRemoved" xml:space="preserve">
+    <value>El inicio de sesión externo no se eliminó.</value>
+  </data>
+  <data name="ManageExternalLoginRemoved" xml:space="preserve">
+    <value>El inicio de sesión externo se eliminó.</value>
+  </data>
+  <data name="ManageExternalLoginNotAdded" xml:space="preserve">
+    <value>El inicio de sesión externo no se añadió. Los inicios de sesión externos solo pueden asociarse a una cuenta.</value>
+  </data>
+  <data name="ManageExternalLoginAdded" xml:space="preserve">
+    <value>El inicio de sesión externo se añadió.</value>
+  </data>
+  <data name="ManageUsername" xml:space="preserve">
+    <value>Nombre de usuario</value>
+  </data>
+  <data name="ManagePhoneNumber" xml:space="preserve">
+    <value>Número de teléfono</value>
+  </data>
+  <data name="ManagePhoneUpdateError" xml:space="preserve">
+    <value>Error inesperado al intentar establecer el número de teléfono.</value>
+  </data>
+  <data name="ManageProfileUpdated" xml:space="preserve">
+    <value>Su perfil ha sido actualizado.</value>
+  </data>
+  <data name="ManagePersonalDataTitle" xml:space="preserve">
+    <value>Datos personales</value>
+  </data>
+  <data name="ManagePersonalDataInfo" xml:space="preserve">
+    <value>Su cuenta contiene datos personales que nos ha proporcionado. Esta página le permite descargar o eliminar esos datos.</value>
+  </data>
+  <data name="ManageDownloadButton" xml:space="preserve">
+    <value>Descargar</value>
+  </data>
+  <data name="ManageDeleteButton" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="ManageSetPasswordTitle" xml:space="preserve">
+    <value>Establecer contraseña</value>
+  </data>
+  <data name="ManageSetYourPasswordHeading" xml:space="preserve">
+    <value>Establezca su contraseña</value>
+  </data>
+  <data name="ManageSetPasswordInfo" xml:space="preserve">
+    <value>No tiene un nombre de usuario/contraseña local para este sitio. Añada una cuenta local para poder iniciar sesión sin un inicio de sesión externo.</value>
+  </data>
+  <data name="ManageSetPasswordButton" xml:space="preserve">
+    <value>Establecer contraseña</value>
+  </data>
+  <data name="ManagePasswordSet" xml:space="preserve">
+    <value>Su contraseña ha sido establecida.</value>
+  </data>
+  <data name="ManageTwoFactorDisabled" xml:space="preserve">
+    <value>La 2FA ha sido desactivada. Puede volver a activarla cuando configure una aplicación autenticadora.</value>
+  </data>
+  <data name="ManageRecoveryCodesGenerated" xml:space="preserve">
+    <value>Ha generado nuevos códigos de recuperación.</value>
+  </data>
+  <data name="ManageAuthenticatorKeyReset" xml:space="preserve">
+    <value>La clave de su aplicación autenticadora ha sido restablecida; deberá configurar la aplicación autenticadora con la nueva clave.</value>
+  </data>
+  <data name="ManageBrowserForgotten" xml:space="preserve">
+    <value>El navegador actual ha sido olvidado. Al iniciar sesión de nuevo desde este navegador, se le pedirá el código 2FA.</value>
+  </data>
+  <data name="IdentityFieldInvalidPhone" xml:space="preserve">
+    <value>Número de teléfono no válido.</value>
+  </data>
+  <data name="IdentityHelloUser" xml:space="preserve">
+    <value>¡Hola, {0}!</value>
+  </data>
+  <data name="IdentityManageAccountTitle" xml:space="preserve">
+    <value>Administrar</value>
+  </data>
+  <data name="UploadPreviewImage" xml:space="preserve">
+    <value>Vista previa de la imagen</value>
+  </data>
+  <data name="UploadButtonTitle" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="TituloRole" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="LoginsLoginDate" xml:space="preserve">
+    <value>Fecha de inicio de sesión</value>
+  </data>
+  <data name="LoginsLoginTime" xml:space="preserve">
+    <value>Hora de inicio de sesión</value>
+  </data>
+  <data name="LoginsLogoutDate" xml:space="preserve">
+    <value>Fecha de cierre de sesión</value>
+  </data>
+  <data name="LoginsLogoutTime" xml:space="preserve">
+    <value>Hora de cierre de sesión</value>
+  </data>
+  <data name="LoginsTempo" xml:space="preserve">
+    <value>Tiempo (h:m:s)</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Página no encontrada</value>
+  </data>
+  <data name="NotFoundMessage" xml:space="preserve">
+    <value>No hay nada en esta dirección.</value>
+  </data>
+  <data name="ErrorPageTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorPageHeading" xml:space="preserve">
+    <value>Error.</value>
+  </data>
+  <data name="ErrorPageMessage" xml:space="preserve">
+    <value>Se produjo un error al procesar su solicitud.</value>
+  </data>
+  <data name="ErrorPageRequestId" xml:space="preserve">
+    <value>ID de solicitud:</value>
+  </data>
+  <data name="ErrorPageDevModeTitle" xml:space="preserve">
+    <value>Modo de desarrollo</value>
+  </data>
+  <data name="ErrorPageDevSwapping" xml:space="preserve">
+    <value>Cambiar al entorno Development muestra información detallada sobre el error producido.</value>
+  </data>
+  <data name="ErrorPageDevWarning" xml:space="preserve">
+    <value>El entorno Development no debe estar habilitado en aplicaciones publicadas: puede exponer a los usuarios finales información sensible de las excepciones. Para la depuración local, establezca la variable de entorno ASPNETCORE_ENVIRONMENT en Development y reinicie la aplicación.</value>
+  </data>
 </root>

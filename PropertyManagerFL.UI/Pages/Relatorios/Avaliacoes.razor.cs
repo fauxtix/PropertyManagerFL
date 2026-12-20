@@ -72,7 +72,7 @@ public partial class Avaliacoes
         catch (Exception ex)
         {
             Logger.LogError(ex, "Could not load the valuations page.");
-            _loadError = ex.Message;
+            _loadError = MessageLocalizer.Localize(L, ex.Message);
         }
         finally
         {
@@ -292,7 +292,7 @@ public partial class Avaliacoes
         await ToastObj.ShowAsync(new ToastModel
         {
             Title = L["RelatoriosAvaliacoes"],
-            Content = message,
+            Content = MessageLocalizer.Localize(L, message),
             Timeout = 4000,
             CssClass = success ? "e-toast-success" : "e-toast-danger"
         });

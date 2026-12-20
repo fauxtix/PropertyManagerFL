@@ -118,7 +118,7 @@ namespace PropertyManagerFL.UI.Services
                 float footerLineY = PageHeight - 34f;
                 float footerTextY = PageHeight - 28f;
                 graphics.DrawLine(footerPen, MarginLeft, footerLineY, PageWidth - MarginRight, footerLineY);
-                graphics.DrawString($"Emissão: {emissionDate}", footerFont, muted, MarginLeft, footerTextY);
+                graphics.DrawString(string.Format(CultureInfo.CurrentCulture, L["PdfEmissaoRodape"].Value, emissionDate), footerFont, muted, MarginLeft, footerTextY);
                 string numberText = number.ToString(CultureInfo.CurrentCulture);
                 float numberWidth = footerFont.MeasureString(numberText).Width;
                 graphics.DrawString(numberText, footerFont, muted, PageWidth - MarginRight - numberWidth, footerTextY);
@@ -134,7 +134,7 @@ namespace PropertyManagerFL.UI.Services
                 {
                     string propTitle = string.IsNullOrWhiteSpace(property.Descricao) ? string.Empty : property.Descricao!.Trim();
                     g.DrawString(propTitle, smallBoldFont, black, MarginLeft, MarginTop);
-                    string runningTitle = "RESUMO DO IMÓVEL";
+                    string runningTitle = L["PdfResumoImovelTitulo"];
                     float rw = smallFont.MeasureString(runningTitle).Width;
                     g.DrawString(runningTitle, smallFont, muted, PageWidth - MarginRight - rw, MarginTop + 1f);
                     g.DrawLine(lightPen, MarginLeft, MarginTop + 16f, PageWidth - MarginRight, MarginTop + 16f);
@@ -149,7 +149,7 @@ namespace PropertyManagerFL.UI.Services
             float DrawPropertyHeader(PdfGraphics graphics, float startY)
             {
                 float curY = startY;
-                graphics.DrawString("RESUMO DO IMÓVEL", titleFont, black,
+                graphics.DrawString(L["PdfResumoImovelTitulo"], titleFont, black,
                     new RectangleF(MarginLeft, curY, UsableWidth, 28f),
                     new PdfStringFormat { Alignment = PdfTextAlignment.Center });
                 curY += 34f;

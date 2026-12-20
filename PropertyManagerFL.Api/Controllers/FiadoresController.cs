@@ -358,7 +358,7 @@ namespace PropertyManagerFL.Api.Controllers
             try
             {
                 if (id < 1)
-                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "Invalid guarantor id." });
+                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "ArchiveInvalidGuarantorId" });
 
                 var result = await _repoFiadores.ArchiveFiador(id);
                 return result.Success ? Ok(result) : BadRequest(result);
@@ -383,7 +383,7 @@ namespace PropertyManagerFL.Api.Controllers
             try
             {
                 if (id < 1)
-                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "Invalid guarantor id." });
+                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "ArchiveInvalidGuarantorId" });
 
                 var result = await _repoFiadores.UnarchiveFiador(id);
                 return result.Success ? Ok(result) : BadRequest(result);

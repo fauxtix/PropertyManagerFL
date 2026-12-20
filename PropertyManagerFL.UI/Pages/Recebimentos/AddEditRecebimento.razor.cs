@@ -4,6 +4,7 @@ using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Application.Interfaces.Services.Common;
 using PropertyManagerFL.Application.ViewModels.LookupTables;
 using PropertyManagerFL.Application.ViewModels.Recebimentos;
+using PropertyManagerFL.UI.Services;
 using Syncfusion.Blazor.Calendars;
 
 namespace PropertyManagerFL.UI.Pages.Recebimentos;
@@ -163,7 +164,7 @@ public partial class AddEditRecebimento
             {
                 EnableValue = false;
                 HideTenantName = true;
-                WarningMessage = L["TituloFracao"] + ": " + L["TituloNaoHaDadosParaMostrar"];
+                WarningMessage = L["TituloFracao"] + ": " + L["TituloSemDadosParaMostrar"];
                 WarningVisibility = true;
                 return;
             }
@@ -207,7 +208,7 @@ public partial class AddEditRecebimento
         {
             EnableValue = false;
             HideTenantName = true;
-            WarningMessage = ex.Message;
+            WarningMessage = MessageLocalizer.Localize(L, ex.Message);
             WarningVisibility = true;
         }
         finally

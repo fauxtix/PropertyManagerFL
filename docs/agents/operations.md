@@ -26,6 +26,19 @@ the cross-cutting area; read [project-map.md](project-map.md) first when the scr
 - Letter state is tracked on the lease (`EnvioCarta*`, `DataEnvio*`, `Documento*Gerado`,
   `RespostaCarta*`); see [leases.md](leases.md). The annual update letter is registered so it is not
   reissued.
+- **Remetente (dados do Proprietário nas cartas):** every letter starts with the sender block
+  `NomeSenhorio`, `MoradaSenhorio` and `CodigoPostalSenhorio` (from the single `Proprietarios` row,
+  see [core-data.md](core-data.md)). `WrapperArrendamentos` fills `CodigoPostal = DadosProprietario.CodPostal`
+  in `GetDadosCartaAtualizacao`, `GetDadosCartaOposicaoRenovacaoContrato` and
+  `GetDadosCartaRendasAtraso`, and passes `"CodigoPostalSenhorio"` to `MailMergeLetter`; the manual
+  update letter (`WrapperInquilinos.EmiteCartaAtualizacaoInquilino`) already did. All four letter
+  families keep the three sender fields in `MergeFieldCatalog` (`RentUpdateFields`,
+  `ManualRentUpdateFields`, `TerminationFields`, `LateRentFields`); keep the field lists aligned
+  with the `.dotx` templates (3 families × 4 languages + manual). The automatic update letter also
+  sends `AnoPublicacao` (`DateTime.Now.Year`). The contract uses the owner as first outorgante
+  (`NomeOutorgante_1`, `MoradaOutorgante_1`, `NIF_Outorgante_1`, etc.); see
+  [contracts.md](contracts.md). Do not issue letters/contracts without a complete sender: creating a
+  lease is blocked while the owner lacks Nome/Morada/CodPostal (`RequirementsMet`).
 
 ## Messages, calendar and maps
 

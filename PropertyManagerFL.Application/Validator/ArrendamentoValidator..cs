@@ -10,35 +10,35 @@ namespace PropertyManagerFL.Application.Validator
         {
             RuleFor(p => p.ID_Inquilino)
                 .NotNull()
-                .GreaterThan(0).WithMessage("Deve selecionar Inquilino");
+                .GreaterThan(0).WithMessage("ValArrendamentoInquilinoObrigatorio");
             RuleFor(p => p.ID_Fracao)
                 .NotNull()
-                .GreaterThan(0).WithMessage("Deve selecionar Fração");
+                .GreaterThan(0).WithMessage("ValArrendamentoFracaoObrigatoria");
             RuleFor(p => p.Valor_Renda)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Valor da Renda")
-                .GreaterThan(0).WithMessage("Valor da renda deve ter um valor positivo");
+                .NotEmpty().WithMessage("ValArrendamentoRendaObrigatoria")
+                .GreaterThan(0).WithMessage("ValArrendamentoRendaPositiva");
             RuleFor(p => p.Prazo_Meses)
                 .NotNull()
-                .GreaterThan(0).WithMessage("Pazo do contrato deve ter um valor positivo");
+                .GreaterThan(0).WithMessage("ValArrendamentoPrazoPositivo");
             RuleFor(p => p.Data_Inicio)
-                .Must(BeAValidDate).WithMessage("Data início inválida (deverá ser inferior à data fim")
+                .Must(BeAValidDate).WithMessage("ValArrendamentoDataInicioInvalida")
                 .LessThan(p => p.Data_Fim);
             RuleFor(p => p.Data_Inicio)
-                .Must(BeAValidDate).WithMessage("Data início inválida para contratos novos (deverá ser no futuro...)")
+                .Must(BeAValidDate).WithMessage("ValArrendamentoDataInicioNovoInvalida")
                 .GreaterThanOrEqualTo(DateTime.Now)
                 .When(p => p.ArrendamentoNovo);
             RuleFor(p => p.Data_Inicio)
-                .Must(BeAValidDate).WithMessage("Data início inválida para contratos existentes (deverá ser no passado...)")
+                .Must(BeAValidDate).WithMessage("ValArrendamentoDataInicioExistenteInvalida")
                 .LessThan(DateTime.Now)
                 .When(p => p.ArrendamentoNovo == false);
             RuleFor(p => p.Data_Fim)
-                .Must(BeAValidDate).WithMessage("Data fim inválida ou prazo incorreto (menos de um ano)")
+                .Must(BeAValidDate).WithMessage("ValArrendamentoDataFimInvalida")
                 .GreaterThan(p => p.Data_Inicio.AddMonths(12));
             RuleFor(p => p.FormaPagamento)
                 .NotNull()
-                .GreaterThan(0).WithMessage("Deve selecionar Forma de Pagamento");
-            RuleFor(p => p.LeiVigente).NotNull().NotEmpty().WithMessage("Lei vigente deverá ser preenchida"); // 03/2023
+                .GreaterThan(0).WithMessage("ValArrendamentoFormaPagamentoObrigatoria");
+            RuleFor(p => p.LeiVigente).NotNull().NotEmpty().WithMessage("ValArrendamentoLeiVigenteObrigatoria"); // 03/2023
         }
 
 

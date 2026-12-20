@@ -375,7 +375,21 @@ namespace PropertyManagerFL.Infrastructure.Repositories
             var unitCreated = await _repoFracao.TableHasData();
             var tenantCreated = await _repoInquilino.TableHasData();
 
-            return ownerExist && propertyCreated && unitCreated && tenantCreated;
+            if (!ownerExist)
+            {
+                return false;
+            }
+
+            // O proprietário é o remetente das cartas: exige-se o bloco mínimo
+            // (nome, morada e código postal), não apenas a existência da linha.
+            var ownerId = _repoOwner.GetFirstId();
+            var owner = ownerId > 0 ? await _repoOwner.GetProprietario_ById(ownerId) : null;
+            var ownerHasSender = owner is not null &&
+                !string.IsNullOrWhiteSpace(owner.Nome) &&
+                !string.IsNullOrWhiteSpace(owner.Morada) &&
+                !string.IsNullOrWhiteSpace(owner.CodPostal);
+
+            return ownerHasSender && propertyCreated && unitCreated && tenantCreated;
         }
 
         public async Task<List<ArrendamentoVM>> GetResumedData()
@@ -1203,13 +1217,13 @@ namespace PropertyManagerFL.Infrastructure.Repositories
                         param: parameters,
                         commandType: CommandType.StoredProcedure);
 
-                    return result ?? new EndLeaseResult { Message = "Não foi possível terminar o contrato." };
+                    return result ?? new EndLeaseResult { Message = "ApiEndLeaseNaoTerminado" };
                 }
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Operation failed");
-                return new EndLeaseResult { Message = "Falha ao terminar o contrato. Verifique o log." };
+                return new EndLeaseResult { Message = "ApiEndLeaseFalha" };
             }
         }
 

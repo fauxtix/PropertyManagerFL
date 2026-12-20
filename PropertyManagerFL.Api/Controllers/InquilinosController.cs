@@ -499,7 +499,7 @@ namespace PropertyManagerFL.Api.Controllers
             {
                 if (Id < 0)
                 {
-                    string msg = $"{location} - paràmetro incorreto.";
+                    string msg = "ApiDadosInvalidos";
                     _logger.LogWarning(msg);
                     return BadRequest(msg);
                 }
@@ -507,7 +507,7 @@ namespace PropertyManagerFL.Api.Controllers
                 var tenant = await _repoInquilinos.GetInquilino_ById(Id);
                 if (tenant is null)
                 {
-                    return BadRequest("Inquilino não encontrado");
+                    return BadRequest("ApiInquilinoNaoEncontrado");
                 }
 
                 var leaseParamsNeeded = await _repoInquilinos.GetLeaseData_ByTenantId(Id);
@@ -515,7 +515,7 @@ namespace PropertyManagerFL.Api.Controllers
                 var unitId = leaseParamsNeeded.Item2;
 
                 if (unitId == 0)
-                    return NotFound("Fração não está arrendada");
+                    return NotFound("ApiFracaoNaoArrendada");
 
                 var currentRentValue = (await _repoFracoes.GetUnit_ById(unitId)).ValorRenda;
 
@@ -550,14 +550,14 @@ namespace PropertyManagerFL.Api.Controllers
             {
                 if (Id < 0)
                 {
-                    string msg = $"{location} - paràmetro incorreto.";
+                    string msg = "ApiDadosInvalidos";
                     _logger.LogWarning(msg);
                     return BadRequest(msg);
                 }
 
                 if (referenceYear < 2000 || referenceYear > 2100)
                 {
-                    string msg = $"{location} - ano de referência inválido ({referenceYear}).";
+                    string msg = "ApiAnoReferenciaInvalido";
                     _logger.LogWarning(msg);
                     return BadRequest(msg);
                 }
@@ -565,7 +565,7 @@ namespace PropertyManagerFL.Api.Controllers
                 var tenant = await GetTenant(Id);
                 if (tenant is null)
                 {
-                    return BadRequest("Inquilino não encontrado");
+                    return BadRequest("ApiInquilinoNaoEncontrado");
                 }
 
                 var leaseParamsNeeded = await GetLeaseData(Id);
@@ -574,15 +574,15 @@ namespace PropertyManagerFL.Api.Controllers
                 var unitId = leaseParamsNeeded.unitId;
 
                 if (unitId == 0)
-                    return NotFound("Fração não está arrendada");
+                    return NotFound("ApiFracaoNaoArrendada");
 
                 if (!DecimalFormat.TryParseDecimal(oldValue, out var oldValueParsed))
                 {
-                    return BadRequest("valor corrente da renda inválido");
+                    return BadRequest("ApiRendaCorrenteInvalida");
                 }
                 if (!DecimalFormat.TryParseDecimal(newValue, out var newValueParsed))
                 {
-                    return BadRequest("Valor a atualizar inválido");
+                    return BadRequest("ApiValorAtualizarInvalido");
                 }
                 await _repoInquilinos.AtualizaRendaInquilino_Manual(unitId, leaseStart, oldValueParsed, newValueParsed, referenceYear);
 
@@ -868,7 +868,7 @@ namespace PropertyManagerFL.Api.Controllers
             try
             {
                 if (id < 1)
-                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "Invalid tenant id." });
+                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "ArchiveInvalidTenantId" });
 
                 var result = await _repoInquilinos.ArchiveInquilino(id);
                 return result.Success ? Ok(result) : BadRequest(result);
@@ -893,7 +893,7 @@ namespace PropertyManagerFL.Api.Controllers
             try
             {
                 if (id < 1)
-                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "Invalid tenant id." });
+                    return BadRequest(new ArchiveResult { Code = "INVALID_ID", Message = "ArchiveInvalidTenantId" });
 
                 var result = await _repoInquilinos.UnarchiveInquilino(id);
                 return result.Success ? Ok(result) : BadRequest(result);

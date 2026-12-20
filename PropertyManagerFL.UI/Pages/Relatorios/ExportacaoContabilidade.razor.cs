@@ -73,7 +73,7 @@ public partial class ExportacaoContabilidade
         catch (Exception ex)
         {
             Logger.LogError(ex, "Could not load the accounting export page.");
-            _loadError = ex.Message;
+            _loadError = MessageLocalizer.Localize(L, ex.Message);
         }
         finally
         {
@@ -461,12 +461,13 @@ public partial class ExportacaoContabilidade
         if (_preview.TotalLinhas == 0) return L["ContabSemMovimentos"];
         if (_preview.NaoMapeados.Count > 0) return L["ContabMensagemNaoMapeados"];
         if (!_preview.FechamentoOk) return L["ContabMensagemFechamento"];
-        return _preview.MensagemBloqueio ?? L["ContabErroExportar"];
+        return MessageLocalizer.Localize(L, _preview.MensagemBloqueio ?? "ContabErroExportar");
     }
 
     private async Task ShowToastAsync(string message, bool success)
     {
         if (ToastObj is null || string.IsNullOrWhiteSpace(message)) return;
+        message = MessageLocalizer.Localize(L, message);
         await ToastObj.ShowAsync(new ToastModel
         {
             Title = L["ContabTitulo"],

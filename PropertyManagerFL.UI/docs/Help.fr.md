@@ -70,39 +70,52 @@
 >
 > 📄 **Langue de l’interface ≠ langue des documents.** Les contrats et lettres émis sont toujours en **portugais**, qui est la version qui prévaut. La langue de l’interface ne change que les menus et les textes à l’écran. Dans **Modèles de lettres**, vous pouvez consulter chaque modèle en PT/EN/ES/FR ; les versions traduites sont marquées comme **traductions de courtoisie** (filigrane et pied de page) et ne remplacent pas la version portugaise.
 
-### 1.3 Créer votre premier immeuble
+### 1.3 Configurer le Propriétaire (bailleur)
+
+Le **Propriétaire** est le bailleur unique — l’utilisateur réel de l’application. C’est la personne propriétaire des immeubles, l’**expéditeur** de toutes les lettres et le **premier comparant** des contrats. Dans une nouvelle installation, commencez ici : tant que le nom, l’adresse ou le code postal manquent, la création de baux est bloquée.
+
+1. Dans le menu latéral, ouvrez **Propriétaire** (`/ProprietarioPage`).
+2. Renseignez les données personnelles : **Nom**, **Adresse**, **Code postal** (texte libre, ex. : `2870-348 Montijo`), **Naturel de**, **Date de naissance**, **État Civil**, **Documentation**, **Validité**, **NIF** et, le cas échéant, **IBAN**, **Contacts** et **e-mail**.
+3. Cliquez sur **Enregistrer**. Si les champs sont valides, la confirmation des données (création/modification) est demandée ; **Oui** enregistre, **Non** revient au formulaire.
+4. Si un champ manque ou n’est pas valide, une fenêtre de validation liste les erreurs ; corrigez les champs indiqués et enregistrez à nouveau.
+5. Une fois l’enregistrement réussi, vous revenez aux **Paramètres** (`/admin/appsettings`).
+
+> 💡 Il n’existe qu’**un seul** enregistrement de Propriétaire. N’en créez pas un second : ces données constituent l’expéditeur de toutes les lettres (`NomeSenhorio`, `MoradaSenhorio`, `CodigoPostalSenhorio`) et le premier comparant du contrat.
+
+### 1.4 Créer votre premier immeuble
 
 1. Dans le menu latéral, ouvrez **Immeubles** (`/imoveis`).
 2. Cliquez sur **Nouveau** (le bouton vert avec `+`).
 3. Renseignez les informations d’identification et l’**adresse** de l’immeuble.
 4. Cliquez sur **Enregistrer**.
 
-### 1.4 Créer votre première unité
+### 1.5 Créer votre première unité
 
 1. Ouvrez **Immeubles** et sélectionnez l’immeuble souhaité.
 2. Ajoutez une **unité**, par exemple un appartement ou une boutique.
 3. Renseignez l’identification de l’unité, le **loyer**, le **type** et la **situation**.
 4. Vous pouvez téléverser des **images** de l’unité dans le gestionnaire d’images (`/fracoes/imagesmanager`).
 
-### 1.5 Créer votre premier locataire
+### 1.6 Créer votre premier locataire
 
 1. Dans le menu latéral, ouvrez **Locataires** (`/inquilinos`).
 2. Cliquez sur **Nouveau** et renseignez les données personnelles et les coordonnées.
 3. Le cas échéant, associez un **garant**.
 4. Enregistrez.
 
-### 1.6 Créer votre premier bail
+### 1.7 Créer votre premier bail
 
 1. Ouvrez **Baux** (`/arrendamentos`).
 2. Cliquez sur **Nouveau**.
 3. Associez l’**unité** et le **locataire**, puis indiquez la date de début, la durée et le montant du loyer.
 4. Enregistrez. À partir de là, vous pouvez générer le contrat et les lettres associées.
 
-### 1.7 Tableau « je veux faire X → je vais à Y »
+### 1.8 Tableau « je veux faire X → je vais à Y »
 
 | Je veux… | Je vais à… | Route |
 |---|---|---|
 | Voir le résumé général | Accueil | `/` |
+| Configurer les données du bailleur | Propriétaire | `/ProprietarioPage` |
 | Gérer les immeubles | Immeubles | `/imoveis` |
 | Gérer les unités et les images | Immeubles → unité | `/fracoes/viewunits` |
 | Gérer les locataires | Locataires | `/inquilinos` |
@@ -494,7 +507,12 @@ Page : `/contactos`. Enregistre les contacts utiles (administrateurs, coproprié
 
 ### 10.2 Propriétaire
 
-Pages : `/Proprietario` et `/ProprietarioPage`. Regroupent les données du propriétaire de l’immeuble.
+Page : **Propriétaire** (`/ProprietarioPage` ; l’ancienne route `/Proprietario` redirige vers celle-ci). Regroupe les données du **bailleur unique** — l’utilisateur réel de l’application et propriétaire des immeubles.
+
+- **Expéditeur et premier comparant :** ce sont ces données qui remplissent le bloc de l’expéditeur de toutes les lettres (`NomeSenhorio`, `MoradaSenhorio`, `CodigoPostalSenhorio`) et le premier comparant des contrats. Configurez-les avant de créer des immeubles, des unités et des locataires ; sans **nom**, **adresse** et **code postal**, il est impossible de créer des baux.
+- **Champs obligatoires :** **Nom** (5 à 60 caractères), **Adresse** (jusqu’à 60), **Code postal** (texte libre ; peut inclure la localité, ex. : `2870-348 Montijo` ; le format n’est pas validé), **Naturel de** (jusqu’à 50), **Date de naissance** (antérieure à aujourd’hui), **État Civil**, **Documentation** (jusqu’à 75), **Validité** et **NIF** (9 chiffres valides). **Contacts** (jusqu’à 20), **e-mail** (jusqu’à 128) et **IBAN** sont facultatifs ; si vous renseignez l’IBAN, il est validé (format et clé de contrôle). Le code postal est utilisé dans les lettres et contrats tel qu’il est saisi (localité comprise) ; le risque du format est assumé par l’utilisateur.
+- **Enregistrer :** le bouton **Enregistrer** valide les champs et affiche les erreurs dans une fenêtre dédiée ; si un champ manque ou n’est pas valide, rien n’est enregistré. S’ils sont valides, la confirmation du résumé des données à créer/modifier est demandée ; l’enregistrement n’a lieu qu’après **Oui** et, en cas de succès, vous revenez aux **Paramètres** (`/admin/appsettings`).
+- **Un seul enregistrement :** l’application utilise le premier enregistrement de `Proprietarios` ; n’en créez jamais un second. Si des doublons existent dans la base de données, ne les supprimez pas sans confirmation préalable.
 
 ### 10.3 Documents
 
@@ -582,7 +600,7 @@ Ce sont des fichiers `.dotx` utilisés pour générer automatiquement des lettre
 
 ### 12.3 Champs de fusion
 
-Les modèles contiennent des **champs de fusion** (par exemple `«NomeInquilino»`) qui sont remplis avec les données du bail ou du locataire lors de la génération de la lettre. Ne supprimez pas ces champs sans nécessité.
+Les modèles contiennent des **champs de fusion** (par exemple `«NomeInquilino»`) qui sont remplis avec les données du bail ou du locataire lors de la génération de la lettre. Le bloc de l’expéditeur utilise `«NomeSenhorio»`, `«MoradaSenhorio»` et `«CodigoPostalSenhorio»`, remplis à partir de la fiche **Propriétaire**. Ne supprimez pas ces champs sans nécessité.
 
 > ⚠️ La suppression d’un modèle est définitive. Confirmez toujours avant de supprimer.
 
@@ -642,6 +660,7 @@ Le **Profil de marché** (PT/ES/FR/EN) définit le marché de l'application : ho
 | Symptôme | Cause probable | Que faire |
 |---|---|---|
 | « Accès refusé au chemin… » lors du téléversement | Le dossier de téléversement du serveur n’est pas accessible en écriture | Demandez à l’administrateur de corriger les autorisations IIS |
+| L’enregistrement du Propriétaire affiche une fenêtre de validation | Des champs obligatoires manquent (nom, adresse, code postal, lieu de naissance, NIF, identification, validité, état civil) ou des valeurs sont invalides (NIF, IBAN, e-mail) | Corrigez les champs indiqués dans la fenêtre et enregistrez à nouveau |
 | La grille ne charge pas | API indisponible ou connexion à la base de données impossible | Consultez les journaux (`/admin/viewapplogs`) et réessayez |
 | Le manuel ne s’ouvre pas | Fichier `docs/Help*.md` absent sur le serveur | Vérifiez que le dossier `docs` a été publié avec l’application |
 | Des données ont « disparu » | Filtre actif dans la grille ou utilisateur différent | Effacez les filtres et confirmez le compte utilisé pour la connexion |
@@ -694,6 +713,7 @@ Oui. Le fichier est relu du disque à chaque ouverture de la boîte de dialogue.
 | Paiements | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Dépenses | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |
 | Contacts | `/contactos` |
+| Propriétaire | `/ProprietarioPage` (l’ancienne route `/Proprietario` redirige) |
 | Documents | `/documentos` |
 | Messages | `/messages-modern`, `/messages` |
 | Notifications | `/notifications` |

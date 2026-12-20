@@ -70,39 +70,52 @@
 >
 > 📄 **Idioma da interface ≠ idioma dos documentos.** Os contratos e cartas emitidos são sempre em **português**, que é a versão que prevalece. O idioma da interface só muda os menus e os textos do ecrã. Em **Cartas Modelo** pode consultar cada modelo em PT/EN/ES/FR; as versões traduzidas aparecem marcadas como **tradução de cortesia** (marca de água e rodapé) e não substituem a versão portuguesa.
 
-### 1.3 Criar o primeiro imóvel
+### 1.3 Configurar o Proprietário (senhorio)
+
+O **Proprietário** é o senhorio único — o utilizador real da aplicação. É a pessoa proprietária dos imóveis, o **remetente** de todas as cartas e o **primeiro outorgante** dos contratos. Numa instalação nova, comece por aqui: enquanto faltarem o nome, a morada ou o código postal, a criação de arrendamentos fica bloqueada.
+
+1. No menu lateral, abra **Proprietário** (`/ProprietarioPage`).
+2. Preencha os dados pessoais: **Nome**, **Morada**, **Código postal** (texto livre, ex.: `2870-348 Montijo`), **Naturalidade**, **Data de nascimento**, **Estado civil**, **Nº de identificação**, **Validade**, **NIF** e, se aplicável, **IBAN**, **Contacto** e **e-mail**.
+3. Clique em **Guardar**. Se os campos estiverem válidos, é pedida a confirmação dos dados (criação/alteração); **Sim** grava, **Não** volta ao formulário.
+4. Se algum campo estiver em falta ou inválido, aparece uma janela de validação com os erros; corrija os campos indicados e volte a guardar.
+5. Quando a gravação termina bem, regressa às **Definições** (`/admin/appsettings`).
+
+> 💡 Existe apenas **um** registo de Proprietário. Não crie um segundo: estes dados são o remetente de todas as cartas (`NomeSenhorio`, `MoradaSenhorio`, `CodigoPostalSenhorio`) e o outorgante do contrato.
+
+### 1.4 Criar o primeiro imóvel
 
 1. No menu lateral, abra **Imóveis** (`/imoveis`).
 2. Clique em **Novo** (botão verde com `+`).
 3. Preencha os dados de identificação e a **morada** do imóvel.
 4. Clique em **Guardar**.
 
-### 1.4 Criar a primeira fração
+### 1.5 Criar a primeira fração
 
 1. Abra **Imóveis** e selecione o imóvel pretendido.
 2. Adicione uma **fração** (unidade) — por exemplo um apartamento ou uma loja.
 3. Preencha a identificação da fração, a **renda**, o **tipo** e a **situação**.
 4. Pode carregar **imagens** da fração na área de gestão de imagens (`/fracoes/imagesmanager`).
 
-### 1.5 Criar o primeiro inquilino
+### 1.6 Criar o primeiro inquilino
 
 1. No menu lateral, abra **Inquilinos** (`/inquilinos`).
 2. Clique em **Novo** e preencha os dados pessoais e de contacto.
 3. Se aplicável, associe um **fiador**.
 4. Guarde.
 
-### 1.6 Criar o primeiro arrendamento
+### 1.7 Criar o primeiro arrendamento
 
 1. Abra **Arrendamentos** (`/arrendamentos`).
 2. Clique em **Novo**.
 3. Associe a **fração** e o **inquilino**, indique a data de início, o prazo e o valor da renda.
 4. Guarde. A partir daqui poderá gerar o contrato e as cartas relacionadas.
 
-### 1.7 Tabela «quero fazer X → vou a Y»
+### 1.8 Tabela «quero fazer X → vou a Y»
 
 | Quero… | Vou a… | Rota |
 |---|---|---|
 | Ver o resumo geral | Início | `/` |
+| Configurar os dados do senhorio | Proprietário | `/ProprietarioPage` |
 | Gerir imóveis | Imóveis | `/imoveis` |
 | Gerir frações e imagens | Imóveis → fração | `/fracoes/viewunits` |
 | Gerir inquilinos | Inquilinos | `/inquilinos` |
@@ -494,7 +507,12 @@ Página: `/contactos`. Guarda contactos úteis (administradores, condomínios, f
 
 ### 10.2 Proprietário
 
-Páginas: `/Proprietario` e `/ProprietarioPage`. Reúnem os dados do proprietário do imóvel.
+Página: **Proprietário** (`/ProprietarioPage`; a rota antiga `/Proprietario` redireciona para lá). Reúne os dados do **senhorio único** — o utilizador real da aplicação e proprietário dos imóveis.
+
+- **Remetente e outorgante:** é com estes dados que a aplicação preenche o bloco do remetente de todas as cartas (`NomeSenhorio`, `MoradaSenhorio`, `CodigoPostalSenhorio`) e o primeiro outorgante dos contratos. Configure-os antes de criar imóveis, frações e inquilinos; sem **nome**, **morada** e **código postal** não é possível criar arrendamentos.
+- **Campos obrigatórios:** **Nome** (5 a 60 caracteres), **Morada** (até 60), **Código postal** (texto livre; pode incluir a localidade, ex.: `2870-348 Montijo`; o formato não é validado), **Naturalidade** (até 50), **Data de nascimento** (anterior a hoje), **Estado civil**, **Nº de identificação** (até 75), **Validade** do documento e **NIF** (9 dígitos válidos). **Contacto** (até 20), **e-mail** (até 128) e **IBAN** são opcionais; se preencher o IBAN, este é validado (formato e dígito de controlo). O código postal é usado nas cartas e contratos exatamente como for escrito (incluindo a localidade); o risco do formato é assumido pelo utilizador.
+- **Gravar:** o botão **Guardar** valida os campos e mostra os erros numa janela própria; se algum estiver em falta ou inválido, os dados não são gravados. Se estiverem válidos, é pedida a confirmação do resumo dos dados a criar/alterar; só grava depois de **Sim** e, em caso de sucesso, regressa às **Definições** (`/admin/appsettings`).
+- **Um só registo:** a aplicação assume o primeiro registo de `Proprietarios`; nunca crie um segundo. Se existirem duplicados na base de dados, não os apague sem confirmar primeiro.
 
 ### 10.3 Documentos
 
@@ -582,7 +600,7 @@ São ficheiros `.dotx` usados para gerar automaticamente cartas e contratos (avi
 
 ### 12.3 Campos de mesclagem
 
-Os modelos contêm **campos de mesclagem** (por exemplo `«NomeInquilino»`) que são preenchidos com os dados do contrato/inquilino no momento de gerar a carta. Não apague estes campos sem necessidade.
+Os modelos contêm **campos de mesclagem** (por exemplo `«NomeInquilino»`) que são preenchidos com os dados do contrato/inquilino no momento de gerar a carta. O bloco do remetente usa `«NomeSenhorio»`, `«MoradaSenhorio»` e `«CodigoPostalSenhorio»`, preenchidos a partir da ficha do **Proprietário**. Não apague estes campos sem necessidade.
 
 > ⚠️ A eliminação de um modelo é permanente. Confirme sempre antes de apagar.
 
@@ -642,6 +660,7 @@ O **Perfil de mercado** (PT/ES/FR/EN) define o mercado da aplicação: fora de `
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
 | «Acesso negado ao caminho…» ao carregar ficheiros | A pasta de uploads no servidor não tem permissão de escrita | Peça ao administrador para aplicar as permissões no IIS |
+| Ao guardar o Proprietário aparece uma janela de validação | Faltam campos obrigatórios (nome, morada, código postal, naturalidade, NIF, identificação, validade, estado civil) ou há valores inválidos (NIF, IBAN, e-mail) | Corrija os campos indicados na janela e volte a guardar |
 | A grelha não carrega | API indisponível ou ligação à base de dados falhada | Verifique os logs (`/admin/viewapplogs`) e tente novamente |
 | O manual não abre | Ficheiro `docs/Help*.md` ausente no servidor | Confirme que a pasta `docs` foi publicada com a aplicação |
 | Dados «desapareceram» | Filtro ativo na grelha ou utilizador diferente | Limpe os filtros e confirme a conta com que entrou |
@@ -692,6 +711,7 @@ Sim. O ficheiro é lido do disco cada vez que abre o diálogo.
 | Pagamentos | `/recebimentos/manutencao`, `/payments/dashboard` |
 | Despesas | `/despesas/manutencao`, `/despesas/tipodespesas`, `/expenses/dashboard` |
 | Contactos | `/contactos` |
+| Proprietário | `/ProprietarioPage` (a rota antiga `/Proprietario` redireciona) |
 | Documentos | `/documentos` |
 | Mensagens | `/messages-modern`, `/messages` |
 | Notificações | `/notifications` |

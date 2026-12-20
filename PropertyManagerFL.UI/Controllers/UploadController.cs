@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using PropertyManagerFL.Infrastructure.Security;
 using System.Net.Http.Headers;
 
@@ -10,11 +11,13 @@ namespace PropertyManagerFL.UI.Controllers
     {
         private readonly IWebHostEnvironment _hostingEnvironment;
         private readonly ILogger<UploadController> _logger;
+        private readonly IStringLocalizer<App> _localizer;
 
-        public UploadController(IWebHostEnvironment hostingEnvironment, ILogger<UploadController> logger)
+        public UploadController(IWebHostEnvironment hostingEnvironment, ILogger<UploadController> logger, IStringLocalizer<App> localizer)
         {
             _hostingEnvironment = hostingEnvironment ?? throw new ArgumentNullException(nameof(hostingEnvironment));
             _logger = logger;
+            _localizer = localizer;
         }
 
         [HttpPost("[action]")]
@@ -92,12 +95,12 @@ namespace PropertyManagerFL.UI.Controllers
             {
                 if (uploadFiles == null || uploadFiles.Count == 0)
                 {
-                    return BadRequest("No files specified for upload.");
+                    return BadRequest(_localizer["UploadSemFicheiros"].Value);
                 }
 
                 if (string.IsNullOrWhiteSpace(folder))
                 {
-                    return BadRequest("Invalid folder specified.");
+                    return BadRequest(_localizer["UploadPastaInvalida"].Value);
                 }
 
                 var root = SafePath.CombineContained(
@@ -110,7 +113,7 @@ namespace PropertyManagerFL.UI.Controllers
                 {
                     if (file == null || file.Length == 0)
                     {
-                        return BadRequest("Invalid file detected.");
+                        return BadRequest(_localizer["UploadFicheiroInvalido"].Value);
                     }
 
                     var filename = ContentDispositionHeaderValue
@@ -120,7 +123,7 @@ namespace PropertyManagerFL.UI.Controllers
 
                     if (string.IsNullOrWhiteSpace(filename))
                     {
-                        return BadRequest("Invalid file name detected.");
+                        return BadRequest(_localizer["UploadNomeFicheiroInvalido"].Value);
                     }
 
                     var filenameToCopy = SafePath.CombineContained(root, SafePath.FileName(filename));
@@ -136,7 +139,7 @@ namespace PropertyManagerFL.UI.Controllers
                     }
                 }
 
-                return Ok(new { Size = size, Message = "File uploaded successfully." });
+                return Ok(new { Size = size, Message = _localizer["UploadFicheiroEnviado"].Value });
             }
             catch (Exception e)
             {
@@ -159,18 +162,18 @@ namespace PropertyManagerFL.UI.Controllers
                     if (System.IO.File.Exists(filePath))
                     {
                         System.IO.File.Delete(filePath);
-                        return Json(new { success = true, message = "File removed successfully" });
+                        return Json(new { success = true, message = _localizer["UploadFicheiroRemovido"].Value });
                     }
 
-                    return Json(new { success = false, message = "File not found" });
+                    return Json(new { success = false, message = _localizer["UploadFicheiroNaoEncontrado"].Value });
                 }
 
-                return Json(new { success = false, message = "No file provided" });
+                return Json(new { success = false, message = _localizer["UploadSemFicheiro"].Value });
             }
             catch (Exception e)
             {
                 _logger.LogError(e, "Falha ao remover ficheiro");
-                return Json(new { success = false, message = "File removal failed" });
+                return Json(new { success = false, message = _localizer["UploadFalhaRemocao"].Value });
             }
         }
 

@@ -46,7 +46,7 @@
                 </GridColumn>
 
                 @*Transaction status*@
-                <GridColumn Field=@nameof(RecebimentoVM.Estado) HeaderText="Status"
+                <GridColumn Field=@nameof(RecebimentoVM.Estado) HeaderText="@L["Status"]"
                             AllowEditing="false" HideAtMedia="(min-width: 900px)"
                             Width="150">
                     <Template Context="Registo">
@@ -121,7 +121,7 @@
                                 @{
                                     var overallTotal = (context as AggregateTemplateContext);
                                     <div>
-                                        <p class="my-1">Total @overallTotal!.Sum</p>
+                                        <p class="my-1">@L["Total"] @overallTotal!.Sum</p>
                                     </div>
                                 }
                             </FooterTemplate>
@@ -137,7 +137,7 @@
                                 @{
                                     var overallTotal = (context as AggregateTemplateContext);
                                     <div>
-                                        <p class="my-1">Total @overallTotal!.Sum</p>
+                                        <p class="my-1">@L["Total"] @overallTotal!.Sum</p>
                                     </div>
                                 }
                             </FooterTemplate>
@@ -153,7 +153,7 @@
                                 @{
                                     var overallTotal = (context as AggregateTemplateContext);
                                     <div>
-                                        <p class="my-1">Total @overallTotal!.Sum</p>
+                                        <p class="my-1">@L["Total"] @overallTotal!.Sum</p>
                                     </div>
                                 }
                             </FooterTemplate>

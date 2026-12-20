@@ -12,7 +12,7 @@
 @inject ILogger<App> logger
 @implements IDisposable
 
-<PageTitle>Backup DB</PageTitle>
+<PageTitle>@L["mnuBackup"]</PageTitle>
 <PageTitleComponent PageTitle="@L["mnuBackup"]"></PageTitleComponent>
 
 
@@ -27,7 +27,7 @@
     <div class="row">
         <div class="col-9">
             <ConfirmAppWarning AlertMessage="@L["MSG_ConfirmarOperacao"]"
-                               Message="Full Backup"
+                               Message="@L["BackupFullMensagem"]"
                                IconType="AppDefinitions.OpcoesRegisto.Backup"
                                AlertMessageType="AlertMessageType.Info"
                                DialogTitle="@L["mnuBackup"]"
@@ -37,7 +37,7 @@
     </div>
 </div>
 <SfToast ID="toast_default" @ref="ToastObj"
-         Title="Backup da base de dados"
+         Title="@L["BackupBaseDadosTitulo"]"
          Content="@ToastContent"
          Icon="@ToastIcon"
          CssClass="@ToastCssClass"

@@ -19,7 +19,7 @@
     {
         PrefixIcon = "fa fa-info",
         CssClass = "e-inherit",
-        Text = "Info",
+        Text = L["LogsInfo"],
         Id = "InfoLogs",
         ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
         ShowAlwaysInPopup = true
@@ -32,7 +32,7 @@
     {
         PrefixIcon = "fa fa-triangle-exclamation",
         CssClass = "e-inherit",
-        Text = "Warnings",
+        Text = L["LogsWarnings"],
         Id = "WarningLogs",
         ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
         ShowAlwaysInPopup = true,
@@ -45,7 +45,7 @@
     {
         PrefixIcon = "fa fa-exclamation",
         CssClass = "e-inherit",
-        Text = "Errors",
+        Text = L["LogsErrors"],
         Id = "ErrorLogs",
         ShowTextOn = Syncfusion.Blazor.Navigations.DisplayMode.Overflow,
         ShowAlwaysInPopup = true,
@@ -80,8 +80,8 @@
     });
 }
 
-<PageTitle>Log Viewer</PageTitle>
-<PageTitleComponent PageTitle="Log Viewer" WithBadge="true" PageSubTitle="@pageBadgeCaption" />
+<PageTitle>@L["Log Viewer"]</PageTitle>
+<PageTitleComponent PageTitle="@L["Log Viewer"]" WithBadge="true" PageSubTitle="@pageBadgeCaption" />
 
 @if (Logs is null)
 {
@@ -127,14 +127,14 @@ else
                             TValue="AppLogDto" />
                 <GridColumns>
                     <GridColumn Field=@nameof(AppLogDto.Id) Width="80" TextAlign=TextAlign.Center
-                                HeaderText="ID#" AllowSorting="true">
+                                HeaderText="@L["LogsColunaID"]" AllowSorting="true">
                     </GridColumn>
                     <GridColumn Field=@nameof(AppLogDto.Message) Width="350"
                                 HeaderText="@L["TituloMensagem"]" AllowSorting="true">
                     </GridColumn>
 
                     <GridColumn Field=@nameof(AppLogDto.Level) Width="100"
-                                HeaderText="Level" AllowSorting="true">
+                                HeaderText="@L["LogsColunaNivel"]" AllowSorting="true">
                         <Template>
                             @{
                                 var currentEntry = (context as AppLogDto);

@@ -8,6 +8,7 @@ using PropertyManagerFL.UI.DirtyTracking;
 using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Popups;
 using Syncfusion.Blazor.Spinner;
+using PropertyManagerFL.UI.Services;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 namespace PropertyManagerFL.UI.Pages.ComponentsBase
@@ -168,7 +169,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             WarningMessage = string.Empty;
             WarningVisibility = false;
 
-            ValidationsMessages = validatorService.ValidateFiadorEntries(SelectedGuarantor!);
+            ValidationsMessages = MessageLocalizer.LocalizeAll(L, validatorService.ValidateFiadorEntries(SelectedGuarantor!));
 
             if (ValidationsMessages == null)
             {
@@ -288,7 +289,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     DeleteCaption = SelectedGuarantor.Nome;
                     WarningMessage = result.Code == "ACTIVE_LEASE"
                         ? L["ArchiveActiveLeaseGuarantor"]
-                        : (string.IsNullOrWhiteSpace(result.Message) ? L["ArchiveFailed"] : result.Message);
+                        : (string.IsNullOrWhiteSpace(result.Message) ? L["ArchiveFailed"] : MessageLocalizer.Localize(L, result.Message));
                 }
             }
             catch (Exception exc)

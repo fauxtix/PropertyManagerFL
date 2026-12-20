@@ -14,7 +14,7 @@
 
 @using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
-<HeaderDialogComponent HeaderCaption="Backup App resources"
+<HeaderDialogComponent HeaderCaption="@localizerApp["BackupRecursosTitulo"]"
                        ImageName="zip-icon.png" />
 <hr />
 
@@ -24,7 +24,7 @@
                    OnConfirmationYes="ConfirmBackupYes"
                    OnConfirmationNo="ConfirmBackupNo" 
                    Visible="@ConfirmBackupVisibility"
-                   DialogTitle="Backup" />
+                   DialogTitle="@localizerApp["BackupDialogTitulo"]" />
 
 
 <SfDialog @bind-Visible="@BackupZipVisibility"
@@ -33,7 +33,7 @@
     <DialogTemplates>
         <Header>
             <div class="text-wrap">
-                Backup @OptionMessage static files
+                @localizerApp["BackupFicheirosEstaticosTitulo"]
                 @if (iFileCount > 0)
                 {
                     <span>&nbsp;(@iFileCount)</span>
@@ -139,7 +139,6 @@
     bool IsTaskRunning = false;
 
     string[]? uploadFolders;
-    string? OptionMessage;
 
     protected class UploadFilesModel
     {
@@ -151,7 +150,6 @@
     protected List<UploadFilesModel>? uploadsModel;
     protected override async Task OnInitializedAsync()
     {
-        OptionMessage = "";
         UploadFolder_Properties = Path.Combine(_hostingEnvironment!.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsPropriedades")!);
         UploadFolder_Tenants = Path.Combine(_hostingEnvironment.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsInquilinos")!);
         UploadFolder_Units = Path.Combine(_hostingEnvironment.WebRootPath, config.GetValue<string>("AppSettings:PastaDownloadsUnits")!);

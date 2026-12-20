@@ -18,6 +18,8 @@
 - [7. Perguntas rápidas](#7-perguntas-rápidas)
 - [8. Documentos: idioma e traduções de cortesia](#8-documentos-idioma-e-traduções-de-cortesia)
 - [9. Litígios: dossier e fecho](#9-litígios-dossier-e-fecho)
+- [10. Relatórios e exportação contabilística](#10-relatórios-e-exportação-contabilística)
+- [11. Proprietário: remetente das cartas e outorgante do contrato](#11-proprietário-remetente-das-cartas-e-outorgante-do-contrato)
 
 ---
 
@@ -430,3 +432,14 @@ Estes ecrãs servem para acompanhar a carteira, fechar o mês com o contabilista
 - **Mapa anual** (`/relatorios/mapa-anual`) — **quando usar:** fecho de ano e conferência de rendimentos/despesas por mês. **Como usar:** escolher o ano; ver rendimentos por fração, despesas por categoria e totais por mês; exportar CSV (tudo num ficheiro) ou Excel/PDF por grelha.
 - **Avaliações** (`/relatorios/avaliacoes`) — **quando usar:** acompanhar a valorização e atualizar o valor atual usado em IMI/VPT e seguros. **Como usar:** filtrar por fração (todas são mostradas com o estado), **Nova avaliação** só para frações ativas e não alienadas, editar/apagar na coluna **Ações**, exportar CSV/Excel/PDF. Uma avaliação mais recente atualiza o valor atual da fração; corrigir/apagar a que definia o valor passa a aplicar a anterior, se existir.
 - **Início — Resumo da carteira** — **quando usar:** leitura rápida no ano selecionado. Mostra ocupação, antiguidade da dívida, maiores dívidas, próximos vencimentos (10 dias), contratos a terminar (90 dias) e fluxo mensal recebido vs despesas.
+
+---
+
+## 11. Proprietário: remetente das cartas e outorgante do contrato
+
+O **Proprietário** (`/ProprietarioPage`; `/Proprietario` redireciona) é o **senhorio único** — o utilizador real da aplicação. É a pessoa proprietária dos imóveis, o remetente de todas as cartas e o primeiro outorgante dos contratos. **Numa instalação nova, é o primeiro passo:** enquanto faltarem o nome, a morada ou o código postal, o botão **Novo** em **Arrendamentos** fica bloqueado.
+
+- **O que preencher:** **Nome**, **Morada** (até 60 caracteres), **Código postal** (texto livre; pode incluir a localidade, ex.: `2870-348 Montijo`; o formato não é validado), **Naturalidade**, **Data de nascimento** (anterior a hoje), **Estado civil**, **Nº de identificação**, **Validade** do documento e **NIF** (9 dígitos válidos) são obrigatórios. **Contacto** (até 20), **e-mail** (até 128) e **IBAN** são opcionais; se preencher o IBAN, este é validado (formato e dígito de controlo).
+- **Onde entra nos documentos:** o bloco do remetente das cartas usa `NomeSenhorio`, `MoradaSenhorio` e `CodigoPostalSenhorio`; o contrato usa os dados do proprietário como primeiro outorgante. O código postal é impresso exatamente como foi introduzido (incluindo a localidade, se a escrever) — o risco do formato é assumido pelo utilizador. Se alterar a morada ou o código postal, as cartas seguintes já saem com os dados novos (as cartas já emitidas não são alteradas).
+- **Gravar:** **Guardar** valida os campos; se estiverem corretos, mostra um resumo dos dados a criar/alterar e só grava depois de confirmar (**Sim**). Se algo estiver em falta ou inválido, abre uma janela de validação — o diálogo não fecha e os dados não são gravados. Depois de gravar com sucesso, regressa às **Definições** (`/admin/appsettings`).
+- **Um só registo:** existe apenas um Proprietário. Não crie um segundo nem apague duplicados na base de dados sem confirmar primeiro.

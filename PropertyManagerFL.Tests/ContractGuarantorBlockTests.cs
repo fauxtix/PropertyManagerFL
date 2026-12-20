@@ -389,6 +389,7 @@ public class ContractGuarantorBlockTests
         ("DataEmissao", "1 de dezembro de 2026"),
         ("NomeSenhorio", "Joao Senhorio"),
         ("MoradaSenhorio", "Rua A, 1"),
+        ("CodigoPostalSenhorio", "1000-001"),
         ("NomeInquilino", "Ana Inquilina"),
         ("MoradaInquilino", "Rua B, 2"),
         ("MontanteRendasEmAtraso", "1.300,00"),

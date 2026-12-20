@@ -8,6 +8,7 @@ using Syncfusion.Blazor.Data;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Schedule;
 using Syncfusion.Blazor.Spinner;
+using PropertyManagerFL.UI.Services;
 
 namespace PropertyManagerFL.UI.Pages.Scheduler;
 public partial class Scheduler
@@ -50,7 +51,7 @@ public partial class Scheduler
             Id = 1,
             ApptType=3,
             Subject = "Issue rent receipts",
-            Location = "Finanças",
+            Location = "FinanÃ§as",
             StartTime = new DateTime(2024, 4, 9, 12, 0, 0),
             EndTime = new DateTime(2024, 4, 9, 12, 30, 0),
             RecurrenceRule = "FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=9" // Set the recurrence pattern here
@@ -139,7 +140,7 @@ public partial class Scheduler
         {
             if (args.AddedRecords != null && args.AddedRecords.Count > 0)
             {
-                ValidationsMessages = validatorService!.ValidateAppointmentEntries(args.AddedRecords[0]!);
+                ValidationsMessages = MessageLocalizer.LocalizeAll(L, validatorService!.ValidateAppointmentEntries(args.AddedRecords[0]!)) ?? new();
                 if (ValidationsMessages is not null)
                 {
                     WarningVisibility = true;

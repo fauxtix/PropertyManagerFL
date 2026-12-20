@@ -13,6 +13,7 @@ using PropertyManagerFL.Application.ViewModels.Arrendamentos;
 using PropertyManagerFL.Application.ViewModels.Inquilinos;
 using PropertyManagerFL.Core.Entities;
 using PropertyManagerFL.UI.DirtyTracking;
+using PropertyManagerFL.UI.Services;
 using PropertyManagerFLApplication.Utilities;
 using Syncfusion.Blazor.Data;
 using Syncfusion.Blazor.Grids;
@@ -290,7 +291,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         ErrorVisibility = false;
 
         // Verifica se há erros de validação
-        ValidationMessages = validatorService!.ValidateLeasesEntries(SelectedLease!);
+        ValidationMessages = MessageLocalizer.LocalizeAll(L, validatorService!.ValidateLeasesEntries(SelectedLease!));
 
         if (ValidationMessages == null) // Dados ok, atualizada ou insere dados
         {
@@ -645,9 +646,9 @@ public class ArrendamentosBase : ComponentBase, IDisposable
             else
             {
                 EndLeaseVisibility = false;
-                EndLeaseWarning = result.Message;
+                EndLeaseWarning = MessageLocalizer.Localize(L, result.Message);
                 ToastTitle = L["TituloTerminarContrato"];
-                ToastMessage = result.Message;
+                ToastMessage = MessageLocalizer.Localize(L, result.Message);
                 ToastCss = "e-toast-danger";
             }
 
@@ -658,9 +659,9 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         {
             _logger?.LogError(ex, "Operation failed");
             EndLeaseVisibility = false;
-            EndLeaseWarning = ex.Message;
+            EndLeaseWarning = MessageLocalizer.Localize(L, ex.Message);
             ToastTitle = L["TituloTerminarContrato"];
-            ToastMessage = ex.Message;
+            ToastMessage = MessageLocalizer.Localize(L, ex.Message);
             ToastCss = "e-toast-danger";
             StateHasChanged();
             await ShowToastMessage();
@@ -932,7 +933,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         else
         {
             alertMessageType = AlertMessageType.Error;
-            WarningMessage = L["Operação terminou com erro ({0})", result];
+            WarningMessage = L["Operação terminou com erro ({0})", MessageLocalizer.Localize(L, result)];
         }
 
         await ClearLeaseSelectionAsync();
@@ -959,7 +960,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
         else
         {
             alertMessageType = AlertMessageType.Error;
-            WarningMessage = result;
+            WarningMessage = MessageLocalizer.Localize(L, result);
         }
 
         await ClearLeaseSelectionAsync();
@@ -1290,7 +1291,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                         "Falha ao criar coeficiente. CorrelationId={CorrelationId}; Motivo={Error}; Ano={Ano}; Coeficiente={Coeficiente}",
                         correlationId, error, rentCoefficient?.Ano, rentCoefficient?.Coeficiente);
 
-                    ToastMessage = L["Não foi possível concluir operação - Erro: {0}", $"{error} (ID {correlationId})"];
+                    ToastMessage = L["Não foi possível concluir operação - Erro: {0}", $"{MessageLocalizer.Localize(L, error)} (ID {correlationId})"];
                     ToastCss = "e-toast-danger";
                 }
             }
@@ -1328,7 +1329,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                 "Erro inesperado ao gravar coeficiente. CorrelationId={CorrelationId}; Action={Action}; Ano={Ano}",
                 correlationId, Args.Action, rentCoefficient?.Ano);
 
-            ToastMessage = L["Não foi possível concluir operação - Erro: {0}", $"{ex.Message} (ID {correlationId})"];
+            ToastMessage = L["Não foi possível concluir operação - Erro: {0}", $"{MessageLocalizer.Localize(L, ex.Message)} (ID {correlationId})"];
             ToastCss = "e-toast-danger";
             Args.Cancel = true;
             await ShowToastMessage();
@@ -1972,7 +1973,7 @@ public class ArrendamentosBase : ComponentBase, IDisposable
                     catch (Exception ex)
                     {
                         _logger?.LogError(ex, "Operation failed");
-                        ToastMessage = L["Erro ao registar envio de carta na BD ({0}). Processo terminou com erro! Contacte Administrador, p.f.", ex.Message];
+                        ToastMessage = L["Erro ao registar envio de carta na BD ({0}). Processo terminou com erro! Contacte Administrador, p.f.", MessageLocalizer.Localize(L, ex.Message)];
                         ToastCss = "e-toast-danger";
                     }
                 }

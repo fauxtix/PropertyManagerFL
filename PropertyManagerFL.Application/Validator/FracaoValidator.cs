@@ -9,66 +9,66 @@ public class FracaoValidator : AbstractValidator<FracaoVM>
     public FracaoValidator()
     {
         RuleFor(p => p.Descricao)
-            .NotNull().NotEmpty().WithMessage("Preencha descrição")
-            .Length(5, 60).WithMessage("Tamanho do campo Descrição ({MinLength}, {MaxLength}) inválido.");
+            .NotNull().NotEmpty().WithMessage("ValFracaoDescricaoObrigatoria")
+            .Length(5, 60).WithMessage("ValFracaoDescricaoTamanho");
         RuleFor(p => p.Andar)
             .NotNull()
-            .NotEmpty().WithMessage("Campo 'Andar' requerido");
+            .NotEmpty().WithMessage("ValFracaoAndarObrigatorio");
         RuleFor(p => p.Lado)
             .NotNull()
-            .NotEmpty().WithMessage("Campo 'Lado' requerido");
+            .NotEmpty().WithMessage("ValFracaoLadoObrigatorio");
         RuleFor(p => p.Matriz)
             .NotNull()
-            .NotEmpty().WithMessage("Campo 'Matriz' requerido")
-            .Length(4, 8).WithMessage("Tamanho do campo Matriz ({TotalLength}) inválido.");
+            .NotEmpty().WithMessage("ValFracaoMatrizObrigatoria")
+            .Length(4, 8).WithMessage("ValFracaoMatrizTamanho");
         RuleFor(p => p.AnoUltAvaliacao)
             .NotNull()
-            .NotEmpty().WithMessage("Preencha Ano da última avaliação")
-            .Length(4).WithMessage("Ano deve conter 4 caracteres...")
-            .Must(BeAValidYear).WithMessage("Ano de avaliação inválido");
+            .NotEmpty().WithMessage("ValFracaoAnoAvaliacaoObrigatorio")
+            .Length(4).WithMessage("ValAnoQuatroDigitos")
+            .Must(BeAValidYear).WithMessage("ValAnoInvalido");
         RuleFor(p => p.LicencaHabitacao)
             .NotNull()
-            .NotEmpty().WithMessage("Preencha Licença de Habitação, p.f.");
+            .NotEmpty().WithMessage("ValFracaoLicencaHabitacaoObrigatoria");
         RuleFor(p => p.DataEmissaoLicencaHabitacao)
-            .Must(BeAValidDate).WithMessage("Data de emissão da Licença  inválida.")
+            .Must(BeAValidDate).WithMessage("ValFracaoDataLicencaInvalida")
             .LessThan(x => DateTime.Today)
-            .WithMessage("Data de emissão da Licença inválida.");
+            .WithMessage("ValFracaoDataLicencaInvalida");
         RuleFor(p => p.Id_TipoPropriedade)
             .NotNull()
-            .GreaterThan(0).WithMessage("Deve selecionar Tipo de Propriedade");
+            .GreaterThan(0).WithMessage("ValFracaoTipoPropriedadeObrigatorio");
         RuleFor(p => p.Tipologia)
             .NotNull()
-            .GreaterThan(0).WithMessage("Deve selecionar Tipologia");
+            .GreaterThan(0).WithMessage("ValFracaoTipologiaObrigatoria");
         RuleFor(p => p.Id_Imovel)
             .NotNull()
-            .GreaterThan(0).WithMessage("Deve selecionar Imóvel");
+            .GreaterThan(0).WithMessage("ValFracaoImovelObrigatorio");
         RuleFor(p => p.Situacao)
             .NotNull()
-            .GreaterThan(0).WithMessage("Deve selecionar Situação");
+            .GreaterThan(0).WithMessage("ValFracaoSituacaoObrigatoria");
         RuleFor(p => p.Conservacao)
             .NotNull()
-            .GreaterThan(0).WithMessage("Deve selecionar Conservação");
+            .GreaterThan(0).WithMessage("ValFracaoConservacaoObrigatoria");
         RuleFor(p => p.AreaBrutaPrivativa) // area bruta privativa
             .NotNull()
-            .NotEmpty().WithMessage("Deve preencher Área Bruta Privativa")
-            .GreaterThan(0).WithMessage("Área Bruta Privativa deve ter um valor positivo")
-            .GreaterThan(p => p.AreaBrutaDependente).WithMessage("Área Bruta Privativa deverá ser maior que a Área Bruta Dependente");
+            .NotEmpty().WithMessage("ValFracaoAreaPrivativaObrigatoria")
+            .GreaterThan(0).WithMessage("ValFracaoAreaPrivativaPositiva")
+            .GreaterThan(p => p.AreaBrutaDependente).WithMessage("ValFracaoAreaPrivativaMaiorDependente");
         RuleFor(p => p.AreaBrutaDependente) // area bruta dependente
             .NotNull()
-            .GreaterThanOrEqualTo(0).WithMessage("Área Bruta Dependente não pode ter valor negativo")
-            .LessThan(p => p.AreaBrutaPrivativa).WithMessage("Área Bruta Dependente deverá ser menor que a Área Bruta Privativa");
+            .GreaterThanOrEqualTo(0).WithMessage("ValFracaoAreaDependenteNegativa")
+            .LessThan(p => p.AreaBrutaPrivativa).WithMessage("ValFracaoAreaDependenteMenorPrivativa");
         RuleFor(p => p.ValorUltAvaliacao)
-            .NotNull().NotEmpty().GreaterThan(0).WithMessage("Valor da Avaliação inválido");
+            .NotNull().NotEmpty().GreaterThan(0).WithMessage("ValFracaoValorAvaliacaoInvalido");
         RuleFor(p => p.ID_CertificadoEnergetico)
-            .NotNull().WithMessage("Certificado Energético requerido");
+            .NotNull().WithMessage("ValFracaoCertificadoEnergeticoObrigatorio");
 
         // insurance data
             RuleFor(p => p!.Apolice!.Apolice)
                 .NotEmpty()
-                .NotNull().NotEmpty().WithMessage("Preencha número da apólice")
+                .NotNull().NotEmpty().WithMessage("ValFracaoApoliceObrigatoria")
                 .When(p => p.Apolice is not null);
             RuleFor(p => p!.Apolice!.Premio)
-                .GreaterThan(0).WithMessage("Valor do prémio da apólice requerido")
+                .GreaterThan(0).WithMessage("ValFracaoPremioApoliceObrigatorio")
                 .When(p => p.Apolice is not null);
     }
 

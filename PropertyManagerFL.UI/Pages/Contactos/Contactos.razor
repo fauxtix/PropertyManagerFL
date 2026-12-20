@@ -74,11 +74,11 @@ else
 
                                             <button type="button"
                                                     class="contact-edit-button"
-                                                    title="Editar contacto"
-                                                    aria-label="Editar contacto"
+                                                    title="@L["ContactosEditarContacto"]"
+                                                    aria-label="@L["ContactosEditarContacto"]"
                                                     @onclick="@(e => EditContact(contact))">
                                                 <i class="fas fa-pen"></i>
-                                                <span>Editar</span>
+                                                <span>@L["EditMsg"]</span>
                                             </button>
 
                                         </div>
@@ -134,7 +134,7 @@ else
                         {
                             <div class="contacts-empty">
                                 <i class="fas fa-address-book"></i>
-                                <span>Não existem contactos registados.</span>
+                                <span>@L["ContactosSemRegistos"]</span>
                             </div>
                         }
 
@@ -240,7 +240,7 @@ else
                         {
                             <div class="contacts-empty">
                                 <i class="fas fa-users"></i>
-                                <span>Não existem contactos de inquilinos.</span>
+                                <span>@L["ContactosSemInquilinos"]</span>
                             </div>
                         }
 

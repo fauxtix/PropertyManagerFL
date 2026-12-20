@@ -27,7 +27,7 @@ public class RelatoriosController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "GetRentRoll failed");
-            return StatusCode(500, "Não foi possível carregar o rent roll.");
+            return StatusCode(500, "RelatoriosApiErroRentRoll");
         }
     }
 
@@ -35,7 +35,7 @@ public class RelatoriosController : ControllerBase
     public async Task<IActionResult> GetMapaAnual(int ano)
     {
         if (ano < 1900 || ano > 2200)
-            return BadRequest("Ano inválido.");
+            return BadRequest("ApiAnoInvalido");
 
         try
         {
@@ -44,7 +44,7 @@ public class RelatoriosController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "GetMapaAnual failed");
-            return StatusCode(500, "Não foi possível carregar o mapa anual.");
+            return StatusCode(500, "RelatoriosApiErroMapaAnual");
         }
     }
 
@@ -58,7 +58,7 @@ public class RelatoriosController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "GetAvaliacoes failed");
-            return StatusCode(500, "Não foi possível carregar as avaliações.");
+            return StatusCode(500, "RelatoriosApiErroAvaliacoes");
         }
     }
 
@@ -80,7 +80,7 @@ public class RelatoriosController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "InsertAvaliacao failed");
-            return StatusCode(500, "Não foi possível guardar a avaliação.");
+            return StatusCode(500, "RelatoriosApiErroGuardarAvaliacao");
         }
     }
 
@@ -102,7 +102,7 @@ public class RelatoriosController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "UpdateAvaliacao failed");
-            return StatusCode(500, "Não foi possível atualizar a avaliação.");
+            return StatusCode(500, "RelatoriosApiErroAtualizarAvaliacao");
         }
     }
 
@@ -117,7 +117,7 @@ public class RelatoriosController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "DeleteAvaliacao failed");
-            return StatusCode(500, "Não foi possível eliminar a avaliação.");
+            return StatusCode(500, "RelatoriosApiErroEliminarAvaliacao");
         }
     }
 
@@ -125,7 +125,7 @@ public class RelatoriosController : ControllerBase
     public async Task<IActionResult> GetDashboard(int ano)
     {
         if (ano < 1900 || ano > 2200)
-            return BadRequest("Ano inválido.");
+            return BadRequest("ApiAnoInvalido");
 
         try
         {
@@ -134,19 +134,19 @@ public class RelatoriosController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "GetDashboard failed");
-            return StatusCode(500, "Não foi possível carregar o resumo da carteira.");
+            return StatusCode(500, "RelatoriosApiErroDashboard");
         }
     }
 
     private static string? ValidateAvaliacao(FracaoAvaliacaoInputVM? input)
     {
-        if (input is null) return "Dados da avaliação inválidos.";
-        if (input.ID_Fracao <= 0) return "Selecione uma fração.";
-        if (input.DataAvaliacao == default) return "Indique a data da avaliação.";
-        if (input.DataAvaliacao.Year < 1900 || input.DataAvaliacao.Year > 2200) return "Data da avaliação inválida.";
-        if (input.Valor <= 0) return "Indique um valor de avaliação superior a zero.";
-        if (input.Avaliador is not null && input.Avaliador.Trim().Length > 150) return "O nome do avaliador não pode exceder 150 caracteres.";
-        if (input.Notas is not null && input.Notas.Trim().Length > 1000) return "As notas não podem exceder 1000 caracteres.";
+        if (input is null) return "AvaliacoesApiDadosInvalidos";
+        if (input.ID_Fracao <= 0) return "AvaliacoesErroFracao";
+        if (input.DataAvaliacao == default) return "AvaliacoesErroData";
+        if (input.DataAvaliacao.Year < 1900 || input.DataAvaliacao.Year > 2200) return "AvaliacoesErroDataInvalida";
+        if (input.Valor <= 0) return "AvaliacoesErroValor";
+        if (input.Avaliador is not null && input.Avaliador.Trim().Length > 150) return "AvaliacoesErroAvaliadorMax";
+        if (input.Notas is not null && input.Notas.Trim().Length > 1000) return "AvaliacoesErroNotasMax";
         return null;
     }
 }

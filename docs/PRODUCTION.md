@@ -12,12 +12,14 @@
 
 - As duas aplicações leem `PropertyManagerDB_Production` em `appsettings.Production.json`. A BD tem de ser criada/gerida pelo administrador do SQL Server (num deploy local, pelo próprio utilizador); o CD não corre SQL. O snapshot `SqlData_Script/PropertyManagerDB.sql` cria a BD quando falta, mas **não** deve ser corrido em Produção sem autorização e backup.
 - **BD nova:** instalar com o snapshot `SqlData_Script/PropertyManagerDB.sql` (recomendado; cria a BD se não existir). Ver [DATABASE.md](DATABASE.md).
-- **BD já existente:** fazer backup e aplicar uma vez as migrações idempotentes necessárias de `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`, `LitigationModule.sql`, `LitigationDossierFixes.sql`, e opcionalmente `DevelopmentInitializeLoggingFix.sql`) antes de publicar o código novo. Confirmar:
+- **BD já existente:** fazer backup e aplicar uma vez as migrações idempotentes necessárias de `PropertyManagerFL.Infrastructure/Database/` (`EndLeaseAndArchiving.sql`, `TaxaIRSAndNetValues.sql`, `MarketFields.sql`, `RentUpdateReferenceYear.sql`, `FractionAlienation.sql`, `LitigationModule.sql`, `LitigationDossierFixes.sql`, `FixOwnerUpdateProcedure.sql`, e opcionalmente `DevelopmentInitializeLoggingFix.sql`) antes de publicar o código novo. Confirmar:
 
   ```sql
   SELECT name FROM sys.procedures
   WHERE name IN ('usp_Arrendamentos_EndLease','usp_Inquilinos_Archive','usp_Fiadores_Archive');
   SELECT name FROM sys.tables WHERE name = 'HistoricoArrendamentos';
+  SELECT CASE WHEN CHARINDEX('WHERE [Id] = @Id', OBJECT_DEFINITION(OBJECT_ID('dbo.usp_Proprietarios_Update'))) > 0
+              THEN 'OK' ELSE 'DESATUALIZADA' END AS usp_Proprietarios_Update;
   ```
 
 - Só depois disto disparar o CD. Publicar o código novo antes da migração faz as novas endpoints chamarem procedures inexistentes.

@@ -29,7 +29,7 @@ public class ContabilidadeExportController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "GetPerfis failed");
-            return StatusCode(500, "Não foi possível carregar os perfis de exportação.");
+            return StatusCode(500, "ContabApiErroCarregarPerfis");
         }
     }
 
@@ -38,7 +38,7 @@ public class ContabilidadeExportController : ControllerBase
     {
         try
         {
-            if (perfil is null) return BadRequest("Perfil inválido.");
+            if (perfil is null) return BadRequest("ContabPerfilInvalido");
             var id = await _service.SavePerfil(perfil);
             return Ok(id);
         }
@@ -49,7 +49,7 @@ public class ContabilidadeExportController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "SavePerfil failed");
-            return StatusCode(500, "Não foi possível guardar o perfil de exportação.");
+            return StatusCode(500, "ContabApiErroGuardarPerfil");
         }
     }
 
@@ -64,7 +64,7 @@ public class ContabilidadeExportController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "DeletePerfil failed");
-            return StatusCode(500, "Não foi possível eliminar o perfil de exportação.");
+            return StatusCode(500, "ContabApiErroEliminarPerfil");
         }
     }
 
@@ -78,7 +78,7 @@ public class ContabilidadeExportController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "GetOpcoesMapeamento failed");
-            return StatusCode(500, "Não foi possível carregar as origens de mapeamento.");
+            return StatusCode(500, "ContabApiErroCarregarOrigens");
         }
     }
 
@@ -92,7 +92,7 @@ public class ContabilidadeExportController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "GetLotes failed");
-            return StatusCode(500, "Não foi possível carregar o histórico de exportações.");
+            return StatusCode(500, "ContabApiErroCarregarLotes");
         }
     }
 
@@ -101,7 +101,7 @@ public class ContabilidadeExportController : ControllerBase
     {
         try
         {
-            if (filtro is null) return BadRequest("Pedido inválido.");
+            if (filtro is null) return BadRequest("ContabPedidoExportacaoInvalido");
             return Ok(await _service.PreviewAsync(filtro));
         }
         catch (InvalidOperationException ex)
@@ -111,7 +111,7 @@ public class ContabilidadeExportController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Preview accounting export failed");
-            return StatusCode(500, "Não foi possível pré-visualizar a exportação.");
+            return StatusCode(500, "ContabApiErroPreVisualizar");
         }
     }
 
@@ -120,11 +120,11 @@ public class ContabilidadeExportController : ControllerBase
     {
         try
         {
-            if (filtro is null) return BadRequest("Pedido inválido.");
+            if (filtro is null) return BadRequest("ContabPedidoExportacaoInvalido");
 
             var result = await _service.ExportarAsync(filtro);
             if (!result.Sucesso)
-                return BadRequest(result.Erro ?? "Não foi possível exportar.");
+                return BadRequest(result.Erro ?? "ContabErroExportar");
 
             return File(
                 result.Conteudo ?? Array.Empty<byte>(),
@@ -134,7 +134,7 @@ public class ContabilidadeExportController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Export accounting failed");
-            return StatusCode(500, "Não foi possível gerar a exportação.");
+            return StatusCode(500, "ContabApiErroGerarExportacao");
         }
     }
 }

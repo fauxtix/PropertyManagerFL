@@ -9,18 +9,18 @@ namespace PropertyManagerFL.Application.Validator
         {
             RuleFor(p => p.Title)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Descição, p.f.")
+                .NotEmpty().WithMessage("ValDocumentoTituloObrigatorio")
                 .When(x => x.Description != "")
-                .Length(5, 256).WithMessage("Tamanho ({TotalLength}) inválido no Título");
+                .Length(5, 256).WithMessage("ValDocumentoTituloTamanho");
 
             RuleFor(p => p.Description)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Título, p.f.")
+                .NotEmpty().WithMessage("ValDocumentoDescricaoObrigatoria")
                 .When(x => x.Title != "").
-                MinimumLength(5).WithMessage("Tamanho mínimo ({TotalLength}) inválido na Descrição");
+                MinimumLength(5).WithMessage("ValDocumentoDescricaoTamanhoMinimo");
             RuleFor(p => p.URL)
                 .NotNull()
-                .NotEmpty().WithMessage("Escolha documento, p.f.");
+                .NotEmpty().WithMessage("ValDocumentoFicheiroObrigatorio");
         }
 
         #region Custom Validators

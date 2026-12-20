@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using PropertyManagerFL.Application.Interfaces.Services.AppManager;
 using PropertyManagerFL.Infrastructure.Security;
 using System.Net.Http.Headers;
@@ -25,20 +26,22 @@ namespace PropertyManagerFL.UI.Controllers
         private readonly IWebHostEnvironment _hostingEnvironment;
         private readonly IDisputaService _disputasService;
         private readonly ILogger<UploadLitigationDocumentsController> _logger;
+        private readonly IStringLocalizer<App> _localizer;
 
-        public UploadLitigationDocumentsController(IWebHostEnvironment hostingEnvironment, IDisputaService disputasService, ILogger<UploadLitigationDocumentsController> logger)
+        public UploadLitigationDocumentsController(IWebHostEnvironment hostingEnvironment, IDisputaService disputasService, ILogger<UploadLitigationDocumentsController> logger, IStringLocalizer<App> localizer)
         {
             _hostingEnvironment = hostingEnvironment ?? throw new ArgumentNullException(nameof(hostingEnvironment));
             _disputasService = disputasService ?? throw new ArgumentNullException(nameof(disputasService));
             _logger = logger;
+            _localizer = localizer;
         }
 
         private async Task<string?> ValidateOpenDossierAsync(int disputaId)
         {
-            if (disputaId <= 0) return "Dossier inválido.";
+            if (disputaId <= 0) return _localizer["UploadLitigioDossierInvalido"].Value;
             var disputa = await _disputasService.GetById(disputaId);
-            if (disputa is null) return "Dossier inválido.";
-            if (disputa.Estado >= 5) return "Litígio fechado: os documentos são apenas de leitura.";
+            if (disputa is null) return _localizer["UploadLitigioDossierInvalido"].Value;
+            if (disputa.Estado >= 5) return _localizer["ApiDisputaDocumentosLeitura"].Value;
             return null;
         }
 
@@ -53,7 +56,7 @@ namespace PropertyManagerFL.UI.Controllers
 
             if (uploadFiles == null || uploadFiles.Count == 0)
             {
-                return BadRequest("No files specified for upload.");
+                return BadRequest(_localizer["UploadSemFicheiros"].Value);
             }
 
             long size = 0;
@@ -68,12 +71,12 @@ namespace PropertyManagerFL.UI.Controllers
                 {
                     if (file == null || file.Length == 0)
                     {
-                        return BadRequest("Invalid file detected.");
+                        return BadRequest(_localizer["UploadFicheiroInvalido"].Value);
                     }
 
                     if (file.Length > MaxFileSize)
                     {
-                        return BadRequest("O ficheiro excede o limite de 20 MB.");
+                        return BadRequest(_localizer["UploadLitigioLimite20MB"].Value);
                     }
 
                     var filename = ContentDispositionHeaderValue
@@ -83,13 +86,13 @@ namespace PropertyManagerFL.UI.Controllers
 
                     if (string.IsNullOrWhiteSpace(filename))
                     {
-                        return BadRequest("Invalid file name detected.");
+                        return BadRequest(_localizer["UploadNomeFicheiroInvalido"].Value);
                     }
 
                     var safeName = SafePath.FileName(filename);
                     if (!AllowedExtensions.Contains(Path.GetExtension(safeName)))
                     {
-                        return BadRequest("Tipo de ficheiro não permitido.");
+                        return BadRequest(_localizer["UploadLitigioTipoNaoPermitido"].Value);
                     }
 
                     var filenameToCopy = SafePath.CombineContained(root, safeName);
@@ -103,7 +106,7 @@ namespace PropertyManagerFL.UI.Controllers
                     }
                 }
 
-                return Ok(new { Size = size, Message = "File uploaded successfully." });
+                return Ok(new { Size = size, Message = _localizer["UploadFicheiroEnviado"].Value });
             }
             catch (Exception e)
             {
@@ -124,7 +127,7 @@ namespace PropertyManagerFL.UI.Controllers
 
                 if (uploadFiles == null || uploadFiles.Count == 0 || uploadFiles[0] == null)
                 {
-                    return BadRequest("No files specified for removal.");
+                    return BadRequest(_localizer["UploadSemFicheirosRemocao"].Value);
                 }
 
                 var root = SafePath.CombineContained(
@@ -135,10 +138,10 @@ namespace PropertyManagerFL.UI.Controllers
                 if (System.IO.File.Exists(filename))
                 {
                     System.IO.File.Delete(filename);
-                    return Ok(new { Message = "File removed successfully." });
+                    return Ok(new { Message = _localizer["UploadFicheiroRemovido"].Value });
                 }
 
-                return NotFound("File not found.");
+                return NotFound(_localizer["UploadFicheiroNaoEncontrado"].Value);
             }
             catch (Exception e)
             {

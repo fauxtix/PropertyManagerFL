@@ -10,33 +10,33 @@ namespace PropertyManagerFL.Application.Validator
         {
             RuleFor(p => p.Nome)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha {PropertyName}, p.f.")
+                .NotEmpty().WithMessage("ValNomeObrigatorio")
                 .When(x => x.Nome!= "")
-                    .Length(5, 60).WithMessage("Tamanho ({TotalLength}) inválido no Nome")
+                    .Length(5, 60).WithMessage("ValNomeTamanho")
                 // implementar em validação à parte
                 //.Must(NotExistInDatabase).WithMessage("{PropertyName} já existe na base de dados")
-                .Must(BeAValidDescription).WithMessage("'Nome' contém carateres inválidos");
+                .Must(BeAValidDescription).WithMessage("ValNomeCaracteresInvalidos");
 
             RuleFor(p => p.Morada)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Morada, p.f.")
+                .NotEmpty().WithMessage("ValMoradaObrigatoria")
                 .When(x => x.Morada != "")
-                    .Length(5, 60).WithMessage("Tamanho ({TotalLength}) inválido na Morada")
+                    .Length(5, 60).WithMessage("ValMoradaTamanho")
                 // implementar em validação à parte
                 //.Must(NotExistInDatabase).WithMessage("{PropertyName} já existe na base de dados")
-                .Must(BeAValidDescription).WithMessage("'Morada' contém carateres inválidos");
+                .Must(BeAValidDescription).WithMessage("ValMoradaCaracteresInvalidos");
 
             RuleFor(p => p.Contacto)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha 'Contacto', p.f.")
+                .NotEmpty().WithMessage("ValContactoObrigatorio")
                 .When(p=>p.Contacto != "")
-                    .Length(9).WithMessage("'Contacto' deve conter 9 caracteres")
-                .Must(BeAValidContact).WithMessage("'Contacto' deve ser numérico");
+                    .Length(9).WithMessage("ValContactoNoveDigitos")
+                .Must(BeAValidContact).WithMessage("ValContactoNumerico");
 
             RuleFor(p => p.eMail)
                 .EmailAddress()
                 .When(p => !string.IsNullOrEmpty(p.eMail))
-                    .WithMessage("e-mail inválido.");
+                    .WithMessage("ValEmailInvalido");
         }
 
         #region Custom Validators

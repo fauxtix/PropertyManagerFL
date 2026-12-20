@@ -264,6 +264,54 @@ public class AcronymLocalizationTests
         }
     }
 
+    [Fact]
+    public void OwnerValidationAndLetterFieldKeys_ExistInEveryCulture()
+    {
+        var files = new[] { "App.resx", "App.en.resx", "App.es.resx", "App.fr.resx" };
+        var keys = new[]
+        {
+            "ValProprietarioNomeObrigatorio",
+            "ValProprietarioNomeTamanho",
+            "ValProprietarioNomeCaracteresInvalidos",
+            "ValProprietarioNifObrigatorio",
+            "ValProprietarioNifTamanho",
+            "ValProprietarioNifInvalido",
+            "ValProprietarioMoradaObrigatoria",
+            "ValProprietarioMoradaMax",
+            "ValProprietarioCodPostalObrigatorio",
+            "TituloConfirmarDadosSenhorio",
+            "MSG_ConfirmaCriacaoSenhorio",
+            "MSG_ConfirmaAlteracaoSenhorio",
+            "MSG_CodigoPostalSenhorioConfirmacao",
+            "ValProprietarioIdentificacaoObrigatoria",
+            "ValProprietarioIdentificacaoMax",
+            "ValProprietarioEmailInvalido",
+            "ValProprietarioEmailMax",
+            "ValProprietarioContactoMax",
+            "ValProprietarioNaturalidadeObrigatoria",
+            "ValProprietarioNaturalidadeMax",
+            "ValProprietarioDataNascimentoObrigatoria",
+            "ValProprietarioDataNascimentoInvalida",
+            "ValProprietarioDataNascimentoFutura",
+            "ValProprietarioEstadoCivilObrigatorio",
+            "ValProprietarioValidadeCCObrigatoria",
+            "ValProprietarioValidadeCCInvalida",
+            "ValProprietarioIbanInvalido",
+            "mf-CodigoPostalSenhorio",
+            "mf-AnoPublicacao"
+        };
+
+        foreach (var file in files)
+        {
+            var resources = Load(file);
+            foreach (var key in keys)
+            {
+                Assert.True(resources.ContainsKey(key), $"{file}: missing key '{key}'");
+                Assert.False(string.IsNullOrWhiteSpace(resources[key]), $"{file}: empty key '{key}'");
+            }
+        }
+    }
+
     private static string AllValues(Dictionary<string, string> resources)
         => string.Join("\n", resources.Values);
     private static Dictionary<string, string> Load(string fileName)

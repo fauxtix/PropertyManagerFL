@@ -81,6 +81,7 @@ public static class MergeFieldCatalog
         F("DataEmissao", CategoryDates),
         F("NomeSenhorio", CategoryLandlord),
         F("MoradaSenhorio", CategoryLandlord),
+        F("CodigoPostalSenhorio", CategoryLandlord),
         F("NomeInquilino", CategoryTenant),
         F("MoradaInquilino", CategoryTenant),
         F("MoradaFracao", CategoryProperty),
@@ -92,7 +93,8 @@ public static class MergeFieldCatalog
         F("NovoValorRenda", CategoryRents),
         F("DiaAPartirDe", CategoryDates),
         F("MesAPartirDe", CategoryDates),
-        F("AnoAtualizacao", CategoryDates)
+        F("AnoAtualizacao", CategoryDates),
+        F("AnoPublicacao", CategoryDates)
     };
 
     private static readonly MergeField[] ManualRentUpdateFields = new[]
@@ -125,6 +127,7 @@ public static class MergeFieldCatalog
         F("DataEmissao", CategoryDates),
         F("NomeSenhorio", CategoryLandlord),
         F("MoradaSenhorio", CategoryLandlord),
+        F("CodigoPostalSenhorio", CategoryLandlord),
         F("NomeInquilino", CategoryTenant),
         F("MoradaInquilino", CategoryTenant),
         F("MoradaFracao", CategoryProperty),
@@ -138,6 +141,7 @@ public static class MergeFieldCatalog
         F("DataEmissao", CategoryDates),
         F("NomeSenhorio", CategoryLandlord),
         F("MoradaSenhorio", CategoryLandlord),
+        F("CodigoPostalSenhorio", CategoryLandlord),
         F("NomeInquilino", CategoryTenant),
         F("MoradaInquilino", CategoryTenant),
         F("MontanteRendasEmAtraso", CategoryRents),

@@ -10,8 +10,8 @@ namespace PropertyManagerFL.Application.Validator
             var sDescriptionField = "Descricao";
 
             RuleFor(p => ItemTextValue(p, sDescriptionField).ToString())
-                .NotEmpty().NotNull().WithMessage("Preencha descrição, p.f.")
-                .Length(2, 100).WithMessage("Nº caracteres inválido (entre 2 e 100)");
+                .NotEmpty().NotNull().WithMessage("ValDescricaoObrigatoria")
+                .Length(2, 100).WithMessage("ValTabelaAuxDescricaoTamanho");
         }
 
         private string ItemTextValue(T Item, string sDescription)

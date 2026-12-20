@@ -49,7 +49,7 @@ else
 
     [Parameter] public SeguroVM? SelectedRecord { get; set; } = new();
     [Parameter] public OpcoesRegisto EditMode { get; set; } = OpcoesRegisto.Inserir;
-    [Parameter] public string? HeaderCaption { get; set; } = "Inserir registo";
+    [Parameter] public string? HeaderCaption { get; set; }
 
     protected string? DescricaoImovel;
     protected string? AnoCorrente;

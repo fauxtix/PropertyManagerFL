@@ -9,6 +9,7 @@ using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Spinner;
 using System.Globalization;
+using PropertyManagerFL.UI.Services;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 namespace PropertyManagerFL.UI.Pages.ComponentsBase
@@ -131,7 +132,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             {
                 expenseDeleted = false;
                 ToastCssClass = "e-toast-danger";
-                ToastContent = $"{L["FalhaAnulacaoRegisto"]}. Erro: {ex.Message}";
+                ToastContent = $"{L["FalhaAnulacaoRegisto"]}. {L["ErroGeral"]}: {MessageLocalizer.Localize(L, ex.Message)}";
                 await Task.Delay(200);
                 await ToastObj!.ShowAsync();
             }
@@ -191,7 +192,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             WarningMessage = string.Empty;
             WarningVisibility = false;
 
-            ValidationsMessages = validatorService!.ValidatePaymentEntries(SelectedExpense!);
+            ValidationsMessages = MessageLocalizer.LocalizeAll(L, validatorService!.ValidatePaymentEntries(SelectedExpense!));
             ToastTitle = L["TituloDespesas"];
 
             if (ValidationsMessages == null)
@@ -258,7 +259,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             if (expensesList!.Count() == 0)
             {
-                ToastTitle = L[""];
+                ToastTitle = L["TituloManutencaoDespesas"];
                 ToastMessage = L["TituloManutencaoDespesas"];
                 ToastCss = "e-toast-warning";
 

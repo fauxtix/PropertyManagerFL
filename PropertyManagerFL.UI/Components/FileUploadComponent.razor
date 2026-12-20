@@ -14,7 +14,7 @@
                     <table>
                         <tr>
                             <td>
-                                <img class="upload-image" alt="Preview Image @(HttpContext.Name)"
+                                <img class="upload-image" alt="@L["UploadPreviewImage"]"
                                      src="@(files.Count >0 ? files.Where(item=>item.Name == HttpContext.Name)?.FirstOrDefault()?.Path : string.Empty)">
                             </td>
                             <td>
@@ -26,7 +26,7 @@
                         </tr>
                     </table>
                     <span class="e-icons e-file-remove-btn remove" id="removeIcon" title="@L["Remover"]"></span>
-                    <span class="e-upload-icon e-icons e-file-remove-btn" title="Upload" id="iconUpload"
+                    <span class="e-upload-icon e-icons e-file-remove-btn" title="@L["UploadButtonTitle"]" id="iconUpload"
                           @onclick="@uploadFile"></span>
                 </Template>
             </UploaderTemplates>

@@ -126,12 +126,16 @@ namespace EmailService
                 }
             }
 
+            var labels = EmailTemplateLabels.ForCulture();
             var content = message.Content.ReplaceLineEndings("<br>");
             HTMLBody = HTMLBody.Replace("###EMAILTITLE###", message.Subject);
             HTMLBody = HTMLBody.Replace("###EMAILRECIPIENTNAME###", message.ReceiverName);
             HTMLBody = HTMLBody.Replace("###SUBJECT###", message.Subject ?? "(No Content)");
             HTMLBody = HTMLBody.Replace("###CONTENT###", content ?? "NA");
             HTMLBody = HTMLBody.Replace("###CURRENTYEAR###", DateTime.Now.Year.ToString());
+            HTMLBody = HTMLBody.Replace("###GREETING###", labels.Greeting);
+            HTMLBody = HTMLBody.Replace("###SUBJECTLABEL###", labels.Subject);
+            HTMLBody = HTMLBody.Replace("###CONTENTLABEL###", labels.Description);
 
             return HTMLBody;
         }

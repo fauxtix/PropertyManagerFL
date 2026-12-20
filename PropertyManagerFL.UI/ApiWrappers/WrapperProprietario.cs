@@ -35,11 +35,16 @@ namespace PropertyManagerFL.UI.ApiWrappers
             {
                 var landlordToInsert = _mapper.Map<NovoProprietario>(proprietario);
 
-                var insertedId = await _httpClient.PostAsJsonAsync($"{_uri}/InsereProprietario", landlordToInsert);
                 using (HttpResponseMessage result = await _httpClient.PostAsJsonAsync($"{_uri}/InsereProprietario", landlordToInsert))
                 {
-                    var success = result.IsSuccessStatusCode;
-                    return success ? 1 : 0;
+                    if (!result.IsSuccessStatusCode)
+                    {
+                        _logger.LogWarning("Erro ao criar Proprietário: HTTP {StatusCode}", (int)result.StatusCode);
+                        return 0;
+                    }
+
+                    var created = await result.Content.ReadFromJsonAsync<ProprietarioVM>();
+                    return created is not null && created.Id > 0 ? created.Id : 1;
                 }
             }
             catch (Exception exc)

@@ -90,7 +90,7 @@ else
                             <DatePickerEvents TValue="DateTime"></DatePickerEvents>
                         </SfDatePicker>
 
-                        <SfTextBox Placeholder="NIF"
+                        <SfTextBox Placeholder="@L["TituloNIF"]"
                                    Enabled="@CanEdit"
                                    CssClass="e-field  e-corner custom-class"
                                    FloatLabelType="FloatLabelType.Always"
@@ -116,7 +116,7 @@ else
                     </div>
                     <div class="form-group mt-2">
                         <SfTextBox Enabled="@CanEdit"
-                                   Placeholder="e-mail"
+                                   Placeholder="@L["TituloEmail"]"
                                    CssClass="e-field e-corner"
                                    FloatLabelType="FloatLabelType.Always"
                                    @bind-Value="@Tenant!.eMail">

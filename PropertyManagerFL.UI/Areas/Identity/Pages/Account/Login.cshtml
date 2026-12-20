@@ -16,7 +16,7 @@
             <div class="login-visual-overlay">
                 <span class="login-visual-mark"><i class="fas fa-building" aria-hidden="true"></i></span>
                 <h2>Property Manager FL</h2>
-                <p>Gestão de propriedades, inquilinos e documentos.</p>
+                <p>@localizerApp["LoginDescricao"].Value</p>
             </div>
         </div>
 
@@ -27,27 +27,27 @@
             </div>
 
             <h1 class="login-title">@localizerApp["BtnIngresar"].Value</h1>
-            <p class="login-subtitle">Inicia sessão para continuar.</p>
+            <p class="login-subtitle">@localizerApp["LoginSubtitulo"].Value</p>
 
             <form id="account" method="post" class="login-form">
                 <div asp-validation-summary="All" class="login-validation"></div>
 
                 <div class="login-field">
-                    <label asp-for="Input.Email" class="login-label">@localizerApp["lblEmail"].Value</label>
+                    <label asp-for="Input.Email" class="login-label">@localizerApp["TituloEmail"].Value</label>
                     <div class="login-input-wrap">
                         <i class="fas fa-user login-input-icon" aria-hidden="true"></i>
                         <input asp-for="Input.Email" class="form-control login-input"
-                               placeholder="@localizerApp["lblEmail"].Value" required autofocus />
+                               placeholder="@localizerApp["LoginEmailPlaceholder"].Value" required autofocus />
                     </div>
                     <span asp-validation-for="Input.Email" class="text-danger"></span>
                 </div>
 
                 <div class="login-field">
-                    <label asp-for="Input.Password" class="login-label">Password</label>
+                    <label asp-for="Input.Password" class="login-label">@localizerApp["Password"].Value</label>
                     <div class="login-input-wrap">
                         <i class="fas fa-key login-input-icon" aria-hidden="true"></i>
                         <input asp-for="Input.Password" class="form-control login-input"
-                               placeholder="Password" required />
+                               placeholder="@localizerApp["Password"].Value" required />
                     </div>
                     <span asp-validation-for="Input.Password" class="text-danger"></span>
                 </div>
@@ -55,16 +55,16 @@
                 <div class="login-options">
                     <label class="login-remember">
                         <input asp-for="Input.RememberMe" type="checkbox" checked="checked" />
-                        <span>Lembra-te de mim</span>
+                        <span>@localizerApp["LoginLembrarMe"].Value</span>
                     </label>
-                    <a asp-page="./ForgotPassword" asp-route-returnUrl="@Model.ReturnUrl" class="login-link">Esqueci-me da password</a>
+                    <a asp-page="./ForgotPassword" asp-route-returnUrl="@Model.ReturnUrl" class="login-link">@localizerApp["LoginEsqueciPassword"].Value</a>
                 </div>
 
                 <button type="submit" class="btn btn-primary login-submit">@localizerApp["BtnIngresar"].Value</button>
 
                 <div class="login-footer">
-                    <span>Ainda não tens conta?</span>
-                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="login-link">Registo</a>
+                    <span>@localizerApp["LoginSemConta"].Value</span>
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="login-link">@localizerApp["LoginRegisto"].Value</a>
                 </div>
             </form>
         </div>

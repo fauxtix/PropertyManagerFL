@@ -102,7 +102,7 @@ public class WrapperContabilidadeExport : IContabilidadeExportService
                 var message = await response.Content.ReadAsStringAsync();
                 return new ContabilidadeExportResultadoVM
                 {
-                    Erro = string.IsNullOrWhiteSpace(message) ? response.ReasonPhrase ?? "Não foi possível exportar." : message.Trim('"')
+                    Erro = string.IsNullOrWhiteSpace(message) ? response.ReasonPhrase ?? "ContabErroExportar" : message.Trim('"')
                 };
             }
 
@@ -123,7 +123,7 @@ public class WrapperContabilidadeExport : IContabilidadeExportService
         catch (Exception ex)
         {
             _logger.LogError(ex, "ContabilidadeExport POST Exportar");
-            return new ContabilidadeExportResultadoVM { Erro = "Não foi possível contactar a API para exportar os dados." };
+            return new ContabilidadeExportResultadoVM { Erro = "ContabApiSemLigacao" };
         }
     }
 

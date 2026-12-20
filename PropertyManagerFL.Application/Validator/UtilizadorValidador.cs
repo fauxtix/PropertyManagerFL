@@ -10,37 +10,37 @@ namespace PropertyManagerFL.Application.Validator
 			//CascadeMode = CascadeMode.StopOnFirstFailure;
 			RuleFor(p => p.RoleId)
 				.NotNull()
-				.GreaterThanOrEqualTo(0).WithMessage("Preencha 'Role', p.f.");
+				.GreaterThanOrEqualTo(0).WithMessage("ValUtilizadorRoleObrigatoria");
 
 			RuleFor(p => p.User_Name)
 				.NotNull()
-				.NotEmpty().WithMessage("Preencha {PropertyName}, p.f.")
-				.Length(5, 50).WithMessage("Tamanho ({TotalLength}) inválido na {PropertyName}")
-				.Must(BeAValidString).WithMessage("{PropertyName} contém carateres inválidos");
+				.NotEmpty().WithMessage("ValUtilizadorUsernameObrigatorio")
+				.Length(5, 50).WithMessage("ValUtilizadorUsernameTamanho")
+				.Must(BeAValidString).WithMessage("ValUtilizadorUsernameCaracteresInvalidos");
 
 			RuleFor(p => p.First_Name)
 				.NotNull()
-				.NotEmpty().WithMessage("Preencha {PropertyName}, p.f.")
-				.Length(8, 50).WithMessage("Tamanho ({TotalLength}) inválido na {PropertyName}")
-				.Must(BeAValidString).WithMessage("{PropertyName} contém carateres inválidos");
+				.NotEmpty().WithMessage("ValUtilizadorPrimeiroNomeObrigatorio")
+				.Length(8, 50).WithMessage("ValUtilizadorPrimeiroNomeTamanho")
+				.Must(BeAValidString).WithMessage("ValUtilizadorPrimeiroNomeCaracteresInvalidos");
 
 			RuleFor(p => p.Pwd)
 				.NotNull()
-				.NotEmpty().WithMessage("Preencha {PropertyName}, p.f.")
-				.Length(8, 50).WithMessage("Tamanho ({TotalLength}) inválido na {PropertyName}")
-				.Must(BeAValidString).WithMessage("{PropertyName} contém carateres inválidos");
+				.NotEmpty().WithMessage("ValUtilizadorPasswordObrigatoria")
+				.Length(8, 50).WithMessage("ValUtilizadorPasswordTamanho")
+				.Must(BeAValidString).WithMessage("ValUtilizadorPasswordCaracteresInvalidos");
 
 			RuleFor(p => p.ConfirmPwd)
 				.NotNull()
-				.NotEmpty().WithMessage("Preencha {PropertyName}, p.f.")
-				.Length(8, 50).WithMessage("Tamanho ({TotalLength}) inválido na {PropertyName}")
-				.Must(BeAValidString).WithMessage("{PropertyName} contém carateres inválidos");
+				.NotEmpty().WithMessage("ValUtilizadorConfirmacaoPasswordObrigatoria")
+				.Length(8, 50).WithMessage("ValUtilizadorConfirmacaoPasswordTamanho")
+				.Must(BeAValidString).WithMessage("ValUtilizadorConfirmacaoPasswordCaracteresInvalidos");
 
 			RuleFor(p => p).Custom((p, contexto) =>
 			{
 				if (p.Pwd != p.ConfirmPwd)
 				{
-					contexto.AddFailure(nameof(p.Pwd), "Passwords devem ser iguais");
+					contexto.AddFailure(nameof(p.Pwd), "ValUtilizadorPasswordsDiferentes");
 				}
 			});
 

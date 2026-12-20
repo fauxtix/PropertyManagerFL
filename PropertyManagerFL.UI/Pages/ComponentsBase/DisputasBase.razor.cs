@@ -10,6 +10,7 @@ using PropertyManagerFL.Application.ViewModels.Inquilinos;
 using PropertyManagerFL.Infrastructure.Security;
 using PropertyManagerFL.UI.ApiWrappers;
 using PropertyManagerFL.UI.DirtyTracking;
+using PropertyManagerFL.UI.Services;
 using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Inputs;
 using Syncfusion.Blazor.Navigations;
@@ -206,7 +207,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
             catch (Exception ex)
             {
-                ErrorMessage = ex.Message;
+                ErrorMessage = MessageLocalizer.Localize(L, ex.Message);
                 Disputas ??= new();
             }
         }
@@ -345,7 +346,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
             catch (Exception ex)
             {
-                ErrorMessage = ex.Message;
+                ErrorMessage = MessageLocalizer.Localize(L, ex.Message);
             }
         }
 
@@ -391,7 +392,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
             catch (Exception ex)
             {
-                ErrorMessage = ex.Message;
+                ErrorMessage = MessageLocalizer.Localize(L, ex.Message);
             }
         }
 
@@ -457,7 +458,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
             catch (Exception ex)
             {
-                ErrorMessage = ex.Message;
+                ErrorMessage = MessageLocalizer.Localize(L, ex.Message);
             }
         }
 
@@ -492,7 +493,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
             catch (Exception ex)
             {
-                ErrorMessage = ex.Message;
+                ErrorMessage = MessageLocalizer.Localize(L, ex.Message);
             }
         }
 
@@ -562,7 +563,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             }
             catch (Exception ex)
             {
-                ErrorMessage = ex.Message;
+                ErrorMessage = MessageLocalizer.Localize(L, ex.Message);
             }
         }
 
@@ -575,7 +576,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 await LoadAcoesAsync(acao.Id_Disputa);
                 await RefreshResumoAsync();
             }
-            catch (Exception ex) { ErrorMessage = ex.Message; }
+            catch (Exception ex) { ErrorMessage = MessageLocalizer.Localize(L, ex.Message); }
         }
 
         // ---------- categories ----------
@@ -598,7 +599,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 NewCategoryName = string.Empty;
                 Categories = (await DisputasService.GetCategorias()).ToList();
             }
-            catch (Exception ex) { ErrorMessage = ex.Message; }
+            catch (Exception ex) { ErrorMessage = MessageLocalizer.Localize(L, ex.Message); }
         }
 
         protected async Task ToggleCategoryAsync(LitigioCategoriaVM categoria)
@@ -614,7 +615,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 await DisputasService.UpdateCategoria(categoria.Id, categoria.Descricao, !categoria.Ativa);
                 Categories = (await DisputasService.GetCategorias()).ToList();
             }
-            catch (Exception ex) { ErrorMessage = ex.Message; }
+            catch (Exception ex) { ErrorMessage = MessageLocalizer.Localize(L, ex.Message); }
         }
 
         protected void OpenEditCategory(LitigioCategoriaVM categoria)
@@ -658,7 +659,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 EditCategoryName = null;
                 await Toast(L["CategoriaGuardada"]);
             }
-            catch (Exception ex) { ErrorMessage = ex.Message; }
+            catch (Exception ex) { ErrorMessage = MessageLocalizer.Localize(L, ex.Message); }
         }
 
         // ---------- resolve ----------
@@ -709,7 +710,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 Selected = Disputas?.FirstOrDefault(d => d.Id == disputaId);
                 await Toast(L["LitigioResolvidoSucesso"]);
             }
-            catch (Exception ex) { ErrorMessage = ex.Message; }
+            catch (Exception ex) { ErrorMessage = MessageLocalizer.Localize(L, ex.Message); }
         }
 
         // ---------- documents ----------
@@ -784,7 +785,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             catch (Exception ex)
             {
                 ExportBusy = false;
-                ErrorMessage = ex.Message;
+                ErrorMessage = MessageLocalizer.Localize(L, ex.Message);
                 Logger.LogError(ex, "Could not export the litigation dossier PDF.");
                 await Toast(L["LitigioExportPdfErro"]);
             }
@@ -846,13 +847,13 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                 }
                 await ClearUploaderAsync();
             }
-            catch (Exception ex) { ErrorMessage = ex.Message; }
+            catch (Exception ex) { ErrorMessage = MessageLocalizer.Localize(L, ex.Message); }
         }
 
         protected async Task OnDocumentUploadFailure(Syncfusion.Blazor.Inputs.FailureEventArgs args)
         {
             var message = args.Response?.StatusText;
-            ErrorMessage = string.IsNullOrWhiteSpace(message) ? L["LitigioUploadErro"].Value : message;
+            ErrorMessage = string.IsNullOrWhiteSpace(message) ? L["LitigioUploadErro"].Value : MessageLocalizer.Localize(L, message);
             await Toast(L["LitigioUploadErro"]);
         }
 
@@ -890,7 +891,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                     Logger.LogWarning(fileEx, "Não foi possível apagar o ficheiro do documento {DocId}", doc.Id);
                 }
             }
-            catch (Exception ex) { ErrorMessage = ex.Message; }
+            catch (Exception ex) { ErrorMessage = MessageLocalizer.Localize(L, ex.Message); }
         }
 
         // ---------- dirty state ----------
@@ -992,7 +993,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             if (errors is null)
                 return true;
 
-            ValidationErrors = errors.Select(key => L[key].Value).ToList();
+            ValidationErrors = MessageLocalizer.LocalizeAll(L, errors);
             ShowValidationDialog = true;
             return false;
         }

@@ -44,7 +44,7 @@ public partial class MapaAnual
         catch (Exception ex)
         {
             Logger.LogError(ex, "Could not load the annual map.");
-            _errorMessage = ex.Message;
+            _errorMessage = MessageLocalizer.Localize(L, ex.Message);
             _data = null;
         }
         finally

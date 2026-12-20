@@ -15,7 +15,7 @@
 }
 else
 {
-    <HeaderDialogComponent HeaderCaption="Log viewer" ImageName="clock.png"></HeaderDialogComponent>
+    <HeaderDialogComponent HeaderCaption="@L["Log Viewer"]" ImageName="clock.png"></HeaderDialogComponent>
     <hr />
     <div id="target" class="patients-detail-wrapper mx-10 w-100 ">
         <hr />
@@ -34,22 +34,22 @@ else
                 <GridFilterSettings Type="Syncfusion.Blazor.Grids.FilterType.Menu"></GridFilterSettings>
                 <GridColumns>
                     <GridColumn Field=@nameof(LoginLogVM.UserName) Width="200"
-                                HeaderText="Name" AllowSorting="true">
+                                HeaderText="@L["TituloNome"]" AllowSorting="true">
                     </GridColumn>
                     <GridColumn Field=@nameof(LoginLogVM.UserRole) Width="110"
-                                HeaderText="Role" AllowSorting="true">
+                                HeaderText="@L["TituloRole"]" AllowSorting="true">
                     </GridColumn>
                     <GridColumn Field=@nameof(LoginLogVM.UserEmail) Width="300"
-                                HeaderText="E-Mail" AllowSorting="true">
+                                HeaderText="@L["TituloEmail"]" AllowSorting="true">
                     </GridColumn>
                     <GridColumn Field=@nameof(LoginLogVM.LoginDate) Width="130" Format="d"
                                 TextAlign="TextAlign.Center"
-                                HeaderText="Login date" AllowSorting="true">
+                                HeaderText="@L["LoginsLoginDate"]" AllowSorting="true">
                     </GridColumn>
                     <GridColumn Field=@nameof(LoginLogVM.LoginDate) Width="130" Format="t"
                                 AllowFiltering="false" AllowGrouping="false"
                                 TextAlign="TextAlign.Center"
-                                HeaderText="Login time" AllowSorting="true">
+                                HeaderText="@L["LoginsLoginTime"]" AllowSorting="true">
                         <Template>
                             @{
                                 var loginRecord = (context as LoginLogVM);
@@ -64,7 +64,7 @@ else
                     <GridColumn Field=@nameof(LoginLogVM.LogoutDate) Width="130" Format="d"
                                 AllowFiltering="false" AllowGrouping="false"
                                 TextAlign="TextAlign.Center"
-                                HeaderText="Logout date" AllowSorting="true">
+                                HeaderText="@L["LoginsLogoutDate"]" AllowSorting="true">
                         <Template>
                             @{
                                 var loginRecord = (context as LoginLogVM);
@@ -80,7 +80,7 @@ else
                     <GridColumn Field=@nameof(LoginLogVM.LogoutDate) Width="130" Format="t"
                                 AllowFiltering="false" AllowGrouping="false"
                                 TextAlign="TextAlign.Center"
-                                HeaderText="Logout time" AllowSorting="true">
+                                HeaderText="@L["LoginsLogoutTime"]" AllowSorting="true">
                         <Template>
                             @{
                                 var loginRecord = (context as LoginLogVM);
@@ -93,7 +93,7 @@ else
                             }
                         </Template>
                     </GridColumn>
-                    <GridColumn Field=@nameof(LoginLogVM.LogoutDate) HeaderText="Tempo (h:m:s)"
+                    <GridColumn Field=@nameof(LoginLogVM.LogoutDate) HeaderText="@L["LoginsTempo"]"
                                 AllowFiltering="false" AllowGrouping="false"
                                 Width="120" TextAlign="TextAlign.Center">
                         <Template>

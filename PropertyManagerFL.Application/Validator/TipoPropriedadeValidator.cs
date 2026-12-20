@@ -11,9 +11,9 @@ namespace PropertyManagerFL.Application.Validator
         {
             RuleFor(p => p.Descricao)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha {PropertyName}, p.f.")
-                .Length(2, 256).WithMessage("Tamanho ({TotalLength}) inválido na {PropertyName}")
-                .Must(BeAValidDescricao).WithMessage("{PropertyName} contém carateres inválidos");
+                .NotEmpty().WithMessage("ValDescricaoObrigatoria")
+                .Length(2, 256).WithMessage("ValDescricaoTamanho")
+                .Must(BeAValidDescricao).WithMessage("ValDescricaoCaracteresInvalidos");
         }
         #region Custom Validators
         protected bool BeAValidDescricao(string descricao)

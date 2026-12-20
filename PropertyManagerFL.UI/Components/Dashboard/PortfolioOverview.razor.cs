@@ -65,7 +65,7 @@ public partial class PortfolioOverview : ComponentBase, IDisposable
         catch (Exception ex)
         {
             Logger.LogError(ex, "Could not load the portfolio dashboard.");
-            _errorMessage = ex.Message;
+            _errorMessage = MessageLocalizer.Localize(L, ex.Message);
             _data = null;
         }
         finally

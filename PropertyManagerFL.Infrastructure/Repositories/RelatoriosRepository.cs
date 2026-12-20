@@ -358,10 +358,10 @@ public class RelatoriosRepository : IRelatoriosRepository
             new { Id = idFracao }, transaction);
 
         if (state is null)
-            throw new InvalidOperationException("Fração não encontrada.");
+            throw new InvalidOperationException("AvaliacoesErroFracaoNaoEncontrada");
 
         if (!ReportLogic.IsFractionEligibleForValuation(state.Ativa, state.Alienada))
-            throw new InvalidOperationException("Só é possível registar avaliações para frações ativas e não alienadas.");
+            throw new InvalidOperationException("AvaliacoesErroFracaoEstado");
     }
 
     private static async Task ApplyLatestValuationAsync(

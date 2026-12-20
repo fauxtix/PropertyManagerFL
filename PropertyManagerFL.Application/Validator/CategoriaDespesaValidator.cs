@@ -9,11 +9,11 @@ namespace PropertyManagerFL.Application.Validator
         {
             RuleFor(p => p.Descricao)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha {PropertyName}, p.f.")
-                .Length(2, 256).WithMessage("Tamanho ({TotalLength}) inválido na {PropertyName}")
+                .NotEmpty().WithMessage("ValDescricaoObrigatoria")
+                .Length(2, 256).WithMessage("ValDescricaoTamanho")
                 // implementar em validação à parte
                 //.Must(NotExistInDatabase).WithMessage("{PropertyName} já existe na base de dados")
-                .Must(BeAValidDescricao).WithMessage("{PropertyName} contém carateres inválidos");
+                .Must(BeAValidDescricao).WithMessage("ValDescricaoCaracteresInvalidos");
 
         }
 

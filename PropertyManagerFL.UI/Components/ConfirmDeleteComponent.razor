@@ -21,7 +21,7 @@
             <div class="row">
                 <div class="col-9">
                     <div>
-                        <SfMessage ShowIcon="true" Severity="@SeverityLevel">@(Localizer[ConfirmationText])</SfMessage>
+                        <SfMessage ShowIcon="true" Severity="@SeverityLevel">@(Localizer[ConfirmationText ?? "MSG_ConfirmarOperacao"])</SfMessage>
                     </div>
                 </div>
                 <RightSideImageComponent Operation="@ImageOperation" />
@@ -48,7 +48,7 @@
 @code {
     [Parameter] public string DialogTitle { get; set; } = "";
     [Parameter] public string DialogSubTitle { get; set; } = "";
-    [Parameter] public string ConfirmationText { get; set; } = "Confirma exclusão";
+    [Parameter] public string? ConfirmationText { get; set; }
     [Parameter] public string Message { get; set; } = "";
     [Parameter] public Modules Module { get; set; }
     [Parameter] public EventCallback OnConfirmationYes { get; set; }

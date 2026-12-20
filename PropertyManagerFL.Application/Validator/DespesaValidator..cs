@@ -9,17 +9,17 @@ namespace PropertyManagerFL.Application.Validator
         {
             RuleFor(p => p.ID_CategoriaDespesa)
                 .NotNull()
-                .GreaterThan(0).WithMessage("Deve selecionar Categoria");
+                .GreaterThan(0).WithMessage("ValDespesaCategoriaObrigatoria");
             RuleFor(p => p.ID_TipoDespesa)
                 .NotNull()
-                .GreaterThan(0).WithMessage("Deve selecionar Tipo de Despesa");
+                .GreaterThan(0).WithMessage("ValDespesaTipoObrigatorio");
             RuleFor(p => p.Valor_Pago)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Valor da despesa")
-                .GreaterThan(0).WithMessage("Valor da despesa deve ter um valor positivo");
+                .NotEmpty().WithMessage("ValDespesaValorObrigatorio")
+                .GreaterThan(0).WithMessage("ValDespesaValorPositivo");
             RuleFor(p=>p.DataMovimento)
                 .LessThanOrEqualTo(DateTime.UtcNow)
-                .WithMessage("Data de pagamento inválida");
+                .WithMessage("ValDespesaDataInvalida");
         }
 
 

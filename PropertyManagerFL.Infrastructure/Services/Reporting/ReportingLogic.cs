@@ -125,17 +125,17 @@ public static class AccountingExportLogic
         if (lines.Count == 0)
         {
             preview.PodeExportar = false;
-            preview.MensagemBloqueio = "Não existem movimentos no período selecionado.";
+            preview.MensagemBloqueio = "ContabSemMovimentos";
         }
         else if (naoMapeados.Count > 0)
         {
             preview.PodeExportar = false;
-            preview.MensagemBloqueio = "Existem origens sem mapeamento. Defina a conta destino antes de exportar.";
+            preview.MensagemBloqueio = "ContabMapeamentoPendente";
         }
         else if (!fechamentoOk)
         {
             preview.PodeExportar = false;
-            preview.MensagemBloqueio = "Os totais do ficheiro não coincidem com os totais da aplicação.";
+            preview.MensagemBloqueio = "ContabTotaisNaoCoincidem";
         }
         else
         {

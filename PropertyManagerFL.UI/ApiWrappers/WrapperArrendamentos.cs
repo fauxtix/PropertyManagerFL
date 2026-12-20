@@ -535,6 +535,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     MoradaFracao = moradaFracao,
                     Nome = DadosProprietario.Nome!,
                     Morada = DadosProprietario.Morada!,
+                    CodigoPostal = DadosProprietario.CodPostal ?? string.Empty,
                     Lei = LeiVigente!,
                     DataPublicacao = DataPublicacao!,
 
@@ -556,13 +557,13 @@ namespace PropertyManagerFL.UI.ApiWrappers
             var letterCulture = await GetLetterCultureAsync();
 
             string[] aCampos = new string[] {
-                "LocalEmissao", "DataEmissao", "NomeSenhorio", "MoradaSenhorio",
+                "LocalEmissao", "DataEmissao", "NomeSenhorio", "MoradaSenhorio", "CodigoPostalSenhorio",
                 "NomeInquilino", "MoradaInquilino",
                 "MoradaFracao",
                 "Coeficiente", "Lei", "DataPublicacao",
                 "MatrizPredial",
                 "ValorRenda", "NovoValorRenda",
-                "DiaAPartirDe", "MesAPartirDe",  "AnoAtualizacao",
+                "DiaAPartirDe", "MesAPartirDe",  "AnoAtualizacao", "AnoPublicacao"
             };
 
             string[] aDados = new string[]
@@ -571,6 +572,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 DadosAtualizacao.DataEmissao.ToString("D", letterCulture).ToTitleCase(letterCulture),
                 DadosAtualizacao.Nome,
                 DadosAtualizacao.Morada,
+                DadosAtualizacao.CodigoPostal,
                 DadosAtualizacao.NomeInquilino,
                 DadosAtualizacao.MoradaInquilino,
                 DadosAtualizacao.MoradaFracao,
@@ -582,7 +584,8 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 EuroAmount.Format(DadosAtualizacao.NovoValorRenda, letterCulture),
                 DadosAtualizacao.DiaAPartirDe,
                 DadosAtualizacao.MesAPartirDe,
-                DadosAtualizacao.AnoAPartirDe
+                DadosAtualizacao.AnoAPartirDe,
+                DateTime.Now.Year.ToString()
             };
 
             var mergeModel = new MailMergeModel()
@@ -631,6 +634,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     MoradaInquilino = DadosInquilino.Morada,
                     Nome = DadosProprietario.Nome!,
                     Morada = DadosProprietario.Morada!,
+                    CodigoPostal = DadosProprietario.CodPostal ?? string.Empty,
                     InicioContrato = _arrendamento.Data_Inicio,
                     FimContrato = _arrendamento.Data_Fim
                 };
@@ -651,7 +655,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
             string[] aCampos = new string[] {
                 "LocalEmissao", "DataEmissao",
-                "NomeSenhorio", "MoradaSenhorio",
+                "NomeSenhorio", "MoradaSenhorio", "CodigoPostalSenhorio",
                 "NomeInquilino", "MoradaInquilino",
                 "MoradaFracao",
                 "InicioContrato", "FimContrato"
@@ -663,6 +667,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 DadosCartaOposicao.DataEmissao.ToString("D", letterCulture).ToTitleCase(letterCulture),
                 DadosCartaOposicao.Nome,
                 DadosCartaOposicao.Morada,
+                DadosCartaOposicao.CodigoPostal,
                 DadosCartaOposicao.NomeInquilino!,
                 DadosCartaOposicao.MoradaInquilino!,
                 DadosCartaOposicao.MoradaFracao!,
@@ -738,6 +743,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                     MoradaInquilino = moradaFracao,
                     Nome = DadosProprietario.Nome!,
                     Morada = DadosProprietario.Morada!,
+                    CodigoPostal = DadosProprietario.CodPostal ?? string.Empty,
                     PrazoEmDias = "10", // TODO - adaptar pazo em dias para resolver situação de atraso no pagto. renda (appsettings?)
                     RendasEmAtraso = dueRentsAsString,
                     MontanteRendasAtraso = DadosFracao.ValorRenda * monthsDued
@@ -764,7 +770,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
 
             string[] aCampos = new string[] {
                 "LocalEmissao", "DataEmissao",
-                "NomeSenhorio", "MoradaSenhorio",
+                "NomeSenhorio", "MoradaSenhorio", "CodigoPostalSenhorio",
                 "NomeInquilino", "MoradaInquilino",
                 "MontanteRendasEmAtraso", "ValorExtenso",
                 "RendasEmAtraso", "PrazoEmDias"
@@ -776,6 +782,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 dadosCartaAtraso.DataEmissao.ToString("D", letterCulture).ToTitleCase(letterCulture),
                 dadosCartaAtraso.Nome,
                 dadosCartaAtraso.Morada,
+                dadosCartaAtraso.CodigoPostal,
                 dadosCartaAtraso.NomeInquilino,
                 dadosCartaAtraso.MoradaInquilino,
                 dadosCartaAtraso.MontanteRendasAtraso.ToString("N2", letterCulture),
@@ -953,7 +960,7 @@ namespace PropertyManagerFL.UI.ApiWrappers
         private static string ExtractApiError(string responseBody, string? reasonPhrase)
         {
             if (string.IsNullOrWhiteSpace(responseBody))
-                return reasonPhrase ?? "Erro desconhecido na API";
+                return reasonPhrase ?? "ApiErroDesconhecido";
 
             try
             {
@@ -1216,17 +1223,17 @@ namespace PropertyManagerFL.UI.ApiWrappers
                 {
                     var json = await result.Content.ReadAsStringAsync();
                     var body = JsonConvert.DeserializeObject<EndLeaseResult>(json);
-                    return body ?? new EndLeaseResult { Message = "Resposta inválida da API." };
+                    return body ?? new EndLeaseResult { Message = "ApiEndLeaseRespostaInvalida" };
                 }
 
                 var error = await result.Content.ReadAsStringAsync();
                 _logger.LogError("EndLease failed: {Error}", error);
-                return new EndLeaseResult { Message = "Falha ao terminar o contrato. Verifique o log." };
+                return new EndLeaseResult { Message = "ApiEndLeaseFalha" };
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Operation failed");
-                return new EndLeaseResult { Message = "Falha ao terminar o contrato. Verifique o log." };
+                return new EndLeaseResult { Message = "ApiEndLeaseFalha" };
             }
         }
     }

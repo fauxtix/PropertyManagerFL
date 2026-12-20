@@ -1,23 +1,25 @@
 ﻿@page
 @model ErrorModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<PropertyManagerFL.UI.App> Loc
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = Loc["ErrorPageTitle"].Value;
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<h1 class="text-danger">@Loc["ErrorPageHeading"].Value</h1>
+<h2 class="text-danger">@Loc["ErrorPageMessage"].Value</h2>
 
 @if (Model.ShowRequestId)
 {
     <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        <strong>@Loc["ErrorPageRequestId"].Value</strong> <code>@Model.RequestId</code>
     </p>
 }
 
-<h3>Development Mode</h3>
+<h3>@Loc["ErrorPageDevModeTitle"].Value</h3>
 <p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
+    @Loc["ErrorPageDevSwapping"].Value
 </p>
 <p>
-    <strong>Development environment should not be enabled in deployed applications</strong>, as it can result in sensitive information from exceptions being displayed to end users. For local debugging, development environment can be enabled by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>, and restarting the application.
+    @Loc["ErrorPageDevWarning"].Value
 </p>

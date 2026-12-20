@@ -19,50 +19,50 @@ namespace PropertyManagerFL.Application.Validator
 
             RuleFor(p => p.Nome)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Nome, p.f.")
-                .Length(5, 60).WithMessage("Tamanho do Nome {TotalLength}) inválido")
+                .NotEmpty().WithMessage("ValNomeObrigatorio")
+                .Length(5, 60).WithMessage("ValNomeTamanho")
                 // implementar em validação à parte
-                .Must(BeAValidDescription).WithMessage("Nome contém carateres inválidos");
+                .Must(BeAValidDescription).WithMessage("ValNomeCaracteresInvalidos");
 
             RuleFor(m => m.Contacto1)
-                .NotEmpty()
+                .NotEmpty().WithMessage("ValContactoObrigatorio")
                 .Unless(m => !string.IsNullOrEmpty(m.Contacto2));
             RuleFor(m => m.Contacto2).
-                NotEmpty()
+                NotEmpty().WithMessage("ValContactoObrigatorio")
                 .Unless(m => !string.IsNullOrEmpty(m.Contacto1));
 
             RuleFor(m => m.NIF)
-                .NotEmpty()
-                .Length(9).WithMessage("NIF deve ter 9 dígitos...")
-                .Must(BeAValidNIF).WithMessage("NIF inválido.");
+                .NotEmpty().WithMessage("ValNifObrigatorio")
+                .Length(9).WithMessage("ValNifTamanho")
+                .Must(BeAValidNIF).WithMessage("ValNifInvalido");
 
             RuleFor(m => m.Identificacao)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha nº de Identificação, p.f.");
+                .NotEmpty().WithMessage("ValIdentificacaoObrigatoria");
 
             RuleFor(p => p.eMail)
                 .EmailAddress()
                 .When(p => !string.IsNullOrEmpty(p.eMail))
-                .WithMessage("e-mail inválido.");
+                .WithMessage("ValEmailInvalido");
 
             RuleFor(p => p.IRSAnual)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Valor do IRS anual, p.f.")
+                .NotEmpty().WithMessage("ValIrsAnualObrigatorio")
                 .GreaterThan(_minAnnualIRS)
-                .WithMessage(string.Format(CultureInfo.GetCultureInfo("pt-PT"), "Valor do IRS anual deverá ser superior a {0:N0}€", _minAnnualIRS))
+                .WithMessage("ValIrsAnualMinimo")
                  .When(p => p.Settings.ComprovativoIRS);
            
             RuleFor(p => p.Vencimento)
                 .NotNull()
-                .NotEmpty().WithMessage("Preencha Valor do vencimento mensal, p.f.")
+                .NotEmpty().WithMessage("ValVencimentoMensalObrigatorio")
                 .GreaterThan(_minMonthlyIncome)
-                .WithMessage(string.Format(CultureInfo.GetCultureInfo("pt-PT"), "Valor do vencimento mensal deverá ser superior a {0:N0}€", _minMonthlyIncome))
+                .WithMessage("ValVencimentoMensalMinimo")
                 .When(p => p.Settings.ComprovativoReciboVencimento);
 
             RuleFor(p => p.DataNascimento)
-                .Must(BeAValidDate).WithMessage("Data de Nascimento inválida.")
+                .Must(BeAValidDate).WithMessage("ValDataNascimentoInvalida")
                 .LessThan(x => DateTime.Today)
-                .WithMessage("Data de Nascimento inválida.");
+                .WithMessage("ValDataNascimentoInvalida");
 
             //RuleFor(p => p.ValidadeCC)
             //    .Must(BeAValidDate).WithMessage("Validade do C.C inválida.")

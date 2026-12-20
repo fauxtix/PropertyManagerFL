@@ -11,6 +11,7 @@ using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Spinner;
 using Syncfusion.Blazor.SplitButtons;
 using System.Globalization;
+using PropertyManagerFL.UI.Services;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 
 namespace PropertyManagerFL.UI.Pages.ComponentsBase
@@ -184,7 +185,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             {
                 AlertVisibility = true;
                 alertTitle = L["Novo pagamento"];
-                WarningMessage = L["Não é possivel continuar. Não há frações alugadas disponíveis!"];
+                WarningMessage = L["SemFracoesAlugadasDisponiveis"];
                 return;
             }
 
@@ -298,7 +299,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
             try
             {
-                ValidationsMessages = validatorService!.ValidateTransactonsEntries(SelectedTransation!);
+                ValidationsMessages = MessageLocalizer.LocalizeAll(L, validatorService!.ValidateTransactonsEntries(SelectedTransation!));
                 ToastTitle = L["TituloPagamentos"];
 
                 if (ValidationsMessages == null)
@@ -728,7 +729,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
 
                 expenseDeleted = false;
                 ToastCssClass = "e-toast-danger";
-                ToastContent = L["Transação não terminou com sucesso. Verifique (erro: {0})", ex.Message];
+                ToastContent = L["Transação não terminou com sucesso. Verifique (erro: {0})", MessageLocalizer.Localize(L, ex.Message)];
                 await Task.Delay(200);
                 await ToastObj!.ShowAsync();
             }

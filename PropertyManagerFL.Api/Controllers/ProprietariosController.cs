@@ -88,7 +88,19 @@ namespace PropertyManagerFL.Api.Controllers
                     return BadRequest();
                 }
                 int insertedId = await _repoProprietarios.Insert(novoProprietario);
+                if (insertedId <= 0)
+                {
+                    _logger.LogWarning("Não foi possível criar o Proprietário (Insert devolveu {InsertedId})", insertedId);
+                    return StatusCode(500, "Não foi possível criar o Proprietário.");
+                }
+
                 var viewLandlord = await _repoProprietarios.GetProprietario_ById(insertedId);
+                if (viewLandlord is null)
+                {
+                    _logger.LogWarning("Proprietário {Id} criado mas não foi possível relê-lo", insertedId);
+                    return StatusCode(500, "Proprietário criado, mas não foi possível ler o registo.");
+                }
+
                 var actionReturned = CreatedAtAction(nameof(GetProprietario_ById), new { id = viewLandlord.Id }, viewLandlord);
 
                 _logger.LogInformation("Criado Proprietário (API)");

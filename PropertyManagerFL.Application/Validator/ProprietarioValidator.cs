@@ -1,36 +1,96 @@
 ﻿using FluentValidation;
 using PropertyManagerFL.Application.Formatting;
 using PropertyManagerFL.Application.ViewModels.Proprietarios;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace PropertyManagerFL.Application.Validator
 {
+    /// <summary>
+    /// Dados do senhorio (registo único). As mensagens são chaves de recursos de
+    /// <c>UI/Resources/App*.resx</c>; a UI resolve-as com <c>IStringLocalizer&lt;App&gt;</c>
+    /// antes de mostrar o diálogo de validação.
+    /// </summary>
     public class ProprietarioValidator : AbstractValidator<ProprietarioVM>
     {
+        private static readonly Regex IbanPattern = new(@"^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$", RegexOptions.Compiled);
+
         public ProprietarioValidator()
         {
             RuleFor(p => p.Nome)
-                .NotNull()
-                .NotEmpty().WithMessage("Preencha Nome, p.f.")
-                .Length(5, 60).WithMessage("Tamanho do Nome {TotalLength}) inválido")
-                .Must(BeAValidDescription).WithMessage("Nome contém carateres inválidos");
+                .NotEmpty().WithMessage("ValProprietarioNomeObrigatorio");
+            RuleFor(p => p.Nome)
+                .Length(5, 60).WithMessage("ValProprietarioNomeTamanho")
+                .When(p => !string.IsNullOrWhiteSpace(p.Nome));
+            RuleFor(p => p.Nome)
+                .Must(BeAValidDescription).WithMessage("ValProprietarioNomeCaracteresInvalidos")
+                .When(p => !string.IsNullOrWhiteSpace(p.Nome));
+
             RuleFor(m => m.NIF)
-                .NotEmpty()
-                .Length(9).WithMessage("NIF deve ter 9 dígitos...")
-                .Must(BeAValidNIF).WithMessage("NIF inválido.");
+                .NotEmpty().WithMessage("ValProprietarioNifObrigatorio");
+            RuleFor(m => m.NIF)
+                .Length(9).WithMessage("ValProprietarioNifTamanho")
+                .When(m => !string.IsNullOrWhiteSpace(m.NIF));
+            RuleFor(m => m.NIF)
+                .Must(BeAValidNIF).WithMessage("ValProprietarioNifInvalido")
+                .When(m => !string.IsNullOrWhiteSpace(m.NIF));
+
+            RuleFor(p => p.Morada)
+                .NotEmpty().WithMessage("ValProprietarioMoradaObrigatoria");
+            RuleFor(p => p.Morada)
+                .MaximumLength(60).WithMessage("ValProprietarioMoradaMax")
+                .When(p => !string.IsNullOrWhiteSpace(p.Morada));
+
+            // O código postal é usado tal como o utilizador o escreve no bloco remetente
+            // das cartas/contratos (pode incluir a localidade, ex.: "2870-348 Montijo").
+            // Só é exigido que não fique vazio; o formato é da responsabilidade do utilizador.
+            RuleFor(p => p.CodPostal)
+                .NotEmpty().WithMessage("ValProprietarioCodPostalObrigatorio");
 
             RuleFor(m => m.Identificacao)
-                .NotNull()
-                .NotEmpty().WithMessage("Preencha nº de Identificação, p.f.");
+                .NotEmpty().WithMessage("ValProprietarioIdentificacaoObrigatoria");
+            RuleFor(m => m.Identificacao)
+                .MaximumLength(75).WithMessage("ValProprietarioIdentificacaoMax")
+                .When(m => !string.IsNullOrWhiteSpace(m.Identificacao));
 
             RuleFor(p => p.eMail)
-                .EmailAddress()
-                .When(p => !string.IsNullOrEmpty(p.eMail))
-                .WithMessage("e-mail inválido.");
+                .EmailAddress().WithMessage("ValProprietarioEmailInvalido")
+                .When(p => !string.IsNullOrWhiteSpace(p.eMail));
+            RuleFor(p => p.eMail)
+                .MaximumLength(128).WithMessage("ValProprietarioEmailMax")
+                .When(p => !string.IsNullOrWhiteSpace(p.eMail));
+
+            RuleFor(p => p.Contacto)
+                .MaximumLength(20).WithMessage("ValProprietarioContactoMax")
+                .When(p => !string.IsNullOrWhiteSpace(p.Contacto));
+
+            RuleFor(p => p.Naturalidade)
+                .NotEmpty().WithMessage("ValProprietarioNaturalidadeObrigatoria");
+            RuleFor(p => p.Naturalidade)
+                .MaximumLength(50).WithMessage("ValProprietarioNaturalidadeMax")
+                .When(p => !string.IsNullOrWhiteSpace(p.Naturalidade));
+
+            RuleFor(p => p.ID_EstadoCivil)
+                .GreaterThan(0).WithMessage("ValProprietarioEstadoCivilObrigatorio");
 
             RuleFor(p => p.DataNascimento)
-                .Must(BeAValidDate).WithMessage("Data de Nascimento inválida.(formato: dd/mm/aaaa)")
-                .LessThan(x => DateTime.Today)
-                .WithMessage("Data de Nascimento inválida (no futuro).");
+                .NotEqual(default(DateTime)).WithMessage("ValProprietarioDataNascimentoObrigatoria");
+            RuleFor(p => p.DataNascimento)
+                .Must(BeAValidDate).WithMessage("ValProprietarioDataNascimentoInvalida")
+                .When(p => p.DataNascimento != default);
+            RuleFor(p => p.DataNascimento)
+                .LessThan(x => DateTime.Today).WithMessage("ValProprietarioDataNascimentoFutura")
+                .When(p => p.DataNascimento != default);
+
+            RuleFor(p => p.ValidadeCC)
+                .NotEqual(default(DateTime)).WithMessage("ValProprietarioValidadeCCObrigatoria");
+            RuleFor(p => p.ValidadeCC)
+                .Must(BeAValidDocumentDate).WithMessage("ValProprietarioValidadeCCInvalida")
+                .When(p => p.ValidadeCC != default);
+
+            RuleFor(p => p.IBAN)
+                .Must(BeAValidIban).WithMessage("ValProprietarioIbanInvalido")
+                .When(p => !string.IsNullOrWhiteSpace(p.IBAN));
         }
 
 
@@ -51,6 +111,43 @@ namespace PropertyManagerFL.Application.Validator
                 result = DataFormat.IsValidDate(date);
 
             return result;
+        }
+
+        /// <summary>
+        /// Validade do documento de identificação: apenas exige uma data válida
+        /// (documentos já caducados continuam a poder ser guardados/editados).
+        /// </summary>
+        private static bool BeAValidDocumentDate(DateTime date)
+        {
+            return date != DateTime.MinValue && DataFormat.IsValidDate(date);
+        }
+
+        private static bool BeAValidIban(string? iban)
+        {
+            if (string.IsNullOrWhiteSpace(iban))
+                return true;
+
+            var normalized = Regex.Replace(iban, @"\s+", "").ToUpperInvariant();
+            if (!IbanPattern.IsMatch(normalized))
+                return false;
+
+            var rearranged = normalized[4..] + normalized[..4];
+            var digits = new StringBuilder();
+            foreach (var ch in rearranged)
+            {
+                if (char.IsLetter(ch))
+                    digits.Append(ch - 'A' + 10);
+                else
+                    digits.Append(ch);
+            }
+
+            var remainder = 0;
+            foreach (var ch in digits.ToString())
+            {
+                remainder = (remainder * 10 + (ch - '0')) % 97;
+            }
+
+            return remainder == 1;
         }
 
         private bool BeAValidNIF(string sNIF)
@@ -98,6 +195,7 @@ namespace PropertyManagerFL.Application.Validator
             }
             return bRet;
         }
+
         protected bool BeAValidDescription(string descricao)
         {
             descricao = descricao.Replace("'", " ").Replace("-", "").Replace(" ", "");

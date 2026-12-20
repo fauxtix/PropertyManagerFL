@@ -338,7 +338,7 @@ else
     {
 
 
-        sErrorMsgs = validatorService.ValidateExpenseTypeEntries(SelectedTipoDespesa);
+        sErrorMsgs = PropertyManagerFL.UI.Services.MessageLocalizer.LocalizeAll(L, validatorService.ValidateExpenseTypeEntries(SelectedTipoDespesa));
 
         if (sErrorMsgs == null)
         {
@@ -489,11 +489,11 @@ else
     }
 
 
-    protected List<PdfHeaderFooterContent> HeaderContent = new List<PdfHeaderFooterContent>
+    protected List<PdfHeaderFooterContent> HeaderContent => new List<PdfHeaderFooterContent>
 {
         new PdfHeaderFooterContent() {
             Type = ContentType.Text,
-            Value = "Sub-Categorias de despesas",
+            Value = L["PdfTituloSubCategoriasDespesas"],
             Position = new PdfPosition() { X = 0, Y = 50 },
             Style = new PdfContentStyle() {
                 TextBrushColor = "#000000",

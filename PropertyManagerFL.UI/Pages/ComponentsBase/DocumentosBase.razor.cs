@@ -9,6 +9,7 @@ using Syncfusion.Blazor.Grids;
 using Syncfusion.Blazor.Notifications;
 using Syncfusion.Blazor.Popups;
 using Syncfusion.Blazor.Spinner;
+using PropertyManagerFL.UI.Services;
 using static PropertyManagerFL.Application.Shared.Enums.AppDefinitions;
 using PdfFontFamily = Syncfusion.Pdf.Graphics.PdfFontFamily;
 using PdfNumberStyle = Syncfusion.Pdf.PdfNumberStyle;
@@ -276,12 +277,12 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
                  },
         };
 
-        protected List<PdfHeaderFooterContent> HeaderContent = new List<PdfHeaderFooterContent>
+        protected List<PdfHeaderFooterContent> HeaderContent => new List<PdfHeaderFooterContent>
         {
             new PdfHeaderFooterContent()
             {
                 Type = ContentType.Text,
-                Value = "Lista de Documentos",
+                Value = L["PdfTituloListaDocumentos"],
                 Position = new PdfPosition()
                  {
                         X = 0,
@@ -356,7 +357,7 @@ namespace PropertyManagerFL.UI.Pages.ComponentsBase
             WarningMessage = string.Empty;
             WarningVisibility = false;
 
-            ValidationMessages = validatorService.ValidateDocumentEntries(SelectedDocument!);
+            ValidationMessages = MessageLocalizer.LocalizeAll(L, validatorService.ValidateDocumentEntries(SelectedDocument!));
 
             if (ValidationMessages == null)
             {
